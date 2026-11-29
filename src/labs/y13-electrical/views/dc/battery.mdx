@@ -1,0 +1,37 @@
+import { BatSim } from '../../sims/BatSim';
+
+<SectionIdentity number="1.2" title="Battery lab">Find the emf and internal resistance of a battery from a $V\text{–}\mathrm{I}$ graph.</SectionIdentity>
+
+## Internal resistance lab
+
+The battery (inside the dashed box) has emf $\varepsilon$ and internal resistance $r$. Change the load, press <strong>Record reading</strong>, and build up a $V\text{–}\mathrm{I}$ graph. With three or more points the line of best fit appears, and you can read off $\varepsilon$ and $r$. Use <strong>Mystery battery</strong> to test yourself.
+
+<BatSim />
+
+### Look for these ideas
+
+<ul><li><strong>Watch the charges.</strong> Each dot is a charge, and its brightness shows how much energy it carries per coulomb (its potential). In the cell, each charge gains $\varepsilon$. Through the internal resistance it loses $\mathrm{I}r$ (the "lost volts"). Along the wires nothing changes. Through the load it loses $V = \mathrm{I}R$, so it leaves the load dim. The drop in brightness across $R$ is the terminal voltage the voltmeter reads.</li><li>Make $r$ bigger: the charges still gain $\varepsilon$ in the cell, but more of it is lost inside the battery (they dim more through $r$), so less is left to lose in the load. The dimming across $R$ shrinks, and so does the terminal voltage.</li><li>Lower the load resistance: the current rises, the lost volts $\mathrm{I}r$ rise and the terminal voltage falls. The two bars always add up to $\varepsilon$.</li><li>The best-fit line meets the $V$ axis at $\varepsilon$ (zero current) and the $\mathrm{I}$ axis at $\varepsilon /r$ (short circuit).</li><li>Power to the load, $V\mathrm{I}$, is largest when $R = r$, but then half the energy is wasted in the battery.</li></ul>
+
+<small>The dots move in the direction of conventional current (positive charge), shown by the chevron labelled $\mathrm{I}$. In a metal wire it is really electrons that move, the other way, but the energy story is the same: the cell gives energy to the charges and the resistances take it away.</small>
+
+### What makes a good battery?
+
+<Note>With <strong>Compare batteries</strong> ticked, the graph shows your battery between a good one ($r$ = 0.2 Ω) and a poor one ($r$ = 4 Ω), all with the <em>same</em> emf ($\varepsilon$). They all start at $\varepsilon$ when no current flows, so a voltmeter on its own can't tell them apart. The difference shows up only when they supply a current: the gradient of each line is $-r$.</Note>
+
+<CardGrid columns={2}>
+
+<ContentCard title="Good battery: small r">
+
+<ul><li><strong>Flat line:</strong> the terminal voltage stays close to $\varepsilon$ even when a large current is drawn, so devices get the voltage they were designed for.</li><li><strong>Little waste:</strong> few "lost volts" ($\mathrm{I}r$), so little power heats the battery ($P = \mathrm{I}^2r$). Most of the energy reaches the load and the battery stays cool.</li><li><strong>Large maximum current:</strong> the line meets the current axis far out, at $\mathrm{I} = \varepsilon/r$. A car battery has $r$ of only about 0.01 Ω so it can drive over 100 A through a starter motor.</li></ul>
+
+</ContentCard>
+
+<ContentCard title="Poor battery: large r">
+
+<ul><li><strong>Steep line:</strong> the terminal voltage collapses as soon as current flows, so lamps dim and motors slow.</li><li><strong>Wasted energy:</strong> more of each coulomb's energy is turned into heat inside the battery.</li><li><strong>Small maximum current:</strong> $\varepsilon/r$ is small, so it simply can't supply a demanding load.</li></ul>
+
+</ContentCard>
+
+</CardGrid>
+
+<Note><strong>Why batteries "go flat":</strong> as a battery ages or gets cold, its chemistry changes and $r$ rises. Its emf ($\varepsilon$) may hardly change, which is why a tired battery can still read almost its full voltage on a voltmeter but fails as soon as you switch something on.</Note>

@@ -1,0 +1,29 @@
+import { lazy } from 'react';
+import type { LabDefinition, LabTopic, LabView } from '../LabDefinition';
+import { loadSearchTexts } from '../searchSources';
+import { snapshot } from './storage';
+
+const searchSources = import.meta.glob<string>('./views/**/*.mdx', { query: '?search', import: 'default' });
+
+const view = (id: string, title: string, Content: LabView['Content']): LabView => ({ id, title, Content });
+
+const topic = (id: string, title: string, railLabel: string, color: LabTopic['color'], views: LabTopic['views']): LabTopic => ({ id, title, railLabel, color, views });
+
+const lab: LabDefinition = {
+  eyebrow: 'AS91526 · Year 13 · External',
+  details: ['Electrical Systems', '6 credits'],
+  topics: [
+    topic('dc', 'Resistors in DC circuits', 'Resistors', { dark: '#8fd694', light: '#2d7a37' }, [
+      view('intro', '1.1 Introduction', lazy(() => import('./views/dc/intro.mdx'))),
+      view('battery', '1.2 Battery Lab', lazy(() => import('./views/dc/battery.mdx'))),
+      view('kirchhoff', '1.3 Kirchhoff', lazy(() => import('./views/dc/kirchhoff.mdx'))),
+      view('check', '1.4 Quick Check', lazy(() => import('./views/dc/check.mdx'))),
+      view('problems', '1.5 Problems', lazy(() => import('./views/dc/problems.mdx'))),
+      view('apps', '1.6 Applications', lazy(() => import('./views/dc/apps.mdx'))),
+    ]),
+  ],
+  snapshot,
+  loadSearchSources: () => loadSearchTexts(searchSources),
+};
+
+export default lab;
