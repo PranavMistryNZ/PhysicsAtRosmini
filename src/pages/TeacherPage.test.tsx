@@ -99,10 +99,11 @@ describe('a class list that changes while something is pending', () => {
     saveJson('teacher-class', [record('Bea', '2026-03-14')]);
     await open();
 
-    await startAdding(oldCode);
+    // Many codes keep decoding going while the list is emptied.
+    await startAdding(Array(40).fill(oldCode).join(' '));
     act(() => writeValue('teacher-class', []));
 
-    expect(await screen.findByText('1 added.')).toBeInTheDocument();
+    expect(await screen.findByText(/^1 added/)).toBeInTheDocument();
     await waitFor(() => expect(studentNames()).toEqual(['Ana Old']));
   });
 
