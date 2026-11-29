@@ -1,5 +1,4 @@
-export type Term = { readonly name: string; readonly meaning: string };
-export type TermGroup = { readonly title: string; readonly to: string; readonly linkText: string; readonly terms: readonly Term[] };
+import type { TermGroup } from '../../components/content/KeyTerms';
 
 export const termGroups: readonly TermGroup[] = [
   {
