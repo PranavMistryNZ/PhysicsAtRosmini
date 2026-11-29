@@ -35,6 +35,7 @@ export const isChargeSet = (value: string): value is ChargeSet => value in CHARG
 export const CHARGE_RADIUS_PX = 15;
 const STEP_PX = 4;
 const MAX_STEPS = 900;
+const PAD_PX = 60;
 const START_RADIUS_PX = 16;
 const STOP_RADIUS_PX = 15;
 const ZERO_FIELD = 1e-12;
@@ -56,13 +57,27 @@ export const fieldAt = (charges: readonly PointCharge[], x: number, y: number): 
   return [fieldX, fieldY];
 };
 
+export type TraceOptions = {
+  /** How far past the canvas edge a line may run before it stops. */
+  readonly padPx?: number;
+  readonly maxSteps?: number;
+};
+
 /** Follows the field from a point near a charge until it leaves the canvas or reaches another charge. */
-export const traceFieldLine = (charges: readonly PointCharge[], origin: PointCharge, angle: number, width: number, height: number, direction: 1 | -1): Point[] => {
+export const traceFieldLine = (
+  charges: readonly PointCharge[],
+  origin: PointCharge,
+  angle: number,
+  width: number,
+  height: number,
+  direction: 1 | -1,
+  { padPx = PAD_PX, maxSteps = MAX_STEPS }: TraceOptions = {},
+): Point[] => {
   let x = origin.x + Math.cos(angle) * START_RADIUS_PX;
   let y = origin.y + Math.sin(angle) * START_RADIUS_PX;
   const points: Point[] = [[x, y]];
 
-  for (let step = 0; step < MAX_STEPS; step++) {
+  for (let step = 0; step < maxSteps; step++) {
     const [fieldX, fieldY] = fieldAt(charges, x, y);
     const size = Math.hypot(fieldX, fieldY);
     if (size < ZERO_FIELD) break;
@@ -71,7 +86,7 @@ export const traceFieldLine = (charges: readonly PointCharge[], origin: PointCha
     y += ((direction * fieldY) / size) * STEP_PX;
     points.push([x, y]);
 
-    const isOffCanvas = x < -60 || x > width + 60 || y < -60 || y > height + 60;
+    const isOffCanvas = x < -padPx || x > width + padPx || y < -padPx || y > height + padPx;
     const reachedOther = charges.some((other) => other !== origin && Math.hypot(x - other.x, y - other.y) < STOP_RADIUS_PX);
     if (isOffCanvas || reachedOther) break;
   }

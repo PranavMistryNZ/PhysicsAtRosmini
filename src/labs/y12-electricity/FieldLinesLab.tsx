@@ -6,6 +6,7 @@ import { fmt } from '../../simulation/format';
 import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
+import { drawFieldLine } from './fieldLineDrawing';
 import { CHARGE_RADIUS_PX, CHARGE_SETS, CHARGE_SET_OPTIONS, fieldAt, isChargeSet, traceFieldLine, type PointCharge } from './fieldLines';
 
 const NARROW_PX = 640;
@@ -50,16 +51,6 @@ const drawCharge = (context: CanvasRenderingContext2D, x: number, y: number, sig
   context.stroke();
 };
 
-const drawChevron = (context: CanvasRenderingContext2D, x: number, y: number, dx: number, dy: number) => {
-  const size = 7;
-  context.beginPath();
-  context.moveTo(x + dx * size, y + dy * size);
-  context.lineTo(x - dx * size - dy * size * 0.6, y - dy * size + dx * size * 0.6);
-  context.moveTo(x + dx * size, y + dy * size);
-  context.lineTo(x - dx * size + dy * size * 0.6, y - dy * size - dx * size * 0.6);
-  context.stroke();
-};
-
 export const FieldLinesLab = () => {
   const [setName, setSetName] = useState<string>('dipole');
   const [charges, setCharges] = useState<readonly PointCharge[]>(CHARGE_SETS.dipole);
@@ -82,16 +73,7 @@ export const FieldLinesLab = () => {
     context.lineJoin = 'round';
     for (const source of sources) {
       for (let i = 0; i < perCharge; i++) {
-        const points = traceFieldLine(placed, source, ((i + 0.5) / perCharge) * Math.PI * 2, width, height, direction);
-        context.beginPath();
-        points.forEach(([x, y], index) => (index ? context.lineTo(x, y) : context.moveTo(x, y)));
-        context.stroke();
-        for (let j = 14; j < points.length - 6; j += 60) {
-          const [px, py] = points[j] ?? [0, 0];
-          const [qx, qy] = points[j + 2] ?? [0, 0];
-          const length = Math.hypot(qx - px, qy - py) || 1;
-          drawChevron(context, px, py, (direction * (qx - px)) / length, (direction * (qy - py)) / length);
-        }
+        drawFieldLine(context, traceFieldLine(placed, source, ((i + 0.5) / perCharge) * Math.PI * 2, width, height, direction), direction);
       }
     }
     placed.forEach((charge) => drawCharge(context, charge.x, charge.y, charge.sign));

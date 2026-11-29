@@ -8,7 +8,8 @@ import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { CORE_OPTIONS, MAX_CURRENT_A, MAX_TURNS, MIN_CURRENT_A, MIN_TURNS, SHAPE_OPTIONS, isCore, isShape, solenoidStrength, wireField, type Core, type Shape } from './currentFields';
-import { fieldAt, traceFieldLine, type PointCharge } from './fieldLines';
+import { drawChevron, drawFieldLine } from './fieldLineDrawing';
+import { fieldAt, traceFieldLine, type PointCharge, type TraceOptions } from './fieldLines';
 
 const WIRE_RING_RADII_PX = [26, 46, 72, 104, 142, 188, 244];
 const CHEVRON_ANGLES = [0.4, 2.5, 4.6];
@@ -20,13 +21,8 @@ const MICRO = 1e6;
 
 type Grab = 'compass' | 'body';
 
-const drawChevron = (context: CanvasRenderingContext2D, x: number, y: number, dx: number, dy: number, size: number) => {
-  context.beginPath();
-  context.moveTo(x - dx * size - dy * size * 0.7, y - dy * size + dx * size * 0.7);
-  context.lineTo(x, y);
-  context.lineTo(x - dx * size + dy * size * 0.7, y - dy * size - dx * size * 0.7);
-  context.stroke();
-};
+// Solenoid lines are long loops: let them run far off the canvas so they close on the other pole.
+const SOLENOID_TRACE: TraceOptions = { padPx: 2500, maxSteps: 4000 };
 
 const drawCompass = (context: CanvasRenderingContext2D, x: number, y: number, dx: number, dy: number) => {
   const sideX = -dy;
@@ -111,7 +107,7 @@ export const CurrentFieldsLab = () => {
           context.arc(middleX, middleY, radius, 0, Math.PI * 2);
           context.stroke();
           for (const angle of CHEVRON_ANGLES) {
-            drawChevron(context, middleX + radius * Math.cos(angle), middleY + radius * Math.sin(angle), sign * Math.sin(angle), -sign * Math.cos(angle), 7);
+            drawChevron(context, middleX + radius * Math.cos(angle), middleY + radius * Math.sin(angle), sign * Math.sin(angle), -sign * Math.cos(angle));
           }
         });
         context.globalAlpha = 1;
@@ -154,9 +150,7 @@ export const CurrentFieldsLab = () => {
           const angle = ((i + 0.5) / LINES_PER_END) * Math.PI * 2;
           if (Math.cos(angle) * (source.x < middleX ? -1 : 1) <= 0.05) continue;
 
-          context.beginPath();
-          traceFieldLine(placed, source, angle, width, height, 1).forEach(([x, y], index) => (index ? context.lineTo(x, y) : context.moveTo(x, y)));
-          context.stroke();
+          drawFieldLine(context, traceFieldLine(placed, source, angle, width, height, 1, SOLENOID_TRACE), 1);
         }
         context.globalAlpha = 1;
       }
