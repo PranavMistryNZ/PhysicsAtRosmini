@@ -30,7 +30,12 @@ export const usePublishSummary = (lab: LabMeta, definition: LabDefinition) => {
     const publishNow = () => {
       clearTimeout(timer);
       timer = undefined;
-      publishSummary(lab, definition);
+      try {
+        publishSummary(lab, definition);
+      } catch (error) {
+        // A broken snapshot must not crash the lab. The last saved summary stays, and the error is still reported.
+        console.error(`Could not publish the summary for ${lab.id}`, error);
+      }
     };
 
     const publishSoon = (key: string | null) => {

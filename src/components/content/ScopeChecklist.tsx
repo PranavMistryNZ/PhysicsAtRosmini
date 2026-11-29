@@ -3,14 +3,16 @@ import Button from '@mui/material/Button';
 import LinearProgress from '@mui/material/LinearProgress';
 import Typography from '@mui/material/Typography';
 import { Link as RouterLink } from 'react-router';
+import { plainText } from '../../progress/plainText';
 import { NO_RATINGS, parseRatings, type Rating } from '../../progress/ratings';
 import { usePersistentState } from '../../progress/usePersistentState';
 import { useLabPath } from '../layout/LabPath';
+import { MathText } from './MathText';
 
 export type ScopeItem = {
   /** The exact key saved in the ratings, for example '0.1' or 'atom.0'. Never a position. */
   readonly ratingId: string;
-  /** Finishes "I can...". */
+  /** Finishes "I can...". May hold $...$ maths. */
   readonly text: string;
   /** 'topic/view' of the section that teaches it. */
   readonly to: string;
@@ -70,12 +72,14 @@ export const ScopeChecklist = ({ storageKey, groups }: ScopeChecklistProps) => {
           sx={{ mt: 2, p: '12px 14px', border: 1, borderColor: 'divider', borderLeft: `6px solid ${group.color ?? 'var(--topic)'}`, borderRadius: 2, bgcolor: 'surface.inset' }}
         >
           <Typography component="h3" sx={{ m: '0 0 8px', fontSize: 17, fontWeight: 700, color: group.color ?? 'var(--topic)' }}>
-            {group.title}
+            <MathText>{group.title}</MathText>
           </Typography>
           {group.items.map((item) => (
             <Box key={item.ratingId} sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, py: 1.1, borderTop: 1, borderColor: 'divider' }}>
-              <Typography sx={{ flex: '1 1 240px', fontSize: 14 }}>I can… {item.text}</Typography>
-              <Box role="group" aria-label={`Rate yourself: ${item.text}`} sx={{ display: 'flex', gap: 0.4 }}>
+              <Typography sx={{ flex: '1 1 240px', fontSize: 14 }}>
+                I can… <MathText>{item.text}</MathText>
+              </Typography>
+              <Box role="group" aria-label={`Rate yourself: ${plainText(item.text)}`} sx={{ display: 'flex', gap: 0.4 }}>
                 {RATINGS.map(({ rating, label }) => (
                   <Button
                     key={rating}
@@ -89,7 +93,7 @@ export const ScopeChecklist = ({ storageKey, groups }: ScopeChecklistProps) => {
                   </Button>
                 ))}
               </Box>
-              <Button component={RouterLink} to={`${labPath}/${item.to}`} size="small" variant="contained" aria-label={`Go to the section for: ${item.text}`}>
+              <Button component={RouterLink} to={`${labPath}/${item.to}`} size="small" variant="contained" aria-label={`Go to the section for: ${plainText(item.text)}`}>
                 Go
               </Button>
             </Box>

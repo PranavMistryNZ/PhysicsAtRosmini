@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { mdxOptions } from '../../../mdxOptions';
 import Sample from '../../test/sample.mdx';
-import rawSample from '../../test/sample.mdx?raw';
+import sampleText from '../../test/sample.mdx?search';
 import { MdxProvider } from './MdxProvider';
 
 describe('MDX lessons', () => {
@@ -19,17 +19,42 @@ describe('MDX lessons', () => {
     expect(screen.getByText('Check the units.')).toBeInTheDocument();
   });
 
-  it('gives the untouched source for search when imported with ?raw', () => {
-    expect(rawSample).toContain('$E = mc^2$');
-    expect(rawSample).toContain('<Note>');
+  it('renders maths in a heading', () => {
+    render(
+      <MdxProvider>
+        <Sample />
+      </MdxProvider>,
+    );
+
+    const headings = screen.getAllByRole('heading', { level: 2 });
+
+    expect(headings).toHaveLength(2);
+    expect(headings[1]?.querySelector('.katex')).not.toBeNull();
+    expect(headings[1]).not.toHaveTextContent('$');
   });
 
-  it('collects lesson sources with import.meta.glob and ?raw', async () => {
-    const sources = import.meta.glob<string>('../../test/*.mdx', { query: '?raw', import: 'default' });
+  it('renders a table with maths in its cells as a table that scrolls sideways', () => {
+    render(
+      <MdxProvider>
+        <Sample />
+      </MdxProvider>,
+    );
+
+    const table = screen.getByRole('table');
+    const energyCell = screen.getByRole('cell', { name: /E\s*=\s*m\s*c/ });
+
+    expect(screen.getAllByRole('columnheader').map((cell) => cell.textContent)).toEqual(['Quantity', 'Formula']);
+    expect(energyCell.querySelector('.katex')).not.toBeNull();
+    expect(table.closest('.MuiTableContainer-root')).not.toBeNull();
+    expect(getComputedStyle(table.closest('.MuiTableContainer-root') as HTMLElement).overflowX).toBe('auto');
+  });
+
+  it('collects lesson text with import.meta.glob and ?search', async () => {
+    const sources = import.meta.glob<string>('../../test/*.mdx', { query: '?search', import: 'default' });
     const loaders = Object.values(sources);
 
     expect(loaders).toHaveLength(1);
-    expect(await loaders[0]?.()).toBe(rawSample);
+    expect(await loaders[0]?.()).toBe(sampleText);
   });
 
   it('fails the build for a formula KaTeX cannot read', async () => {

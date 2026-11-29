@@ -1,8 +1,8 @@
 import { MDXProvider } from '@mdx-js/react';
-import Link from '@mui/material/Link';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
+import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
@@ -15,6 +15,7 @@ import { Fact, FactGrid } from './FactGrid';
 import { Figure } from './Figure';
 import { Formula } from './Formula';
 import { IntroStep } from './IntroStep';
+import { MdxLink } from './MdxLink';
 import { Note } from './Note';
 import { SectionIdentity } from './SectionIdentity';
 import { SectionLink } from './SectionLink';
@@ -26,8 +27,12 @@ const components = {
   ul: (props: ComponentProps<'ul'>) => <Typography component="ul" sx={{ pl: 2.5, my: 1 }} {...props} />,
   ol: (props: ComponentProps<'ol'>) => <Typography component="ol" sx={{ pl: 2.75, my: 1 }} {...props} />,
   li: (props: ComponentProps<'li'>) => <Typography component="li" sx={{ my: 0.6 }} {...props} />,
-  a: (props: ComponentProps<'a'>) => <Link {...props} />,
-  table: (props: ComponentProps<'table'>) => <Table size="small" {...props} />,
+  a: MdxLink,
+  table: (props: ComponentProps<'table'>) => (
+    <TableContainer sx={{ overflowX: 'auto', my: 1 }}>
+      <Table size="small" {...props} />
+    </TableContainer>
+  ),
   thead: TableHead,
   tbody: TableBody,
   tr: TableRow,

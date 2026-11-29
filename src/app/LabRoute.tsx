@@ -6,5 +6,6 @@ import type { LabRouteData } from './labLoader';
 export const Component = () => {
   const { lab, definition, topic, view } = useLoaderData<LabRouteData>();
 
-  return <LabLayout lab={lab} definition={definition} topic={topic} view={view} />;
+  // The key starts fresh state (search text, open results) when the lab changes. The old layout unmounts, which publishes its pending summary.
+  return <LabLayout key={lab.id} lab={lab} definition={definition} topic={topic} view={view} />;
 };

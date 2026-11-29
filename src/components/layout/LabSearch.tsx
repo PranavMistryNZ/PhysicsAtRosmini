@@ -1,6 +1,6 @@
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link as RouterLink } from 'react-router';
 import type { LabDefinition } from '../../labs/LabDefinition';
 
@@ -39,11 +39,21 @@ export const LabSearch = ({ labPath, definition }: LabSearchProps) => {
   const [sources, setSources] = useState<SearchSources>();
   const [loadError, setLoadError] = useState(false);
 
+  const download = useRef<Promise<void>>(undefined);
+
   const onChange = (value: string) => {
     setQuery(value);
-    if (sources || value === '') return;
+    if (sources || value === '' || download.current) return;
 
-    definition.loadSearchSources().then(setSources, () => setLoadError(true));
+    download.current = definition.loadSearchSources().then(
+      (loaded) => {
+        setSources(loaded);
+        setLoadError(false);
+      },
+      () => setLoadError(true),
+    );
+    // A failed download is dropped, so the next keystroke tries again.
+    void download.current.finally(() => (download.current = undefined));
   };
 
   const results = sources ? search(definition, sources, query) : [];
@@ -65,7 +75,7 @@ export const LabSearch = ({ labPath, definition }: LabSearchProps) => {
           {results.length === 0 && <li>No matches.</li>}
           {results.map((result) => (
             <li key={result.path}>
-              <Box component={RouterLink} to={`${labPath}/${result.path}`} sx={{ color: 'info.main' }}>
+              <Box component={RouterLink} to={`${labPath}/${result.path}`} onClick={() => setQuery('')} sx={{ color: 'info.main' }}>
                 {result.label}
               </Box>
             </li>

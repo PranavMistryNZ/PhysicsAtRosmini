@@ -34,12 +34,71 @@ describe('Quiz', () => {
     expect(within(questionRegion(2)).getByText(/Not quite\./)).toBeInTheDocument();
   });
 
-  it('locks a question after it is answered', async () => {
+  it('locks a question after it is answered, so a second click changes nothing', async () => {
+    const onComplete = vi.fn();
+    render(<Quiz questions={[questions[0] as QuizQuestion]} onComplete={onComplete} />);
+
+    await answer(1, true);
+    await answer(1, false);
+    await userEvent.click(within(questionRegion(1)).getByRole('button', { name: /Right/ }));
+
+    expect(screen.getByText('Score: 1 / 1')).toBeInTheDocument();
+    expect(within(questionRegion(1)).getByText(/Correct\./)).toBeInTheDocument();
+    expect(onComplete).toHaveBeenCalledExactlyOnceWith(1, 1);
+    for (const button of within(questionRegion(1)).getAllByRole('button')) expect(button).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  it('typesets formulas in the prompt, the options and the explanation', async () => {
+    const mathQuestion: QuizQuestion = { id: 'm', prompt: 'Find $E = mc^2$', options: ['$v = f\\lambda$', 'plain'], answerIndex: 0, explanation: 'Because $p = mv$.' };
+    render(<Quiz questions={[mathQuestion]} />);
+    const region = within(questionRegion(1));
+    expect(region.getAllByRole('button')[0]?.querySelector('.katex')).not.toBeNull();
+
+    await userEvent.click(region.getAllByRole('button')[0] as HTMLElement);
+
+    expect(region.getByRole('status').querySelector('.katex')).not.toBeNull();
+    expect(questionRegion(1).querySelectorAll('.katex')).toHaveLength(3);
+    expect(questionRegion(1)).not.toHaveTextContent('$');
+  });
+
+  it('keeps keyboard focus on the option that was chosen', async () => {
+    render(<Quiz questions={questions} />);
+
+    await answer(1, false);
+
+    const chosenOption = within(questionRegion(1)).getByRole('button', { name: /Wrong/ });
+    expect(chosenOption).toHaveFocus();
+  });
+
+  it('has a live region for the explanation before any answer, and announces the result in it', async () => {
+    render(<Quiz questions={questions} />);
+    const status = within(questionRegion(1)).getByRole('status');
+    expect(status).toBeEmptyDOMElement();
+
+    await answer(1, false);
+
+    expect(within(questionRegion(1)).getByRole('status')).toBe(status);
+    expect(status).toHaveTextContent('Not quite. Because.');
+  });
+
+  it('labels the right answer and a wrong pick in words, not only colour', async () => {
+    render(<Quiz questions={questions} />);
+
+    await answer(1, false);
+
+    const region = within(questionRegion(1));
+    expect(region.getByRole('button', { name: /Right.*Correct answer/ })).toBeInTheDocument();
+    expect(region.getByRole('button', { name: /Wrong.*Your answer, not correct/ })).toBeInTheDocument();
+  });
+
+  it('labels a right pick as the correct answer only', async () => {
     render(<Quiz questions={questions} />);
 
     await answer(1, true);
 
-    for (const button of within(questionRegion(1)).getAllByRole('button')) expect(button).toBeDisabled();
+    const region = within(questionRegion(1));
+    expect(region.getByRole('button', { name: /Right.*Correct answer/ })).toBeInTheDocument();
+    expect(region.queryByText(/not correct/)).toBeNull();
   });
 
   it('calls onComplete once, with the score, when the last question is answered', async () => {
@@ -75,6 +134,6 @@ describe('Quiz', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Start again' }));
 
     expect(screen.getByText('Score: 0 / 4')).toBeInTheDocument();
-    for (const button of within(questionRegion(1)).getAllByRole('button')) expect(button).toBeEnabled();
+    for (const button of within(questionRegion(1)).getAllByRole('button')) expect(button).not.toHaveAttribute('aria-disabled', 'true');
   });
 });

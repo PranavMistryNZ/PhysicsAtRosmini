@@ -26,6 +26,9 @@ export type LabDefinition = {
   readonly topics: readonly [LabTopic, ...LabTopic[]];
   /** Reads saved data, with the same fields as SiteLab.snapshot() in the old site. */
   readonly snapshot: () => LabSnapshot;
-  /** 'topic/view' to raw MDX, loaded on first search. */
+  /**
+   * 'topic/view' to the readable text of that view, loaded on first search. Build it with
+   * `import.meta.glob('./views/**\/*.mdx', { query: '?search', import: 'default' })`, which keeps the text out of the first download.
+   */
   readonly loadSearchSources: () => Promise<Readonly<Record<string, string>>>;
 };
