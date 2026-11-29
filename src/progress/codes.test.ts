@@ -1,0 +1,129 @@
+import { describe, expect, it, vi } from 'vitest';
+import fixtures from './fixtures/legacy-codes.json';
+import { collect, decode, encode, findCodes, load } from './codes';
+import { readValue } from './storage';
+
+const seed = (state: Record<string, unknown>) => {
+  for (const [key, value] of Object.entries(state)) localStorage.setItem(key, JSON.stringify(value));
+};
+
+const snapshot = () => Object.fromEntries(Object.keys(localStorage).map((key) => [key, localStorage.getItem(key)]));
+
+describe('progress codes made by the old site', () => {
+  it('reads a compressed PR1 code into the data the old site collected', async () => {
+    expect(await decode(fixtures.pr1)).toEqual(fixtures.data);
+  });
+
+  it('reads a plain PR0 code into the same data', async () => {
+    expect(await decode(fixtures.pr0)).toEqual(await decode(fixtures.pr1));
+  });
+
+  it.each(Object.entries(fixtures.legacyCodes))('reads the old %s code like the old site did', async (_prefix, { code, decoded }) => {
+    expect(await decode(code)).toEqual(decoded);
+  });
+
+  it('ignores spaces and line breaks added by a copy and paste', async () => {
+    const wrapped = fixtures.pr1.replace(/(.{20})/g, '$1\n ');
+
+    expect(await decode(wrapped)).toEqual(await decode(fixtures.pr1));
+  });
+});
+
+describe('encode', () => {
+  it('makes a PR1 code the old decoder format can read back', async () => {
+    const code = await encode(await decode(fixtures.pr1));
+
+    expect(code.startsWith('PR1.')).toBe(true);
+    expect(await decode(code)).toEqual(fixtures.data);
+  });
+
+  it('falls back to a plain PR0 code when compression is missing', async () => {
+    vi.stubGlobal('CompressionStream', undefined);
+
+    const code = await encode(await decode(fixtures.pr1));
+    vi.unstubAllGlobals();
+
+    expect(code).toBe(fixtures.pr0);
+  });
+});
+
+describe('collect', () => {
+  it('gathers the saved keys and summaries the old site gathered', () => {
+    seed(fixtures.state);
+
+    const data = collect('Test Student');
+
+    expect({ ...data, d: '' }).toEqual({ ...fixtures.data, d: '' });
+  });
+});
+
+describe('findCodes', () => {
+  it('finds every progress code in pasted text', () => {
+    const text = `hello ${fixtures.pr1} and ${fixtures.legacyCodes['W13.'].code}, bye`;
+
+    expect(findCodes(text)).toEqual([fixtures.pr1, fixtures.legacyCodes['W13.'].code]);
+  });
+});
+
+describe('a bad code', () => {
+  it.each(['', 'hello', 'PR1.not-valid-data!!', 'PR0.bm90LWpzb24', 'PR0.W10'])('is rejected: %j', async (code) => {
+    await expect(decode(code)).rejects.toThrow();
+  });
+
+  it('leaves saved work unchanged when it is rejected before loading', async () => {
+    seed(fixtures.state);
+    const before = snapshot();
+
+    await expect(decode('PR1.broken-broken')).rejects.toThrow();
+
+    expect(snapshot()).toEqual(before);
+  });
+});
+
+describe('load', () => {
+  it('replaces the saved progress with what the code carries', async () => {
+    seed({ 'nx-scope': { old: 1 }, 'nx-best-em': 3, 'site-sum-y13waves': { id: 'y13waves' } });
+
+    load(await decode(fixtures.pr1));
+
+    expect(readValue('nx-scope')).toEqual(fixtures.state['nx-scope']);
+    expect(readValue('nx-best-em')).toBeUndefined();
+    expect(readValue('site-sum-y12mech')).toEqual(fixtures.state['site-sum-y12mech']);
+  });
+
+  it('replaces only the one lab for an old per-lab code', async () => {
+    seed({ 'nx-scope': { keep: 1 }, 'y12mech-ratings': { gone: 1 }, 'site-sum-y12mech': { id: 'y12mech' } });
+
+    load(await decode(fixtures.legacyCodes['M12.'].code));
+
+    expect(readValue('nx-scope')).toEqual({ keep: 1 });
+    expect(readValue('y12mech-ratings')).toEqual({ m1: 1 });
+    expect(readValue('site-sum-y12mech')).toBeUndefined();
+  });
+
+  it('keeps the name already saved on this device', async () => {
+    seed({ 'site-me': { name: 'Existing' } });
+
+    load(await decode(fixtures.pr1));
+
+    expect(readValue('site-me')).toEqual({ name: 'Existing' });
+  });
+
+  it('puts back what was there when storage refuses a value, and throws', async () => {
+    seed({ 'nx-scope': { before: 1 }, 'mech-scope': { before: 2 } });
+    const before = snapshot();
+    const data = await decode(fixtures.pr1);
+    const originalSetItem = Storage.prototype.setItem;
+    let writes = 0;
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (this: Storage, key, value) {
+      writes += 1;
+      if (writes === 2) throw new DOMException('full', 'QuotaExceededError');
+      originalSetItem.call(this, key, value);
+    });
+
+    expect(() => load(data)).toThrow();
+
+    setItem.mockRestore();
+    expect(snapshot()).toEqual(before);
+  });
+});

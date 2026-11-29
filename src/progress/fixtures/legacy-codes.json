@@ -1,0 +1,313 @@
+{
+  "note": "Made by scripts/make-code-fixtures.mjs with the old legacy/assets/progress.js. Do not edit by hand.",
+  "fixedTime": 1773489600000,
+  "state": {
+    "nx-scope": {
+      "wave-1": 2,
+      "wave-2": 1
+    },
+    "nx-best-mixed": 7,
+    "mech-scope": {
+      "m1": 2
+    },
+    "y12mech-ratings": {
+      "r1": 1
+    },
+    "y12mech-order-2026": [
+      "b",
+      "a"
+    ],
+    "y12nuc-ex-alpha": {
+      "done": true
+    },
+    "site-sum-y13waves": {
+      "id": "y13waves",
+      "total": 20,
+      "conf": 8,
+      "get": 6,
+      "not": 2,
+      "weak": [
+        "Doppler effect",
+        "beats"
+      ],
+      "quiz": [
+        [
+          "Mixed quiz",
+          7,
+          10
+        ]
+      ],
+      "quizN": 3,
+      "exams": [
+        {
+          "d": "2026-02-01",
+          "q": [
+            "Q1",
+            "Q2"
+          ],
+          "g": [
+            "A",
+            "M"
+          ],
+          "timed": true
+        }
+      ],
+      "ceo": [
+        4,
+        2
+      ],
+      "spot": 3,
+      "draw": 2,
+      "rr": 5,
+      "t": 1773489600000
+    },
+    "site-sum-y12mech": {
+      "id": "y12mech",
+      "total": 20,
+      "conf": 8,
+      "get": 6,
+      "not": 2,
+      "weak": [
+        "Doppler effect",
+        "beats"
+      ],
+      "quiz": [
+        [
+          "Forces",
+          5,
+          5
+        ]
+      ],
+      "quizN": 1,
+      "exams": [],
+      "ceo": null,
+      "spot": null,
+      "draw": 0,
+      "rr": 0,
+      "t": 1773489600000
+    },
+    "site-me": {
+      "name": "Test Student"
+    }
+  },
+  "data": {
+    "v": 1,
+    "n": "Test Student",
+    "d": "2026-03-14",
+    "k": {
+      "nx-scope": {
+        "wave-1": 2,
+        "wave-2": 1
+      },
+      "nx-best-mixed": 7,
+      "mech-scope": {
+        "m1": 2
+      },
+      "y12mech-ratings": {
+        "r1": 1
+      },
+      "y12mech-order-2026": [
+        "b",
+        "a"
+      ],
+      "y12nuc-ex-alpha": {
+        "done": true
+      }
+    },
+    "s": {
+      "y13waves": {
+        "id": "y13waves",
+        "total": 20,
+        "conf": 8,
+        "get": 6,
+        "not": 2,
+        "weak": [
+          "Doppler effect",
+          "beats"
+        ],
+        "quiz": [
+          [
+            "Mixed quiz",
+            7,
+            10
+          ]
+        ],
+        "quizN": 3,
+        "exams": [
+          {
+            "d": "2026-02-01",
+            "q": [
+              "Q1",
+              "Q2"
+            ],
+            "g": [
+              "A",
+              "M"
+            ],
+            "timed": true
+          }
+        ],
+        "ceo": [
+          4,
+          2
+        ],
+        "spot": 3,
+        "draw": 2,
+        "rr": 5,
+        "t": 1773489600000
+      },
+      "y12mech": {
+        "id": "y12mech",
+        "total": 20,
+        "conf": 8,
+        "get": 6,
+        "not": 2,
+        "weak": [
+          "Doppler effect",
+          "beats"
+        ],
+        "quiz": [
+          [
+            "Forces",
+            5,
+            5
+          ]
+        ],
+        "quizN": 1,
+        "exams": [],
+        "ceo": null,
+        "spot": null,
+        "draw": 0,
+        "rr": 0,
+        "t": 1773489600000
+      }
+    }
+  },
+  "pr1": "PR1.rVDLbtswEPwVY85LQJT8SPcWoOgtBYL2JvhAS2tHiEQqFJU4NfTvxUp17UOP5WmGw13OzAXvYEvwYPyUIa1-pLEWn0CowcizfGuywtg1CK_gC_zZDFXoRfGHexdjwTktMAfbifTJQYZkuuYsNXhH6KR6uY11OjIRPm0-C9Glxp8GlaJdVlylEGuJRl2ASxxAcNjPsh8rI2fj2v7F6WQdvIBTHGWaCPOyT1uorRk3mubvBSGF5FpwnhGq4I_gB8JJEnhL8CEtmcS96rdfQ9-3EldyPEqlzRzEpUF9vI3NL3BZ4kmjrmZKO7LZ_o_4HVwQ5Oy6AVxe7jrNTWZBeNMPnhU957rxpPwRhCdlqem0wTnVnlBJAJdryveEoVeXBaGO7mO2GyN4Q0hgu9sV64cv20zPrc27Hhb-32v4FmKl9W5oc9eAvTVwDeHHtr1mWPASI1tiZP-IMU2_AQ",
+  "pr0": "PR0.eyJ2IjoxLCJuIjoiVGVzdCBTdHVkZW50IiwiZCI6IjIwMjYtMDMtMTQiLCJrIjp7Im54LXNjb3BlIjp7IndhdmUtMSI6Miwid2F2ZS0yIjoxfSwibngtYmVzdC1taXhlZCI6NywibWVjaC1zY29wZSI6eyJtMSI6Mn0sInkxMm1lY2gtcmF0aW5ncyI6eyJyMSI6MX0sInkxMm1lY2gtb3JkZXItMjAyNiI6WyJiIiwiYSJdLCJ5MTJudWMtZXgtYWxwaGEiOnsiZG9uZSI6dHJ1ZX19LCJzIjp7InkxM3dhdmVzIjp7ImlkIjoieTEzd2F2ZXMiLCJ0b3RhbCI6MjAsImNvbmYiOjgsImdldCI6Niwibm90IjoyLCJ3ZWFrIjpbIkRvcHBsZXIgZWZmZWN0IiwiYmVhdHMiXSwicXVpeiI6W1siTWl4ZWQgcXVpeiIsNywxMF1dLCJxdWl6TiI6MywiZXhhbXMiOlt7ImQiOiIyMDI2LTAyLTAxIiwicSI6WyJRMSIsIlEyIl0sImciOlsiQSIsIk0iXSwidGltZWQiOnRydWV9XSwiY2VvIjpbNCwyXSwic3BvdCI6MywiZHJhdyI6MiwicnIiOjUsInQiOjE3NzM0ODk2MDAwMDB9LCJ5MTJtZWNoIjp7ImlkIjoieTEybWVjaCIsInRvdGFsIjoyMCwiY29uZiI6OCwiZ2V0Ijo2LCJub3QiOjIsIndlYWsiOlsiRG9wcGxlciBlZmZlY3QiLCJiZWF0cyJdLCJxdWl6IjpbWyJGb3JjZXMiLDUsNV1dLCJxdWl6TiI6MSwiZXhhbXMiOltdLCJjZW8iOm51bGwsInNwb3QiOm51bGwsImRyYXciOjAsInJyIjowLCJ0IjoxNzczNDg5NjAwMDAwfX19",
+  "legacyCodes": {
+    "W13.": {
+      "code": "W13.eyJueC1zY29wZSI6eyJ3YXZlLTEiOjJ9LCJueC1iZXN0LW1peGVkIjo0fQ",
+      "decoded": {
+        "v": 1,
+        "n": "",
+        "d": "",
+        "k": {
+          "nx-scope": {
+            "wave-1": 2
+          },
+          "nx-best-mixed": 4
+        },
+        "s": {},
+        "old": "y13waves"
+      }
+    },
+    "E13.": {
+      "code": "E13.eyJlbWFnLXNjb3BlIjp7ImUxIjoxfSwiZW1hZy1jZW8iOnsiZG9uZSI6M319",
+      "decoded": {
+        "v": 1,
+        "n": "",
+        "d": "",
+        "k": {
+          "emag-scope": {
+            "e1": 1
+          },
+          "emag-ceo": {
+            "done": 3
+          }
+        },
+        "s": {},
+        "old": "y13elec"
+      }
+    },
+    "W12.": {
+      "code": "W12.eyJyYXRpbmdzIjp7IncxIjoyfSwiZXgtYWxwaGEiOnsiZG9uZSI6dHJ1ZX19",
+      "decoded": {
+        "v": 1,
+        "n": "",
+        "d": "",
+        "k": {
+          "y12waves-ratings": {
+            "w1": 2
+          },
+          "y12waves-ex-alpha": {
+            "done": true
+          }
+        },
+        "s": {},
+        "old": "y12waves"
+      }
+    },
+    "M12.": {
+      "code": "M12.eyJyYXRpbmdzIjp7Im0xIjoxfSwib3JkZXItMjAyNiI6WyJiIiwiYSJdLCJiZXN0LWZvcmNlcyI6M30",
+      "decoded": {
+        "v": 1,
+        "n": "",
+        "d": "",
+        "k": {
+          "y12mech-ratings": {
+            "m1": 1
+          },
+          "y12mech-order-2026": [
+            "b",
+            "a"
+          ],
+          "y12mech-best-forces": 3
+        },
+        "s": {},
+        "old": "y12mech"
+      }
+    },
+    "E12.": {
+      "code": "E12.eyJyYXRpbmdzIjp7ImMxIjoyfSwicnItZG9uZSI6NH0",
+      "decoded": {
+        "v": 1,
+        "n": "",
+        "d": "",
+        "k": {
+          "y12elec-ratings": {
+            "c1": 2
+          },
+          "y12elec-rr-done": 4
+        },
+        "s": {},
+        "old": "y12elec"
+      }
+    },
+    "N12.": {
+      "code": "N12.eyJyYXRpbmdzIjp7Im4xIjowfSwiZXhtLWRlY2F5Ijp7ImRvbmUiOnRydWV9fQ",
+      "decoded": {
+        "v": 1,
+        "n": "",
+        "d": "",
+        "k": {
+          "y12nuc-ratings": {
+            "n1": 0
+          },
+          "y12nuc-exm-decay": {
+            "done": true
+          }
+        },
+        "s": {},
+        "old": "y12nuc"
+      }
+    },
+    "P12.": {
+      "code": "P12.eyJyYXRpbmdzIjp7InAxIjoxfSwiYmVzdC1ncmFwaHMiOjJ9",
+      "decoded": {
+        "v": 1,
+        "n": "",
+        "d": "",
+        "k": {
+          "y12prac-ratings": {
+            "p1": 1
+          },
+          "y12prac-best-graphs": 2
+        },
+        "s": {},
+        "old": "y12prac"
+      }
+    }
+  },
+  "report": "Physics@Rosmini · revision progress\nStudent: Test Student\nDate: 14 March 2026\n\nYEAR 13 · NCEA LEVEL 3\nWave Systems (AS91523) · last used 14 Mar 2026\n  Self-ratings: 8 of 20 confident · 6 getting there · 2 not yet · 4 not rated\n  Weakest:\n   - Doppler effect\n   - beats\n  Quiz best scores: Mixed quiz 7/10\n  Answer practice: CEO answers built 4 · spot the mistake 3 found first time · standing-wave diagrams 2 · formulae rearranged 5\n  Exam sets (self-marked): 2026-02-01 timed: Q1 = A, Q2 = M\n\nYEAR 12 · NCEA LEVEL 2\nMechanics (AS91171) · last used 14 Mar 2026\n  Self-ratings: 8 of 20 confident · 6 getting there · 2 not yet · 4 not rated\n  Weakest:\n   - Doppler effect\n   - beats\n  Quiz best scores: Forces 5/5\n\nNot started yet: Year 13 Mechanical Systems, Year 13 Modern Physics, Year 13 Electrical Systems, Year 12 Waves, Year 12 Atomic & Nuclear Physics, Year 12 Electricity & Electromagnetism, Year 12 Practical Investigation\n\nThese results are self-rated and self-marked by the student on the Physics@Rosmini website.\n\nProgress code (paste it into the teacher page to see these results in the class table):\nPR1.rVDLbtswEPwVY85LQJT8SPcWoOgtBYL2JvhAS2tHiEQqFJU4NfTvxUp17UOP5WmGw13OzAXvYEvwYPyUIa1-pLEWn0CowcizfGuywtg1CK_gC_zZDFXoRfGHexdjwTktMAfbifTJQYZkuuYsNXhH6KR6uY11OjIRPm0-C9Glxp8GlaJdVlylEGuJRl2ASxxAcNjPsh8rI2fj2v7F6WQdvIBTHGWaCPOyT1uorRk3mubvBSGF5FpwnhGq4I_gB8JJEnhL8CEtmcS96rdfQ9-3EldyPEqlzRzEpUF9vI3NL3BZ4kmjrmZKO7LZ_o_4HVwQ5Oy6AVxe7jrNTWZBeNMPnhU957rxpPwRhCdlqem0wTnVnlBJAJdryveEoVeXBaGO7mO2GyN4Q0hgu9sV64cv20zPrc27Hhb-32v4FmKl9W5oc9eAvTVwDeHHtr1mWPASI1tiZP-IMU2_AQ"
+}

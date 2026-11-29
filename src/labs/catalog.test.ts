@@ -1,0 +1,80 @@
+import { describe, expect, it } from 'vitest';
+import { labMeta as lab } from '../test/fakeLab';
+import { labs, type LabId } from './catalog';
+
+/** Every row: the lab, a key it must keep owning, and why. These are the rules of the old progress.js. */
+const owned: readonly (readonly [LabId, string])[] = [
+  ['y13waves', 'nx-scope'],
+  ['y13waves', 'nx-exam-last'],
+  ['y13waves', 'nx-exam-hist'],
+  ['y13waves', 'nx-ceo'],
+  ['y13waves', 'nx-spot'],
+  ['y13waves', 'nx-draw'],
+  ['y13waves', 'nx-best-mixed'],
+  ['y13waves', 'nx-best-standing'],
+  ['y13waves', 'nx-best-em'],
+  ['y13waves', 'nx-best-doppler'],
+  ['y13mech', 'mech-scope'],
+  ['y13modern', 'modern-scope'],
+  ['y13elec', 'emag-scope'],
+  ['y13elec', 'emag-exam-last'],
+  ['y13elec', 'emag-exam-hist'],
+  ['y13elec', 'emag-ceo'],
+  ['y13elec', 'emag-spot'],
+  ['y12waves', 'y12waves-ratings'],
+  ['y12waves', 'y12waves-rr-done'],
+  ['y12waves', 'y12waves-best-mixed'],
+  ['y12waves', 'y12waves-ex-reflection'],
+  ['y12waves', 'y12waves-exm-reflection-2'],
+  ['y12mech', 'y12mech-ratings'],
+  ['y12mech', 'y12mech-order-2026'],
+  ['y12mech', 'y12mech-rr-done'],
+  ['y12mech', 'y12mech-ceo'],
+  ['y12mech', 'y12mech-spot'],
+  ['y12mech', 'y12mech-exam-last'],
+  ['y12mech', 'y12mech-exam-hist'],
+  ['y12mech', 'y12mech-best-launch'],
+  ['y12nuc', 'y12nuc-ratings'],
+  ['y12nuc', 'y12nuc-rr-done'],
+  ['y12nuc', 'y12nuc-best-atom'],
+  ['y12nuc', 'y12nuc-ex-decay'],
+  ['y12nuc', 'y12nuc-exm-decay'],
+  ['y12elec', 'y12elec-ratings'],
+  ['y12elec', 'y12elec-rr-done'],
+  ['y12elec', 'y12elec-best-field'],
+  ['y12prac', 'y12prac-ratings'],
+  ['y12prac', 'y12prac-rr-done'],
+  ['y12prac', 'y12prac-best-err'],
+  ['y12prac', 'y12prac-ex-fit'],
+  ['y12prac', 'y12prac-exm-fit'],
+];
+
+/** Keys a lab does not own. The first two are saved by the old pages but missed by the old rules, so they are not in progress codes. */
+const notOwned: readonly (readonly [LabId, string])[] = [
+  ['y13waves', 'nx-streak'],
+  ['y13waves', 'nx-theme'],
+  ['y13mech', 'mech-other'],
+  ['y13elec', 'emag-theme'],
+  ['y12mech', 'y12mech-ex-launch'],
+  ['y12elec', 'y12elec-ceo'],
+  ['y12elec', 'y12elec-ex-field'],
+  ['y12waves', 'y12waves-theme'],
+  ['y12waves', 'ratings'],
+  ['y12waves', 'y12waves-best-Mixed'],
+];
+
+describe('which saved keys belong to which lab', () => {
+  it.each(owned)('%s owns %s', (id, key) => {
+    expect(lab(id).ownsKey(key)).toBe(true);
+  });
+
+  it.each(notOwned)('%s does not own %s', (id, key) => {
+    expect(lab(id).ownsKey(key)).toBe(false);
+  });
+
+  it('gives each owned key to exactly one lab', () => {
+    for (const [, key] of owned) {
+      expect(labs.filter((candidate) => candidate.ownsKey(key))).toHaveLength(1);
+    }
+  });
+});
