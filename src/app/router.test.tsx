@@ -128,6 +128,7 @@ describe('a view that fails to download', () => {
     await screen.findByText('Content of Intro');
 
     await userEvent.click(screen.getByRole('link', { name: 'Broken view' }));
+    await screen.findByRole('progressbar', { name: 'Loading' });
     await act(async () => broken.fail(new Error('view chunk missing')));
 
     expect(await screen.findByRole('heading', { name: 'This page could not load' })).toBeInTheDocument();
