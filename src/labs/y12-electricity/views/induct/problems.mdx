@@ -1,0 +1,67 @@
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 4.4 · Exam-style problems: electromagnetic induction
+
+Three original practice questions in the style of NCEA Level 2 AS91173 papers.
+
+### Question one: Sliding rod · voltage, current, force
+
+A metal rod **0.50 m** long slides at a constant **3.0 m s⁻¹** along rails in a **0.20 T** field pointing into the page. The rails are joined by a **2.0 Ω** resistor. The rod moves to the right.
+
+**(a)** Calculate the voltage induced across the rod. (A)
+
+**(b)** Calculate the current and state its direction in the rod. (M)
+
+**(c)** Calculate the force needed to keep the rod moving at constant speed, and show that the power supplied by this force equals the electrical power in the resistor. (E)
+
+<ModelAnswer title="Show worked answer: Question One">
+
+**(a)** $V = BvL = 0.20 \times 3.0 \times 0.50 = 0.30\,\mathrm{V}$
+
+**(b)** $\mathrm{I} = \frac{V}{R} = \frac{0.30}{2.0} = 0.15\,\mathrm{A}$. Slap rule for positive charges in the rod: fingers into the page, thumb to the right (their velocity), palm up. So the current flows **up** the rod (and round through the resistor).
+
+**(c)** The current in the rod feels $F = BIL = 0.20 \times 0.15 \times 0.50 = 0.015\,\mathrm{N}$. Slap rule (fingers in, thumb up): palm faces left, opposing the motion (Lenz's law). At constant speed the net force is zero, so the push must be 0.015 N to the right. Mechanical power: $P = Fv = 0.015 \times 3.0 = 0.045\,\mathrm{W}$. Electrical power: $P = V\mathrm{I} = 0.30 \times 0.15 = 0.045\,\mathrm{W}$. They are equal: all the work done pushing the rod becomes electrical energy, which the resistor turns into heat.
+
+</ModelAnswer>
+
+### Question two: Aircraft wing · induced voltage
+
+An aircraft with a wingspan of **30 m** flies horizontally at **250 m s⁻¹**. The vertical part of Earth's magnetic field is **5.0 × 10⁻⁵ T**.
+
+**(a)** Calculate the voltage induced between the wing tips. (A)
+
+**(b)** Explain how this voltage arises. (M)
+
+**(c)** A passenger suggests using this voltage to power a lamp, by running a wire from one wing tip to the other through the cabin. Explain why no current would flow. (E)
+
+<ModelAnswer title="Show worked answer: Question Two">
+
+**(a)** $V = BvL = 5.0 \times 10^{-5} \times 250 \times 30 = 0.38\,\mathrm{V}$ (0.375 V).
+
+**(b)** The metal wing is a conductor full of free electrons. As the plane flies, the electrons move with it across the vertical field lines, so each feels a magnetic force $F = Bqv$ along the wing. Electrons gather at one tip, making it negative and leaving the other positive, until the voltage between the tips is BvL.
+
+**(c)** The connecting wire moves with the plane at the same speed through the same field, so exactly the same voltage is induced along it, pushing its electrons towards the same side. The two voltages oppose each other round the loop and cancel, so there is no net voltage to drive a current. (A current needs the loop to cut field lines differently, which happens when part of a circuit moves relative to the rest.)
+
+</ModelAnswer>
+
+### Question three: Magnet and coil · Lenz's law
+
+The N pole of a bar magnet is pushed into a coil connected to a sensitive meter.
+
+**(a)** Describe what the meter shows while the magnet moves in, while it is held still inside, and while it is pulled out. (A)
+
+**(b)** State two ways to get a bigger reading. (A)
+
+**(c)** Use Lenz's law and conservation of energy to explain why it is harder to push the magnet in when the coil is connected than when the coil is disconnected. (E)
+
+<ModelAnswer title="Show worked answer: Question Three">
+
+**(a)** Moving in: the needle deflects one way. Held still: zero (no change, no induced voltage). Pulled out: it deflects the opposite way.
+
+**(b)** Any two of: move the magnet faster; use a stronger magnet; use a coil with more turns.
+
+**(c)** When the coil is connected, the induced current turns it into an electromagnet. By Lenz's law the current flows so that it opposes the change that causes it: the end of the coil facing the magnet becomes a N pole, which repels the approaching N pole. So you have to push harder, and the extra work you do is the electrical energy delivered to the circuit. With the coil disconnected a voltage is still induced, but no current flows, so there is no opposing magnetic force and no energy transferred, and the magnet goes in easily.
+
+</ModelAnswer>
+
+<TopicFooter topic="induct" view="problems" />

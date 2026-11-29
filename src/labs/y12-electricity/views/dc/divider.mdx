@@ -1,0 +1,23 @@
+import { DividerLab } from '../../DividerLab';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 0.0 · Voltage divider lab
+
+Two resistors in series share the supply voltage. The bigger resistor takes the bigger share. Drag the handle on the bar, or use the sliders, then connect a load across R₂ and see what happens to the output.
+
+<DividerLab />
+
+<ContentCard title="The physics">
+
+$$V_{\text{out}} = \frac{R_{2}}{R_{1}+R_{2}}\times V_{s}$$
+
+- The current is the same in both resistors, so $V = \mathrm{I}R$ gives the larger voltage to the larger resistance.
+- The two voltages always add up to the supply voltage.
+- Equal resistors share the voltage equally.
+- Connecting a load across R₂ makes a parallel pair with a **smaller** resistance, so the output voltage drops. A load with a small resistance pulls it down the most.
+
+Sensors use this idea: swap R₂ for a thermistor or light-dependent resistor and the output voltage changes with temperature or light.
+
+</ContentCard>
+
+<TopicFooter topic="dc" view="divider" />
