@@ -36,6 +36,10 @@ describe('equationTex', () => {
     ['2π', '2 \\times \\pi'],
     ['k x', 'k x'],
     ['1.50 d', '1.5 d'],
+    ['v_f*-t', 'v_{f} \\left(-t\\right)'],
+    ['a/d*-t', '\\frac{a}{d} \\left(-t\\right)'],
+    ['a*-d*t', 'a \\left(-d\\right) t'],
+    ['a/-d', '\\frac{a}{-d}'],
   ])('typesets %j', (text, tex) => {
     expect(equationTex(text, VARIABLES)).toBe(tex);
   });

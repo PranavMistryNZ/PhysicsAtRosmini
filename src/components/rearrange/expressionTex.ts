@@ -34,6 +34,16 @@ const isNumeral = (expression: Expression) => {
 
 const brackets = (tex: string) => `\\left(${tex}\\right)`;
 
+/** A numeral on the right needs a visible ×, a trigonometric function a thin space, anything else just a space. */
+const multiplicationSeparator = (right: Expression) => {
+  if (isNumeral(right)) return ' \\times ';
+
+  const rightFunction = unwrap(right);
+  const isTrigonometry = rightFunction.kind === 'function' && rightFunction.name !== 'sqrt';
+
+  return isTrigonometry ? '\\,' : ' ';
+};
+
 const binaryTex = (expression: BinaryExpression, context: Context | undefined) => {
   const { operator, left, right } = expression;
 
@@ -45,11 +55,10 @@ const binaryTex = (expression: BinaryExpression, context: Context | undefined) =
       return context === 'mul' || context === 'neg' ? brackets(tex) : tex;
     }
     case '*': {
-      const rightFunction = unwrap(right);
-      const isTrigonometry = rightFunction.kind === 'function' && rightFunction.name !== 'sqrt';
-      const separator = isNumeral(right) ? ' \\times ' : isTrigonometry ? '\\,' : ' ';
+      const separator = multiplicationSeparator(right);
+      const rightTex = right.kind === 'negate' ? brackets(expressionTexIn(right)) : expressionTexIn(right, 'mul');
 
-      return `${expressionTexIn(left, 'mul')}${separator}${expressionTexIn(right, 'mul')}`;
+      return `${expressionTexIn(left, 'mul')}${separator}${rightTex}`;
     }
     case '/':
       return `\\frac{${expressionTexIn(unwrap(left), 'frac')}}{${expressionTexIn(unwrap(right), 'frac')}}`;
@@ -72,7 +81,10 @@ const expressionTexIn = (expression: Expression, context?: Context): string => {
       return variableTex(expression.name);
     case 'group': {
       const inner = unwrap(expression.inner);
-      const needsNoBrackets = context === 'frac' || context === 'root' || context === 'fn' || ['variable', 'number', 'pi', 'function'].includes(inner.kind) || (inner.kind === 'binary' && inner.operator === '/');
+      const isInsideFraction = context === 'frac' || context === 'root' || context === 'fn';
+      const isSingleItem = ['variable', 'number', 'pi', 'function'].includes(inner.kind);
+      const isFraction = inner.kind === 'binary' && inner.operator === '/';
+      const needsNoBrackets = isInsideFraction || isSingleItem || isFraction;
 
       return needsNoBrackets ? expressionTexIn(inner, context === 'mul' ? undefined : context) : brackets(expressionTexIn(inner));
     }
