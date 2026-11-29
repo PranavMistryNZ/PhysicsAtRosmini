@@ -1,6 +1,6 @@
 import { vi } from 'vitest';
 
-type IntersectionCallback = (entries: [{ isIntersecting: boolean }]) => void;
+type IntersectionCallback = (entries: { isIntersecting: boolean }[]) => void;
 
 class FakeIntersectionObserver {
   static readonly all: FakeIntersectionObserver[] = [];
@@ -16,8 +16,9 @@ class FakeIntersectionObserver {
   disconnect() {
     this.isDisconnected = true;
   }
-  report(isIntersecting: boolean) {
-    this.callback([{ isIntersecting }]);
+  /** One batch of entries, oldest first, like the browser delivers them. */
+  report(...batch: boolean[]) {
+    this.callback(batch.map((isIntersecting) => ({ isIntersecting })));
   }
 }
 
@@ -35,6 +36,9 @@ class FakeResizeObserver {
   }
 }
 
+/** jsdom does no layout, so the canvas reports these sizes. */
+const FAKE_LAYOUT = { frameWidth: 700, canvasHeight: 300 };
+
 /** The browser features jsdom lacks that the simulation canvas needs. Call inside beforeEach. */
 export const installCanvasBrowser = () => {
   FakeIntersectionObserver.all.length = 0;
@@ -42,14 +46,22 @@ export const installCanvasBrowser = () => {
   vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
   vi.stubGlobal('ResizeObserver', FakeResizeObserver);
   vi.stubGlobal('matchMedia', () => ({ addEventListener: () => {}, removeEventListener: () => {} }));
-  Object.defineProperty(document, 'fonts', { configurable: true, value: { load: () => Promise.resolve([]) } });
+  const fonts = { load: vi.fn<(font: string) => Promise<unknown[]>>(() => Promise.resolve([])) };
+  Object.defineProperty(document, 'fonts', { configurable: true, value: fonts });
+
+  const layout = { ...FAKE_LAYOUT };
+  vi.spyOn(HTMLCanvasElement.prototype, 'clientWidth', 'get').mockImplementation(() => layout.frameWidth);
+  vi.spyOn(HTMLCanvasElement.prototype, 'clientHeight', 'get').mockImplementation(() => layout.canvasHeight);
 
   const context = { setTransform: vi.fn() } satisfies Partial<CanvasRenderingContext2D>;
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context as unknown as CanvasRenderingContext2D);
 
   return {
     /** Tells every canvas whether it is in view. Call inside act. */
-    setOnScreen: (isIntersecting: boolean) => FakeIntersectionObserver.all.forEach((observer) => observer.report(isIntersecting)),
+    setOnScreen: (...batch: boolean[]) => FakeIntersectionObserver.all.forEach((observer) => observer.report(...batch)),
+    /** The width and height the browser's layout would give. */
+    layout,
+    fonts,
     intersectionObservers: FakeIntersectionObserver.all,
     resizeObservers: FakeResizeObserver.all,
   };

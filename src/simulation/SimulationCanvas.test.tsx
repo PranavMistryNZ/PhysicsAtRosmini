@@ -2,7 +2,7 @@ import { act, render } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { installCanvasBrowser, setPageHidden } from '../test/browserFakes';
-import { MAX_STEP_SECONDS, READOUT_INTERVAL_MS, SimulationCanvas, type SimulationCanvasProps } from './SimulationCanvas';
+import { MAX_STEP_SECONDS, NARROW_WIDTH_PX, READOUT_INTERVAL_MS, SimulationCanvas, type SimulationCanvasProps } from './SimulationCanvas';
 
 const HEIGHT = { wide: 300, narrow: 200 };
 const FRAME_MS = 16;
@@ -155,6 +155,144 @@ describe('SimulationCanvas', () => {
     run(1000);
 
     expect(onReadout.mock.calls.length).toBeLessThanOrEqual(1000 / READOUT_INTERVAL_MS);
+  });
+
+  it('starts its clock from the first animation frame, even when that timestamp is earlier than now', () => {
+    const frames: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => frames.push(callback));
+    const onAdvance = vi.fn();
+    renderCanvas({ onAdvance });
+    putOnScreen();
+
+    const firstTimestamp = performance.now() - 5000;
+    act(() => frames[0]?.(firstTimestamp));
+    act(() => frames[1]?.(firstTimestamp + FRAME_MS));
+
+    expect(onAdvance.mock.calls.map(([delta]) => delta)).toEqual([0, FRAME_MS / 1000]);
+  });
+
+  describe('which entry of a batch it believes', () => {
+    it.each([
+      ['on screen', [false, true], 1],
+      ['off screen', [true, false], 0],
+    ])('uses the newest entry: %s for %j', (_name, batch, drawn) => {
+      const { onDraw } = renderCanvas();
+
+      act(() => browser.setOnScreen(...batch));
+
+      expect(onDraw).toHaveBeenCalledTimes(drawn);
+    });
+  });
+
+  describe('its height', () => {
+    const boundary = `${NARROW_WIDTH_PX}px`;
+    const css = () => Array.from(document.querySelectorAll('style')).map((style) => style.textContent).join('');
+
+    it('is reserved in CSS before the first draw, narrow below the boundary width and wide from it', () => {
+      renderCanvas();
+
+      expect(css()).toContain(`height:${HEIGHT.wide}px`);
+      expect(css()).toMatch(new RegExp(`@container \\(width < ${boundary}\\)\\s*\\{[^}]*canvas\\s*\\{[^}]*height:\\s*${HEIGHT.narrow}px`));
+    });
+
+    it('is whatever the layout gave the canvas when it draws, so draw and layout cannot disagree', () => {
+      browser.layout.canvasHeight = HEIGHT.narrow;
+      browser.layout.frameWidth = NARROW_WIDTH_PX - 1;
+      const { onDraw, container } = renderCanvas();
+
+      putOnScreen();
+
+      expect(onDraw).toHaveBeenCalledWith(expect.objectContaining({ width: NARROW_WIDTH_PX - 1, height: HEIGHT.narrow }));
+      expect(container.querySelector('canvas')?.height).toBe(HEIGHT.narrow * (window.devicePixelRatio || 1));
+    });
+
+    it('is not drawn while the canvas has no layout, for example inside a hidden tab', () => {
+      browser.layout.canvasHeight = 0;
+      const { onDraw } = renderCanvas();
+
+      putOnScreen();
+
+      expect(onDraw).not.toHaveBeenCalled();
+    });
+  });
+
+  it('stays drawn with fallback fonts when the fonts fail to load', async () => {
+    browser.fonts.load.mockRejectedValue(new Error('font download failed'));
+    const { onDraw } = renderCanvas();
+
+    putOnScreen();
+    await act(() => vi.advanceTimersByTimeAsync(10));
+
+    expect(onDraw).toHaveBeenCalled();
+  });
+
+  describe('the last readout', () => {
+    it('is sent when the simulation pauses, so the readout matches the last drawn frame', () => {
+      const onReadout = vi.fn();
+      const props = { label: 'Test simulation', height: HEIGHT, onDraw: () => {}, onAdvance: () => {}, onReadout };
+      const { rerender } = render(<SimulationCanvas {...props} />);
+      putOnScreen();
+      run(READOUT_INTERVAL_MS + FRAME_MS * 3);
+      const before = onReadout.mock.calls.length;
+
+      rerender(<SimulationCanvas {...props} isPaused />);
+
+      expect(onReadout).toHaveBeenCalledTimes(before + 1);
+    });
+
+    it('is sent when it goes off screen, once, even if the readout sets state', () => {
+      const onReadout = vi.fn();
+      const WithState = () => {
+        const [, setCount] = useState(0);
+
+        return (
+          <SimulationCanvas
+            label="Test simulation"
+            height={HEIGHT}
+            onDraw={() => {}}
+            onAdvance={() => {}}
+            onReadout={() => {
+              onReadout();
+              setCount((count) => count + 1);
+            }}
+          />
+        );
+      };
+      render(<WithState />);
+      putOnScreen();
+      run(READOUT_INTERVAL_MS + FRAME_MS * 3);
+      const before = onReadout.mock.calls.length;
+
+      act(() => browser.setOnScreen(false));
+      run(1000);
+
+      expect(onReadout).toHaveBeenCalledTimes(before + 1);
+    });
+
+    it('is not sent on unmount', () => {
+      const onReadout = vi.fn();
+      const { unmount } = renderCanvas({ onAdvance: () => {}, onReadout });
+      putOnScreen();
+      run(FRAME_MS * 3);
+
+      unmount();
+
+      expect(onReadout).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('touch', () => {
+    it('stops the page scrolling under a finger only when the canvas handles pointers', () => {
+      const { container } = renderCanvas({ onPointerDown: () => {} });
+
+      expect(container.querySelector('canvas')).toHaveStyle({ touchAction: 'none' });
+    });
+
+    it('leaves a canvas without pointer handlers scrollable', () => {
+      const { container } = renderCanvas();
+
+      expect(container.querySelector('canvas')).not.toHaveStyle({ touchAction: 'none' });
+    });
   });
 
   it('stops everything and releases its observers on unmount', () => {

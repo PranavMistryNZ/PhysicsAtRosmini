@@ -65,7 +65,7 @@ describe('page views', () => {
     let finish: () => void = () => {};
     const slow = fakeDefinition();
     const slowView = { id: 'slow', title: 'Slow view', Content: lazy(() => new Promise<{ default: () => string }>((resolve) => (finish = () => resolve({ default: () => 'Slow text' })))) };
-    openLab({ ...slow, topics: [{ ...slow.topics[0], views: [slow.topics[0].views[0], slowView] }, slow.topics[1]] });
+    openLab({ ...slow, topics: [{ ...slow.topics[0], views: [slow.topics[0].views[0], slowView] }, ...slow.topics.slice(1)] });
     const router = visit('/y13/modern/first/intro');
     await screen.findByText('Content of Intro');
 

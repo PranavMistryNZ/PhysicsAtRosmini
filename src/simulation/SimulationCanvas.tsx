@@ -27,17 +27,23 @@ export const NARROW_WIDTH_PX = 600;
 export const MAX_STEP_SECONDS = 0.05;
 export const READOUT_INTERVAL_MS = 100;
 
-const FALLBACK_WIDTH_PX = 600;
 const KATEX_FONTS = ['16px KaTeX_Main', 'italic 16px KaTeX_Math'];
 
-const Frame = styled('div')({
+/** The height is set in CSS so it is reserved before the first draw, and the draw reads it back from the layout. */
+const Frame = styled('div', { shouldForwardProp: (prop) => prop !== 'canvasHeight' })<{ canvasHeight: SimulationCanvasProps['height'] }>(({ canvasHeight }) => ({
   position: 'relative',
   overflow: 'hidden',
+  containerType: 'inline-size',
   background: palette.background,
   border: `1px solid ${palette.frameBorder}`,
   borderRadius: 3,
-  '& canvas': { display: 'block', width: '100%' },
-});
+  '& canvas': {
+    display: 'block',
+    width: '100%',
+    height: canvasHeight.wide,
+    [`@container (width < ${NARROW_WIDTH_PX}px)`]: { height: canvasHeight.narrow },
+  },
+}));
 
 const subscribeToPageVisibility = (onChange: () => void) => {
   document.addEventListener('visibilitychange', onChange);
@@ -57,13 +63,14 @@ export const SimulationCanvas = ({ label, height, onDraw, onAdvance, onReadout, 
 
   const draw = useEffectEvent(() => {
     const canvas = canvasRef.current;
-    const frame = frameRef.current;
     const context = canvas?.getContext('2d');
-    if (!canvas || !frame) return;
+    if (!canvas) return;
     if (!context) throw new Error(`draw simulation "${label}": the 2d canvas context is unavailable`);
 
-    const width = frame.clientWidth || FALLBACK_WIDTH_PX;
-    const canvasHeight = width < NARROW_WIDTH_PX ? height.narrow : height.wide;
+    const { clientWidth: width, clientHeight: canvasHeight } = canvas;
+    // No layout yet, for example inside a hidden tab: the next resize draws it.
+    if (!width || !canvasHeight) return;
+
     const pixelRatio = window.devicePixelRatio || 1;
     const pixelWidth = Math.round(width * pixelRatio);
     const pixelHeight = Math.round(canvasHeight * pixelRatio);
@@ -71,7 +78,6 @@ export const SimulationCanvas = ({ label, height, onDraw, onAdvance, onReadout, 
     if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
       canvas.width = pixelWidth;
       canvas.height = pixelHeight;
-      canvas.style.height = `${canvasHeight}px`;
     }
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
@@ -85,7 +91,8 @@ export const SimulationCanvas = ({ label, height, onDraw, onAdvance, onReadout, 
     const frame = frameRef.current;
     if (!frame) return;
 
-    const observer = new IntersectionObserver(([entry]) => setIsOnScreen(entry?.isIntersecting ?? false));
+    // A batch is oldest first, so the last entry is where the canvas is now.
+    const observer = new IntersectionObserver((entries) => setIsOnScreen(entries.at(-1)?.isIntersecting ?? false));
     observer.observe(frame);
 
     return () => observer.disconnect();
@@ -126,7 +133,8 @@ export const SimulationCanvas = ({ label, height, onDraw, onAdvance, onReadout, 
 
   useEffect(() => {
     let isCurrent = true;
-    void Promise.all(KATEX_FONTS.map((font) => document.fonts.load(font))).then(() => {
+    // A font that fails to load only leaves the fallback font in the maths, and the canvas is already drawn, so a failure is not an error here.
+    void Promise.allSettled(KATEX_FONTS.map((font) => document.fonts.load(font))).then(() => {
       if (isCurrent && isOnScreen) draw();
     });
 
@@ -139,14 +147,16 @@ export const SimulationCanvas = ({ label, height, onDraw, onAdvance, onReadout, 
     if (!isRunning) return;
 
     let frameId = 0;
-    let lastTime = performance.now();
-    let lastReadout = lastTime;
+    // The clock starts at the first frame's own timestamp, which can be earlier than performance.now().
+    let lastTime: number | undefined;
+    let lastReadout: number | undefined;
 
     const step = (time: number) => {
-      advance(Math.min(MAX_STEP_SECONDS, (time - lastTime) / 1000));
+      advance(Math.min(MAX_STEP_SECONDS, (time - (lastTime ?? time)) / 1000));
       lastTime = time;
       draw();
 
+      lastReadout ??= time;
       if (time - lastReadout >= READOUT_INTERVAL_MS) {
         lastReadout = time;
         readout();
@@ -158,9 +168,18 @@ export const SimulationCanvas = ({ label, height, onDraw, onAdvance, onReadout, 
     return () => cancelAnimationFrame(frameId);
   }, [isRunning]);
 
+  // When the loop stops, the last readout can be older than the last drawn frame. Unmount sends nothing.
+  const wasRunning = useRef(false);
+  useEffect(() => {
+    if (wasRunning.current && !isRunning) readout();
+    wasRunning.current = isRunning;
+  }, [isRunning]);
+
+  const isDraggable = Object.values(pointerHandlers).some((handler) => handler !== undefined);
+
   return (
-    <Frame ref={frameRef}>
-      <canvas ref={canvasRef} role="img" aria-label={label} {...pointerHandlers} />
+    <Frame ref={frameRef} canvasHeight={height}>
+      <canvas ref={canvasRef} role="img" aria-label={label} style={isDraggable ? { touchAction: 'none' } : undefined} {...pointerHandlers} />
     </Frame>
   );
 };
