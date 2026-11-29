@@ -41,7 +41,7 @@ export const Component = () => {
   const remove = async (student: StudentRecord) => {
     if (!(await confirm(`Remove ${student.name} from the table?`, 'Remove'))) return;
 
-    setStudents(students.filter((other) => studentKey(other.name) !== studentKey(student.name)));
+    setStudents((current) => current.filter((other) => studentKey(other.name) !== studentKey(student.name)));
     setOpenName(undefined);
   };
 
@@ -61,7 +61,7 @@ export const Component = () => {
         computer: nothing is uploaded.
       </Typography>
 
-      <AddStudentsPanel students={students} onStudentsChange={setStudents} />
+      <AddStudentsPanel onStudentsChange={setStudents} />
 
       <Panel accent="primary">
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>

@@ -1,6 +1,7 @@
-import { screen, waitForElementToBeRemoved, within } from '@testing-library/react';
+import { act, screen, waitFor, waitForElementToBeRemoved, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
+import { writeValue } from '../progress/storage';
 import { codeFor, forgetLinkSpies, mechSummary, saveJson, spyOnLinks, visit, wavesSummary } from './pageTestHelpers';
 
 afterEach(forgetLinkSpies);
@@ -80,6 +81,52 @@ describe('adding students', () => {
 
     expect(await screen.findByText('1 added.')).toBeInTheDocument();
     expect(studentNames()).toEqual(['Ana New']);
+  });
+});
+
+describe('a class list that changes while something is pending', () => {
+  const instant = userEvent.setup({ delay: null });
+
+  /** Starts adding without waiting for the codes to decode. */
+  const startAdding = async (text: string) => {
+    await instant.clear(screen.getByRole('textbox', { name: 'Paste emails or codes' }));
+    await instant.click(screen.getByRole('textbox', { name: 'Paste emails or codes' }));
+    await instant.paste(text);
+    await instant.click(screen.getByRole('button', { name: 'Add to the class table' }));
+  };
+
+  it('keeps a student removed while the pasted codes decode removed', async () => {
+    saveJson('teacher-class', [record('Bea', '2026-03-14')]);
+    await open();
+
+    await startAdding(oldCode);
+    act(() => writeValue('teacher-class', []));
+
+    expect(await screen.findByText('1 added.')).toBeInTheDocument();
+    await waitFor(() => expect(studentNames()).toEqual(['Ana Old']));
+  });
+
+  it('keeps both students when two adds overlap', async () => {
+    await open();
+
+    // Many codes keep the first add decoding after the second one has finished.
+    await startAdding(Array(40).fill(oldCode).join(' '));
+    await startAdding(newCode);
+
+    await waitFor(() => expect(studentNames()).toEqual(['Ana New', 'Ana Old']));
+  });
+
+  it('keeps a student added while the remove dialog is open', async () => {
+    saveJson('teacher-class', [record('Bea', '2026-03-14')]);
+    await open();
+    await userEvent.click(screen.getByRole('button', { name: 'Bea' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Remove this student' }));
+    await screen.findByText('Remove Bea from the table?');
+
+    act(() => writeValue('teacher-class', [record('Abe', '2026-03-14'), record('Bea', '2026-03-14')]));
+    await userEvent.click(screen.getByRole('button', { name: 'Remove' }));
+
+    await waitFor(() => expect(studentNames()).toEqual(['Abe']));
   });
 });
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addCodes, classCsv, parseClass, type StudentRecord } from './classList';
+import { classCsv, mergeRecords, parseClass, readCodes, type StudentRecord } from './classList';
 import { encode, type ProgressData } from './codes';
 import fixtures from './fixtures/legacy-codes.json';
 import type { LabSummary } from './summary';
@@ -39,46 +39,62 @@ describe('parseClass', () => {
   });
 });
 
-describe('addCodes', () => {
-  it('adds new students sorted by name and counts them', async () => {
+describe('readCodes', () => {
+  it('decodes every code in the text and counts them', async () => {
     const text = `${await codeFor('Zed', '2026-03-01')} ${await codeFor('amy', '2026-03-01')}`;
 
-    const result = await addCodes([], text);
+    const read = await readCodes(text);
 
-    expect(result.students.map((s) => s.name)).toEqual(['amy', 'Zed']);
-    expect(result).toMatchObject({ found: 2, added: 2, updated: 0, skippedOld: 0, unreadable: 0 });
-  });
-
-  it('updates a student matched by name ignoring case when the record is not older', async () => {
-    const result = await addCodes([student('ANA', '2026-03-01')], await codeFor('ana', '2026-03-05'));
-
-    expect(result.students).toHaveLength(1);
-    expect(result.students[0]?.d).toBe('2026-03-05');
-    expect(result.updated).toBe(1);
-  });
-
-  it('keeps a newer record when an older code is pasted', async () => {
-    const result = await addCodes([student('Ana', '2026-03-10')], await codeFor('Ana', '2026-03-01'));
-
-    expect(result.students[0]?.d).toBe('2026-03-10');
-    expect(result).toMatchObject({ added: 0, updated: 0 });
+    expect(read.records.map((record) => record.name)).toEqual(['Zed', 'amy']);
+    expect(read).toMatchObject({ found: 2, skippedOld: 0, unreadable: 0 });
   });
 
   it('names a student without a name Unnamed student', async () => {
-    const result = await addCodes([], await codeFor('  ', '2026-03-01'));
+    const read = await readCodes(await codeFor('  ', '2026-03-01'));
 
-    expect(result.students[0]?.name).toBe('Unnamed student');
+    expect(read.records[0]?.name).toBe('Unnamed student');
   });
 
   it('skips old single-lab codes and counts codes that are cut short', async () => {
-    const result = await addCodes([], `${fixtures.legacyCodes['W13.'].code} PR1.AAAAAAAAAAAA`);
+    const read = await readCodes(`${fixtures.legacyCodes['W13.'].code} PR1.AAAAAAAAAAAA`);
 
-    expect(result.students).toEqual([]);
-    expect(result).toMatchObject({ found: 2, skippedOld: 1, unreadable: 1 });
+    expect(read.records).toEqual([]);
+    expect(read).toMatchObject({ found: 2, skippedOld: 1, unreadable: 1 });
   });
 
   it('finds nothing in text without codes', async () => {
-    expect((await addCodes([], 'hello')).found).toBe(0);
+    expect((await readCodes('hello')).found).toBe(0);
+  });
+});
+
+describe('mergeRecords', () => {
+  it('adds new students sorted by name and counts them', () => {
+    const merged = mergeRecords([], [student('Zed'), student('amy')]);
+
+    expect(merged.students.map((s) => s.name)).toEqual(['amy', 'Zed']);
+    expect(merged).toMatchObject({ added: 2, updated: 0 });
+  });
+
+  it('updates a student matched by name ignoring case when the record is not older', () => {
+    const merged = mergeRecords([student('ANA', '2026-03-01')], [student('ana', '2026-03-05')]);
+
+    expect(merged.students).toEqual([student('ana', '2026-03-05')]);
+    expect(merged.updated).toBe(1);
+  });
+
+  it('keeps a newer record when an older one arrives', () => {
+    const merged = mergeRecords([student('Ana', '2026-03-10')], [student('Ana', '2026-03-01')]);
+
+    expect(merged.students[0]?.d).toBe('2026-03-10');
+    expect(merged).toMatchObject({ added: 0, updated: 0 });
+  });
+
+  it('does not change the list it was given', () => {
+    const students = [student('Bea')];
+
+    mergeRecords(students, [student('Abe')]);
+
+    expect(students).toEqual([student('Bea')]);
   });
 });
 

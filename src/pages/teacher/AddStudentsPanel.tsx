@@ -2,13 +2,13 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import { useState, type ChangeEvent } from 'react';
-import { addCodes, type AddResult, type StudentRecord } from '../../progress/classList';
+import { mergeRecords, readCodes, type CodesRead, type Merged, type StudentRecord } from '../../progress/classList';
 import { Panel } from '../Panel';
 import { StatusMessage, type Message } from '../StatusMessage';
 
 export type AddStudentsPanelProps = {
-  readonly students: readonly StudentRecord[];
-  readonly onStudentsChange: (students: StudentRecord[]) => void;
+  /** Runs the update at once against the list as it is saved now. */
+  readonly onStudentsChange: (update: (current: StudentRecord[]) => StudentRecord[]) => void;
 };
 
 const noCodes: Message = {
@@ -22,7 +22,7 @@ const noCodes: Message = {
 
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
-const summaryOf = ({ added, updated, skippedOld, unreadable }: AddResult): Message => {
+const summaryOf = ({ added, updated, skippedOld, unreadable }: CodesRead & Pick<Merged, 'added' | 'updated'>): Message => {
   const parts = [
     added && `${added} added`,
     updated && `${updated} updated`,
@@ -34,16 +34,23 @@ const summaryOf = ({ added, updated, skippedOld, unreadable }: AddResult): Messa
 };
 
 /** Reads the emails or codes the teacher pastes or uploads into the class table. Files are read only when chosen, and never leave the browser. */
-export const AddStudentsPanel = ({ students, onStudentsChange }: AddStudentsPanelProps) => {
+export const AddStudentsPanel = ({ onStudentsChange }: AddStudentsPanelProps) => {
   const [text, setText] = useState('');
   const [message, setMessage] = useState<Message>();
 
   const add = async (pasted: string) => {
-    const result = await addCodes(students, pasted);
-    if (result.found === 0) return setMessage(noCodes);
+    const read = await readCodes(pasted);
+    if (read.found === 0) return setMessage(noCodes);
 
-    onStudentsChange(result.students);
-    setMessage(summaryOf(result));
+    // The list can change while the codes decode, so merge into the list as it is saved now and count from that merge.
+    let counts = { added: 0, updated: 0 };
+    onStudentsChange((current) => {
+      const merged = mergeRecords(current, read.records);
+      counts = merged;
+
+      return merged.students;
+    });
+    setMessage(summaryOf({ ...read, ...counts }));
     setText('');
   };
 

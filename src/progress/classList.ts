@@ -6,15 +6,19 @@ import { isLabSummary, isStarted, type LabSummary } from './summary';
 /** One student in the teacher's class table. Same shape the old site saved under teacher-class. */
 export type StudentRecord = { name: string; d: string; s: ProgressData['s'] };
 
-export type AddResult = {
-  readonly students: StudentRecord[];
+export type CodesRead = {
   /** How many progress codes the text held. */
   readonly found: number;
-  readonly added: number;
-  readonly updated: number;
+  readonly records: StudentRecord[];
   /** Old single-lab codes, which carry no summaries. */
   readonly skippedOld: number;
   readonly unreadable: number;
+};
+
+export type Merged = {
+  readonly students: StudentRecord[];
+  readonly added: number;
+  readonly updated: number;
 };
 
 const UNNAMED = 'Unnamed student';
@@ -34,12 +38,10 @@ const isStudentRecord = (value: unknown): value is StudentRecord =>
 /** Keeps every good student and drops the ones that cannot be read. Undefined when the saved value is not a list. */
 export const parseClass = (saved: unknown): StudentRecord[] | undefined => (Array.isArray(saved) ? saved.filter(isStudentRecord) : undefined);
 
-/** Reads every progress code in the text. A student sent twice keeps the record with the later date. */
-export const addCodes = async (students: readonly StudentRecord[], text: string): Promise<AddResult> => {
+/** Finds and decodes every progress code in the text, without touching any class list. */
+export const readCodes = async (text: string): Promise<CodesRead> => {
   const codes = findCodes(text);
-  const next = [...students];
-  let added = 0;
-  let updated = 0;
+  const records: StudentRecord[] = [];
   let skippedOld = 0;
   let unreadable = 0;
 
@@ -57,7 +59,19 @@ export const addCodes = async (students: readonly StudentRecord[], text: string)
       continue;
     }
 
-    const record: StudentRecord = { name: data.n.trim() || UNNAMED, d: data.d, s: data.s };
+    records.push({ name: data.n.trim() || UNNAMED, d: data.d, s: data.s });
+  }
+
+  return { found: codes.length, records, skippedOld, unreadable };
+};
+
+/** Puts the records into the list. A student sent twice keeps the record with the later date. */
+export const mergeRecords = (students: readonly StudentRecord[], records: readonly StudentRecord[]): Merged => {
+  const next = [...students];
+  let added = 0;
+  let updated = 0;
+
+  for (const record of records) {
     const index = next.findIndex((student) => studentKey(student.name) === studentKey(record.name));
     const existing = next[index];
 
@@ -72,7 +86,7 @@ export const addCodes = async (students: readonly StudentRecord[], text: string)
 
   next.sort((a, b) => a.name.localeCompare(b.name));
 
-  return { students: next, found: codes.length, added, updated, skippedOld, unreadable };
+  return { students: next, added, updated };
 };
 
 type Cell = string | number;
