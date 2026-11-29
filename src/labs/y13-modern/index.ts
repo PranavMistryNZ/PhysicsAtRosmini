@@ -1,10 +1,9 @@
 import { lazy } from 'react';
 import type { LabDefinition, LabTopic, LabView } from '../LabDefinition';
+import { loadSearchTexts } from '../searchSources';
 import { snapshot } from './storage';
 
-const searchSources = import.meta.glob('./views/**/*.mdx', { query: '?search', import: 'default' });
-
-const SEARCH_KEY = /^\.\/views\/(.+)\.mdx$/;
+const searchSources = import.meta.glob<string>('./views/**/*.mdx', { query: '?search', import: 'default' });
 
 const view = (id: string, title: string, Content: LabView['Content']): LabView => ({ id, title, Content });
 
@@ -48,8 +47,7 @@ const lab: LabDefinition = {
     ]),
   ],
   snapshot,
-  loadSearchSources: async () =>
-    Object.fromEntries(await Promise.all(Object.entries(searchSources).map(async ([path, load]) => [path.replace(SEARCH_KEY, '$1'), (await load()) as string]))),
+  loadSearchSources: () => loadSearchTexts(searchSources),
 };
 
 export default lab;

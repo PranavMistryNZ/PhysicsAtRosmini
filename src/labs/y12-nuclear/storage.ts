@@ -1,6 +1,5 @@
 import { isRecord } from '../../progress/guards';
-import { plainText } from '../../progress/plainText';
-import { NO_RATINGS, parseRatings } from '../../progress/ratings';
+import { NO_RATINGS, parseRatings, summarizeRatings } from '../../progress/ratings';
 import { readValue } from '../../progress/storage';
 import type { LabSnapshot } from '../../progress/summary';
 import type { Parse } from '../../progress/usePersistentState';
@@ -33,29 +32,10 @@ const QUIZZES: readonly QuizEntry[] = [
 /** The same fields and values as SiteLab.snapshot() in the old site. */
 export const snapshot = (): LabSnapshot => {
   const ratings = parseRatings(readValue(RATINGS_KEY)) ?? NO_RATINGS;
-  const statements = SCOPE_TOPICS.flatMap((topic) => SCOPE[topic].map(({ statement }, position) => ({ rating: ratings[ratingId(topic, position)], text: plainText(statement) })));
-
-  const weak: string[] = [];
-  let conf = 0;
-  let get = 0;
-  let not = 0;
-  for (const { rating, text } of statements) {
-    if (rating === 2) conf++;
-    else if (rating === 1) {
-      get++;
-      weak.push(`Getting there: ${text}`);
-    } else if (rating === 0) {
-      not++;
-      weak.unshift(`Not yet: ${text}`);
-    }
-  }
+  const statements = SCOPE_TOPICS.flatMap((topic) => SCOPE[topic].map(({ statement }, position) => ({ id: ratingId(topic, position), text: statement })));
 
   return {
-    conf,
-    get,
-    not,
-    total: statements.length,
-    weak,
+    ...summarizeRatings(ratings, statements),
     quiz: QUIZZES.map(([name, title, outOf]) => [title, bestScore(name), outOf]),
     rr: Object.keys(parseDone(readValue(REARRANGED_KEY)) ?? {}).length,
   };

@@ -1,22 +1,9 @@
 import { lazy } from 'react';
 import type { LabDefinition } from '../LabDefinition';
+import { loadSearchTexts } from '../searchSources';
 import { snapshot } from './storage';
 
 const searchSources = import.meta.glob<string>('./views/**/*.mdx', { query: '?search', import: 'default' });
-
-const SEARCH_PATH = /^\.\/views\/([^/]+)\/([^/]+)\.mdx$/;
-
-const loadSearchSources = async () => {
-  const entries = await Promise.all(
-    Object.entries(searchSources).map(async ([path, load]) => {
-      const [, topic, view] = SEARCH_PATH.exec(path) ?? [];
-
-      return [`${topic}/${view}`, await load()] as const;
-    }),
-  );
-
-  return Object.fromEntries(entries);
-};
 
 const Summary = lazy(() => import('./views/map/summary.mdx'));
 const Scope = lazy(() => import('./views/map/scope.mdx'));
@@ -110,7 +97,7 @@ const definition: LabDefinition = {
     },
   ],
   snapshot,
-  loadSearchSources,
+  loadSearchSources: () => loadSearchTexts(searchSources),
 };
 
 export default definition;
