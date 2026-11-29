@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { lazy } from 'react';
 import { createMemoryRouter } from 'react-router';
@@ -47,7 +47,7 @@ describe('page views', () => {
     visit('/');
     await screen.findByRole('heading', { name: 'Physics@Rosmini' });
 
-    expect(pageViews()).toEqual([expect.objectContaining({ page_path: '/', page_title: 'Physics@Rosmini' })]);
+    await waitFor(() => expect(pageViews()).toEqual([expect.objectContaining({ page_path: '/', page_title: 'Physics@Rosmini' })]));
   });
 
   it('sends one event for a navigation, titled for the new page, even through a redirect from a short lab address', async () => {
@@ -55,10 +55,12 @@ describe('page views', () => {
     await userEvent.click(await screen.findByRole('link', { name: 'Modern Physics' }));
     await screen.findByText('Content of Intro');
 
-    expect(pageViews().map((view) => [view.page_path, view.page_title])).toEqual([
-      ['/', 'Physics@Rosmini'],
-      ['/y13/modern/first/intro', 'Intro - Modern Physics - Physics@Rosmini'],
-    ]);
+    await waitFor(() =>
+      expect(pageViews().map((view) => [view.page_path, view.page_title])).toEqual([
+        ['/', 'Physics@Rosmini'],
+        ['/y13/modern/first/intro', 'Intro - Modern Physics - Physics@Rosmini'],
+      ]),
+    );
   });
 
   it('is titled for the new view while its content is still downloading', async () => {
@@ -73,6 +75,8 @@ describe('page views', () => {
     expect(screen.queryByText('Slow text')).toBeNull();
     await act(async () => finish());
 
-    expect(pageViews().map((view) => view.page_title)).toEqual(['Intro - Modern Physics - Physics@Rosmini', 'Slow view - Modern Physics - Physics@Rosmini']);
+    await waitFor(() =>
+      expect(pageViews().map((view) => view.page_title)).toEqual(['Intro - Modern Physics - Physics@Rosmini', 'Slow view - Modern Physics - Physics@Rosmini']),
+    );
   });
 });
