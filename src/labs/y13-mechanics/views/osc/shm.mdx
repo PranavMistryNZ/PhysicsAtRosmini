@@ -1,0 +1,38 @@
+import { ShmSim } from '../../sims/ShmSim';
+import { PhasorSim } from '../../sims/PhasorSim';
+
+<SectionIdentity number="4.2" title="SHM lab">See where the displacement curve comes from: the oscillator, its shadow, the reference circle and the graph, all in line.</SectionIdentity>
+
+## SHM lab
+
+The motion is projected across to the graph. For the <strong>spring</strong>, the mass, the point on the reference circle and the dot drawing the $x$–$t$ graph always stay at the same height. For the <strong>pendulum</strong>, the bob, its shadow on the floor, the point on the circle and the pen on the paper always stay in a vertical line. The displacement curve is simply that position, spread out along a time axis. The yellow dot marks the centre of the moving object right now, the fading trail shows where it has just been, and the arrow shows which way it is moving. Use <strong>slow motion</strong> to follow it.
+
+Reference circle and graphs3D phasor spiralTwo ways of seeing the same motion · mass, k and A carry across
+
+<ShmSim />
+
+### Look for these ideas
+
+- <strong>Where the curve comes from:</strong> the point on the reference circle moves round at a steady rate, one turn per period. Its shadow (its height for the spring, its sideways position for the pendulum) moves exactly like the oscillator. Plot that shadow against time and you get the displacement curve, $x = A\cos\omega t$.
+- The shadow moves fastest through the middle and slows to a stop at each end, even though the point on the circle never changes speed. That is why the curve is steep where it crosses the axis and flat at the peaks.
+- One trip round the circle is one complete wave on the graph. A quarter turn ($\pi/2$ rad) takes the oscillator from an extreme to equilibrium.
+- The dotted lines mark $+A$ and $-A$: the radius of the circle is the amplitude of the oscillation and the height of the curve.
+- <strong>Energy against position:</strong> $E_{p} = \tfrac{1}{2}kx^{2}$ is a parabola, zero at equilibrium and largest at ±$A$. $E_{k}$ is the same parabola upside down. The two dots slide along their curves as the oscillator moves, and always add up to the total mechanical energy line. With damping, that line and the $E_{k}$ curve sink.
+- <strong>Energy against time:</strong> $E_{k}$ and $E_{p}$ rise and fall <em>twice</em> in every oscillation, always adding to the same total. $E_{p}$ peaks whenever $x$ is at +$A$ or −$A$; $E_{k}$ peaks whenever $x$ crosses zero. Read down the dashed time line to compare all the graphs at the same instant.
+- At the extremes: $v = 0$, $|a|$ is a maximum and all the energy is potential. At equilibrium: $|v|$ is a maximum, $a = 0$ and all the energy is kinetic.
+- $a$ is always opposite to $x$: the graphs are mirror images. $v$ is a quarter of a cycle (π/2) ahead of $x$.
+- Change the amplitude: the period stays the same. That is the signature of SHM.
+- Add damping: the amplitude decays and the energy bars shrink, but the period hardly changes.
+- Pendulum mode: change the length and watch the period change; the mass doesn't matter.
+
+The orange arrow is the displacement phasor. Its length is the amplitude $A$ and it turns once every period. The mass on its spring stays in one place at the start of the time axis, and the dashed line shows that it is always at the same height as the tip of the phasor. The velocity phasor (green) is a quarter turn ahead and the acceleration phasor (red) is half a turn ahead. Each arrow is drawn to its own scale. Switch to <strong>Circle view</strong> and drag the tip of the orange arrow to set the phase.
+
+<PhasorSim />
+
+### Look for these ideas
+
+- <strong>Circle view is the reference circle.</strong> The phasor turns through $\omega t$ radians: $\omega = 2\pi f$ radians every second. The height of its tip is $x$. A quarter turn ($\pi/2$ rad) takes a quarter of a period.
+- <strong>SHM graph view</strong> shows the same spiral side-on: the displacement–time graph. The mass sits beside the graph, and the dashed line runs across at its height to the point being drawn right now, so you can see the graph is just the height of the mass plotted against time.
+- The <strong>velocity phasor leads by 90°</strong>: when $x$ is zero (passing equilibrium), $v$ is at its maximum. The <strong>acceleration phasor leads by 180°</strong>: it always points opposite to the displacement, which is $a = -\omega^{2}x$.
+- In the side view the three curves are the $x$–$t$, $v$–$t$ and $a$–$t$ graphs. Each peak of $v$ comes a quarter of a period before the next peak of $x$.
+- Change $m$ or $k$: the phasor turns faster or slower ($\omega = \sqrt{k/m}$), so the turns of the spiral get closer together or further apart on the time axis. Changing $A$ changes the readings but not the period.

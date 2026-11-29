@@ -1,0 +1,27 @@
+import { DampingSim } from '../../sims/DampingSim';
+import { DampingDrawSim } from '../../sims/DampingDrawSim';
+
+<SectionIdentity number="4.9" title="Damping lab">Light, heavy, critical and over-damping, and how to draw each one.</SectionIdentity>
+
+## Damping lab
+
+A mass on a spring is pulled to +A and released, with a paddle in a liquid acting as the damper. Choose the level of damping and watch the displacement–time graph being drawn at the same height as the mass. Then use the <strong>drawing coach</strong> below to learn how to sketch these graphs yourself.
+
+<DampingSim />
+
+### Drawing coach: sketch a damped oscillation in six steps
+
+Choose light or critical damping and how the oscillator starts, then work through the steps with <strong>Next</strong>. The newest part of the drawing is shown in yellow. Copy each step onto paper as you go.
+
+<DampingDrawSim />
+
+### Look for these ideas
+
+- <strong>Light damping:</strong> the system oscillates many times while the amplitude slowly dies away. The period barely changes.
+- <strong>Heavy damping:</strong> still oscillating, but the amplitude falls quickly and only a few swings are visible.
+- <strong>Critical damping:</strong> no oscillation. The system returns to equilibrium in the shortest possible time, about one period, without overshooting.
+- <strong>Over-damping:</strong> no oscillation either, but the return to equilibrium is slower than with critical damping.
+- Tick <strong>Show the envelope</strong>: the peaks of a damped oscillation all touch the same exponential decay curve, because the amplitude falls by the same fraction every period.
+- Tick <strong>Show period marks</strong>: the peaks stay equally spaced in time, however small they get.
+- Tick <strong>Compare all damping levels</strong> to see every case on the same axes. Critical damping is the curve that reaches zero first without crossing it.
+- In every damped case the energy removed from the oscillator ends up as heat in the damper.

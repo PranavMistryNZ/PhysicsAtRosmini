@@ -1,0 +1,71 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+
+## Rotating systems · exam-style problems
+
+Original practice questions in the style of AS91524. These are not NZQA questions.
+
+<ExamQuestion title="QUESTION ONE" subject="Flywheel · torque and energy">
+
+A flywheel with rotational inertia <strong>0.40 kg m²</strong> starts from rest. A motor applies a constant net torque of <strong>2.0 N m</strong> for <strong>5.0 s</strong>.
+
+<strong>(a)</strong> Calculate the angular acceleration. <Level>Achievement</Level>
+
+<strong>(b)</strong> Calculate the angular velocity after 5.0 s, and the number of revolutions made. <Level>Merit</Level>
+
+<strong>(c)</strong> Calculate the rotational kinetic energy at 5.0 s and show that it equals the work done by the torque. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question One">
+
+<strong>(a)</strong> $\alpha = \tau/I = 2.0/0.40 = 5.0$ rad s⁻².
+
+<strong>(b)</strong> $\omega_f = \omega_i + \alpha t = 0 + 5.0 \times 5.0 = 25$ rad s⁻¹. $\theta = \tfrac{1}{2}\alpha t^{2} = \tfrac{1}{2} \times 5.0 \times 25 = 62.5$ rad = 62.5/2π = 9.9 revolutions.
+
+<strong>(c)</strong> $E_{k} = \tfrac{1}{2}I\omega^{2} = \tfrac{1}{2} \times 0.40 \times 25^{2} = 125$ J. Work done by a torque: $W = \tau\theta = 2.0 \times 62.5 = 125$ J ✓. All the work done by the net torque becomes rotational kinetic energy.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION TWO" subject="Spinning skater">
+
+A skater spins at <strong>2.0 rev s⁻¹</strong> with her arms out; her rotational inertia is <strong>3.0 kg m²</strong>. She pulls her arms in, reducing her rotational inertia to <strong>1.2 kg m²</strong>.
+
+<strong>(a)</strong> Explain why her angular momentum stays constant. <Level>Achievement</Level>
+
+<strong>(b)</strong> Calculate her new rate of spin in rev s⁻¹. <Level>Merit</Level>
+
+<strong>(c)</strong> Calculate her rotational kinetic energy before and after, and explain the difference. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Two">
+
+<strong>(a)</strong> The ice is (nearly) frictionless, so there is no external torque on her. Angular momentum is conserved when no external torque acts.
+
+<strong>(b)</strong> $I_{1}\omega_{1} = I_{2}\omega_{2}$: $\omega_{2} = 3.0 \times 2.0/1.2 = 5.0$ rev s⁻¹. (Working in rev s⁻¹ is fine here because the units cancel.)
+
+<strong>(c)</strong> $\omega_{1} = 2.0 \times 2\pi = 12.6$ rad s⁻¹; $E_{k1} = \tfrac{1}{2} \times 3.0 \times 12.6^{2} = 237$ J. $\omega_{2} = 31.4$ rad s⁻¹; $E_{k2} = \tfrac{1}{2} \times 1.2 \times 31.4^{2} = 592$ J. The kinetic energy increases by 355 J. The extra energy comes from chemical energy in her muscles: she has to do work to pull her arms (and the mass in them) inwards towards the axis, because they tend to keep moving in a straight line.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION THREE" subject="Rolling cylinder">
+
+A solid cylinder ($I = \tfrac{1}{2}mr^{2}$) of mass <strong>2.0 kg</strong> and radius <strong>0.10 m</strong> rolls without slipping from rest down a ramp, dropping a height of <strong>1.5 m</strong>.
+
+<strong>(a)</strong> Write an energy equation for the cylinder at the bottom of the ramp. <Level>Achievement</Level>
+
+<strong>(b)</strong> Calculate its speed and angular velocity at the bottom. <Level>Merit</Level>
+
+<strong>(c)</strong> A block of the same mass slides down a frictionless ramp of the same height. Explain why the block reaches the bottom faster than the cylinder. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Three">
+
+<strong>(a)</strong> $mgh = \tfrac{1}{2}mv^{2} + \tfrac{1}{2}I\omega^{2}$, with $\omega = v/r$.
+
+<strong>(b)</strong> $\tfrac{1}{2}I\omega^{2} = \tfrac{1}{2}(\tfrac{1}{2}mr^{2})(v/r)^{2} = \tfrac{1}{4}mv^{2}$. So $mgh = \tfrac{3}{4}mv^{2}$ and $v = \sqrt{4gh/3} = \sqrt{4 \times 9.8 \times 1.5/3} = 4.4$ m s⁻¹. $\omega = v/r = 4.43/0.10 = 44$ rad s⁻¹.
+
+<strong>(c)</strong> Both lose the same potential energy (29.4 J). The sliding block turns all of it into linear kinetic energy, so $v = \sqrt{2gh} = 5.4$ m s⁻¹. The cylinder must put one third of the energy into rotational kinetic energy, leaving less for linear motion, so it has a lower speed at every point on the ramp and takes longer.
+
+</ModelAnswer>
+
+</ExamQuestion>

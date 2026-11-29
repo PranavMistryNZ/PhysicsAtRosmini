@@ -1,0 +1,162 @@
+import { LabFigure } from '../../../../components/content/LabFigure';
+
+<SectionIdentity number="01" title="Translational motion">Momentum, impulse and the centre of mass: tracking a whole system when the pieces move in two dimensions.</SectionIdentity>
+
+## Momentum and the centre of mass
+
+Five ideas. Level 2 did momentum in a straight line; Level 3 adds two dimensions and the centre of mass.
+
+<IntroStep title="1.1.1 · Momentum is a vector">
+
+Momentum is mass times velocity, and it has the direction of the velocity:
+
+<Formula>
+
+$$
+p=mv
+$$
+
+</Formula>
+
+Units: kg m s⁻¹. Two objects with the same speed moving in different directions have different momenta. In two dimensions, add momenta like any other vectors: nose to tail, or by components.
+
+</IntroStep>
+
+<IntroStep title="1.1.2 · Impulse">
+
+A force acting for a time changes the momentum. The change is called the <strong>impulse</strong>:
+
+<Formula>
+
+$$
+\Delta p=F\Delta t
+$$
+
+</Formula>
+
+- Impulse is the area under a force–time graph.
+- For a fixed change in momentum, a <strong>longer contact time means a smaller force</strong>: airbags, crumple zones, bending your knees on landing.
+- $\Delta p$ is a vector subtraction: a ball bouncing back has $\Delta p = m(v_f - v_i)$, which is <em>bigger</em> than $mv$ because the direction reverses.
+
+</IntroStep>
+
+<IntroStep title="1.1.3 · Conservation of momentum in two dimensions">
+
+When no external net force acts on a system, its total momentum stays the same. Forces between the objects are internal: they come in Newton's third law pairs, so their impulses cancel.
+
+<Formula>
+
+$$
+\Sigma \vec{p}_{\text{before}}=\Sigma \vec{p}_{\text{after}}
+$$
+
+</Formula>
+
+In 2D, draw the momentum vectors after the collision nose to tail. They must add up to the momentum before. Either use a scale diagram, or resolve into components and conserve each direction separately.
+
+<LabFigure caption="The &quot;after&quot; momenta, placed nose to tail, close the triangle with the &quot;before&quot; momentum. Try it in 1.2 with Show momentum vectors ticked.">
+
+<svg viewBox="0 0 640 210" role="img" aria-label="Momentum vector triangle: the before vector equals the sum of the two after vectors"> <defs><marker id="mAh" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e9edf8" /></marker></defs> <line x1="60" y1="170" x2="560" y2="170" stroke="#8fd694" strokeWidth="4" markerEnd="url(#mAh)" /> <line x1="60" y1="170" x2="310" y2="40" stroke="#78d9f7" strokeWidth="4" markerEnd="url(#mAh)" /> <line x1="310" y1="40" x2="560" y2="170" stroke="#f0a66a" strokeWidth="4" markerEnd="url(#mAh)" /> <g fill="#e9edf8" fontFamily="Arial" fontSize="14"><text x="250" y="195">total p before = p₁ (puck 1 only)</text><text x="110" y="95">p₁′ after</text><text x="450" y="95">p₂′ after</text></g></svg>
+
+</LabFigure>
+
+</IntroStep>
+
+<IntroStep title="1.1.4 · Elastic and inelastic collisions">
+
+Momentum is conserved in <em>every</em> collision (if the system is isolated). Kinetic energy is not always:
+
+- <strong>Elastic:</strong> total kinetic energy after = before. Hard spheres, gas molecules, a good snooker shot.
+- <strong>Inelastic:</strong> some kinetic energy becomes heat, sound or deformation. Most real collisions.
+- <strong>Perfectly inelastic:</strong> the objects stick together. The largest possible loss of kinetic energy, but momentum is still conserved.
+- In an <strong>explosion</strong>, kinetic energy increases (from chemical or elastic potential energy), yet the total momentum is unchanged.
+
+</IntroStep>
+
+<IntroStep title="1.1.5 · Centre of mass">
+
+The centre of mass is the average position of the mass in a system. For two masses on a line:
+
+<Formula>
+
+$$
+x_{\text{cm}}=\dfrac{m_1x_1+m_2x_2}{m_1+m_2}
+$$
+
+</Formula>
+
+In 2D, use the same formula for the $y$ coordinates. The total momentum of a system equals its total mass times the velocity of its centre of mass:
+
+<Formula>
+
+$$
+\Sigma p=(\Sigma m)\,v_{\text{cm}}
+$$
+
+</Formula>
+
+So if no external force acts, <strong>the centre of mass moves at constant velocity</strong>, however violently the parts collide or explode. A firework shell's fragments fly apart, but their centre of mass carries on along the original parabola (gravity is the only external force).
+
+</IntroStep>
+
+<IntroStep title="1.1.6 · Finding the centre of mass">
+
+Choose an origin, measure each mass's position from it, and take the mass-weighted average. Do the $x$ and $y$ directions separately:
+
+<Formula>
+
+$$
+x_{\text{cm}}=\dfrac{m_1x_1+m_2x_2+\dots}{m_1+m_2+\dots}\qquad y_{\text{cm}}=\dfrac{m_1y_1+m_2y_2+\dots}{m_1+m_2+\dots}
+$$
+
+</Formula>
+
+- The centre of mass is always closer to the heavier mass. For two masses, $m_1d_1 = m_2d_2$.
+- Putting the origin at one of the masses makes that mass's term zero, which saves work.
+- The centre of mass does not have to be inside an object: for a ring or a boomerang it is in empty space.
+
+<WorkedExample title="Worked example · two masses in two dimensions">
+
+A 2.0 kg mass is at (1.0, 4.0) m and a 6.0 kg mass is at (5.0, 2.0) m.
+
+$x_{\text{cm}} = (2.0\times1.0 + 6.0\times5.0)/8.0 =$ <b>4.0 m</b>; $y_{\text{cm}} = (2.0\times4.0 + 6.0\times2.0)/8.0 =$ <b>2.5 m</b>.
+
+Check: (4.0, 2.5) is three-quarters of the way from the light mass to the heavy one, as expected for masses in the ratio 1 : 3.
+
+</WorkedExample>
+
+<SectionLink to="trans/com">1.6 Centre of Mass →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="1.1.7 · Explosions, recoil and the velocity of the centre of mass">
+
+An <strong>explosion</strong> is a collision run backwards: objects that were together push apart. The forces are internal, so the total momentum is unchanged.
+
+- If the system starts at rest, the total momentum is zero before and after. The parts move off in opposite directions with equal and opposite momenta: $m_1v_1 = -m_2v_2$. The lighter part moves faster.
+- Kinetic energy is <em>not</em> conserved: it increases, supplied by stored chemical or elastic potential energy.
+- The velocity of the centre of mass is the total momentum divided by the total mass:
+
+<Formula>
+
+$$
+v_{\text{cm}}=\dfrac{m_1v_1+m_2v_2}{m_1+m_2}
+$$
+
+</Formula>
+
+With no external net force, $v_{\text{cm}}$ is the same before, during and after a collision or explosion.
+
+<WorkedExample title="Worked example · a skater throws a ball">
+
+A 60 kg skater at rest on ice throws a 3.0 kg ball forwards at 8.0 m s⁻¹.
+
+Total momentum stays zero: $60v + 3.0\times8.0 = 0$, so $v =$ <b>−0.40 m s⁻¹</b>. The skater recoils backwards.
+
+The centre of mass of skater and ball stays exactly where it was, even though both are now moving.
+
+</WorkedExample>
+
+<SectionLink to="trans/collide">1.2 Collision Lab →</SectionLink>
+
+</IntroStep>

@@ -1,0 +1,147 @@
+<SectionIdentity number="02" title="Circular motion & gravity">Why anything moving in a circle needs a net force towards the centre, and how gravity supplies it for satellites.</SectionIdentity>
+
+## Circular motion and gravitation
+
+Six ideas. The examiners report that many answers lose marks on the <em>direction</em> of the net force, so read 2.1.2 carefully.
+
+<IntroStep title="2.1.1 · Speed and period">
+
+For an object moving round a circle of radius $r$ at constant speed, taking time $T$ for one revolution:
+
+<Formula>
+
+$$
+v=\dfrac{2\pi r}{T}\qquad \omega=\dfrac{2\pi}{T}=2\pi f\qquad v=r\omega
+$$
+
+</Formula>
+
+The speed is constant, but the <strong>velocity is not</strong>: its direction changes all the time. Changing velocity means acceleration.
+
+</IntroStep>
+
+<IntroStep title="2.1.2 · Centripetal acceleration and force">
+
+The acceleration points towards the centre of the circle:
+
+<Formula>
+
+$$
+a_c=\dfrac{v^2}{r}\qquad F_c=\dfrac{mv^2}{r}
+$$
+
+</Formula>
+
+- $F_{c}$ is not a new kind of force. It is the <strong>net force</strong>, the resultant of the real forces (weight, support, tension, friction, gravity).
+- So on a free-body diagram, never add an extra "centripetal force" arrow. Draw the real forces; their vector sum points to the centre.
+- "Centrifugal force" is not a force on the object. You feel pushed outwards because your body tends to keep going in a straight line (inertia).
+
+</IntroStep>
+
+<IntroStep title="2.1.3 · Vertical circles">
+
+In a vertical circle, the speed changes (energy is conserved) and so does the force needed.
+
+- <strong>Top</strong> (inside a loop): weight and support force both point down, towards the centre: $N + mg = mv^{2}/r$. As the speed drops, $N$ drops. At the minimum speed $N = 0$ and $v_{\text{min}} = \sqrt{gr}$. The rider feels light.
+- <strong>Bottom</strong>: support force up, weight down: $N - mg = mv^{2}/r$, so $N = mg + mv^{2}/r$. The rider feels heavy.
+- Use conservation of energy to link the speeds at the top and bottom: $\tfrac{1}{2}mv_{b}^{2} = \tfrac{1}{2}mv_{t}^{2} + mg(2r)$.
+
+</IntroStep>
+
+<IntroStep title="2.1.4 · Banked curves">
+
+A road banked at angle $\theta$ tips the support force inwards. Without friction:
+
+<Formula>
+
+$$
+N\cos\theta=mg\qquad N\sin\theta=\dfrac{mv^2}{r}\qquad \Rightarrow\ \tan\theta=\dfrac{v^2}{rg}
+$$
+
+</Formula>
+
+The net force is <strong>horizontal</strong>, towards the centre of the curve, because the car moves in a horizontal circle. It is not along the slope. A car going faster than the design speed needs friction down the slope; slower, friction up the slope.
+
+</IntroStep>
+
+<IntroStep title="2.1.5 · Newton's law of gravitation">
+
+Every mass attracts every other mass:
+
+<Formula>
+
+$$
+F_g=\dfrac{GMm}{r^2}\qquad G=6.67\times10^{-11}\ \mathrm{N\,m^2\,kg^{-2}}
+$$
+
+</Formula>
+
+- $r$ is measured between the <strong>centres</strong> of the masses. For a satellite, $r$ = planet radius + altitude.
+- Inverse square: double the distance, one quarter of the force.
+- The gravitational field strength at distance $r$ is $g = GM/r^{2}$. At the Earth's surface this is 9.8 N kg⁻¹.
+
+</IntroStep>
+
+<IntroStep title="2.1.6 · Satellites and orbits">
+
+For a circular orbit, gravity is the only force, so it provides the centripetal force:
+
+<Formula>
+
+$$
+\dfrac{GMm}{r^2}=\dfrac{mv^2}{r}\ \Rightarrow\ v=\sqrt{\dfrac{GM}{r}}\qquad T^2=\dfrac{4\pi^2}{GM}r^3
+$$
+
+</Formula>
+
+- The satellite's mass cancels: every object at that radius orbits at the same speed.
+- Higher orbits are <strong>slower</strong> and have <strong>longer periods</strong>.
+- A <strong>geostationary</strong> satellite has $T$ = 24 h (strictly 23 h 56 min) and orbits above the equator, about 36 000 km up, so it stays over the same spot.
+- Astronauts are "weightless" because they and the station fall together. Gravity still acts; there is just no support force.
+
+</IntroStep>
+
+<IntroStep title="2.1.7 · The conical pendulum">
+
+A mass on a string that swings round in a <strong>horizontal circle</strong> is a conical pendulum. Only two forces act on it: the tension $T$ along the string and the weight $mg$.
+
+- <strong>Vertically</strong> there is no acceleration, so the forces balance: $T\cos\theta = mg$.
+- <strong>Horizontally</strong> the component of the tension is the net force, towards the centre of the circle: $T\sin\theta = mv^{2}/r$.
+- Dividing: $\tan\theta = v^{2}/rg$. The mass cancels.
+- The radius of the circle is $r = L\sin\theta$, where $L$ is the length of the string and $\theta$ is its angle to the vertical.
+
+The same two equations describe a banked curve, an aircraft turning, and a swing-ride chair: in each case one force is tilted, its vertical part balances the weight and its horizontal part provides the centripetal force.
+
+<SectionLink to="circ/cone">2.8 Conical Pendulum →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="2.1.8 · Rises and dips">
+
+A car going over a rise, or through a dip, is momentarily moving in part of a vertical circle. The net force must point towards the centre of that circle.
+
+<table>
+<thead>
+<tr><th></th><th>Top of a rise</th><th>Bottom of a dip</th></tr>
+</thead>
+<tbody>
+<tr><td>Centre of the circle</td><td>Below the car</td><td>Above the car</td></tr>
+<tr><td>Net force</td><td>Downwards: $mg - N = mv^{2}/r$</td><td>Upwards: $N - mg = mv^{2}/r$</td></tr>
+<tr><td>Support force</td><td>$N = mg - mv^{2}/r$ (less than the weight)</td><td>$N = mg + mv^{2}/r$ (more than the weight)</td></tr>
+<tr><td>What you feel</td><td>Lighter</td><td>Heavier</td></tr>
+</tbody>
+</table>
+
+<strong>Maximum speed over a rise.</strong> As the speed increases, $N$ falls. When $N = 0$, gravity alone provides the centripetal force: $mg = mv^{2}/r$, so $v_{\text{max}} = \sqrt{gr}$. Any faster and the car leaves the road. This is the same condition as the minimum speed at the top of a loop.
+
+<WorkedExample title="Worked example · a car over a hump">
+
+A 1200 kg car crosses a rise of radius 40 m at 15 m s⁻¹. $N = mg - mv^{2}/r = 11\,760 - 1200\times15^{2}/40 = 11\,760 - 6750 =$ <b>5010 N</b>.
+
+Maximum speed: $v = \sqrt{9.8\times40} =$ <b>19.8 m s⁻¹</b> (71 km h⁻¹).
+
+</WorkedExample>
+
+<SectionLink to="circ/rise">2.9 Rises and Dips →</SectionLink>
+
+</IntroStep>

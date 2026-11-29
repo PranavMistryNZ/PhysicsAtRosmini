@@ -1,0 +1,175 @@
+<SectionIdentity number="03" title="Rotating systems">Torque, rotational inertia and angular momentum: Newton's laws for things that spin.</SectionIdentity>
+
+## Rotational motion
+
+Six ideas. Every rotational quantity has a linear twin, so you already know most of the equations.
+
+<IntroStep title="3.1.1 · Angular quantities">
+
+Rotation is measured in <strong>radians</strong>: one revolution = 2π rad.
+
+- Angular displacement $\theta$ (rad); angular velocity $\omega = \Delta\theta/\Delta t$ (rad s⁻¹); angular acceleration $\alpha = \Delta\omega/\Delta t$ (rad s⁻²).
+- A point at radius $r$ has: $d = r\theta$, $v = r\omega$, $a = r\alpha$. Every point on a rigid wheel has the same $\omega$, but points further out move faster.
+- Convert rpm: $\omega = \text{rpm} \times 2\pi /60$.
+
+</IntroStep>
+
+<IntroStep title="3.1.2 · Rotational kinematics">
+
+For constant angular acceleration, swap each linear symbol for its rotational twin:
+
+<table>
+<thead>
+<tr><th>Linear</th><th>Rotational</th></tr>
+</thead>
+<tbody>
+<tr><td>$v_f = v_i + at$</td><td>$\omega_f = \omega_i + \alpha t$</td></tr>
+<tr><td>$d = v_it + \tfrac{1}{2}at^{2}$</td><td>$\theta = \omega_it + \tfrac{1}{2}\alpha t^{2}$</td></tr>
+<tr><td>$v_f^{2} = v_i^{2} + 2ad$</td><td>$\omega_f^{2} = \omega_i^{2} + 2\alpha\theta$</td></tr>
+<tr><td>$d = \tfrac{1}{2}(v_i + v_f)t$</td><td>$\theta = \tfrac{1}{2}(\omega_i + \omega_f)t$</td></tr>
+</tbody>
+</table>
+
+</IntroStep>
+
+<IntroStep title="3.1.3 · Torque">
+
+A <strong>torque</strong> is the turning effect of a force:
+
+<Formula>
+
+$$
+\tau=Fr
+$$
+
+</Formula>
+
+$r$ is the perpendicular distance from the axis to the line of action of the force. Units: N m. A net torque is needed to change the rotation, just as a net force is needed to change linear motion. The 2024 examiners noted that the best answers linked the net torque to a net force acting off the axis.
+
+</IntroStep>
+
+<IntroStep title="3.1.4 · Rotational inertia and \tau = I\alpha">
+
+Rotational inertia $I$ measures how hard it is to change an object's rotation. It depends on the mass <em>and where the mass is</em>:
+
+<Formula>
+
+$$
+I=\Sigma mr^2\qquad \tau=I\alpha
+$$
+
+</Formula>
+
+- Mass far from the axis counts for much more ($r^{2}$). A hoop has a bigger $I$ than a disc of the same mass and radius.
+- Common shapes (given in questions): hoop $mr^{2}$, solid disc or cylinder $\tfrac{1}{2}mr^{2}$, solid sphere $\tfrac{2}{5}mr^{2}$, point mass $mr^{2}$.
+- Units: kg m².
+
+</IntroStep>
+
+<IntroStep title="3.1.5 · Angular momentum">
+
+<Formula>
+
+$$
+L=I\omega\qquad L=mvr\ \text{(point mass)}
+$$
+
+</Formula>
+
+If no external torque acts, <strong>angular momentum is conserved</strong>. When a spinning object pulls mass inwards, $I$ falls, so $\omega$ rises: skaters, divers, collapsing stars. Its rotational kinetic energy <em>increases</em>, because work is done pulling the mass in.
+
+</IntroStep>
+
+<IntroStep title="3.1.6 · Rotational kinetic energy and rolling">
+
+<Formula>
+
+$$
+E_{k(\text{rot})}=\tfrac{1}{2}I\omega^2
+$$
+
+</Formula>
+
+An object that rolls without slipping has <strong>both</strong> kinds of kinetic energy, with $v = r\omega$:
+
+<Formula>
+
+$$
+mgh=\tfrac{1}{2}mv^2+\tfrac{1}{2}I\omega^2
+$$
+
+</Formula>
+
+Objects with more of their mass near the rim put more energy into spinning, so they roll down a slope more slowly. Leaving out one of the two kinetic energy terms was a common mistake in 2023.
+
+</IntroStep>
+
+<IntroStep title="3.1.7 · Linear and rotational motion side by side">
+
+Every quantity and equation in straight-line motion has a rotational partner. If you know one set, you know the other.
+
+<table>
+<thead>
+<tr><th>Linear</th><th>Rotational</th><th>Link</th></tr>
+</thead>
+<tbody>
+<tr><td>Displacement $d$ (m)</td><td>Angular displacement $\theta$ (rad)</td><td>$d = r\theta$</td></tr>
+<tr><td>Velocity $v$ (m s⁻¹)</td><td>Angular velocity $\omega$ (rad s⁻¹)</td><td>$v = r\omega$</td></tr>
+<tr><td>Acceleration $a$ (m s⁻²)</td><td>Angular acceleration $\alpha$ (rad s⁻²)</td><td>$a = r\alpha$</td></tr>
+<tr><td>Mass $m$ (kg)</td><td>Rotational inertia $I$ (kg m²)</td><td>$I = mr^{2}$ for a point mass</td></tr>
+<tr><td>Force $F$ (N)</td><td>Torque $\tau$ (N m)</td><td>$\tau = Fr$</td></tr>
+<tr><td>$F = ma$</td><td>$\tau = I\alpha$</td><td></td></tr>
+<tr><td>Momentum $p = mv$</td><td>Angular momentum $L = I\omega$</td><td>$L = mvr$</td></tr>
+<tr><td>$E_k = \tfrac{1}{2}mv^{2}$</td><td>$E_{k(\text{rot})} = \tfrac{1}{2}I\omega^{2}$</td><td></td></tr>
+</tbody>
+</table>
+
+<strong>Newton's laws for rotation:</strong>
+
+- <strong>First:</strong> an object keeps rotating at constant angular velocity unless a net torque acts on it.
+- <strong>Second:</strong> a net torque gives an angular acceleration, $\tau = I\alpha$.
+- <strong>Third:</strong> if one object exerts a torque on another, the second exerts an equal and opposite torque on the first.
+
+One revolution is $2\pi$ radians. To convert revolutions per minute to rad s⁻¹, multiply by $2\pi/60$.
+
+</IntroStep>
+
+<IntroStep title="3.1.8 · Angular momentum of an object moving in a straight line">
+
+An object does not have to be spinning, or moving in a circle, to have angular momentum. Any moving mass has angular momentum about a chosen point:
+
+<Formula>
+
+$$
+L=mvr
+$$
+
+</Formula>
+
+Here $r$ is the <strong>perpendicular distance</strong> from the point to the object's line of motion. For an object in a circular orbit, $r$ is simply the radius.
+
+This is what lets you use conservation of angular momentum when something moving in a straight line joins a rotating system: a child jumping onto a roundabout, a ball of clay hitting the edge of a turntable, a person catching a ball while sitting on a swivel chair.
+
+<Formula>
+
+$$
+mvr+I\omega_{\text{before}}=(I+mr^{2})\,\omega_{\text{after}}
+$$
+
+</Formula>
+
+<WorkedExample title="Worked example · jumping onto a roundabout">
+
+A 40 kg child runs at 4.0 m s⁻¹ along a tangent to a stationary roundabout of radius 1.5 m and rotational inertia 200 kg m², and jumps on at the rim.
+
+Before: $L = mvr = 40\times4.0\times1.5 = 240\ \text{kg m}^{2}\ \text{s}^{-1}$. After: $I_{\text{total}} = 200 + 40\times1.5^{2} = 290\ \text{kg m}^{2}$.
+
+$\omega = L/I_{\text{total}} = 240/290 =$ <b>0.83 rad s⁻¹</b>.
+
+Kinetic energy falls from $\tfrac{1}{2}\times40\times4.0^{2} = 320\ \text{J}$ to $\tfrac{1}{2}\times290\times0.83^{2} = 99\ \text{J}$: the landing is inelastic.
+
+</WorkedExample>
+
+<SectionLink to="rot/jump">3.8 Roundabout Lab →</SectionLink>
+
+</IntroStep>

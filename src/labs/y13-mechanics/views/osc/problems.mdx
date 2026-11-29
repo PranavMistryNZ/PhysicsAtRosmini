@@ -1,0 +1,71 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+
+## Oscillating systems · exam-style problems
+
+Original practice questions in the style of AS91524. These are not NZQA questions. Calculators in radians.
+
+<ExamQuestion title="QUESTION ONE" subject="Mass on a spring">
+
+A <strong>0.25 kg</strong> mass hangs on a spring with $k$ = <strong>16 N m⁻¹</strong>. It is pulled down <strong>5.0 cm</strong> and released.
+
+<strong>(a)</strong> Calculate the period. <Level>Achievement</Level>
+
+<strong>(b)</strong> Calculate the maximum speed and maximum acceleration. <Level>Merit</Level>
+
+<strong>(c)</strong> Use the reference circle to find the time after release when the mass is first 2.5 cm below equilibrium. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question One">
+
+<strong>(a)</strong> $T = 2\pi\sqrt{m/k} = 2\pi\sqrt{0.25/16} = 0.785$ s (0.79 s).
+
+<strong>(b)</strong> $\omega = 2\pi /T = 8.0$ rad s⁻¹. $v_{\text{max}} = A\omega = 0.050 \times 8.0 = 0.40$ m s⁻¹. $a_{\text{max}} = A\omega^{2} = 0.050 \times 64 = 3.2$ m s⁻².
+
+<strong>(c)</strong> Released from the bottom extreme, so $x = A\cos \omega t$ (taking down as positive). 2.5 cm is half the amplitude: $\cos \omega t = 0.5$, so $\omega t = \pi/3$ rad (60° round the reference circle). $t = (\pi/3)/8.0 = 0.13$ s. Check: 60° is one sixth of a cycle, and $T/6 = 0.131$ s ✓.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION TWO" subject="Pendulum graph">
+
+Students time pendulums of different lengths. They plot $T^{2}$ (s²) against length $l$ (m) and get a straight line through the origin with a gradient of <strong>4.02 s² m⁻¹</strong>.
+
+<strong>(a)</strong> Explain why they timed 10 swings rather than one. <Level>Achievement</Level>
+
+<strong>(b)</strong> Use the gradient to calculate $g$. <Level>Merit</Level>
+
+<strong>(c)</strong> The experiment is repeated on the Moon, where $g$ = 1.6 m s⁻². Explain how the graph would change, and calculate the period of a 1.0 m pendulum there. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Two">
+
+<strong>(a)</strong> The reaction-time error in starting and stopping the watch (about 0.2 s) is the same whatever is timed, so timing 10 swings and dividing by 10 makes the error in $T$ ten times smaller.
+
+<strong>(b)</strong> $T^{2} = (4\pi^{2}/g)\,l$, so the gradient = $4\pi^{2}/g$. $g = 4\pi^{2}/4.02 = 9.82$ m s⁻².
+
+<strong>(c)</strong> The gradient $4\pi^{2}/g$ would be about six times steeper (24.7 s² m⁻¹), still a straight line through the origin. $T = 2\pi\sqrt{1.0/1.6} = 5.0$ s, compared with 2.0 s on Earth.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION THREE" subject="Car suspension · damping">
+
+A car's springs and shock absorbers make it bob up and down after it goes over a bump. A worn shock absorber lets it bounce many times.
+
+<strong>(a)</strong> State what damping does to an oscillation. <Level>Achievement</Level>
+
+<strong>(b)</strong> Sketch the displacement–time graph for a lightly damped car body, released from its highest point. <Level>Merit</Level>
+
+<strong>(c)</strong> Explain, in terms of energy, how a shock absorber damps the oscillation, and why a good one is designed to stop the bouncing within about one cycle. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Three">
+
+<strong>(a)</strong> Damping reduces the amplitude of the oscillation over time.
+
+<strong>(b)</strong> A cosine-shaped curve starting at maximum displacement, with each peak smaller than the last (an exponentially decaying envelope) and the time between peaks staying the same. Axes labelled displacement (m) and time (s).
+
+<strong>(c)</strong> The shock absorber pushes a piston through oil. The oil exerts a resistive force opposing the motion, so work is done against it and the car's mechanical energy (kinetic and elastic potential) is transferred to heat in the oil. Less mechanical energy means a smaller amplitude each cycle. A car that keeps bouncing is uncomfortable, and its tyres lose grip when the wheel lifts, so a good shock absorber removes the energy within about one cycle without making the suspension too stiff to absorb the bump.
+
+</ModelAnswer>
+
+</ExamQuestion>

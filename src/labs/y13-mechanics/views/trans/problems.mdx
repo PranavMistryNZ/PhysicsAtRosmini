@@ -1,0 +1,71 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+
+## Translational motion · exam-style problems
+
+Original practice questions in the style of AS91524. These are not NZQA questions. Attempt each part before opening the worked answer, and show formula, substitution, answer and unit.
+
+<ExamQuestion title="QUESTION ONE" subject="Ice hockey pucks · 2D collision">
+
+A 0.17 kg puck A slides east at <strong>8.0 m s⁻¹</strong> and hits an identical stationary puck B. Afterwards A moves at <strong>4.0 m s⁻¹</strong> at 60° north of east.
+
+<strong>(a)</strong> Calculate the momentum of puck A before the collision. <Level>Achievement</Level>
+
+<strong>(b)</strong> Use conservation of momentum to find the velocity of puck B after the collision. <Level>Merit</Level>
+
+<strong>(c)</strong> Determine whether the collision is elastic. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question One">
+
+<strong>(a)</strong> $p = mv = 0.17 \times 8.0 = 1.36$ kg m s⁻¹ east (1.4 kg m s⁻¹).
+
+<strong>(b)</strong> A after: $p_{A}' = 0.17 \times 4.0 = 0.68$ kg m s⁻¹ at 60° N of E. Components: east $0.68\cos 60° = 0.34$, north $0.68\sin 60° = 0.589$. B must make up the rest: east $1.36 - 0.34 = 1.02$, north $0 - 0.589 = -0.589$ (that is, south). $p_{B}' = \sqrt{1.02^{2} + 0.589^{2}} = 1.18$ kg m s⁻¹, so $v_{B} = 1.18/0.17 = 6.9$ m s⁻¹, at $\tan^{-1}(0.589/1.02) = 30°$ south of east.
+
+<strong>(c)</strong> $E_{k}$ before $= \tfrac{1}{2} \times 0.17 \times 8.0^{2} = 5.44$ J. After: $\tfrac{1}{2} \times 0.17 \times 4.0^{2} + \tfrac{1}{2} \times 0.17 \times 6.93^{2} = 1.36 + 4.08 = 5.44$ J. Kinetic energy is conserved, so the collision is elastic. This fits the rule for equal masses: the pucks leave at 60° + 30° = 90° to each other.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION TWO" subject="Skaters push apart · centre of mass">
+
+A <strong>60 kg</strong> skater and a <strong>40 kg</strong> skater stand still together on smooth ice, then push apart. The 60 kg skater moves off at <strong>2.0 m s⁻¹</strong>.
+
+<strong>(a)</strong> Calculate the velocity of the 40 kg skater. <Level>Achievement</Level>
+
+<strong>(b)</strong> Explain why the centre of mass of the two skaters does not move. <Level>Merit</Level>
+
+<strong>(c)</strong> Calculate the kinetic energy produced and explain where it came from. Show that the centre of mass is still at the starting point 3.0 s later. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Two">
+
+<strong>(a)</strong> Total momentum before = 0. So $60 \times 2.0 = 40\,v$, giving $v = 3.0$ m s⁻¹ in the opposite direction.
+
+<strong>(b)</strong> The pushing forces are internal: equal and opposite (Newton's third law), so they give equal and opposite impulses. The ice is smooth, so there is no external horizontal force. Total momentum stays zero, and since $\Sigma p = (\Sigma m)v_{\text{cm}}$, the centre of mass stays at rest.
+
+<strong>(c)</strong> $E_{k} = \tfrac{1}{2}(60)(2.0^{2}) + \tfrac{1}{2}(40)(3.0^{2}) = 120 + 180 = 300$ J, from chemical energy in the skaters' muscles. After 3.0 s they are at −6.0 m and +9.0 m: $x_{\text{cm}} = (60 \times -6.0 + 40 \times 9.0)/100 = 0$ ✓.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION THREE" subject="Tennis serve · impulse">
+
+A <strong>58 g</strong> tennis ball arrives at a racquet at <strong>30 m s⁻¹</strong> and leaves in the opposite direction at <strong>40 m s⁻¹</strong>. The contact lasts <strong>5.0 ms</strong>.
+
+<strong>(a)</strong> Calculate the change in momentum of the ball. <Level>Merit</Level>
+
+<strong>(b)</strong> Calculate the average force of the racquet on the ball. <Level>Merit</Level>
+
+<strong>(c)</strong> Coaches say "follow through". Explain, using impulse, why keeping the racquet in contact with the ball for longer makes it leave faster. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Three">
+
+<strong>(a)</strong> Take the outgoing direction as positive: $\Delta p = m(v_f - v_i) = 0.058 \times (40 - (-30)) = 0.058 \times 70 = 4.06$ kg m s⁻¹ (4.1 kg m s⁻¹). Using 40 − 30 is the common mistake.
+
+<strong>(b)</strong> $F = \Delta p/\Delta t = 4.06/(5.0 \times 10^{-3}) = 812$ N (810 N).
+
+<strong>(c)</strong> Impulse = $F\Delta t$ = change in momentum. The player can only push with a limited force, so increasing the contact time $\Delta t$ increases the impulse. A larger impulse means a larger change in momentum, so the ball leaves with a higher velocity.
+
+</ModelAnswer>
+
+</ExamQuestion>

@@ -1,0 +1,383 @@
+## Formula sheet · mechanical systems
+
+<strong>Check booklet</strong>: usually supplied in the AS91524 resource booklet, but confirm it for your exam year. <strong>Not given</strong>: you need to know or derive it. Use the buttons to jump to where each is taught.
+
+### Translational motion
+
+<CardGrid columns={2}>
+<ContentCard title="Momentum and impulse">
+
+<Note>Check booklet</Note>
+
+<Formula>
+
+$$
+p=mv
+$$
+
+$$
+\Delta p=F\Delta t
+$$
+
+</Formula>
+
+Momentum is a vector. In an isolated system, total momentum is conserved.
+
+<p><SectionLink to="trans/intro">1.1</SectionLink> <SectionLink to="trans/collide">1.2</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Centre of mass">
+
+<Note>Check booklet</Note>
+
+<Formula>
+
+$$
+x_{\text{cm}}=\dfrac{m_1x_1+m_2x_2}{m_1+m_2}
+$$
+
+</Formula>
+
+Also $v_{\text{cm}} = \Sigma p/\Sigma m$: constant unless an external force acts.
+
+<p><SectionLink to="trans/collide">1.2</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Kinematics and energy">
+
+<Note>Check booklet</Note>
+
+<Formula>
+
+$$
+v_f^2=v_i^2+2ad
+$$
+
+$$
+E_k=\tfrac{1}{2}mv^2\quad E_p=mgh
+$$
+
+</Formula>
+
+Plus $v_f = v_i + at$, $d = v_it + \tfrac{1}{2}at^{2}$, $F = ma$, $W = Fd$.
+
+<p><SectionLink to="trans/intro">1.1</SectionLink></p>
+
+</ContentCard>
+</CardGrid>
+
+### Circular motion &amp; gravity
+
+<CardGrid columns={2}>
+<ContentCard title="Centripetal force">
+
+<Note>Check booklet</Note>
+
+<Formula>
+
+$$
+F_c=\dfrac{mv^2}{r}
+$$
+
+$$
+a_c=\dfrac{v^2}{r}
+$$
+
+</Formula>
+
+The <em>net</em> force, pointing to the centre. Also $v = 2\pi r/T$.
+
+<p><SectionLink to="circ/intro">2.1</SectionLink> <SectionLink to="circ/loop">2.2</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Gravitation">
+
+<Note>Check booklet</Note>
+
+<Formula>
+
+$$
+F_g=\dfrac{GMm}{r^2}
+$$
+
+</Formula>
+
+$G = 6.67 \times 10^{-11}$ N m² kg⁻². $r$ is centre to centre. Field strength $g = GM/r^{2}$.
+
+<p><SectionLink to="circ/orbit">2.4</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Top of a vertical loop">
+
+<Note>Not given</Note>
+
+<Formula>
+
+$$
+v_{\text{min}}=\sqrt{gr}
+$$
+
+</Formula>
+
+Derived from $mg = mv^{2}/r$ when the support force (or tension) is zero.
+
+<p><SectionLink to="circ/loop">2.2</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Banking angle">
+
+<Note>Not given</Note>
+
+<Formula>
+
+$$
+\tan\theta=\dfrac{v^2}{rg}
+$$
+
+</Formula>
+
+For no friction: $N\cos \theta = mg$ and $N\sin \theta = mv^{2}/r$.
+
+<p><SectionLink to="circ/bank">2.3</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Orbits">
+
+<Note>Not given</Note>
+
+<Formula>
+
+$$
+v=\sqrt{\dfrac{GM}{r}}
+$$
+
+$$
+T^2=\dfrac{4\pi^2}{GM}r^3
+$$
+
+</Formula>
+
+Derive from $F_{g} = F_{c}$. Kepler's third law: $T^{2} \propto r^{3}$.
+
+<p><SectionLink to="circ/orbit">2.4</SectionLink></p>
+
+</ContentCard>
+</CardGrid>
+
+### Rotating systems
+
+<CardGrid columns={2}>
+<ContentCard title="Linking linear and angular">
+
+<Note>Check booklet</Note>
+
+<Formula>
+
+$$
+d=r\theta\quad v=r\omega\quad a=r\alpha
+$$
+
+</Formula>
+
+$\theta$ in radians. $\omega = 2\pi f$.
+
+<p><SectionLink to="rot/intro">3.1</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Rotational kinematics">
+
+<Note>Check booklet</Note>
+
+<Formula>
+
+$$
+\omega_f=\omega_i+\alpha t
+$$
+
+$$
+\theta=\omega_it+\tfrac{1}{2}\alpha t^2
+$$
+
+$$
+\omega_f^2=\omega_i^2+2\alpha\theta
+$$
+
+</Formula>
+
+Also $\theta = \tfrac{1}{2}(\omega_i + \omega_f)t$. Same as linear, letter for letter.
+
+<p><SectionLink to="rot/torque">3.2</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Torque">
+
+<Note>Check booklet</Note>
+
+<Formula>
+
+$$
+\tau=Fr
+$$
+
+$$
+\tau=I\alpha
+$$
+
+</Formula>
+
+$r$ is the perpendicular distance from the axis to the line of the force.
+
+<p><SectionLink to="rot/torque">3.2</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Rotational inertia">
+
+<Note>Not given</Note>
+
+<Formula>
+
+$$
+I=\Sigma mr^2
+$$
+
+</Formula>
+
+Formulae for shapes are given in the question when needed (hoop $mr^{2}$, disc $\tfrac{1}{2}mr^{2}$, sphere $\tfrac{2}{5}mr^{2}$).
+
+<p><SectionLink to="rot/intro">3.1</SectionLink> <SectionLink to="rot/roll">3.4</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Angular momentum">
+
+<Note>Check booklet</Note>
+
+<Formula>
+
+$$
+L=I\omega
+$$
+
+$$
+L=mvr
+$$
+
+</Formula>
+
+Conserved when no external torque acts.
+
+<p><SectionLink to="rot/spin">3.3</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Rotational kinetic energy">
+
+<Note>Check booklet</Note>
+
+<Formula>
+
+$$
+E_{k(\text{rot})}=\tfrac{1}{2}I\omega^2
+$$
+
+</Formula>
+
+A rolling object has $\tfrac{1}{2}mv^{2} + \tfrac{1}{2}I\omega^{2}$.
+
+<p><SectionLink to="rot/roll">3.4</SectionLink></p>
+
+</ContentCard>
+</CardGrid>
+
+### Oscillating systems
+
+<CardGrid columns={2}>
+<ContentCard title="SHM condition">
+
+<Note>Check booklet</Note>
+
+<Formula>
+
+$$
+a=-\omega^2x
+$$
+
+$$
+F=-kx
+$$
+
+</Formula>
+
+Restoring force proportional to displacement, towards equilibrium.
+
+<p><SectionLink to="osc/intro">4.1</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Displacement, velocity, acceleration">
+
+<Note>Check booklet</Note>
+
+<Formula>
+
+$$
+x=A\sin\omega t
+$$
+
+$$
+v=A\omega\cos\omega t
+$$
+
+$$
+a=-A\omega^2\sin\omega t
+$$
+
+</Formula>
+
+Use cos for $x$ if timing starts at an extreme. $v_{\text{max}} = A\omega$, $a_{\text{max}} = A\omega^{2}$. Radians!
+
+<p><SectionLink to="osc/shm">4.2</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Periods">
+
+<Note>Check booklet</Note>
+
+<Formula>
+
+$$
+T=2\pi\sqrt{\dfrac{m}{k}}
+$$
+
+$$
+T=2\pi\sqrt{\dfrac{l}{g}}
+$$
+
+</Formula>
+
+Mass–spring and simple pendulum (small swings). $\omega = 2\pi /T$.
+
+<p><SectionLink to="osc/period">4.3</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Energy in SHM">
+
+<Note>Check booklet</Note>
+
+<Formula>
+
+$$
+E_p=\tfrac{1}{2}kx^2
+$$
+
+$$
+E_{\text{total}}=\tfrac{1}{2}kA^2=\tfrac{1}{2}mv_{\text{max}}^2
+$$
+
+</Formula>
+
+Energy swaps between $E_{k}$ and $E_{p}$ twice each cycle.
+
+<p><SectionLink to="osc/shm">4.2</SectionLink></p>
+
+</ContentCard>
+</CardGrid>
+
+Source: <a href="https://www.nzqa.govt.nz/ncea/assessment/view-detailed.do?standardNumber=91524" target="_blank" rel="noopener">NZQA AS91524 standard</a> (explanatory notes and resource booklet). Always check against the resource booklet for your exam year.

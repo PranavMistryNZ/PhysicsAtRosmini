@@ -1,0 +1,205 @@
+<SectionIdentity number="04" title="Oscillating systems">Simple harmonic motion: springs, pendulums, the reference circle and damping.</SectionIdentity>
+
+## Simple harmonic motion
+
+Six ideas. The reference circle (4.1.3) is the key tool: it turns SHM into circular motion you can draw.
+
+<IntroStep title="4.1.1 · What makes motion simple harmonic?">
+
+An object moves with SHM when the <strong>restoring force is proportional to its displacement</strong> from equilibrium and directed back towards equilibrium:
+
+<Formula>
+
+$$
+F=-kx\qquad a=-\omega^2x
+$$
+
+</Formula>
+
+The minus sign says the force and acceleration always point towards equilibrium, opposite to the displacement. Examples: a mass on a spring, a pendulum with small swings, a floating object bobbing.
+
+</IntroStep>
+
+<IntroStep title="4.1.2 · Describing an oscillation">
+
+- <strong>Amplitude $A$</strong>: the maximum displacement from equilibrium (m).
+- <strong>Period $T$</strong>: the time for one complete oscillation (s). Frequency $f = 1/T$ (Hz).
+- <strong>Angular frequency</strong> $\omega = 2\pi f = 2\pi /T$ (rad s⁻¹).
+- In SHM the period <strong>does not depend on the amplitude</strong>.
+
+</IntroStep>
+
+<IntroStep title="4.1.3 · The reference circle">
+
+Imagine a point moving round a circle of radius $A$ at angular velocity $\omega$. Its shadow on a diameter moves with SHM. The angle swept, $\omega t$, is the <strong>phase</strong>.
+
+- Displacement: $x = A\sin \omega t$ (starting at equilibrium) or $x = A\cos \omega t$ (starting at an extreme).
+- Velocity: the shadow of the point's velocity $A\omega$; maximum at equilibrium.
+- Acceleration: the shadow of the centripetal acceleration $A\omega^{2}$; maximum at the extremes, pointing to the centre.
+- <strong>Time from the circle:</strong> find the angle the point must sweep, then $t = \theta/\omega$, or $t = (\theta/2\pi) \times T$.
+
+See it in action in 4.2.
+
+</IntroStep>
+
+<IntroStep title="4.1.4 · The SHM equations">
+
+<Formula>
+
+$$
+x=A\sin\omega t\quad v=A\omega\cos\omega t\quad a=-A\omega^2\sin\omega t
+$$
+
+</Formula>
+
+$v_{\text{max}} = A\omega$ at equilibrium; $a_{\text{max}} = A\omega^{2}$ at the extremes. <strong>Set your calculator to radians.</strong> The 2024 examiners saw marks lost to degree mode, missing brackets and the wrong trig function.
+
+</IntroStep>
+
+<IntroStep title="4.1.5 · Springs and pendulums">
+
+<Formula>
+
+$$
+T=2\pi\sqrt{\dfrac{m}{k}}\qquad T=2\pi\sqrt{\dfrac{l}{g}}
+$$
+
+</Formula>
+
+- A stiffer spring (larger $k$) or a smaller mass gives a shorter period.
+- A pendulum's period depends only on its length and $g$, not on its mass, as long as the swings are small (less than about 10°).
+- To find $k$ or $g$ from data, plot $T^{2}$ against $m$ or $l$: a straight line through the origin with gradient $4\pi^{2}/k$ or $4\pi^{2}/g$. Try it in 4.3.
+
+</IntroStep>
+
+<IntroStep title="4.1.6 · Energy and damping">
+
+Energy swaps between kinetic and potential twice each cycle; the total stays constant without friction:
+
+<Formula>
+
+$$
+E_{\text{total}}=\tfrac{1}{2}kA^2=\tfrac{1}{2}mv_{\text{max}}^2
+$$
+
+</Formula>
+
+<strong>Damping</strong> is a resistive force (friction, air resistance, a shock absorber's oil) that does work against the motion. Mechanical energy is transferred to heat, so the <strong>amplitude decreases</strong> over time. Light damping barely changes the period. For Excellence, name the force, the energy transfer and its effect on the amplitude.
+
+</IntroStep>
+
+<IntroStep title="4.1.7 · Spring combinations">
+
+When springs are joined together, the system behaves like one spring with an <strong>effective spring constant</strong>.
+
+<table>
+<thead>
+<tr><th></th><th>Parallel (side by side)</th><th>Series (end to end)</th></tr>
+</thead>
+<tbody>
+<tr><td>What happens</td><td>The springs share the load, so each stretches less</td><td>Each spring carries the full load, so the stretches add</td></tr>
+<tr><td>Effective $k$</td><td>$k = k_1 + k_2$ (stiffer)</td><td>$\dfrac{1}{k} = \dfrac{1}{k_1} + \dfrac{1}{k_2}$ (softer)</td></tr>
+<tr><td>Two identical springs</td><td>$2k$</td><td>$\tfrac{1}{2}k$</td></tr>
+<tr><td>Period, $T = 2\pi\sqrt{m/k}$</td><td>Shorter</td><td>Longer</td></tr>
+</tbody>
+</table>
+
+<WorkedExample title="Worked example · two 25 N m⁻¹ springs and a 0.50 kg mass">
+
+Single spring: $T = 2\pi\sqrt{0.50/25} =$ <b>0.89 s</b>.
+
+Parallel: $k = 50\ \text{N m}^{-1}$, so $T = 2\pi\sqrt{0.50/50} =$ <b>0.63 s</b>. Series: $k = 12.5\ \text{N m}^{-1}$, so $T = 2\pi\sqrt{0.50/12.5} =$ <b>1.26 s</b>.
+
+</WorkedExample>
+
+<SectionLink to="osc/springs">4.7 Spring Combinations →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="4.1.8 · Forced oscillations and resonance">
+
+Left alone, an oscillator vibrates at its <strong>natural frequency</strong>, set by its own properties ($m$ and $k$, or $l$ and $g$). A <strong>forced oscillation</strong> happens when an outside periodic force, the driver, keeps pushing it.
+
+- The oscillator ends up vibrating at the <strong>driver's</strong> frequency, not its own.
+- The amplitude depends on how close the driver frequency is to the natural frequency.
+- <strong>Resonance:</strong> when the driver frequency equals the natural frequency, the amplitude is a maximum. Each push arrives in step with the motion, so energy is added every cycle.
+- The amplitude stops growing when damping removes energy as fast as the driver supplies it. Lighter damping means a taller, sharper resonance peak.
+
+<strong>Examples:</strong> pushing a child on a swing once per swing; a washing machine that shakes violently at one spin speed; a wine glass shattered by a sung note; bridges and buildings that must be designed so that wind, footsteps or earthquakes do not drive them at their natural frequency. Shock absorbers add damping to keep the amplitude small.
+
+<strong>For Excellence:</strong> say that the driving frequency matches the natural frequency, that energy is transferred most efficiently because the force is in step with the motion, and that the amplitude increases until the energy lost to damping each cycle equals the energy supplied.
+
+<SectionLink to="osc/res">4.8 Resonance Lab →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="4.1.9 · Phasors: three ways to solve an SHM problem">
+
+A <strong>phasor</strong> is the rotating arrow in the reference circle. Its length is the amplitude, it turns at the angular frequency $\omega$, and its projection onto one axis is the quantity you want. Displacement, velocity and acceleration each have their own phasor:
+
+<table>
+<thead>
+<tr><th>Phasor</th><th>Length (maximum value)</th><th>Direction</th></tr>
+</thead>
+<tbody>
+<tr><td>Displacement</td><td>$A$</td><td>Reference direction</td></tr>
+<tr><td>Velocity</td><td>$A\omega$</td><td>90° (a quarter cycle) ahead of displacement</td></tr>
+<tr><td>Acceleration</td><td>$A\omega^{2}$</td><td>180° from displacement: always opposite</td></tr>
+</tbody>
+</table>
+
+The same problem can be solved three ways. Choose whichever suits the question:
+
+- <strong>Equations:</strong> substitute into $x = A\sin\omega t$ (or cos), with the calculator in radians.
+- <strong>Reference circle:</strong> find the angle $\theta = \omega t$ the phasor has turned through, then use trigonometry on the triangle.
+- <strong>Fractions of a period:</strong> for special points only. A quarter cycle ($T/4$) takes the oscillator from equilibrium to an extreme.
+
+The <strong>phase difference</strong> between two oscillations is the angle between their phasors: 0° in phase, 180° exactly out of phase.
+
+<WorkedExample title="Worked example · time to reach half the amplitude">
+
+An oscillator has period 2.0 s. How long does it take to go from equilibrium to half its amplitude?
+
+Reference circle: $\sin\theta = 0.5$, so $\theta = 30^\circ$, which is $30/360 = 1/12$ of a cycle. $t = 2.0/12 =$ <b>0.17 s</b>.
+
+It is <em>not</em> $T/8$: the oscillator moves fastest near equilibrium, so it covers the first half of the amplitude in less than half the time.
+
+</WorkedExample>
+
+<SectionLink to="osc/shm">4.2 SHM Lab →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="4.1.10 · Damping: light, heavy and critical, and how to draw them">
+
+<strong>Damping</strong> is the effect of a resistive force, such as friction, air resistance or drag in a liquid, that removes energy from an oscillator. The energy becomes heat, so the amplitude decreases with time.
+
+<table>
+<thead>
+<tr><th>Type</th><th>Definition</th><th>Shape of the displacement–time graph</th><th>Example</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Light damping</strong></td><td>The system oscillates many times while its amplitude decreases gradually.</td><td>A cosine curve whose peaks shrink slowly inside an exponential envelope. The period is unchanged.</td><td>A pendulum swinging in air</td></tr>
+<tr><td><strong>Heavy damping</strong></td><td>The system still oscillates, but its amplitude decreases rapidly.</td><td>The same shape, with a steep envelope: only a few swings before it stops.</td><td>A mass on a spring moving in water</td></tr>
+<tr><td><strong>Critical damping</strong></td><td>The system returns to equilibrium in the shortest possible time without oscillating.</td><td>One smooth curve from +A down to the time axis in about one period. It does not cross the axis.</td><td>Car shock absorbers, a door closer, the needle of a moving-coil meter</td></tr>
+<tr><td><strong>Over-damping</strong></td><td>The damping is greater than critical. The system returns to equilibrium without oscillating, but more slowly.</td><td>Like critical damping, but stretched out: it takes longer to reach the axis.</td><td>A heavy door with a very stiff closer</td></tr>
+</tbody>
+</table>
+
+<strong>The envelope</strong> is the pair of curves that the peaks and troughs touch. For a damped oscillation it is an <strong>exponential decay</strong> curve: the amplitude falls by the same fraction in every period (for example 20 cm, 16 cm, 12.8 cm… is 80% each time).
+
+<strong>How to draw a damped oscillation:</strong>
+
+1. Draw the axes and mark the starting amplitude, +A and −A.
+2. Mark the periods T, 2T, 3T… at <strong>equal spacing</strong> on the time axis. The period does not change as the amplitude shrinks.
+3. Sketch the <strong>envelope</strong>: an exponential decay curve from +A, and its mirror image from −A. It gets close to the axis but never touches it.
+4. Mark the peaks on the top envelope (at 0, T, 2T…), the troughs on the bottom envelope (at ½T, 1½T…), and the zero crossings halfway between (¼T, ¾T…).
+5. Draw a smooth <strong>cosine</strong> curve through the points, inside the envelope. Use a cosine if it is released from maximum displacement, or a sine if it starts from equilibrium.
+
+<strong>How to draw critical damping:</strong> start flat at +A, curve smoothly downwards and level off onto the time axis by about one period. Do not cross the axis and do not draw any oscillation. For over-damping, draw the same shape reaching the axis later.
+
+<strong>Common mistakes:</strong> making the peaks get closer together (the period must stay constant); drawing a straight-line envelope (it should curve, steep at first); letting the curve go outside the envelope; letting a critically damped curve dip below the axis.
+
+<SectionLink to="osc/damp">4.9 Damping Lab →</SectionLink>
+
+</IntroStep>
