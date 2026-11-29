@@ -1,7 +1,7 @@
 import { parseBestScore } from '../../progress/bestScore';
 import { isRecord } from '../../progress/guards';
 import { NO_RATINGS, parseRatings, summarizeRatings } from '../../progress/ratings';
-import { readValue, replaceAll } from '../../progress/storage';
+import { StorageError, readValue, replaceAll } from '../../progress/storage';
 import type { ExamRecord, LabSnapshot } from '../../progress/summary';
 import type { Parse } from '../../progress/usePersistentState';
 import { SCOPE, SCOPE_TOPICS, TOPIC_NAMES, ratingId } from './scope';
@@ -39,8 +39,10 @@ const MOVED_RATINGS: Readonly<Record<string, string>> = {
  * Both keys are written as one step, so a refused write leaves the old ratings as they were.
  * A progress code loaded later that has no order-2026 is moved the same way, as the old page did on its next load.
  */
+let isMigrating = false;
+
 export const migrateRatings = () => {
-  if (readValue(ORDER_KEY)) return;
+  if (isMigrating || readValue(ORDER_KEY)) return;
 
   const saved = readValue(RATINGS_KEY);
   const old: Record<string, unknown> = isRecord(saved) ? saved : {};
@@ -50,13 +52,22 @@ export const migrateRatings = () => {
     if (old[oldId] !== undefined) ratings[newId] = old[oldId];
   }
 
-  replaceAll(
-    [],
-    new Map([
-      [RATINGS_KEY, JSON.stringify(ratings)],
-      [ORDER_KEY, JSON.stringify(true)],
-    ]),
-  );
+  // replaceAll notifies before it throws: the guard stops the lab's own listener retrying inside that notification.
+  isMigrating = true;
+  try {
+    replaceAll(
+      [],
+      new Map([
+        [RATINGS_KEY, JSON.stringify(ratings)],
+        [ORDER_KEY, JSON.stringify(true)],
+      ]),
+    );
+  } catch (error) {
+    // A refused write leaves the old values, so a later call tries again.
+    if (!(error instanceof StorageError)) throw error;
+  } finally {
+    isMigrating = false;
+  }
 };
 
 /** The formula ids the old rearranger marked done. Only the count is read here. */

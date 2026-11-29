@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-import { readValue, writeValue } from '../../progress/storage';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { readValue, subscribe, writeValue } from '../../progress/storage';
 import { ORDER_KEY, RATINGS_KEY, migrateRatings, snapshot } from './storage';
 
 beforeEach(() => localStorage.clear());
@@ -37,6 +37,41 @@ describe('moving ratings to the new topic order', () => {
 
     expect(snapshot()).toMatchObject({ conf: 1, total: 30 });
     expect(readValue(RATINGS_KEY)).toEqual({ 'vec.1': 2 });
+  });
+});
+
+describe('when storage refuses the move', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('keeps the old ratings, does not recurse through the listener, and moves them on a later call', () => {
+    writeValue(RATINGS_KEY, { 'launch.1': 2 });
+    const unsubscribe = subscribe(migrateRatings);
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('quota');
+    });
+
+    expect(() => migrateRatings()).not.toThrow();
+    expect(readValue(RATINGS_KEY)).toEqual({ 'launch.1': 2 });
+    expect(readValue(ORDER_KEY)).toBeUndefined();
+
+    setItem.mockRestore();
+    migrateRatings();
+    unsubscribe();
+
+    expect(readValue(RATINGS_KEY)).toEqual({ 'launch.0': 2 });
+  });
+});
+
+describe('loading an old progress code', () => {
+  it('moves its ratings once and a second call changes nothing', () => {
+    const unsubscribe = subscribe(migrateRatings);
+    writeValue(RATINGS_KEY, { 'launch.2': 1, 'launch.6': 2 });
+
+    expect(readValue(RATINGS_KEY)).toEqual({ 'launch.1': 1, 'launch.2': 2 });
+    migrateRatings();
+    unsubscribe();
+
+    expect(readValue(RATINGS_KEY)).toEqual({ 'launch.1': 1, 'launch.2': 2 });
   });
 });
 
