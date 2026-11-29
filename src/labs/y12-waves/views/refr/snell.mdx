@@ -1,0 +1,21 @@
+import { PredictCheck } from '../../PredictCheck';
+import { SnellLab } from '../../sims/SnellLab';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 3.2 · Snell's law & total internal reflection
+
+A ray of light crosses the boundary between two materials. Turn up the angle when light goes from glass into air and watch the refracted ray disappear at the critical angle.
+
+<SnellLab />
+
+<PredictCheck
+  prompt="Predict: the critical angle for water (n = 1.33) to air is"
+  label="Your predicted critical angle in degrees"
+  unit="°"
+  want={(Math.asin(1 / 1.33) * 180) / Math.PI}
+  tolerance={0.6}
+  good="$\sin\theta_{c} = \frac{1.00}{1.33} = 0.752$, so $\theta_{c} = 48.8^\circ$. Set water → air in the lab and try 48° and 50°."
+  bad="Use $\sin\theta_{c} = \frac{n_{2}}{n_{1}} = \frac{1.00}{1.33}$, then sin⁻¹."
+/>
+
+<TopicFooter topic="refr" view="snell" />

@@ -109,6 +109,7 @@ export const labs: readonly LabMeta[] = [
     credits: 4,
     type: 'ext',
     ownsKey: prefixed(Y12_WAVES, Y12_EXTENDED_KEYS),
+    load: () => import('./y12-waves'),
   },
   {
     id: 'y12mech',

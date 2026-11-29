@@ -1,0 +1,184 @@
+import { Level } from '../../../../components/content/ExamQuestion';
+import { ExplanationChain } from '../../ExplanationChain';
+import { ExtendedAnswer } from '../../ExtendedAnswer';
+import { Loudspeakers } from '../../sims/Loudspeakers';
+import { Superposition } from '../../sims/Superposition';
+import { TwoSlits } from '../../sims/TwoSlits';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 1.4 · Explaining interference: speakers and light
+
+At Level 2, interference questions are mostly about **explaining**: why it is loud in one place and quiet in another, or why there is a bright band here and a dark band there. Every good answer uses the same chain of ideas. Learn the chain with the phase demo, see it with two loudspeakers and with light, then write your own answers.
+
+### A · Superposition: what happens when two waves meet
+
+Where two waves overlap, the displacement at each point is the **sum** of the two displacements. This is the **principle of superposition**. The result depends on the phase difference between the waves when they arrive. Drag the slider and watch the resultant.
+
+<Superposition />
+
+<CardGrid columns={2}>
+<ContentCard title="Constructive interference">The waves arrive **in phase**: crest meets crest, trough meets trough. The resultant amplitude is **large** (2A for equal waves).</ContentCard>
+<ContentCard title="Destructive interference">The waves arrive in **antiphase** (180° apart): crest meets trough. They **cancel**, so the resultant amplitude is small (zero for equal waves).</ContentCard>
+</CardGrid>
+
+### B · Coherent sources and path difference
+
+<CardGrid columns={2}>
+<ContentCard title="Coherent sources">
+To make a **steady** pattern, the two sources must be **coherent**: the same frequency and a constant phase difference (usually in phase). You can see or hear the pattern only if it stays still.
+
+- **Two loudspeakers** connected to the **same signal generator**.
+- **Two dippers** on one vibrating bar in a ripple tank.
+- **Light:** one laser shining on two narrow slits. Each slit gets light from the same wavefront. Two separate lamps are **not** coherent: their phase changes randomly millions of times a second.
+
+</ContentCard>
+<ContentCard title="Path difference decides the phase">
+The waves leave the sources in phase. If one has to travel further to reach a point, it arrives later in its cycle. Each extra wavelength of path is one whole cycle (360°), which puts it back in step.
+
+<Formula>$$\text{path difference} = |S_{2}P - S_{1}P|$$</Formula>
+
+</ContentCard>
+</CardGrid>
+
+| Path difference                                                                 | Waves arrive... | Interference | Sound | Light       | Water                           |
+| ------------------------------------------------------------------------------- | --------------- | ------------ | ----- | ----------- | ------------------------------- |
+| $0,\ \lambda,\ 2\lambda,\ 3\lambda \ldots$ (whole number of λ)                 | in phase        | constructive | loud  | bright band | large ripples (antinodal line)  |
+| $\tfrac{1}{2}\lambda,\ 1\tfrac{1}{2}\lambda,\ 2\tfrac{1}{2}\lambda \ldots$ (half-number of λ) | in antiphase    | destructive  | quiet | dark band   | still water (nodal line)        |
+
+### C · The explanation chain
+
+Use these five links, in this order, in every interference explanation. Leaving one out is the most common reason for missing Merit or Excellence.
+
+<Chain>
+<span>**Coherent sources.** Say why the sources are coherent: same signal generator, one laser through two slits.</span>
+<i>→</i>
+<span>**Path difference.** Work out (or describe) how much further one wave travels, as a number of wavelengths.</span>
+<i>→</i>
+<span>**Phase on arrival.** Whole number of λ: in phase. Half-number: in antiphase (crest meets trough, compression meets rarefaction).</span>
+<i>→</i>
+<span>**Superposition.** The waves superpose constructively (amplitudes add) or destructively (they cancel).</span>
+<i>→</i>
+<span>**What you observe.** Large amplitude: loud or bright. Small amplitude: quiet or dark. Answer the question that was asked.</span>
+</Chain>
+
+<ContentCard title="Sentence starters">
+
+- "The two speakers are connected to the same signal generator, so they are coherent: they have the same frequency and are in phase."
+- "The path difference to P is \_\_\_ m, which is \_\_\_ wavelengths."
+- "So the waves arrive at P in phase / in antiphase: a compression from one speaker arrives at the same time as a compression / rarefaction from the other."
+- "They superpose constructively / destructively, so the resultant amplitude is large / small and the sound is loud / quiet."
+
+</ContentCard>
+
+### D · Context 1 · Two loudspeakers
+
+Two speakers driven by the same signal generator send out sound waves that overlap in front of them. This is a view from above of a room 8 m wide. Move the listener along the dashed line (or tap the room) and read the path difference. The graph under the room shows how loud it is at each place along the line. Speed of sound: 340 m s⁻¹.
+
+<Loudspeakers />
+
+<ContentCard title="Try this">
+
+- Walk P along the line. Where is the centre line? Why is it always loud there?
+- Find the first quiet place on each side. Check the path difference is ½λ.
+- Raise the frequency: λ gets shorter, so a smaller step sideways changes the path difference by ½λ. The loud and quiet places get **closer together**.
+- Move the speakers further apart: the loud and quiet places also get closer together.
+- Swap the wires on S2: it now pushes out when S1 pulls in (antiphase). Every loud place becomes quiet and every quiet place becomes loud, including the centre.
+
+</ContentCard>
+
+<ContentCard title="Build the explanation">
+
+**P is 3.0 m from S1 and 4.0 m from S2. The sound has λ = 0.50 m. Explain why the sound at P is loud.** Tap the sentences in the right order.
+
+<ExplanationChain />
+
+</ContentCard>
+
+<ModelAnswer title='Model answers · "Explain why the sound gets louder and quieter as a student walks across the room in front of the speakers"'>
+
+<Level>A</Level> The sound waves from the two speakers overlap and interfere. In some places they add together and it is loud; in other places they cancel and it is quiet.
+
+<Level>M</Level> At the loud places the path difference from the two speakers is a whole number of wavelengths, so the waves arrive in phase and interfere constructively. At the quiet places the path difference is a half-number of wavelengths (½λ, 1½λ...), so a compression from one speaker arrives with a rarefaction from the other and they interfere destructively.
+
+<Level>E</Level> The speakers are connected to the same signal generator, so they are coherent: they have the same frequency and are in phase. As the student walks sideways, the distance to one speaker increases while the distance to the other decreases, so the path difference changes steadily. Where it is a whole number of wavelengths (including 0 on the centre line), the waves arrive in phase, superpose constructively and give a large amplitude, so the sound is loud. Where it is a half-number of wavelengths, they arrive in antiphase, compressions meet rarefactions and they superpose destructively, giving a small amplitude, so the sound is quiet. Loud and quiet places therefore alternate. The energy isn't destroyed at the quiet places: it is redistributed to the loud ones.
+
+</ModelAnswer>
+
+### E · Context 2 · Light through two slits
+
+Laser light shines on two narrow slits close together. Each slit **diffracts** the light, so the two spreading waves overlap and interfere, making bright and dark bands on a screen. Light has a tiny wavelength, so the path differences are tiny too: one wavelength of green light is about 0.0005 mm. Choose a band to see the path difference to it.
+
+<TwoSlits />
+
+<CardGrid columns={2}>
+<ContentCard title="Same physics as the speakers">
+
+- Coherent sources: the two slits are lit by the **same laser**.
+- Bright band: whole number of λ, in phase, constructive.
+- Dark band: half-number of λ, antiphase, destructive.
+- The centre of the screen is the same distance from both slits, so it is always bright.
+
+</ContentCard>
+<ContentCard title="What changes the spacing">
+
+- Longer wavelength (red): you have to go further from the centre to get the same path difference, so the bands are **further apart**. Try red then blue.
+- Slits closer together: bands further apart.
+- Screen further away: bands further apart.
+- The slits must be narrow so the light **diffracts** enough for the two waves to overlap.
+
+</ContentCard>
+</CardGrid>
+
+<ModelAnswer title='Model answers · "Explain how the pattern of bright and dark bands is formed"'>
+
+<Level>A</Level> Light from the two slits interferes. Bright bands are where the waves add up (constructive interference) and dark bands are where they cancel (destructive interference).
+
+<Level>M</Level> The light diffracts through each slit, so the waves spread out and overlap. At a bright band the path difference from the two slits is a whole number of wavelengths, so the waves arrive in phase and interfere constructively. At a dark band it is a half-number of wavelengths, so a crest from one slit meets a trough from the other and they interfere destructively.
+
+<Level>E</Level> Both slits are lit by the same laser, so they act as coherent sources: same frequency, in phase. Each narrow slit diffracts the light so the waves from the two slits overlap on the screen. The centre of the screen is the same distance from both slits, so the path difference is zero, the waves arrive in phase, superpose constructively, and there is a bright band. Moving away from the centre, the path difference increases. Where it is ½λ, 1½λ..., the waves arrive in antiphase, crest meets trough, they cancel and the screen is dark. Where it is λ, 2λ..., they are back in phase and the screen is bright, so bright and dark bands alternate across the screen.
+
+</ModelAnswer>
+
+### F · Your turn
+
+Write each answer in full sentences, then open the marking points and tick the ones you included. Your writing is saved on this device.
+
+<CardGrid columns={2}>
+<ContentCard title="Speakers · quiet or loud?">
+<ExtendedAnswer id="spk">
+
+Two speakers are connected to one signal generator playing **425 Hz**. The speed of sound is 340 m s⁻¹. Mere stands at Q, which is **5.2 m** from one speaker and **5.6 m** from the other. **Explain whether the sound at Q is loud or quiet.** <Level>E</Level>
+
+</ExtendedAnswer>
+</ContentCard>
+<ContentCard title="Light · bright or dark?">
+<ExtendedAnswer id="lgt">
+
+Green laser light of wavelength **530 nm** shines on two narrow slits. At point X on the screen the path difference from the two slits is **795 nm**. **Explain why X is dark, but the centre of the screen is bright.** <Level>E</Level>
+
+</ExtendedAnswer>
+</ContentCard>
+</CardGrid>
+
+### G · Words that lose marks
+
+<CardGrid columns={2}>
+<ContentCard tone="achieved" title="Do">
+
+- Say **why** the sources are coherent (same signal generator, one laser).
+- Give the path difference **in wavelengths**: "0.40 m, which is ½λ".
+- Use "in phase" and "in antiphase", and say what meets what (compression meets rarefaction, crest meets trough).
+- Finish with what is heard or seen: loud or quiet, bright or dark.
+
+</ContentCard>
+<ContentCard tone="warning" title="Don't">
+
+- Say the waves "collide" or "bounce off each other". They pass through each other and superpose.
+- Say the energy is destroyed at a quiet spot. It is **redistributed** to the loud spots.
+- Write "the path difference is a half". Half of what? Write "half a wavelength".
+- Expect total silence. In a real room the two waves have slightly different amplitudes and sound reflects off the walls, so quiet places are quieter, not silent.
+
+</ContentCard>
+</CardGrid>
+
+<TopicFooter topic="wave" view="interfere" />

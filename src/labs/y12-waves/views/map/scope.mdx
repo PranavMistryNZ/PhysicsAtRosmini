@@ -1,0 +1,27 @@
+import { ScopeChecklist } from '../../../../components/content/ScopeChecklist';
+import { RATINGS_KEY } from '../../storage';
+import { scopeGroups } from '../../scope';
+
+## Phase 0.2 · Course map: what AS91170 covers
+
+This is the whole standard on one page. Rate yourself on each "I can…" statement, then follow the link to the place in this lab that teaches it. Ticking an item in the checklist at the bottom of a topic marks that statement as Confident. Your ratings are saved on this device.
+
+<FactGrid>
+  <Fact label="Standard">AS91170 · 2.3</Fact>
+  <Fact label="Credits">4 · external</Fact>
+  <Fact label="Exam">3 questions</Fact>
+  <Fact label="Speed of light, c">$3.00 \times 10^{8}\,\mathrm{m\,s^{-1}}$</Fact>
+</FactGrid>
+
+<Note>
+**The big idea that links everything: speed depends on the medium.** A wave's frequency is fixed by whatever makes it. Its speed is fixed by what it travels through. Put those together with $v = f\lambda$ and most of this standard follows: a wave that slows down gets a shorter wavelength and, if it arrives at an angle, bends (refraction). Lenses work because glass slows light. Optical fibres work because light can't escape into a medium where it would have to go faster at too steep an angle.
+</Note>
+
+<ScopeChecklist storageKey={RATINGS_KEY} groups={scopeGroups()} />
+
+### Suggested route through the lab (the order we teach it)
+
+1. <SectionLink to="wave/intro">Waves</SectionLink> (Textbook ch. 5)
+2. <SectionLink to="mirror/intro">Reflection of light</SectionLink> (Textbook ch. 6)
+3. <SectionLink to="refr/intro">Refraction</SectionLink> (Textbook ch. 7)
+4. <SectionLink to="map/challenge">Mixed challenge</SectionLink> (the whole standard)

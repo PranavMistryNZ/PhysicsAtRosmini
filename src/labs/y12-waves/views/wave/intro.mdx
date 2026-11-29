@@ -1,0 +1,155 @@
+import { TopicFooter } from '../../TopicFooter';
+import { LongitudinalWave, TransverseWave } from '../../sims/IntroWaves';
+import { DistanceGraph, PhaseFigure, TimeGraph, WavefrontRefractionFigure } from '../../figures/WaveFigures';
+
+## Phase 1.1 · Wave foundations
+
+A wave is a moving disturbance that carries energy. The material it moves through only vibrates about where it started. Work through each step, then try the labs.
+
+<IntroStep title="Transverse and longitudinal waves">
+
+A wave carries **energy** from one place to another without carrying the material with it. Each particle of the medium only vibrates about its own rest position. In each animation, watch the highlighted particle.
+
+<CardGrid columns={2}>
+<ContentCard title="Transverse">The particles vibrate **at right angles** to the direction the wave travels, making crests and troughs. Examples: a rope or slinky shaken sideways, ripples on water, all electromagnetic waves, S-waves in an earthquake.</ContentCard>
+<ContentCard title="Longitudinal">The particles vibrate **parallel** to the direction the wave travels, making compressions and rarefactions. Examples: sound, a slinky pushed and pulled along its length, P-waves in an earthquake.</ContentCard>
+</CardGrid>
+
+<TransverseWave />
+<LongitudinalWave />
+
+<CardGrid columns={2}>
+<ContentCard title="Compression">A region where the particles are **closer together** than normal (higher pressure).</ContentCard>
+<ContentCard title="Rarefaction">A region where the particles are **further apart** than normal (lower pressure).</ContentCard>
+</CardGrid>
+
+<ContentCard title="Drawing a longitudinal wave as a graph">Compressions are hard to draw, so we often show a longitudinal wave as a transverse-style graph, like the lower half of the animation. A **crest stands for a compression** and a **trough stands for a rarefaction**. The particles are not really moving up and down: the graph only shows how squashed together they are.</ContentCard>
+
+</IntroStep>
+
+<IntroStep title="Mechanical and electromagnetic waves">
+
+A **mechanical** wave needs a medium (solid, liquid or gas) to travel through: sound, water waves, earthquake waves, waves on a string. Sound can't cross a vacuum.
+
+An **electromagnetic** wave is a vibrating electric and magnetic field, so it needs no medium. All EM waves travel through a vacuum at the same speed, $c = 3.00 \times 10^{8}\,\mathrm{m\,s^{-1}}$. In order of increasing frequency (decreasing wavelength): radio, microwaves, infrared, visible light, ultraviolet, X-rays, gamma rays. Visible light runs from about 700 nm (red) to 400 nm (violet).
+
+|                 | Mechanical                                     | Electromagnetic                                                                |
+| --------------- | ---------------------------------------------- | ------------------------------------------------------------------------------ |
+| Needs a medium? | Yes                                            | No, travels through a vacuum                                                   |
+| Type            | Transverse or longitudinal                     | Always transverse                                                              |
+| Speed           | Depends on the medium (sound in air ≈ 340 m s⁻¹) | $3.00 \times 10^{8}\,\mathrm{m\,s^{-1}}$ in a vacuum, slower in glass or water |
+| Examples        | Sound, water waves, seismic waves              | Light, radio, microwaves, X-rays                                               |
+
+</IntroStep>
+
+<IntroStep title="Describing a wave: λ, A, T, f, v and phase">
+
+<CardGrid columns={3}>
+<ContentCard title="Wavelength, λ · m">The distance between two **consecutive points in phase**: crest to crest, trough to trough, or compression to compression. One complete wave.</ContentCard>
+<ContentCard title="Amplitude, A · m">The maximum displacement from the rest (equilibrium) position. Measured from the middle, not trough to crest. More amplitude means more energy.</ContentCard>
+<ContentCard title="Period, T · s">The time for one complete oscillation, or for one whole wave to pass a point.</ContentCard>
+<ContentCard title="Frequency, f · Hz">The number of complete oscillations per second. $f = \frac{1}{T}$.</ContentCard>
+<ContentCard title="Wave speed, v · m s⁻¹">The distance the wave travels per second. In one period it moves one wavelength, so $v = \frac{\lambda}{T} = f\lambda$.</ContentCard>
+<ContentCard title="Phase · degrees">Where a point is in its cycle. One whole cycle is 360°. The next step explains phase.</ContentCard>
+</CardGrid>
+
+<CardGrid columns={2}>
+<DistanceGraph />
+<TimeGraph />
+</CardGrid>
+
+**Check the axis first.** The two graphs look the same, but crest to crest is λ on a distance axis and T on a time axis.
+
+<Formula>
+
+$$v = f\lambda \qquad f = \frac{1}{T}$$
+
+</Formula>
+
+**Example.** A radio station broadcasts at 92.4 MHz. $\lambda = \frac{v}{f} = \frac{3.00 \times 10^{8}}{92.4 \times 10^{6}} = 3.25\,\mathrm{m}$.
+
+**The key rule:** the **source** decides the frequency and the **medium** decides the speed. In one medium, a higher frequency means a shorter wavelength (v stays the same). In a new medium the frequency stays the same, so if the speed drops, the wavelength drops in proportion.
+
+</IntroStep>
+
+<IntroStep title="Phase: in step and out of step">
+
+**Phase** tells you where a point is in its cycle: at a crest, at the rest position on the way down, at a trough, and so on. One whole cycle is 360°. The **phase difference** tells you how far one vibration is ahead of or behind another.
+
+<CardGrid columns={3}>
+<ContentCard title="In phase · 0°">Both reach a crest at the same moment, then a trough at the same moment. Two points **one whole wavelength** apart on a wave are in phase.</ContentCard>
+<ContentCard title="Antiphase · 180°">Completely out of step: one is at a crest when the other is at a trough. Two points **half a wavelength** apart are in antiphase.</ContentCard>
+<ContentCard title="In between">Anything else is partly out of step. 90° is a quarter of a cycle, so points ¼λ apart are 90° out of phase.</ContentCard>
+</CardGrid>
+
+<PhaseFigure />
+
+This is why wavelength is defined using phase: it is the distance to the **next point that is in phase**. It is also the key to interference, because what happens when two waves meet depends on whether they arrive in phase or in antiphase.
+
+<SectionLink to="wave/interfere">See what phase does when two waves overlap →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="Reflection of waves and pulses">
+
+Waves reflect from a barrier with the **angle of incidence equal to the angle of reflection**, both measured from the normal. Speed, wavelength and frequency are unchanged after reflection (same medium).
+
+<CardGrid columns={2}>
+<ContentCard title="Fixed end">A pulse on a rope tied to a wall comes back **inverted**: a crest returns as a trough. The wall pulls back on the rope.</ContentCard>
+<ContentCard title="Free end">A pulse reaching a free end (a loose ring on a pole) comes back the **same way up**.</ContentCard>
+</CardGrid>
+
+When a pulse reaches a join with a different rope, part is **transmitted** and part is **reflected**. Going into a heavier rope (slower), the reflected pulse is inverted; going into a lighter rope (faster), it stays upright. The transmitted pulse is always upright.
+
+</IntroStep>
+
+<IntroStep title="Refraction of water waves">
+
+Water waves travel **slower in shallow water**. The frequency can't change, so the wavelength gets shorter: the wavefronts bunch up.
+
+If the waves cross into shallow water at an angle, the part of each wavefront that reaches the shallow water first slows down first. The wavefront swings round and the wave changes direction, bending **towards the normal**. This is **refraction**. Going into deeper (faster) water, it bends away from the normal.
+
+<WavefrontRefractionFigure />
+
+</IntroStep>
+
+<IntroStep title="Diffraction: spreading out through a gap">
+
+When waves pass through a gap or round the edge of an obstacle, they **spread out**. This is diffraction. The wavelength, frequency and speed do not change.
+
+- Diffraction is most noticeable when the gap is about the same size as the wavelength, or smaller.
+- A wide gap compared with λ: the wave goes almost straight through, with only a little spreading at the edges.
+- So, for a fixed gap, longer wavelengths (lower frequencies) diffract more. That's why you can hear round a corner but not see round it: sound has wavelengths of about a metre, light about half a micrometre.
+
+<SectionLink to="wave/ripple">Try it in the ripple tank →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="Interference from two sources">
+
+Where two waves overlap, their displacements add (**superposition**). Two sources vibrating in step with the same frequency (**coherent** sources) make a fixed pattern:
+
+<CardGrid columns={2}>
+<ContentCard title="Antinodal lines · constructive">Crest meets crest and trough meets trough, so the water moves up and down with a big amplitude. The path difference is a whole number of wavelengths: $0, \lambda, 2\lambda, \ldots$</ContentCard>
+<ContentCard title="Nodal lines · destructive">Crest meets trough and they cancel, so the water stays almost still. The path difference is $\tfrac{1}{2}\lambda, 1\tfrac{1}{2}\lambda, 2\tfrac{1}{2}\lambda, \ldots$</ContentCard>
+</CardGrid>
+
+<Formula>
+
+$$\text{path difference} = |S_{1}P - S_{2}P|$$
+
+</Formula>
+
+- Increase the frequency → shorter λ → the lines get **closer together** (more of them).
+- Move the sources further apart → more lines, closer together.
+- The central line, the same distance from both sources, is always antinodal.
+
+Two loudspeakers playing the same note do the same thing: walk across the room and the sound gets loud and quiet. Light from two narrow slits makes bright and dark bands. At Level 2 you need to **explain** where and why these happen.
+
+<SectionLink to="wave/ripple">Measure a path difference in the ripple tank →</SectionLink>
+
+<SectionLink to="wave/interfere">Learn to explain it: speakers and light →</SectionLink>
+
+</IntroStep>
+
+<TopicFooter topic="wave" view="intro" />

@@ -1,0 +1,82 @@
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 2.1 · Reflection of light: foundations
+
+Light travels in straight lines, drawn as rays. A ray diagram tracks a few rays from the top of an object to find where its image forms.
+
+<IntroStep title="The law of reflection">
+
+The **normal** is a line drawn at right angles to the surface where the ray hits it. The angle of incidence $i$ and the angle of reflection $r$ are both measured from the normal, and
+
+<Formula>$$\text{angle of incidence} = \text{angle of reflection}$$</Formula>
+
+The incident ray, the reflected ray and the normal all lie in the same plane. A smooth surface gives a clear (specular) reflection; a rough surface scatters light in all directions (diffuse reflection), although each tiny bit still obeys the law.
+
+</IntroStep>
+
+<IntroStep title="Plane mirrors">
+
+The image in a flat mirror is:
+
+- **virtual**: rays only appear to come from behind the mirror, so it can't be caught on a screen
+- **upright** and the **same size** as the object
+- the **same distance behind** the mirror as the object is in front
+- **laterally inverted**: left and right are swapped
+
+To find a plane-mirror image on a diagram: draw the image the same distance behind, then draw reflected rays to the eye and extend them back to the image as dashed lines.
+
+</IntroStep>
+
+<IntroStep title="Curved mirrors: the words you need">
+
+<CardGrid columns={3}>
+<ContentCard title="Concave · converging">Caved in, like the inside of a spoon. Parallel rays reflect and meet at the principal focus F, in front of the mirror.</ContentCard>
+<ContentCard title="Convex · diverging">Bulging out, like the back of a spoon. Parallel rays reflect and spread out as if they came from F behind the mirror.</ContentCard>
+<ContentCard title="Principal axis, F, C, f">The axis goes through the centre of the mirror (the pole). C is the centre of curvature. F is halfway between C and the mirror, so $f = \frac{r}{2}$.</ContentCard>
+</CardGrid>
+
+</IntroStep>
+
+<IntroStep title="Three rays that are easy to draw">
+
+<CardGrid columns={3}>
+<ContentCard title="Ray 1">Parallel to the axis → reflects **through F** (concave), or as if from F behind the mirror (convex).</ContentCard>
+<ContentCard title="Ray 2">Through F (or heading towards F behind a convex mirror) → reflects **parallel** to the axis.</ContentCard>
+<ContentCard title="Ray 3">To the pole (centre of the mirror) → reflects at the **same angle** on the other side of the axis. (A ray through C reflects straight back.)</ContentCard>
+</CardGrid>
+
+Where the reflected rays actually cross, there is a **real** image. If they spread apart, extend them back behind the mirror with dashed lines: where those cross is a **virtual** image.
+
+<SectionLink to="mirror/bench">Draw them in the mirror lab →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="What kind of image?">
+
+| Object position (concave mirror) | Image                                         | Use                                   |
+| -------------------------------- | --------------------------------------------- | ------------------------------------- |
+| Beyond C                         | Real, inverted, diminished, between F and C   | Reflecting telescope                  |
+| At C                             | Real, inverted, same size, at C               |                                       |
+| Between C and F                  | Real, inverted, magnified, beyond C           | Projector                             |
+| At F                             | No image: the reflected rays are parallel     | Torch or car headlight (bulb at F)    |
+| Between F and the mirror         | Virtual, upright, magnified, behind the mirror | Make-up or shaving mirror            |
+
+A **convex** mirror always gives a virtual, upright, diminished image, between the mirror and F. It shows a wide field of view: shop security mirrors, blind corners, car wing mirrors.
+
+</IntroStep>
+
+<IntroStep title="The mirror formula and magnification">
+
+<Formula>$$\frac{1}{f} = \frac{1}{d_{o}} + \frac{1}{d_{i}} \qquad m = \frac{d_{i}}{d_{o}} = \frac{h_{i}}{h_{o}}$$</Formula>
+
+**Signs:** distances to real objects and real images are positive. A virtual image has a **negative** $d_{i}$. A concave mirror has a positive f; a convex mirror has a **negative** f.
+
+**Example.** An object is 30 cm in front of a concave mirror with f = 20 cm. $\frac{1}{d_{i}} = \frac{1}{20} - \frac{1}{30} = \frac{1}{60}$, so $d_{i} = 60\,\mathrm{cm}$ (positive: real). $m = \frac{60}{30} = 2.0$: the image is real, inverted and twice the size.
+
+**Example.** The same object 10 cm from the mirror: $\frac{1}{d_{i}} = \frac{1}{20} - \frac{1}{10} = -\frac{1}{20}$, so $d_{i} = -20\,\mathrm{cm}$: a virtual image 20 cm behind the mirror, magnified ×2, upright.
+
+The sheet also gives the same relationship measured from the focal points: $s_{i}s_{o} = f^{2}$, where $s_{o} = d_{o} - f$ and $s_{i} = d_{i} - f$. In the first example $s_{o} = 10\,\mathrm{cm}$ and $s_{i} = \frac{20^{2}}{10} = 40\,\mathrm{cm}$, so $d_{i} = 60\,\mathrm{cm}$ again.
+
+</IntroStep>
+
+<TopicFooter topic="mirror" view="intro" />
