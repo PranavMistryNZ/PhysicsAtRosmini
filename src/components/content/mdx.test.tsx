@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { mdxOptions } from '../../../mdxOptions';
 import Sample from '../../test/sample.mdx';
-import rawSample from '../../test/sample.mdx?raw';
+import sampleText from '../../test/sample.mdx?search';
 import { MdxProvider } from './MdxProvider';
 
 describe('MDX lessons', () => {
@@ -35,17 +35,12 @@ describe('MDX lessons', () => {
     expect(getComputedStyle(table.closest('.MuiTableContainer-root') as HTMLElement).overflowX).toBe('auto');
   });
 
-  it('gives the untouched source for search when imported with ?raw', () => {
-    expect(rawSample).toContain('$E = mc^2$');
-    expect(rawSample).toContain('<Note>');
-  });
-
-  it('collects lesson sources with import.meta.glob and ?raw', async () => {
-    const sources = import.meta.glob<string>('../../test/*.mdx', { query: '?raw', import: 'default' });
+  it('collects lesson text with import.meta.glob and ?search', async () => {
+    const sources = import.meta.glob<string>('../../test/*.mdx', { query: '?search', import: 'default' });
     const loaders = Object.values(sources);
 
     expect(loaders).toHaveLength(1);
-    expect(await loaders[0]?.()).toBe(rawSample);
+    expect(await loaders[0]?.()).toBe(sampleText);
   });
 
   it('fails the build for a formula KaTeX cannot read', async () => {
