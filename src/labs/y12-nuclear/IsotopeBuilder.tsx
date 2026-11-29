@@ -6,6 +6,7 @@ import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { MAX_NEUTRONS, MAX_PROTONS, cellAt, chartGeometry, isInsideChart, nuclideReadings, type ChartGeometry } from './isotopes';
+import { drawGrip } from './grip';
 import { isInStableBand } from './physics';
 
 const BAND_FILL = 'rgba(240, 166, 106, 0.28)';
@@ -66,19 +67,7 @@ export const IsotopeBuilder = () => {
     drawRichText(context, 'protons, Z ↑', left - 40, top + 4, palette.muted, 10, 'left', 'alphabetic');
     drawRichText(context, 'shaded = N within 1 of Z (a rough guide for light nuclei)', left + 6, top + 16, palette.ink, 10, 'left', 'alphabetic');
 
-    const x = left + (neutrons + 0.5) * cellWidth;
-    const y = bottom - (protons + 0.5) * cellHeight;
-    context.fillStyle = palette.background;
-    context.strokeStyle = palette.orange;
-    context.lineWidth = 2.5;
-    context.beginPath();
-    context.arc(x, y, 8, 0, Math.PI * 2);
-    context.fill();
-    context.stroke();
-    context.fillStyle = palette.orange;
-    context.beginPath();
-    context.arc(x, y, 3, 0, Math.PI * 2);
-    context.fill();
+    drawGrip(context, left + (neutrons + 0.5) * cellWidth, bottom - (protons + 0.5) * cellHeight);
   };
 
   return (

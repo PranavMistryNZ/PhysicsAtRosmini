@@ -31,6 +31,14 @@ const AtomIsotopes = lazy(() => import('./views/atom/isotopes.mdx'));
 const AtomCheck = lazy(() => import('./views/atom/check.mdx'));
 const AtomProblems = lazy(() => import('./views/atom/problems.mdx'));
 
+const RadioIntro = lazy(() => import('./views/radio/intro.mdx'));
+const RadioPen = lazy(() => import('./views/radio/pen.mdx'));
+const RadioEquations = lazy(() => import('./views/radio/equations.mdx'));
+const RadioHalfLife = lazy(() => import('./views/radio/halflife.mdx'));
+const RadioGraph = lazy(() => import('./views/radio/graph.mdx'));
+const RadioCheck = lazy(() => import('./views/radio/check.mdx'));
+const RadioProblems = lazy(() => import('./views/radio/problems.mdx'));
+
 const definition: LabDefinition = {
   eyebrow: 'Physics Level 2',
   details: ['Atomic & nuclear physics', '3 credits', 'internal'],
@@ -60,6 +68,21 @@ const definition: LabDefinition = {
         { id: 'isotopes', title: 'Isotope builder', Content: AtomIsotopes },
         { id: 'check', title: 'Quick check', Content: AtomCheck },
         { id: 'problems', title: 'Problems', Content: AtomProblems },
+      ],
+    },
+    {
+      id: 'radio',
+      title: 'RADIOACTIVITY',
+      railLabel: 'Radioactivity',
+      color: { dark: '#ffb547', light: '#c2410c' },
+      views: [
+        { id: 'intro', title: 'Foundations', Content: RadioIntro },
+        { id: 'pen', title: 'Radiation lab', Content: RadioPen },
+        { id: 'equations', title: 'Decay equations', Content: RadioEquations },
+        { id: 'halflife', title: 'Half-life lab', Content: RadioHalfLife },
+        { id: 'graph', title: 'Half-life graph reader', Content: RadioGraph },
+        { id: 'check', title: 'Quick check', Content: RadioCheck },
+        { id: 'problems', title: 'Problems', Content: RadioProblems },
       ],
     },
   ],
