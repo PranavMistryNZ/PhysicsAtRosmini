@@ -1,0 +1,93 @@
+import { LrSim } from '../../sims/LrSim';
+import { LrZoomSim } from '../../sims/LrZoomSim';
+
+<SectionIdentity number="3.6" title="LR circuit">Switch the supply on and off and watch current, resistor voltage and inductor voltage.</SectionIdentity>
+
+## LR circuit lab
+
+A battery, a resistor $R$ and a real inductor ($L$ with internal resistance $r$) are connected through a two-way switch. Position <strong>A</strong> connects the battery; position <strong>B</strong> removes it but keeps the loop closed so the current can decay.
+
+<small><strong>Watch the charges.</strong> Brighter, bigger dots carry more energy per coulomb (higher potential). At switch-on the inductor's back emf takes most of the energy and little is lost in $R$. With the battery removed (B), the inductor becomes the source: the charges gain energy as they pass through it and lose it in $R$.</small>
+
+<LrSim />
+
+### Look for these ideas
+
+<ul><li>At the instant of switching to A, $\mathrm{I} = 0$ and $V_{L} = \varepsilon$: all the supply emf is "used" by the back emf.</li><li>When steady, $V_{L} = \mathrm{I}r$ (not zero) unless you set $r = 0$.</li><li>Switching to B: the current keeps its direction and decays, while $V_{L}$ jumps to a <strong>negative</strong> value. The inductor is now driving the current.</li><li>Change $L$: $\tau$ changes but $\mathrm{I}_{\text{max}}$ does not. Change $R$: both change.</li></ul>
+
+### The numbers: switching on and off
+
+These values use the emf, $L$, $R$ and $r$ set in the lab above, and the row nearest the current time lights up. $\mathrm{I}_{\text{max}} = \varepsilon /(R + r)$. Every value is $e^{-t/\tau }$ (or $1 - e^{-t/\tau }$) times its starting value. Switching off here means moving to B after the current has reached $\mathrm{I}_{\text{max}}$.
+
+<table>
+<thead>
+<tr><th>Time $t$</th><th>$e^{-t/\tau }$</th><th colSpan={2}>Switch on (A)</th><th colSpan={2}>Switch off (B)</th></tr>
+<tr><th>$\mathrm{I} = \mathrm{I}_{\text{max}}\left(1 - e^{-t/\tau }\right)$</th><th>back emf $= \varepsilon e^{-t/\tau }$</th><th>$\mathrm{I} = \mathrm{I}_{\text{max}}e^{-t/\tau }$</th><th>induced emf $= \varepsilon e^{-t/\tau }$</th></tr>
+</thead>
+<tbody>
+
+</tbody>
+</table>
+
+<small>After $1\tau$ the current has reached 63% of $\mathrm{I}_{\text{max}}$ when switching on, or fallen to 37% when switching off. After about $5\tau$ it is treated as finished (99.3%). When switching off, the induced emf keeps the current flowing the <em>same</em> way while it dies away.</small>
+
+### Zoom in: why does the current rise slowly?
+
+This is the inductor from the lab above, magnified, and it follows the same switch. The current makes a magnetic field inside the coil. While the current is <strong>changing</strong>, the flux is changing, so the coil induces a back emf that opposes the change. The bar on the right shows how the supply's emf is shared out at each moment.
+
+<LrZoomSim />
+
+<strong>Exam answer: how and why does the current grow gradually when the switch is closed?</strong>
+
+<ol><li>When the switch closes, the current starts to increase, so the magnetic flux through the coil increases.</li><li>By Faraday's law, the changing flux induces an emf in the coil. By Lenz's law this <strong>back emf</strong> opposes the change that causes it, so it opposes the increase in current.</li><li>The supply's emf is shared: $\varepsilon = \mathrm{I}(R + r) + L\Delta \mathrm{I}/\Delta t$. As $\mathrm{I}$ grows, more of $\varepsilon$ is needed to push the current through the resistance, so less is left for the back emf, and the current rises more and more slowly.</li><li>The current reaches its maximum, $\mathrm{I}_{\text{max}} = \varepsilon /(R + r)$, when it stops changing: the flux is then constant, so there is no back emf.</li></ol>
+
+<small><strong>Switching off (to B):</strong> the current starts to fall, so the flux collapses. The induced emf now opposes the <em>decrease</em>, so it keeps the current flowing the same way while it dies away, and the energy stored in the field, $\tfrac{1}{2}L\mathrm{I}^{2}$, becomes heat in $R$ and $r$.</small>
+
+<small><strong>Avoid:</strong> "the inductor resists the current". A steady current only meets the coil's own resistance $r$. An inductor opposes <em>changes</em> in current.</small>
+
+### Energy in an inductor: where and how?
+
+Try each question yourself, then open it to check.
+
+<WorkedExample title="Where is the energy stored in an inductor?">
+
+In the <strong>magnetic field</strong> inside (and around) the coil. It is not stored in the wire or "in the current".
+
+</WorkedExample>
+
+<WorkedExample title="How does the energy get stored?">
+
+While the current is rising, the changing flux induces a back emf that opposes the rise. The supply has to do <strong>work pushing charge against the back emf</strong>, and that work builds up the magnetic field. The energy stored is $E = \tfrac{1}{2}L\mathrm{I}^{2}$.
+
+Once the current is steady there is no back emf, so no more energy goes into the field. The supply then only provides the heat $\mathrm{I}^{2}(R + r)$ in the resistance.
+
+</WorkedExample>
+
+<WorkedExample title="What happens to the energy when the current is switched off?">
+
+The field collapses. The changing flux induces an emf that keeps the current flowing the same way for a short time, so the stored energy becomes <strong>heat in the resistance</strong>. If the circuit is broken suddenly, the current tries to drop to zero almost instantly, so $\Delta \mathrm{I}/\Delta t$ is huge: the induced emf can be thousands of volts and the energy appears as a <strong>spark</strong> across the switch (3.7).
+
+</WorkedExample>
+
+<WorkedExample title="Why does it take energy to start a current in an inductor but not to keep it going?">
+
+Energy only goes into the field while the field is growing, that is while the current is changing. A steady current makes a steady field, so the stored energy stays at $\tfrac{1}{2}L\mathrm{I}^{2}$ and no extra energy is needed (apart from the heat in the resistance).
+
+</WorkedExample>
+
+### Comparing the two
+
+<table>
+<thead>
+<tr><th></th><th>Capacitor</th><th>Inductor</th></tr>
+</thead>
+<tbody>
+<tr><td><b>Energy stored in</b></td><td>the electric field between the plates</td><td>the magnetic field in the coil</td></tr>
+<tr><td><b>Formula</b></td><td>$E = \tfrac{1}{2}QV = \tfrac{1}{2}CV^{2}$</td><td>$E = \tfrac{1}{2}L\mathrm{I}^{2}$</td></tr>
+<tr><td><b>Depends on</b></td><td>the voltage across it</td><td>the current through it</td></tr>
+<tr><td><b>Built up by work against</b></td><td>the repulsion of the charge already on the plates</td><td>the back emf while the current rises</td></tr>
+<tr><td><b>When steady</b></td><td>no current; it holds its energy even when disconnected</td><td>current must keep flowing; the energy is lost as soon as the current stops</td></tr>
+<tr><td><b>Opposes changes in</b></td><td>voltage</td><td>current</td></tr>
+<tr><td><b>Energy released</b></td><td>as heat in the resistor while it discharges</td><td>as heat in the resistance, or a spark if the circuit is broken suddenly</td></tr>
+</tbody>
+</table>

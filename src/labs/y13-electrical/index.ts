@@ -30,6 +30,12 @@ const lab: LabDefinition = {
       view('problems', '2.6 Problems', lazy(() => import('./views/cap/problems.mdx'))),
       view('apps', '2.7 Applications', lazy(() => import('./views/cap/apps.mdx'))),
     ]),
+    topic('ind', 'Inductors', 'Inductors', { dark: '#78d9f7', light: '#006987' }, [
+      view('flux', '3.1 Flux & Faraday', lazy(() => import('./views/ind/flux.mdx'))),
+      view('magnet', '3.2 Magnet & Coil', lazy(() => import('./views/ind/magnet.mdx'))),
+      view('graphs', '3.3 Φ vs t Graphs', lazy(() => import('./views/ind/graphs.mdx'))),
+      view('intro', '3.4 Inductors', lazy(() => import('./views/ind/intro.mdx'))),
+    ]),
   ],
   snapshot,
   loadSearchSources: () => loadSearchTexts(searchSources),

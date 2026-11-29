@@ -1,0 +1,45 @@
+import { OffSim } from '../../sims/OffSim';
+
+<SectionIdentity number="3.7" title="Switching off an inductor">Why breaking an inductive circuit can produce hundreds of volts from a small battery.</SectionIdentity>
+
+## Switching off: neon lamp and diode
+
+A neon lamp is connected across a large iron-cored coil, powered by a small battery. A neon lamp needs about 80 V before it glows, far more than the battery gives. Close the switch, then open it.
+
+<OffSim />
+
+### Questions students ask
+
+<WorkedExample title="Why does the field collapse so quickly when the switch opens?">
+
+The magnetic field is made by the current, so the field can only collapse as fast as the current falls. With the switch closed, the current flows round the battery loop. Opening the switch <strong>breaks that loop</strong>: the contacts separate in a fraction of a millisecond, and there is no longer a complete path through the battery, so the current is forced from $\varepsilon /r$ towards zero almost instantly.
+
+That makes $\Delta \mathrm{I}/\Delta t$, and so $\Delta \Phi /\Delta t$, enormous. By Faraday's law the coil induces a huge emf, $\varepsilon \approx L\Delta \mathrm{I}/\Delta t$, which by Lenz's law tries to keep the current going. It pushes the voltage up until something conducts: the neon lamp (at about 80 V), or the air across the switch gap (a spark). The stored energy $\tfrac{1}{2}L\mathrm{I}^{2}$ is dumped in that flash.
+
+With a <strong>diode</strong> across the coil the current has an easy path, so it does not have to stop suddenly. It decays gradually with $\tau = L/r$, the field collapses slowly, and the emf stays small (about 0.7 V).
+
+</WorkedExample>
+
+<WorkedExample title="When the switch opens, does the current go back through the 3 V cell?">
+
+<strong>No.</strong> The cell is in series with the switch, so once the switch is open there is no complete circuit through the cell, and no current can flow through it. The cell just sits at its 3 V (watch its charges stop moving).
+
+The coil's current carries on, for an instant, round the only loop that is still closed: <strong>down through the coil, along the bottom wire and back up through the neon lamp</strong> (or through the diode, if one is fitted). The coil is now acting as the source, so the charges gain energy in the coil and lose it in the lamp.
+
+</WorkedExample>
+
+<WorkedExample title="Is the speed of the collapse set by the coil's internal resistance r?">
+
+<strong>Partly: it depends on which loop the current is flowing round after the switch opens.</strong> The rule is still $\tau = L/R$, where $R$ is the <em>total</em> resistance of that loop.
+
+<ul><li><strong>With the diode:</strong> the loop is the coil and the diode, and the diode's resistance is tiny, so $R \approx r$ and $\tau = L/r$. Here $r$ does set the speed: a bigger $r$ gives a quicker decay. With 5 H and 20 Ω, $\tau$ = 0.25 s, a slow, gentle collapse.</li><li><strong>Without the diode:</strong> the only path is across the open switch gap (air, an enormous resistance) or through the neon lamp (very high resistance until it lights). The total $R$ is huge compared with $r$, so $\tau = L/R$ is tiny and the current is forced to zero almost instantly. Here $r$ makes almost no difference; the speed is set by how quickly the switch breaks the circuit.</li></ul>
+
+$r$ still matters either way, because it sets the steady current before switching off, $\mathrm{I} = \varepsilon /r$: that decides how much energy, $\tfrac{1}{2}L\mathrm{I}^{2}$, must be dumped and how big the back emf is. In the lab, the "time for current to collapse" slider stands for how fast the switch breaks the circuit when there is no diode.
+
+</WorkedExample>
+
+### Why this matters
+
+<Note><strong>Average back emf</strong> while the current collapses $\approx L \times \mathrm{I} / \Delta t$. A 5 H coil carrying 0.15 A that switches off in 1 ms gives about 750 V. This is how a car's ignition coil makes sparks, and why switch contacts in inductive circuits wear out.</Note>
+
+<Note><strong>The diode fix:</strong> relays and motors usually have a diode across the coil. When the switch opens, the current carries on circulating through the diode and decays steadily. The voltage across the coil is limited to about 0.7 V, and the stored energy is dissipated gently as heat in the coil.</Note>

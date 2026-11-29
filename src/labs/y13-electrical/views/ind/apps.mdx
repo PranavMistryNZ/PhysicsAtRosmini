@@ -1,0 +1,303 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+
+<SectionIdentity number="3.13" title="Applications">Induction, inductors and transformers at work: where Faraday's and Lenz's laws show up around you.</SectionIdentity>
+
+## Where do we use induction?
+
+Each device below uses a changing flux to induce an emf. Read the chain, then try the "Explain it" question at the bottom. Exam questions are often set in contexts like these, with the information you need supplied.
+
+<CardGrid columns={2}>
+
+<ContentCard title="Power station generators">
+
+<Note>Faraday</Note>
+
+Most of New Zealand's electricity comes from hydro, geothermal and wind stations. In each, a turbine spins a large electromagnet inside fixed coils.
+
+<Note>Turbine turns magnet → flux through the coils keeps changing → alternating emf induced</Note>
+
+<b>Exam angle:</b> faster rotation gives a bigger $\Delta \Phi /\Delta t$, so a bigger emf <em>and</em> a higher frequency.
+
+</ContentCard>
+
+<ContentCard title="Regenerative braking">
+
+<Note>Lenz</Note>
+
+When an electric car or e-bike slows down, its motor is switched to work as a generator, charging the battery.
+
+<Note>Wheels turn the motor → induced current → by Lenz, its force opposes the rotation → car slows and kinetic energy becomes electrical energy</Note>
+
+<b>Exam angle:</b> the braking force exists <em>because</em> energy is being taken out: conservation of energy.
+
+</ContentCard>
+
+<ContentCard title="Eddy-current brakes">
+
+<Note>Lenz</Note>
+
+Roller coasters, drop-tower rides and some trains slow down by passing metal fins between strong magnets. There is no contact, so nothing wears out.
+
+<Note>Fin moves through field → changing flux in the metal → eddy currents → their field opposes the motion</Note>
+
+<b>Exam angle:</b> the faster the fin moves, the bigger the braking force, so the ride slows smoothly. The same effect slows a magnet falling down a copper pipe.
+
+</ContentCard>
+
+<ContentCard title="Electric guitar pickups">
+
+<Note>Faraday</Note>
+
+A small magnet wrapped in thousands of turns of fine wire sits under each steel string. The magnet magnetises the string.
+
+<Note>String vibrates → flux through the coil changes at the string's frequency → emf with the same frequency → amplifier</Note>
+
+<b>Exam angle:</b> many turns (large $N$) make a usable emf from a tiny change in flux. Nylon strings don't work.
+
+</ContentCard>
+
+<ContentCard title="Dynamic microphones">
+
+<Note>Faraday</Note>
+
+Sound waves push a thin diaphragm attached to a light coil that sits around a magnet.
+
+<Note>Diaphragm and coil move → coil cuts through the magnet's flux → emf that copies the sound wave</Note>
+
+<b>Exam angle:</b> a loudspeaker is the same device run backwards: a current in the coil makes it move.
+
+</ContentCard>
+
+<ContentCard title="Induction cooktops">
+
+<Note>Faraday + eddy currents</Note>
+
+A coil under the glass carries a high-frequency alternating current. The pan, not the glass, gets hot. Pans must be magnetic (steel or cast iron).
+
+<Note>Rapidly changing current → rapidly changing flux through the pan base → large eddy currents → heating</Note>
+
+<b>Exam angle:</b> a high frequency means a large $\Delta \Phi /\Delta t$, so large induced currents.
+
+</ContentCard>
+
+</CardGrid>
+
+<ExamQuestion title="EXPLAIN IT" subject="Regenerative braking · Excellence-style">
+
+An electric car going downhill switches its motor to generator mode. Explain why this slows the car, and why more braking happens at higher speed.
+
+<ModelAnswer title="Show model answer">
+
+The wheels turn the coils of the motor in its magnetic field, so the flux through the coils changes and an emf is induced (Faraday). This drives a current into the battery. By Lenz's law, the induced current produces a magnetic force that opposes the change causing it, so it opposes the rotation and slows the car. This must happen by conservation of energy, because the electrical energy stored in the battery comes from the car's kinetic energy. At higher speed the flux changes faster, so the induced emf and current are larger and the opposing force is larger.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+## Where do we use inductors?
+
+Some devices use the large back emf when the current is switched off, some use the stored energy $\tfrac{1}{2}L\mathrm{I}^{2}$, and some use the way an inductor slows changes in current.
+
+<CardGrid columns={2}>
+
+<ContentCard title="Car ignition coils">
+
+<Note>Back emf</Note>
+
+A petrol engine needs a spark of tens of thousands of volts from a 12 V battery. The ignition coil has a primary winding on an iron core, wound together with a secondary of many more turns.
+
+<Note>Primary current switched off suddenly → flux collapses very fast → large back emf in the primary, stepped up further by the secondary → spark at the plug</Note>
+
+<b>Exam angle:</b> the faster the current is cut, the larger $\Delta \mathrm{I}/\Delta t$ and the larger the voltage. Compare 4.4.
+
+</ContentCard>
+
+<ContentCard title="Protecting electronics">
+
+<Note>Back emf</Note>
+
+Relays, solenoid valves and motors are coils. Switching them off with a transistor could destroy it, so a diode is fitted across the coil.
+
+<Note>Switch opens → back emf tries to keep the current flowing → current circulates through the diode → voltage limited to about 0.7 V</Note>
+
+<b>Exam angle:</b> the stored energy $\tfrac{1}{2}L\mathrm{I}^{2}$ still has to go somewhere. With a diode, it becomes heat in the coil's resistance over a time of about $L$/$r$.
+
+</ContentCard>
+
+<ContentCard title="Traffic light sensors">
+
+<Note>Inductance</Note>
+
+The rectangular cuts you see in the road at intersections hold loops of wire. A detector feeds a changing current through the loop.
+
+<Note>Car's metal body stops over the loop → its eddy currents change the loop's flux → loop's inductance changes → detector senses a car is waiting</Note>
+
+<b>Exam angle:</b> inductance depends on what is in or near the coil, just as an iron core increases $L$.
+
+</ContentCard>
+
+<ContentCard title="Boost converters">
+
+<Note>Energy $\tfrac{1}{2}L\mathrm{I}^{2}$</Note>
+
+LED torches running off one battery, solar chargers and electric cars all use circuits that step DC voltage <em>up</em>. They rely on an inductor switched on and off thousands of times a second.
+
+<Note>Switch on: current grows, energy stored in the field → switch off: back emf adds to the supply → energy delivered at a higher voltage</Note>
+
+<b>Exam angle:</b> the inductor stores energy as current flows and gives it back when the current falls.
+
+</ContentCard>
+
+<ContentCard title="Smoothing chokes">
+
+<Note>Opposes $\Delta \mathrm{I}$</Note>
+
+Inductors called "chokes" are placed in power supplies and on cables (the lump on some laptop chargers' cables is a related idea) to stop sudden changes and spikes in current.
+
+<Note>Current tries to change quickly → back emf opposes the change → current changes only slowly</Note>
+
+<b>Exam angle:</b> an inductor opposes <em>changes</em> in current, unlike a capacitor, which opposes changes in voltage.
+
+</ContentCard>
+
+<ContentCard title="MRI scanners">
+
+<Note>Energy $\tfrac{1}{2}L\mathrm{I}^{2}$</Note>
+
+The magnet in a hospital MRI scanner is a huge superconducting coil carrying hundreds of amps. Once the current is set up, it keeps flowing with almost no power input.
+
+<Note>Large $L$ and large $\mathrm{I}$ → enormous energy stored in the magnetic field (megajoules)</Note>
+
+<b>Exam angle:</b> with zero resistance, $\tau = L/R$ is effectively infinite, so the current never decays.
+
+</ContentCard>
+
+</CardGrid>
+
+<ExamQuestion title="EXPLAIN IT" subject="Ignition coil · Excellence-style">
+
+Explain how a car's ignition coil can produce a very high voltage from a 12 V battery when the primary current is switched off.
+
+<ModelAnswer title="Show model answer">
+
+While the switch is closed, a steady current in the primary creates a strong magnetic field in the iron core, storing energy $\tfrac{1}{2}L\mathrm{I}^{2}$. When the switch opens, the current falls to zero in a very short time, so the flux in the core collapses very quickly. By Faraday's law the induced emf depends on the rate of change of flux, $\Delta \Phi /\Delta t$, so a very large back emf is induced ($\varepsilon = -L\Delta \mathrm{I}/\Delta t$ with a very small $\Delta t$). The secondary has many more turns than the primary, and the same collapsing flux links all of them, so the emf is multiplied up to tens of kilovolts. That is enough to make a spark jump the plug gap, and the stored magnetic energy supplies the spark.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+## Where do we use transformers?
+
+Every device here relies on a changing current in one coil inducing an emf in another. The turns ratio sets the voltage, and power in ≈ power out sets the current.
+
+<CardGrid columns={2}>
+
+<ContentCard title="The national grid">
+
+<Note>Step-up &amp; step-down</Note>
+
+Generators produce electricity at around 11 kV. Transformers at the power station step this up to 220 kV for the main transmission lines. Substations step it down to 33 kV and 11 kV, and the transformer on your street steps it down to 230 V for homes.
+
+<Note>High voltage → low current → small $\mathrm{I}^{2}R$ losses in the lines → step down near users for safety</Note>
+
+<b>Exam angle:</b> see 3.10. Raising $V$ by a factor $k$ cuts the loss by $k^{2}$.
+
+</ContentCard>
+
+<ContentCard title="Phone and laptop chargers">
+
+<Note>Step-down</Note>
+
+A charger turns 230 V mains into about 5–20 V. Modern chargers first convert the mains to a very high frequency (tens of kilohertz), so a tiny transformer will do the job.
+
+<Note>Higher frequency → faster-changing flux → enough emf per turn with a much smaller core</Note>
+
+<b>Exam angle:</b> the output is then rectified to DC. The transformer itself only works on AC.
+
+</ContentCard>
+
+<ContentCard title="Electric fence energisers">
+
+<Note>Step-up</Note>
+
+On farms across New Zealand, energisers send short pulses of several thousand volts along fence wires. A capacitor dumps its charge through the primary of a step-up transformer about once a second.
+
+<Note>Sudden pulse of current in the primary → rapidly changing flux → large emf in the many-turn secondary → high-voltage pulse on the fence</Note>
+
+<b>Exam angle:</b> a pulse works because the current is changing. Steady DC would give no output.
+
+</ContentCard>
+
+<ContentCard title="Wireless charging">
+
+<Note>Coupled coils</Note>
+
+Phone charging pads and electric toothbrushes have a coil in the base and a coil in the device, with no metal contacts.
+
+<Note>AC in the pad's coil → changing flux passes into the phone's coil → emf induced → rectified to charge the battery</Note>
+
+<b>Exam angle:</b> with no shared iron core, much of the flux leaks away. The phone has to sit close and centred, and efficiency is lower than a normal transformer.
+
+</ContentCard>
+
+<ContentCard title="Tap-to-pay cards">
+
+<Note>Coupled coils</Note>
+
+A contactless bank card or school ID card has no battery. A coil of wire runs around the edge of the card.
+
+<Note>Reader's coil makes an alternating field → changing flux through the card's coil → emf powers the chip → chip sends its data back</Note>
+
+<b>Exam angle:</b> it only works within a few centimetres, because the field and the flux linkage fall off quickly with distance.
+
+</ContentCard>
+
+<ContentCard title="Welding transformers">
+
+<Note>Step-down, high current</Note>
+
+An arc welder steps mains voltage down to a low voltage so it can deliver a current of hundreds of amps, enough to melt steel.
+
+<Note>Fewer secondary turns → lower $V_{s}$ → (power in ≈ power out) much larger $\mathrm{I}_{s}$</Note>
+
+<b>Exam angle:</b> the secondary is wound with thick wire to keep $\mathrm{I}^{2}R$ heating in the winding down.
+
+</ContentCard>
+
+<ContentCard title="Microwave ovens">
+
+<Note>Step-up</Note>
+
+A microwave's magnetron needs around 2000 V. A heavy transformer inside the oven steps 230 V up to this.
+
+<Note>Many more secondary turns → $V_{s}$ almost ten times $V_{p}$ → much smaller secondary current</Note>
+
+<b>Exam angle:</b> this is why the inside of a microwave is dangerous even when unplugged: the high voltage is stored in a capacitor.
+
+</ContentCard>
+
+<ContentCard title="Bathroom shaver sockets">
+
+<Note>Isolation (1 : 1)</Note>
+
+The shaver socket in a bathroom contains an isolating transformer. Its output is not connected to earth or to the mains wiring.
+
+<Note>Energy crosses only through the changing flux → no direct path from mains to the user through earth → safer near water</Note>
+
+<b>Exam angle:</b> a transformer doesn't have to change the voltage to be useful. The coils are not electrically connected.
+
+</ContentCard>
+
+</CardGrid>
+
+<ExamQuestion title="EXPLAIN IT" subject="Wireless charging · Merit / Excellence-style">
+
+A phone on a wireless charging pad charges more slowly when it is placed off-centre. Explain how the pad charges the phone, and why position matters.
+
+<ModelAnswer title="Show model answer">
+
+An alternating current in the pad's coil produces a magnetic field that keeps changing, so the flux through the phone's coil keeps changing. By Faraday's law, this changing flux induces an alternating emf in the phone's coil. That emf is rectified and used to charge the battery. There is no iron core joining the coils, so only part of the pad's flux passes through the phone's coil. When the phone is off-centre or further away, even less of the flux links the phone's coil, so $\Delta \Phi /\Delta t$ through it is smaller. The induced emf and the power delivered are therefore smaller, and charging is slower.
+
+</ModelAnswer>
+
+</ExamQuestion>

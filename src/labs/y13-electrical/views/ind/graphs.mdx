@@ -1,0 +1,24 @@
+import { LoopSim } from '../../sims/LoopSim';
+import { GraphSim } from '../../sims/GraphSim';
+
+<SectionIdentity number="3.3" title="Φ vs t graphs">A loop moving through a field ($\varepsilon = BvL$), then turning any $\Phi$–$t$ graph into an $\varepsilon$–$t$ graph: the most common exam sketch.</SectionIdentity>
+
+## Loop moving through a magnetic field
+
+A square loop of wire moves at a steady speed through a region where the field points <strong>into the page</strong> (×). Watch the flux through the loop and the induced emf as it enters, crosses and leaves the field.
+
+<LoopSim />
+
+### Look for these ideas
+
+<ul><li><strong>Entering:</strong> each second the loop sweeps an extra area $vL$ into the field, so $\Delta \Phi /\Delta t = BvL$ and the emf is $\varepsilon = BvL$.</li><li><strong>Fully inside:</strong> the flux is large but constant, so there is no emf and no current. Both vertical sides have an emf $BvL$, but they cancel around the loop.</li><li><strong>Leaving:</strong> the flux decreases, so the emf and current reverse.</li><li><strong>Direction:</strong> by Lenz's law, the induced current makes a field opposing the change. Entering: the flux into the page is growing, so the current is anticlockwise (its field points out of the page). Fleming's right-hand rule on the moving side gives the same answer.</li><li><strong>Magnetic braking:</strong> the current in the side inside the field feels a force $F = BiL$ opposing the motion. Something must push the loop to keep its speed steady, and that work becomes electrical energy.</li></ul>
+
+## From a $\Phi$–$t$ graph to an $\varepsilon$–$t$ graph
+
+The loop above makes one particular $\Phi$–$t$ graph. Here you can choose any $\Phi$–$t$ graph, or drag the orange points to make your own. The $\varepsilon$–$t$ graph underneath is $\varepsilon = -N$ × gradient. Tick <strong>Predict first</strong> to hide it, sketch your answer, then reveal.
+
+<GraphSim />
+
+### Rules for the sketch
+
+<ul><li><strong>Flat $\Phi$ → zero emf</strong>, however big $\Phi$ is.</li><li><strong>Straight sloping $\Phi$ → constant emf</strong>. Steeper slope, bigger emf.</li><li><strong>$\Phi$ increasing → $\varepsilon$ negative</strong> (with the sign convention $\varepsilon = -N\Delta \Phi /\Delta t$); $\Phi$ decreasing → $\varepsilon$ positive.</li><li><strong>Rotating coil:</strong> emf is largest where the flux is zero (steepest point), and zero where the flux is at its peak. The emf graph is a sine wave a quarter of a cycle out of step with the flux.</li></ul>

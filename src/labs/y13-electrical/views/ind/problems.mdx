@@ -1,0 +1,199 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+
+## Inductors in DC circuits · exam-style problems
+
+Original practice questions in the style of AS91526, in three groups: flux and Faraday's law, inductors, and transformers. These are not NZQA questions. Attempt each part before opening the worked answer, and show formula, substitution, answer and unit.
+
+### Flux &amp; Faraday
+
+<ExamQuestion title="QUESTION ONE" subject="Square coil · flux and emf">
+
+A square coil of <strong>40 turns</strong> has sides of <strong>5.0 cm</strong>. It sits with its face perpendicular to a uniform magnetic field of <strong>0.30 T</strong>.
+
+<strong>(a)</strong> Calculate the magnetic flux through one turn of the coil. <Level>Achievement</Level>
+
+<strong>(b)</strong> The field is reduced steadily to zero in 0.12 s. Calculate the size of the emf induced in the coil. <Level>Merit</Level>
+
+<strong>(c)</strong> The coil is part of a closed circuit. Explain why there is a current only while the field is changing, and state the direction of the magnetic field produced by the induced current. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question One">
+
+<strong>(a)</strong> $\Phi = BA = 0.30 \times (0.050)^{2} = 7.5 \times 10^{-4} \,\mathrm{Wb}$
+
+<strong>(b)</strong> $\varepsilon = N\Delta \Phi /\Delta t = 40 \times 7.5 \times 10^{-4} / 0.12 = 0.25 \,\mathrm{V}$
+
+<strong>(c)</strong> By Faraday's law an emf is induced only when the flux linking the coil changes; when $B$ is steady, $\Delta \Phi /\Delta t = 0$ so there is no emf and no current. By Lenz's law the induced current opposes the change: the flux is <em>decreasing</em>, so the induced current produces a field in the <strong>same direction as the original field</strong>, trying to keep the flux up.
+
+<small>Marking focus: correct area conversion (5.0 cm = 0.050 m); $N$ included; Lenz direction linked to "decreasing flux".</small>
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION TWO" subject="Falling magnet · graph interpretation">
+
+A bar magnet is dropped from rest, N pole first, through a vertical coil connected to a data logger. The logger shows two pulses of emf: a negative pulse as the magnet enters and a positive pulse as it leaves.
+
+<strong>(a)</strong> Explain why the two pulses have opposite signs. <Level>Achievement</Level>
+
+<strong>(b)</strong> Explain why the second pulse is taller but shorter in duration than the first. <Level>Merit</Level>
+
+<strong>(c)</strong> The ends of the coil are now joined together with a thick wire. Explain, in terms of energy, why the magnet takes slightly longer to fall through the coil. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Two">
+
+<strong>(a)</strong> As the magnet enters, the flux through the coil increases; as it leaves, the flux decreases. Since $\varepsilon = -N\Delta \Phi /\Delta t$, the rate of change has opposite signs, so the emfs do too.
+
+<strong>(b)</strong> The magnet accelerates, so it is moving faster when it leaves. The same flux change happens in less time, giving a larger $\Delta \Phi /\Delta t$ (taller pulse) over a shorter time (narrower pulse). The area under each pulse equals $N\Delta \Phi$, which is the same for both.
+
+<strong>(c)</strong> With a closed circuit, the induced emf drives a current. By Lenz's law, this current makes the coil's field oppose the magnet's motion: repelling it as it enters, attracting it back as it leaves. The magnet does work against this force, so some of its gravitational potential energy becomes electrical energy (then heat in the wire) instead of kinetic energy. It therefore moves more slowly and takes longer to fall.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION THREE" subject="Rotating coil · flux and emf">
+
+A small generator has a coil of <strong>200 turns</strong> and area <strong>$4.0 \times 10^{-3} \,\mathrm{m}^{2}$</strong>, rotating at a steady rate in a uniform field of <strong>0.050 T</strong>.
+
+<strong>(a)</strong> Calculate the maximum flux through one turn. <Level>Achievement</Level>
+
+<strong>(b)</strong> State the position of the coil when the induced emf is largest, and explain why. <Level>Merit</Level>
+
+<strong>(c)</strong> The rotation rate is doubled. Explain how the peak emf and the frequency of the output change. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Three">
+
+<strong>(a)</strong> $\Phi _{\text{max}} = BA = 0.050 \times 4.0 \times 10^{-3} = 2.0 \times 10^{-4} \,\mathrm{Wb}$
+
+<strong>(b)</strong> When the plane of the coil is <strong>parallel</strong> to the field (flux through it is zero). At this point the flux is changing most rapidly (the steepest part of the $\Phi$–$t$ curve), so $\Delta \Phi /\Delta t$ and the emf are largest.
+
+<strong>(c)</strong> The flux still swings between $+\Phi _{\text{max}}$ and $-\Phi _{\text{max}}$, but in half the time, so $\Delta \Phi /\Delta t$ doubles and the <strong>peak emf doubles</strong>. The coil completes twice as many turns per second, so the <strong>frequency doubles</strong> too.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+### Inductors
+
+<ExamQuestion title="QUESTION ONE" subject="LR circuit · calculations">
+
+A 12.0 V battery with negligible internal resistance is connected in series with an <strong>18 Ω</strong> resistor and an inductor of inductance <strong>2.4 H</strong> and internal resistance <strong>6.0 Ω</strong>.
+
+<strong>(a)</strong> Calculate the maximum current. <Level>Achievement</Level>
+
+<strong>(b)</strong> Calculate the time constant of the circuit. <Level>Achievement</Level>
+
+<strong>(c)</strong> Calculate the rate at which the current is increasing at the instant the switch is closed. <Level>Merit</Level>
+
+<strong>($d$)</strong> Calculate the voltage across the inductor's terminals once the current is steady, and the energy stored. <Level>Merit</Level>
+
+<ModelAnswer title="Show worked answer · Question One">
+
+<strong>(a)</strong> $R_{\text{total}} = 18 + 6.0 = 24 \,\mathrm{\Omega};\qquad \mathrm{I}_{\text{max}} = 12.0 / 24 = 0.50 \,\mathrm{A}$
+
+<strong>(b)</strong> $\tau = L/R = 2.4 / 24 = 0.10 \,\mathrm{s}$ (using the <em>total</em> resistance).
+
+<strong>(c)</strong> At $t = 0$, $\mathrm{I} = 0$, so there is no voltage across either resistance; the whole 12.0 V is back emf: $\Delta \mathrm{I}/\Delta t = \varepsilon /L = 12.0 / 2.4 = 5.0 \,\mathrm{A} \,\mathrm{s}^{-1}$.
+
+<strong>($d$)</strong> Steady: no back emf, so $V = \mathrm{I}r = 0.50 \times 6.0 = 3.0 \,\mathrm{V}$. Energy $E = \tfrac{1}{2}L\mathrm{I}^{2} = \tfrac{1}{2} \times 2.4 \times 0.50^{2} = 0.30 \,\mathrm{J}$.
+
+<small>Check: the line from (0, 0) at 5.0 A s⁻¹ reaches 0.50 A at 0.10 s, which is exactly $\tau$. The initial tangent always meets $\mathrm{I}_{\text{max}}$ at $t = \tau$.</small>
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION TWO" subject="Removing the iron core">
+
+The iron core is removed from the inductor in Question One. Its inductance falls to <strong>0.60 H</strong>; its resistance is unchanged.
+
+<strong>(a)</strong> State why removing the core reduces the inductance. <Level>Achievement</Level>
+
+<strong>(b)</strong> Describe and explain how the time constant, the maximum current and the stored energy change. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Two">
+
+<strong>(a)</strong> Iron concentrates the magnetic field, so the same current produces much more flux. Without it, a change in current produces a smaller change in flux and so a smaller back emf, which means a smaller $L$.
+
+<strong>(b)</strong> $\tau = 0.60 / 24$ = <strong>0.025 s</strong>, a quarter of before: the smaller back emf opposes the change less, so the current rises faster. $\mathrm{I}_{\text{max}} = \varepsilon /R$ = <strong>0.50 A, unchanged</strong>, because once steady there is no back emf and only resistance limits the current. Energy = $\tfrac{1}{2} \times 0.60 \times 0.50^{2}$ = <strong>0.075 J</strong>, a quarter of before, since $E$ ∝ $L$ at the same current.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION THREE" subject="Lamp and spark · explanation">
+
+A lamp is connected in series with a large iron-cored inductor, a switch and a battery. When the switch is closed, the lamp takes about a second to reach full brightness. When the switch is opened, a small spark is seen between the switch contacts.
+
+<strong>(a)</strong> Explain why the lamp brightens gradually. <Level>Merit</Level>
+
+<strong>(b)</strong> Explain why a spark is produced when the switch is opened, and where its energy comes from. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Three">
+
+<strong>(a)</strong> When the switch closes, the current starts to increase, so the flux in the inductor increases. By Faraday's law this changing flux induces a back emf in the coil, and by Lenz's law it opposes the increase in current. The current therefore rises gradually (exponentially) and the lamp brightens gradually. As the current approaches its maximum, $\Delta \mathrm{I}/\Delta t$ falls, the back emf falls, and the lamp reaches full brightness.
+
+<strong>(b)</strong> Opening the switch makes the current fall to zero in a very short time, so $\Delta \mathrm{I}/\Delta t$ is very large. The flux collapses rapidly, inducing a very large back emf $(\varepsilon = -L\Delta \mathrm{I}/\Delta t)$ which opposes the fall in current. This voltage is large enough to ionise the air between the switch contacts, so a spark jumps the gap. The energy comes from the energy stored in the inductor's magnetic field, $\tfrac{1}{2}L\mathrm{I}^{2}$, which is released as the field collapses.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+### Transformers
+
+<ExamQuestion title="QUESTION ONE" subject="Charger transformer · calculation">
+
+A phone charger contains a transformer that steps 230 V mains down to 5.0 V. The primary coil has <strong>2300 turns</strong>.
+
+<strong>(a)</strong> Calculate the number of turns on the secondary coil. <Level>Achievement</Level>
+
+<strong>(b)</strong> The phone draws 2.0 A. Assuming the transformer is ideal, calculate the current in the primary coil. <Level>Merit</Level>
+
+<strong>(c)</strong> The transformer is actually 85% efficient. Calculate the primary current now. <Level>Merit</Level>
+
+<ModelAnswer title="Show worked answer · Question One">
+
+<strong>(a)</strong> $N_{s} = N_{p} \times V_{s}/V_{p} = 2300 \times 5.0/230 = 50 \text{ turns }$
+
+<strong>(b)</strong> $P_{\text{out}} = 5.0 \times 2.0 = 10 \,\mathrm{W};\qquad \mathrm{I}_{p} = 10/230 = 0.043 \,\mathrm{A}$
+
+<strong>(c)</strong> $P_{\text{in}} = 10/0.85 = 11.8 \,\mathrm{W};\qquad \mathrm{I}_{p} = 11.8/230 = 0.051 \,\mathrm{A}$
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION TWO" subject="DC and the core · explanation">
+
+<strong>(a)</strong> A student connects the charger transformer's primary to a 12 V car battery. Explain why there is no steady output from the secondary. <Level>Merit</Level>
+
+<strong>(b)</strong> Explain why the core is made of thin, insulated layers of soft iron rather than a solid block. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Two">
+
+<strong>(a)</strong> A steady DC current in the primary produces a constant magnetic field, so the flux in the core and through the secondary is constant. By Faraday's law, an emf is only induced when the flux changes ($\Delta \Phi /\Delta t$ ≠ 0), so no steady emf is induced in the secondary. (A brief pulse occurs only at the moment of connecting or disconnecting.)
+
+<strong>(b)</strong> The changing flux also passes through the iron core itself, which is a conductor, so emfs are induced in the core and drive eddy currents around it. These heat the core and waste energy. Thin insulated layers (laminations) break the core into narrow strips, so the eddy current paths have high resistance and the currents are much smaller. Soft iron is used because it concentrates the flux (linking both coils strongly) and is easily magnetised and demagnetised, so little energy is lost each cycle.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION THREE" subject="Transmission · calculation and explanation">
+
+A hydro station sends <strong>150 MW</strong> along transmission lines with a total resistance of <strong>4.0 Ω</strong>.
+
+<strong>(a)</strong> Calculate the power lost in the lines if the power is transmitted at 220 kV. <Level>Merit</Level>
+
+<strong>(b)</strong> Calculate the power lost if it were transmitted at 33 kV instead, and use your answers to explain why transmission voltages are high. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Three">
+
+<strong>(a)</strong> $\mathrm{I} = P/V = 150 \times 10^{6} / 220 \times 10^{3} = 682 \,\mathrm{A};\qquad P_{\text{loss}} = \mathrm{I}^{2}R = 682^{2} \times 4.0 = 1.86 \times 10^{6} \,\mathrm{W} \approx 1.9 \,\mathrm{MW}$ (about 1.2% of the power sent).
+
+<strong>(b)</strong> $\mathrm{I} = 150 \times 10^{6} / 33 \times 10^{3} = 4545 \,\mathrm{A};\qquad P_{\text{loss}} = 4545^{2} \times 4.0 = 8.3 \times 10^{7} \,\mathrm{W} \approx 83 \,\mathrm{MW}$, over half the power sent. For the same power, a higher voltage means a smaller current. Since the loss is $\mathrm{I}^{2}R$, it depends on the <em>square</em> of the current: raising the voltage 6.7 times cuts the current 6.7 times and the loss about 44 times. Transformers step the voltage up at the station and back down near users.
+
+</ModelAnswer>
+
+</ExamQuestion>

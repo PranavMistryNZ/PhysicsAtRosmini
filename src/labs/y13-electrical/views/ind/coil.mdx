@@ -1,0 +1,13 @@
+import { IndCoilSim } from '../../sims/IndCoilSim';
+
+<SectionIdentity number="3.5" title="Coil builder">Change the turns, the area and the length of a coil, and slide in an iron core: watch the inductance $L$ change.</SectionIdentity>
+
+## What sets the inductance of a coil?
+
+Inductance is the flux linkage per amp: $L = N\Phi /\mathrm{I}$. A coil has a large inductance when a current through it makes a lot of flux through a lot of turns. <strong>Drag the core into the coil</strong> (or use the slider) and change the coil's shape. The graph plots the flux linkage $N\Phi$ against the current $\mathrm{I}$, so its <strong>gradient is the inductance</strong>: $N\Phi = L\mathrm{I}$.
+
+<IndCoilSim />
+
+### Look for these ideas
+
+<ul><li><strong>Double $N$:</strong> the gradient of the graph goes up four times, because $L \propto N^{2}$.</li><li><strong>Slide the core in:</strong> the field lines get much denser and $L$ rises roughly in proportion to how much of the coil is filled. With the core fully in, $L$ is about $\mu _{r}$ times the air-core value, so the line shoots off the top of the graph.</li><li><strong>The graph's scale never changes</strong>, so a steeper line really is a bigger inductance. Make the coil longer or thinner, or use fewer turns, and the line gets flatter.</li><li><strong>Uses:</strong> transformers and chokes use iron or ferrite cores to get a large inductance from a small coil; a metal detector or traffic-light sensor notices the change in $L$ when metal comes near its coil.</li></ul>
