@@ -1,4 +1,4 @@
-import { gauss, type Random } from './random';
+import { gauss, type Random } from '../../simulation/random';
 
 export type AtomModel = 'rutherford' | 'thomson';
 

@@ -1,6 +1,6 @@
 import { fmt } from '../../simulation/format';
 import { amountLeft, halfLivesElapsed } from './physics';
-import { parseQuantity, texNumber } from './texNumber';
+import { parseQuantity, texNumber } from '../../simulation/texNumber';
 
 export type Random = () => number;
 

@@ -1,5 +1,5 @@
 import { JOULES_PER_MEV_SHEET, KG_PER_U, energyFromMassLost } from './physics';
-import { parseQuantity, texNumber } from './texNumber';
+import { parseQuantity, texNumber } from '../../simulation/texNumber';
 
 export type MassUnit = 'kg' | 'u';
 

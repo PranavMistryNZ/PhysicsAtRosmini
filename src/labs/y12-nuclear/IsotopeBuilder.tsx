@@ -6,7 +6,7 @@ import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { MAX_NEUTRONS, MAX_PROTONS, cellAt, chartGeometry, isInsideChart, nuclideReadings, type ChartGeometry } from './isotopes';
-import { drawGrip } from './grip';
+import { drawGrip } from '../../simulation/grip';
 import { isInStableBand } from './physics';
 
 const BAND_FILL = 'rgba(240, 166, 106, 0.28)';

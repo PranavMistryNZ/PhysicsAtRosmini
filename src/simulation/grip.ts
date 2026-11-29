@@ -1,4 +1,4 @@
-import { palette } from '../../simulation/palette';
+import { palette } from './palette';
 
 const OUTER_RADIUS = 8;
 const INNER_RADIUS = 3;

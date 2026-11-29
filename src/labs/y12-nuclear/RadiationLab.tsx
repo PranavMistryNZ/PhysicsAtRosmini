@@ -17,7 +17,7 @@ import { clear } from '../../simulation/drawing';
 import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
-import { poisson } from './random';
+import { poisson } from '../../simulation/random';
 import {
   ABSORBER_NAMES,
   BACKGROUND_PER_MINUTE,

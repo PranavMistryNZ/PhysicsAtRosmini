@@ -1,4 +1,4 @@
-import type { Random } from './random';
+import type { Random } from '../../simulation/random';
 
 export type Core = { readonly width: number; readonly height: number; readonly left: number; readonly right: number; readonly top: number; readonly bottom: number };
 

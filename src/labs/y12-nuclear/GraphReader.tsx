@@ -8,7 +8,7 @@ import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { GRAPH_HALF_LIVES, amountLeft, graphTimeLimit, halfLivesElapsed } from './physics';
-import { drawGrip } from './grip';
+import { drawGrip } from '../../simulation/grip';
 import { isAtEnd, played, withHalfLife, withTime, type GraphMarker } from './graphMarker';
 
 const DEFAULT_START = 800;

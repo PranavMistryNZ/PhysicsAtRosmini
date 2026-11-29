@@ -1,4 +1,4 @@
-import { fmt } from '../../simulation/format';
+import { fmt } from './format';
 
 const SUPERSCRIPT_DIGITS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const POWER_OF_TEN = /×10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/;
