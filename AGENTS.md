@@ -24,30 +24,30 @@ There is no lint script: typescript-eslint does not support the installed TypeSc
 - `src/theme/`: MUI theme and the session-only light and dark choice.
 - `src/pages/`: Home, My progress, Teacher.
 - `mdxOptions.ts`: MDX settings shared by the build and the tests.
+- `lessonSearchText.ts`: makes the readable lesson text behind `.mdx?search` imports.
 
 ## Rules
 
 - Saved work must survive. Never change a `localStorage` key, a value shape or a progress code format. `src/progress/fixtures/legacy-codes.json` holds codes made by the old site and the tests must keep reading them.
-- All reading and writing of saved data goes through `src/progress/storage.ts` (`usePersistentState` in components).
+- All reading and writing of saved data goes through `src/progress/storage.ts` (`usePersistentState` in components). Changing several keys at once (loading a progress code) uses `replaceAll`, which restores every old value if one write fails.
 - A bad formula must fail the build. Do not catch KaTeX errors.
 - No suppressions (`@ts-expect-error`, `eslint-disable`, `.skip`) and no weakened checks.
 - Plain ASCII punctuation in code, comments and docs.
-- Do not edit `CHANGELOG.md`.
 
 ## Add a lab
 
-1. Add a folder `src/labs/<year>-<slug>/` with `index.ts` default-exporting a `LabDefinition`: topics, views, `snapshot()` (same fields as `SiteLab.snapshot()` in the old site) and `loadSearchSources()`.
+1. Add a folder `src/labs/<year>-<slug>/` with `index.ts` default-exporting a `LabDefinition`: topics, views, `snapshot()` (same fields as `SiteLab.snapshot()` in the old site) and `loadSearchSources()`. Build the search sources with `import.meta.glob('./views/**/*.mdx', { query: '?search', import: 'default' })`: each `.mdx?search` import is the readable text of that view, made at build time, so the text stays out of the first download. Search finds words, headings, table cells, formulas (as plain text) and text inside components. It does not find text in component props (such as a figure caption) or in quiz and checklist data kept in TypeScript.
 2. Create each view with `lazy(() => import('./views/<topic>/<view>.mdx'))` at module level.
-3. Give the lab's entry in `src/labs/catalog.ts` a `load: () => import('../labs/<folder>')`. Keep its `ownsKey` rule: it decides which saved keys go into progress codes. Add every key the lab saves, and a row for it in `src/labs/catalog.test.ts`.
-4. Keep existing topic and view ids so old links and saved state still match.
+3. Give the lab's entry in `src/labs/catalog.ts` a `load: () => import('./<folder>')`. Keep its `ownsKey` rule: it decides which saved keys go into progress codes. Add every key the lab saves, and a row for it in `src/labs/catalog.test.ts`.
+4. Keep existing topic and view ids so saved state still matches them. Old `.html` and hash links are not supported.
 
 ## Add a view
 
-Write `<view>.mdx` and add a `LabView` to its topic. Lesson text uses the components provided by `MdxProvider` (see `src/components/content/MdxProvider.tsx`), so no imports are needed in MDX. Quiz and checklist data stay in TypeScript beside the view.
+Write `<view>.mdx` and add a `LabView` to its topic. Lesson text uses the components provided by `MdxProvider` (see `src/components/content/MdxProvider.tsx`), so no imports are needed in MDX. Quiz and checklist data stay in TypeScript beside the view. Strings in that data may hold `$...$` maths. Markdown tables work (GFM) and scroll sideways on narrow screens. A link starting with one `/` opens an app page through the router, so write it without the base path.
 
 ## Add a simulation
 
-Use `SimulationCanvas` with `onDraw` (draw from state held in a ref), `onAdvance` (physics step, animated sims only) and `onReadout` (copy values into React state, at most ten times a second). Draw with the helpers in `src/simulation/drawing.ts` and the colours in `palette.ts`. A static drawing passes no `onAdvance`. Test anything with its own rules (see `SimulationCanvas.test.tsx` for how to fake the browser).
+Use `SimulationCanvas` with a `height` of `{ wide, narrow }` (CSS reserves it, and it switches at one container width, `NARROW_WIDTH_PX`), `onDraw` (draw from state held in a ref), `onAdvance` (physics step, animated sims only) and `onReadout` (copy values into React state, at most ten times a second, and once more when the simulation stops). Draw with the helpers in `src/simulation/drawing.ts` and the colours in `palette.ts`. A static drawing passes no `onAdvance`. Test anything with its own rules (see `SimulationCanvas.test.tsx` for how to fake the browser).
 
 ## Tests
 
