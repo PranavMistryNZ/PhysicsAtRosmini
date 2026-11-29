@@ -2,7 +2,7 @@ import Typography from '@mui/material/Typography';
 import { useRef, useState } from 'react';
 import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
-import { clear, line, plotFrame } from '../../../simulation/drawing';
+import { arrow, clear, line, plotFrame } from '../../../simulation/drawing';
 import { fmt, nice } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
@@ -13,6 +13,56 @@ import { SegmentedControl } from './SegmentedControl';
 const GRAPH_SECONDS = 0.45;
 const CURVE_POINTS = 100;
 const REPLAY_SECONDS = 2.2;
+const NARROW_PX = 560;
+const APPROACH_SECONDS = 0.6;
+const HIT_SECONDS = 1.2;
+const DROP = 44;
+const POD = { width: 52, height: 40 };
+
+type PodFrame = {
+  readonly width: number;
+  readonly height: number;
+  readonly mass: number;
+  readonly speed: number;
+  readonly contact: number;
+  readonly played: number;
+  readonly approach: number;
+  readonly revealed: number;
+  readonly settle: number;
+  readonly bounces: boolean;
+  readonly isFalling: boolean;
+};
+
+/** The cushion squashes as the pod pushes into it, then springs back; the graph is to scale, this is slow motion. */
+const drawPod = (context: CanvasRenderingContext2D, frame: PodFrame) => {
+  const { width, height, mass, speed, contact, played, approach, revealed, settle } = frame;
+  const centre = width / 2 + 10;
+  const ground = height - 50;
+  const cushion = 8 + contact * 160;
+  const squash = played >= APPROACH_SECONDS ? cushion * 0.45 * Math.sin(Math.PI * revealed) : 0;
+  const cushionHeight = cushion - squash;
+  const lift = played < APPROACH_SECONDS ? DROP * (1 - approach) : frame.bounces ? DROP * 0.25 * settle : 0;
+  const top = ground - cushionHeight - lift - POD.height;
+
+  line(context, 14, ground, width + 6, ground, palette.axis, 3);
+  context.fillStyle = palette.grid;
+  context.strokeStyle = palette.cyan;
+  context.lineWidth = 1.5;
+  context.beginPath();
+  context.roundRect(centre - 45, ground - cushionHeight, 90, cushionHeight, 6);
+  context.fill();
+  context.stroke();
+  if (cushionHeight > 22) drawRichText(context, '​cushion', centre, ground - cushionHeight / 2 + 4, palette.cyan, 10, 'center');
+  if (frame.isFalling && played < APPROACH_SECONDS) for (const offset of [-20, 0, 20]) line(context, centre + offset, top - 8, centre + offset, top - 20, palette.muted, 2);
+  context.fillStyle = palette.red;
+  context.beginPath();
+  context.roundRect(centre - POD.width / 2, top, POD.width, POD.height, 8);
+  context.fill();
+  drawRichText(context, `​${mass} kg`, centre, top + POD.height / 2 + 4, palette.background, 11, 'center');
+  arrow(context, centre, top - 56, centre, top - 12, palette.orange, 3, 10);
+  drawRichText(context, `${speed} m s⁻¹`, centre + 8, top - 40, palette.orange, 11);
+};
+
 const LANDINGS = [
   ['stop', 'Stops dead'],
   ['bounce', 'Bounces back at half speed'],
@@ -39,13 +89,17 @@ export const ImpulseLab = () => {
 
   const draw = ({ context, width, height }: CanvasFrame) => {
     clear(context, width, height);
-    const revealed = Math.min(1, Math.max(0, (played.current - 0.6) / 1.2));
+    const revealed = Math.min(1, Math.max(0, (played.current - APPROACH_SECONDS) / HIT_SECONDS));
+    const approach = Math.min(1, played.current / APPROACH_SECONDS);
+    const settle = Math.min(1, Math.max(0, (played.current - APPROACH_SECONDS - HIT_SECONDS) / (REPLAY_SECONDS - APPROACH_SECONDS - HIT_SECONDS)));
+    const sideWidth = width < NARROW_PX ? 0 : Math.min(170, width * 0.2);
+    if (sideWidth) drawPod(context, { width: sideWidth, height, mass, speed, contact, played: played.current, approach, revealed, settle, bounces: landing === 'bounce', isFalling: isPlaying });
     const reference = (Math.PI / 2) * (result.dp / 0.05);
     const step = nice((reference * 1.25) / 5);
     const yMax = step * 5;
     const { toX, toY } = plotFrame(
       context,
-      { x: 70, y: 40, width: width - 100, height: height - 90 },
+      { x: sideWidth + 70, y: 40, width: width - sideWidth - 100, height: height - 90 },
       { xMin: 0, xMax: GRAPH_SECONDS, yMin: 0, yMax },
       { y: 'F (N)', x: 't (s)', formatY: (value) => fmt(value, 2) },
     );
@@ -65,7 +119,7 @@ export const ImpulseLab = () => {
     line(context, toX(0), toY(Math.min(result.average, yMax)), toX(contact), toY(Math.min(result.average, yMax)), palette.orange, 2, [6, 4]);
     if (result.peak > yMax) drawRichText(context, `peak off scale: ${fmt(result.peak)} N`, toX(contact) + 8, 52, palette.red, 11);
     else drawRichText(context, `average F = ${fmt(result.average)} N`, toX(contact) + 8, toY(result.average) + 4, palette.orange, 11);
-    drawRichText(context, `area = Δp = ${fmt(result.dp)} N s`, 80, height - 20, palette.cyan, 11);
+    drawRichText(context, `area = Δp = ${fmt(result.dp)} N s`, sideWidth + 80, height - 20, palette.cyan, 11);
   };
 
   const times = contact / 0.01;
