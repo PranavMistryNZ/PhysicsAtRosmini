@@ -1,0 +1,123 @@
+import { LabFigure } from '../../../../components/content/LabFigure';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 1.1 · Variables & uncertainties
+
+Every measurement has some uncertainty. Merit and Excellence depend on knowing where it comes from and what you did about it.
+
+<IntroStep title="Three kinds of variable">
+
+<CardGrid columns={3}>
+<ContentCard title="Independent">
+
+The one **you change** on purpose. Usually on the x-axis. Choose at least 5 values over a sensible range.
+
+</ContentCard>
+<ContentCard title="Dependent">
+
+The one **you measure**, which changes as a result. Usually on the y-axis.
+
+</ContentCard>
+<ContentCard title="Control">
+
+Everything else that could affect the dependent variable, **kept the same** throughout, so only the independent variable causes the change.
+
+</ContentCard>
+</CardGrid>
+
+**Example.** A trolley rolls down a ramp: you choose the distance (independent), time how long it takes (dependent), and keep the ramp height, the trolley and the start position the same (control).
+
+</IntroStep>
+
+<IntroStep title="Blunders: mistakes, not uncertainties">
+
+Misreading a scale, swapping two digits, measuring the wrong quantity, or using a diameter where a radius was needed are **blunders**. No technique removes them; you avoid them by being careful:
+
+- follow the method closely and write every reading straight into your table
+- do a quick rough calculation to check an answer is the right size
+- check you're using the right equation and its assumptions
+- repeat measurements, so a blunder stands out as different from the others
+
+Experimental uncertainties are different: they are part of the measuring process and don't disappear however carefully you work. There are two kinds.
+
+</IntroStep>
+
+<IntroStep title="Accuracy and precision">
+
+<LabFigure caption="Four targets: precise and accurate, accurate but not precise, precise but not accurate, and neither.">
+
+<svg viewBox="0 0 640 170" role="img" aria-label="Four targets: precise and accurate (tight group in the centre), accurate but not precise (spread around the centre), precise but not accurate (tight group off-centre), neither (spread off-centre)">
+  <g className="ring">
+    <circle cx="80" cy="70" r="50" /><circle cx="80" cy="70" r="32" /><circle cx="80" cy="70" r="14" />
+    <circle cx="240" cy="70" r="50" /><circle cx="240" cy="70" r="32" /><circle cx="240" cy="70" r="14" />
+    <circle cx="400" cy="70" r="50" /><circle cx="400" cy="70" r="32" /><circle cx="400" cy="70" r="14" />
+    <circle cx="560" cy="70" r="50" /><circle cx="560" cy="70" r="32" /><circle cx="560" cy="70" r="14" />
+  </g>
+  <g className="f2">
+    <circle cx="76" cy="66" r="4" /><circle cx="84" cy="72" r="4" /><circle cx="79" cy="75" r="4" /><circle cx="86" cy="65" r="4" />
+    <circle cx="222" cy="52" r="4" /><circle cx="262" cy="64" r="4" /><circle cx="236" cy="96" r="4" /><circle cx="252" cy="88" r="4" />
+    <circle cx="368" cy="40" r="4" /><circle cx="374" cy="46" r="4" /><circle cx="366" cy="49" r="4" /><circle cx="375" cy="38" r="4" />
+    <circle cx="528" cy="44" r="4" /><circle cx="586" cy="102" r="4" /><circle cx="520" cy="96" r="4" /><circle cx="541" cy="30" r="4" />
+  </g>
+  <g className="mu" textAnchor="middle">
+    <text x="80" y="140">precise</text><text x="80" y="156">and accurate</text>
+    <text x="240" y="140">accurate</text><text x="240" y="156">not precise</text>
+    <text x="400" y="140">precise</text><text x="400" y="156">not accurate</text>
+    <text x="560" y="140">neither</text>
+  </g>
+</svg>
+
+</LabFigure>
+
+<CardGrid columns={2}>
+<ContentCard title="Accuracy · systematic errors">
+
+How close the results are to the true value. Systematic errors shift every reading the same way, so they hurt accuracy. Repeating doesn't help; you have to fix the cause.
+
+</ContentCard>
+<ContentCard title="Precision · random errors">
+
+How close repeated readings are to each other. Random errors scatter readings above and below the true value, so they hurt precision. Repeating and averaging reduces them.
+
+</ContentCard>
+</CardGrid>
+
+</IntroStep>
+
+<IntroStep title="Systematic errors: SCRAPZ">
+
+SCRAPZ is a checklist of things that can shift all your readings one way (R is the reminder to deal with random errors too).
+
+| Letter | What it means | Example and fix |
+| --- | --- | --- |
+| **S** · Scale selection | Using a scale that's too coarse or too big for the reading | A 5 A ammeter range for a 0.20 A current reads to the nearest 0.1 A. Start on the biggest range for safety, then switch down to the smallest range the reading fits. |
+| **C** · Calibration | An instrument that reads consistently high or low | A thermometer reading 102 °C in boiling water; a stopwatch that runs fast; a stretched tape measure. Check against a known value. |
+| **R** · Repeating and averaging | The fix for random error | Repeat each reading (at least three times) and average; time several cycles and divide. |
+| **A** · Approximate theory | The theory assumes something that isn't quite true | Ignoring friction or air resistance; a pendulum swung through a big angle when the formula assumes a small one. |
+| **P** · Parallax | Reading a scale from an angle | Read a ruler, meniscus or pointer with your eye directly in line with the mark. |
+| **Z** · Zero error | An instrument that doesn't read zero when it should | Scales not tared; callipers reading 0.45 mm when closed; a meter needle resting at −0.1 A. Zero it, or subtract the offset from every reading. |
+
+</IntroStep>
+
+<IntroStep title="Random errors and how to reduce them">
+
+Random errors make each reading equally likely to be too big or too small: your reaction time on a stopwatch, judging a scale between marks, vibrations, draughts, electrical noise. They show up as scatter when you repeat a measurement.
+
+<CardGrid columns={2}>
+<ContentCard title="Measure many, divide">
+
+Time 10 swings of a pendulum and divide by 10. Your reaction-time error (about 0.2 s) is spread over 10 periods, so it's 10 times smaller per swing.
+
+</ContentCard>
+<ContentCard title="Repeat and average">
+
+Measure the same thing several times and average: 17.46 g, 17.42 g and 17.44 g average to 17.44 g. An odd one out (a blunder) can be spotted and re-measured.
+
+</ContentCard>
+</CardGrid>
+
+In the write-up, every accuracy technique needs three parts: **what** you did, **why** it was needed for _this_ measurement, and **how** it improved accuracy. "I repeated it" earns nothing on its own.
+
+</IntroStep>
+
+<TopicFooter topic="err" view="intro" />

@@ -1,0 +1,53 @@
+## Phase 0.1 · Step by step: the whole investigation
+
+AS91168 is an internal: you carry out an experiment, find a non-linear relationship between two variables, and write it up. These twelve steps take you from the aim to the discussion. Each step links to the part of this lab that teaches it.
+
+<FactGrid>
+  <Fact label="Standard">AS91168 · 2.1</Fact>
+  <Fact label="Credits">4 · internal</Fact>
+  <Fact label="Your data must be">non-linear</Fact>
+  <Fact label="Minimum">5 values of x</Fact>
+</FactGrid>
+
+<CardGrid columns={2}>
+<ContentCard title="01–02 Plan: before you start">
+
+- **1 · Variables.** Name the independent variable (the one you change), the dependent variable (the one you measure) and the control variables (the ones you keep the same).
+- **2 · Uncertainties.** Think about what could go wrong with each measurement (SCRAPZ) and how you will make it more accurate: repeats, timing several cycles, reading at eye level.
+
+<SectionLink to="err/intro">Open Variables & uncertainties →</SectionLink>
+
+</ContentCard>
+<ContentCard title="03–05 Predict and measure: in the lab">
+
+- **3 · Predict the relationship** from the theory you're given, for example $d = \tfrac{1}{2}at^{2}$ means $d \propto t^{2}$, or $t \propto \sqrt{d}$ if t is on the y-axis.
+- **4 · Collect accurate data** over a sensible range, with at least 5 values of the independent variable, repeating and averaging.
+- **5 · Record it** in a table with headings, units and a sensible number of significant figures.
+
+<SectionLink to="nonlin/trolley">Try the virtual trolley →</SectionLink>
+
+</ContentCard>
+<ContentCard title="06–09 Graph it: two graphs">
+
+- **6 · Plot the raw data:** title, labelled axes with units, a smooth curve of best fit.
+- **7 · Linearise:** add a calculated column to your table (for example $\sqrt{d}$) with its unit.
+- **8 · Plot the straight-line graph** and draw the line of best fit.
+- **9 · Find the gradient** with a large triangle drawn on the line (not between data points), including its unit.
+
+<SectionLink to="lin/plotter">Open the graph plotter →</SectionLink>
+
+</ContentCard>
+<ContentCard title="10–12 Conclude and discuss: the write-up">
+
+- **10 · Write the equation** from your graph: $t \propto \sqrt{d}$ becomes $t = (\text{gradient})\sqrt{d}$, for example $t = 3\sqrt{d}$.
+- **11 · Check it against the theory:** use the gradient to calculate the physical quantity (a, g, n, k…) with its unit, and compare it with the expected value.
+- **12 · Discuss:** the limits of your range, why each control variable matters, difficulties and how you overcame them, unexpected results, and how your findings fit the physics.
+
+<SectionLink to="nonlin/writeup">See a model write-up →</SectionLink>
+
+</ContentCard>
+</CardGrid>
+
+<Note>
+**The one idea behind the whole standard.** A curve is hard to read, but a straight line through the origin has the equation $y = mx$, and its gradient m can be measured. So you change what you plot until the graph is straight, then compare the gradient with the theory. If theory says $t = \sqrt{\frac{2}{a}} \times \sqrt{d}$, plotting t against $\sqrt{d}$ gives a straight line with gradient $\sqrt{\frac{2}{a}}$, and from that you find a.
+</Note>

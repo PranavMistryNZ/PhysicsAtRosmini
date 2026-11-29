@@ -1,0 +1,34 @@
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 4.2 · Homework 2: the mass of a bung
+
+Andrew and Sandra need the mass of a rubber bung but have no scales. They whirl it on a string threaded through a tube, with known weights hanging from the other end providing the centripetal force, and keep the radius fixed at 0.37 m. They time one revolution to find the speed. Theory: $F_{c} = \frac{mv^{2}}{r}$, or $v = \sqrt{\frac{r}{m}} \times \sqrt{F_{c}}$.
+
+| force ($F_{c}$) [N] | 0.49 | 0.98 | 1.47 | 1.96 | 2.45 |
+| --- | --- | --- | --- | --- | --- |
+| time for 1 revolution [s] | 1.17 | 0.545 | 0.385 | 0.309 | 0.278 |
+| speed (v) [m s⁻¹] | 1.99 | 4.27 | 6.04 | 7.52 | 8.36 |
+
+1. Which is the independent variable, and which axis does it go on?
+2. State the type of relationship between v and $F_{c}$.
+3. Linearise, plot, and find the gradient with its unit.
+4. State the equation, and find the mass of the bung.
+5. One point doesn't fit. Which, and what might have caused it?
+
+<SectionLink to="lin/plotter?preset=hw2">Check in the plotter →</SectionLink>
+
+<ModelAnswer title="Show worked answer · Homework 2">
+
+1. The force $F_{c}$ (they chose the hanging weights): x-axis.
+
+2. $v \propto \sqrt{F_{c}}$.
+
+3. Column $\sqrt{F_{c}}$ [N<sup>½</sup>]: 0.700, 0.990, 1.21, 1.40, 1.57. The last four points lie on a straight line through the origin with gradient ≈ $5.1\,\mathrm{m\,s^{-1}\,N^{-1/2}}$.
+
+4. $v = 5.1\sqrt{F_{c}}$. Comparing, $\sqrt{\frac{r}{m}} = 5.1$, so $\frac{r}{m} = 26$ and $m = \frac{0.37}{26} = 0.014\,\mathrm{kg}$ (14 g).
+
+5. The first point (0.49 N, 1.99 m s⁻¹) lies well below the line: on its own it would give $m = \frac{F r}{v^{2}} = 0.046\,\mathrm{kg}$, three times the others. At the lowest force the bung moves slowly and it is hard to keep it going at a steady radius, and timing a single slow revolution by hand is unreliable. Timing 10 revolutions and dividing by 10 would reduce that error. Leaving the point out of the line of best fit (and saying why) gives the better value.
+
+</ModelAnswer>
+
+<TopicFooter topic="hw" view="bung" />

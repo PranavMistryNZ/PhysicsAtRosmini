@@ -1,0 +1,41 @@
+import { SnellLab } from '../../SnellLab';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 2.4 · Snell's law experiment
+
+**Aim:** find the relationship between the sine of the angle of incidence and the sine of the angle of refraction for light entering glass, and use it to find the refractive index n of the glass.
+
+<CardGrid columns={2}>
+<ContentCard title="Equipment & theory">
+
+Semicircular glass block, ray box with a single slit, protractor (or a printed template). Theory: $\sin\theta_{i} = n\sin\theta_{r}$. The ray enters the flat face at its centre, so it leaves the curved face along a radius without bending again.
+
+</ContentCard>
+<ContentCard title="Method">
+
+Line the block up on the template. Shine a single ray at the centre of the flat face. Mark the incident and refracted rays and measure both angles from the normal. Repeat for at least 5 angles of incidence, recording every reading in a headed table.
+
+</ContentCard>
+</CardGrid>
+
+<SnellLab />
+
+### Analysis, conclusion and discussion
+
+- Work out sin θᵢ and sin θᵣ for each pair. Plot **sin θᵢ (y) against sin θᵣ (x)**. It should be a straight line through the origin: $\sin\theta_{i} \propto \sin\theta_{r}$.
+- The gradient has no unit (sines have none). Your equation is $\sin\theta_{i} = (\text{gradient})\sin\theta_{r}$; comparing with the theory, the gradient is the refractive index n. Glass is usually about 1.5.
+- Discussion: why each accuracy technique was needed for _these_ measurements (thin ray, protractor at eye level, marking the ray with crosses far apart), and why the ray must hit the centre of the flat face.
+
+<ModelAnswer title="Show a model discussion">
+
+**Thin ray.** A wide beam has no single direction to measure. Using a single narrow slit gives a thin ray, so the angle can be read to within about 1°.
+
+**Marking the ray with two crosses far apart.** A short pencil line can be drawn a degree or two off. Two crosses at least 5 cm apart fix the direction much more precisely, reducing the error in θ.
+
+**Aiming at the centre of the flat face.** Then the ray leaves the curved face along a radius, at 90° to the surface, so it doesn't refract a second time. If it missed the centre, the second refraction would change the measured θᵣ and spoil the result.
+
+**Range.** Below about 10° both angles are small, so a 1° reading error is a large percentage. Above about 80° the ray grazes the surface, most of the light reflects, and the refracted ray is too faint to see.
+
+</ModelAnswer>
+
+<TopicFooter topic="lin" view="snell" />

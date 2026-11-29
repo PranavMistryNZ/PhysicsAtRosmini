@@ -1,0 +1,31 @@
+import { TrolleySim } from '../../TrolleySim';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 3.1 · Rolling trolley experiment
+
+**Aim:** find the relationship between the distance a trolley rolls down a slope from rest and the time it takes, and use it to find the trolley's acceleration. You time each run yourself, so your reaction time is part of the experiment, just like in the lab.
+
+<CardGrid columns={2}>
+<ContentCard title="Equipment & theory">
+
+Trolley, stopwatch, masking tape, metre ruler, wooden blocks to raise one end of the bench. Theory: $d = \tfrac{1}{2}at^{2}$, or rearranged, $t = \sqrt{\frac{2}{a}} \times \sqrt{d}$. Here a is the acceleration of the trolley down the slope, not g.
+
+</ContentCard>
+<ContentCard title="Method">
+
+Raise one end of the bench. Mark 5 distances from the start line with tape. Release the trolley from rest at the start line and time how long it takes to reach a mark. Time each distance three times and average.
+
+</ContentCard>
+</CardGrid>
+
+<TrolleySim />
+
+<ContentCard title="Then">
+
+Plot **time against distance** (a curve), linearise by plotting t against $\sqrt{d}$, find the gradient and use $\text{gradient} = \sqrt{\frac{2}{a}}$ to find a.
+
+<SectionLink to="nonlin/writeup">The model write-up shows every step for a sample data set →</SectionLink>
+
+</ContentCard>
+
+<TopicFooter topic="nonlin" view="trolley" />

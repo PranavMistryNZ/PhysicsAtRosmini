@@ -1,0 +1,85 @@
+import { ShapeGallery } from '../../ShapeGallery';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 3.2 · Linearising non-linear data
+
+Your raw graph for this standard will be a curve. To straighten it, add a calculated column to your table and draw a second graph. There are two ways to decide what to calculate.
+
+<IntroStep title="Method 1: use the theory you're given">
+
+The theory for the rolling trolley can be written two ways. They are the same equation, rearranged:
+
+$$d = \tfrac{1}{2}a \times t^{2} \qquad\text{or}\qquad t = \sqrt{\tfrac{2}{a}} \times \sqrt{d}$$
+
+Pick the version whose subject is the quantity on your **y-axis**. Everything else on the right is constant except the x quantity, and how that appears tells you what to calculate.
+
+<CardGrid columns={2}>
+<ContentCard title="d on the y-axis">
+
+$d = \tfrac{1}{2}a \times t^{2}$, so $d \propto t^{2}$. Add a column for $t^{2}$ [s²] and plot d against $t^{2}$.
+
+</ContentCard>
+<ContentCard title="t on the y-axis">
+
+$t = \sqrt{\tfrac{2}{a}} \times \sqrt{d}$, so $t \propto \sqrt{d}$. Add a column for $\sqrt{d}$ [m<sup>½</sup>] and plot t against $\sqrt{d}$.
+
+</ContentCard>
+</CardGrid>
+
+</IntroStep>
+
+<IntroStep title="Worked example, both ways">
+
+| d [m] | t [s] | t² [s²] | √d [m<sup>½</sup>] |
+| --- | --- | --- | --- |
+| 0.00 | 0.000 | 0.000 | 0.000 |
+| 0.20 | 0.868 | 0.753 | 0.447 |
+| 0.40 | 1.250 | 1.563 | 0.632 |
+| 0.60 | 1.530 | 2.341 | 0.775 |
+| 0.80 | 1.792 | 3.211 | 0.894 |
+| 1.00 | 2.008 | 4.032 | 1.000 |
+
+<CardGrid columns={2}>
+<ContentCard title="d against t²">
+
+Gradient from a triangle on the line: $\frac{0.5\,\mathrm{m}}{2.0\,\mathrm{s^{2}}} = 0.25\,\mathrm{m\,s^{-2}}$
+
+Line through the origin: $d = 0.25\,t^{2}$. Compare with $d = \tfrac{1}{2}a\,t^{2}$: $\tfrac{1}{2}a = 0.25$, so **$a = 0.50\,\mathrm{m\,s^{-2}}$**.
+
+</ContentCard>
+<ContentCard title="t against √d">
+
+Gradient from a triangle on the line: $\frac{1.0\,\mathrm{s}}{0.5\,\mathrm{m^{1/2}}} = 2.0\,\mathrm{s\,m^{-1/2}}$
+
+$t = 2.0\sqrt{d}$. Compare with $t = \sqrt{\tfrac{2}{a}}\sqrt{d}$: $\sqrt{\tfrac{2}{a}} = 2.0$, so $\tfrac{2}{a} = 4.0$ and **$a = 0.50\,\mathrm{m\,s^{-2}}$**.
+
+</ContentCard>
+</CardGrid>
+
+Both ways give the same acceleration. <SectionLink to="lin/plotter?preset=trolley">Open this data in the plotter →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="Method 2: recognise the shape of the curve">
+
+If you aren't sure, the shape of the raw graph suggests what to try. Then check: the right transformation gives a straight line through the origin.
+
+<ShapeGallery />
+
+A curve that gets steeper suggests $y \propto x^{2}$. One that rises quickly then flattens suggests $y \propto \sqrt{x}$. One that falls and levels off suggests $y \propto \frac{1}{x}$, $\frac{1}{x^{2}}$ or $\frac{1}{\sqrt{x}}$: try each and see which is straightest.
+
+</IntroStep>
+
+<IntroStep title="Units of the calculated column and the gradient">
+
+| Calculated column | Its unit | Gradient unit (y unit ÷ this) |
+| --- | --- | --- |
+| $t^{2}$ | s² | m s⁻² for d against t² |
+| $\sqrt{d}$ | m<sup>½</sup> (written √m) | s m<sup>−½</sup> for t against √d |
+| $\frac{1}{r}$ | m⁻¹ | N m for F against 1/r |
+| $\frac{1}{T^{2}}$ | s⁻² | m for a against 1/T² |
+| $I^{2}$ | A² | W A⁻² (= Ω) for P against I² |
+
+</IntroStep>
+
+<TopicFooter topic="nonlin" view="linearise" />
