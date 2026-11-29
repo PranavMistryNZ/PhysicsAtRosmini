@@ -9,10 +9,9 @@ const CHEVRON_TAIL = 6;
 /** An arrow head with its tip at (x, y), pointing along the unit vector (dx, dy). */
 export const drawChevron = (context: CanvasRenderingContext2D, x: number, y: number, dx: number, dy: number, size = CHEVRON_SIZE_PX) => {
   context.beginPath();
-  context.moveTo(x + dx * size, y + dy * size);
-  context.lineTo(x - dx * size - dy * size * 0.6, y - dy * size + dx * size * 0.6);
-  context.moveTo(x + dx * size, y + dy * size);
-  context.lineTo(x - dx * size + dy * size * 0.6, y - dy * size - dx * size * 0.6);
+  context.moveTo(x - dx * size - dy * size * 0.7, y - dy * size + dx * size * 0.7);
+  context.lineTo(x, y);
+  context.lineTo(x - dx * size + dy * size * 0.7, y - dy * size - dx * size * 0.7);
   context.stroke();
 };
 
