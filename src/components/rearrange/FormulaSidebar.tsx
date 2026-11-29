@@ -55,7 +55,7 @@ export const FormulaSidebar = ({ standard, formulas, currentId, completed, onSta
         {groups.map((group) => (
           <Box key={group.standard} component="section" aria-label={standardLabels[group.standard]}>
             {standard === 'all' ? (
-              <Typography component="h4" sx={{ mt: 0.75, fontSize: 12, fontWeight: 700, color: 'text.secondary' }}>
+              <Typography component="h3" sx={{ mt: 0.75, fontSize: 12, fontWeight: 700, color: 'text.secondary' }}>
                 {standardLabels[group.standard]}
               </Typography>
             ) : null}
@@ -70,7 +70,7 @@ export const FormulaSidebar = ({ standard, formulas, currentId, completed, onSta
                     onClick={() => onOpen(formula)}
                     sx={{ justifyContent: 'flex-start', gap: 1, textAlign: 'left', textTransform: 'none', fontSize: { xs: 12, md: 14 } }}
                   >
-                    <Box component="span" aria-hidden sx={{ width: '1.1em', flex: 'none', fontWeight: 700, color: 'tone.excellence' }}>
+                    <Box component="span" aria-hidden sx={{ width: '1.1em', flex: 'none', fontWeight: 700, color: formula.id === currentId ? 'inherit' : 'tone.excellence' }}>
                       {completed[formula.id] ? '✓' : ''}
                     </Box>
                     {formula.name}
