@@ -1,0 +1,71 @@
+import { ExamQuestion, Level } from '../../ExamQuestion';
+
+## The photoelectric effect · practice problems
+
+Original practice questions in the style of AS91525. These are not NZQA questions. $h = 6.63 \times 10^{-34}$ J s, $c = 3.00 \times 10^{8}$ m s⁻¹, $e = 1.60 \times 10^{-19}$ C.
+
+<ExamQuestion title="QUESTION ONE" subject="Sodium photocell">
+
+Violet light of wavelength <strong>400 nm</strong> falls on sodium, which has a work function of <strong>2.28 eV</strong>.
+
+<strong>(a)</strong> Calculate the energy of one photon in joules and in eV. <Level>Achievement</Level>
+
+<strong>(b)</strong> Calculate the maximum kinetic energy of the photoelectrons and the stopping voltage. <Level>Merit</Level>
+
+<strong>(c)</strong> Calculate the threshold wavelength for sodium. Explain why red light of 650 nm cannot eject electrons from sodium, however bright it is. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question One">
+
+<strong>(a)</strong> $E = hc/\lambda = 6.63 \times 10^{-34} \times 3.00 \times 10^{8}/400 \times 10^{-9} = 4.97 \times 10^{-19}$ J. In eV: $4.97 \times 10^{-19}/1.60 \times 10^{-19} = 3.11$ eV.
+
+<strong>(b)</strong> $E_{k(\text{max})} = hf - \phi = 3.11 - 2.28 = 0.83$ eV = $1.3 \times 10^{-19}$ J. Stopping voltage $V_{s} = E_{k}/e$ = 0.83 V.
+
+<strong>(c)</strong> $\phi = 2.28 \times 1.60 \times 10^{-19} = 3.65 \times 10^{-19}$ J. $\lambda_{0} = hc/\phi = 1.989 \times 10^{-25}/3.65 \times 10^{-19} = 5.45 \times 10^{-7}$ m = 545 nm. A 650 nm photon has energy $hc/\lambda$ = 1.91 eV, less than the work function. One electron absorbs one photon, so no single electron ever gets enough energy to escape. Brighter light only means more of these too-weak photons each second, so still no electrons are emitted.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION TWO" subject="Measuring Planck's constant">
+
+A student measures the stopping voltage for a metal at two frequencies: <strong>1.65 V</strong> at $1.50 \times 10^{15}$ Hz and <strong>3.72 V</strong> at $2.00 \times 10^{15}$ Hz.
+
+<strong>(a)</strong> Convert both stopping voltages into maximum kinetic energies in joules. <Level>Achievement</Level>
+
+<strong>(b)</strong> Use the results to find a value for Planck's constant. <Level>Merit</Level>
+
+<strong>(c)</strong> Find the work function in eV and the threshold frequency. Explain why using brighter light would not change these results. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Two">
+
+<strong>(a)</strong> $E_{k} = eV_{s}$: $1.60 \times 10^{-19} \times 1.65 = 2.64 \times 10^{-19}$ J and $1.60 \times 10^{-19} \times 3.72 = 5.95 \times 10^{-19}$ J.
+
+<strong>(b)</strong> The gradient of $E_{k}$ versus $f$ is $h$: $h = (5.95 - 2.64) \times 10^{-19}/(0.50 \times 10^{15}) = 6.62 \times 10^{-34}$ J s.
+
+<strong>(c)</strong> $\phi = hf - E_{k} = 6.62 \times 10^{-34} \times 1.50 \times 10^{15} - 2.64 \times 10^{-19} = 7.29 \times 10^{-19}$ J = 4.6 eV. $f_{0} = \phi /h = 1.10 \times 10^{15}$ Hz. Brighter light delivers more photons per second, so more electrons are emitted and the current rises, but each photon still has energy $hf$, so the maximum kinetic energy, and hence the stopping voltage, is unchanged.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION THREE" subject="Stopping voltage graph">
+
+A student plots stopping voltage $V_{s}$ versus frequency $f$ for a metal. The straight line meets the frequency axis at <strong>5.6 × 10¹⁴ Hz</strong> and passes through $V_{s}$ = <strong>1.24 V</strong> at <strong>8.6 × 10¹⁴ Hz</strong>.
+
+<strong>(a)</strong> State the threshold frequency and calculate the work function in eV. <Level>Achievement</Level>
+
+<strong>(b)</strong> Use the gradient of the graph to find a value for Planck's constant. <Level>Merit</Level>
+
+<strong>(c)</strong> Describe and explain how the graph would change if (i) a metal with a larger work function were used, and (ii) brighter light were used with the original metal. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Three">
+
+<strong>(a)</strong> $f_{0} = 5.6 \times 10^{14}$ Hz, where $V_{s}$ = 0. $\phi = hf_{0} = 6.63 \times 10^{-34} \times 5.6 \times 10^{14} = 3.71 \times 10^{-19}$ J = 2.3 eV.
+
+<strong>(b)</strong> $eV_{s} = hf - \phi$, so $V_{s} = (h/e)f - \phi /e$ and the gradient is $h/e$. Gradient = $1.24/(8.6 \times 10^{14} - 5.6 \times 10^{14}) = 4.13 \times 10^{-15}$ V s. $h = 4.13 \times 10^{-15} \times 1.60 \times 10^{-19} = 6.6 \times 10^{-34}$ J s.
+
+<strong>(c)</strong> (i) The gradient is $h/e$, which does not depend on the metal, so the new line is parallel to the first. A larger work function means each electron needs more energy to escape, so the threshold frequency $f_{0} = \phi /h$ is higher: the line is shifted to the right, and the stopping voltage is smaller at every frequency. (ii) Brighter light means more photons per second, but each photon still has energy $hf$, so the maximum kinetic energy and the stopping voltage are unchanged. The graph is exactly the same; only the current, below the stopping voltage, increases.
+
+</ModelAnswer>
+
+</ExamQuestion>

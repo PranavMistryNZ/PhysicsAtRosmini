@@ -1,0 +1,174 @@
+## Assessment skills · writing modern physics answers
+
+AS91525 is internally assessed, so your teacher sets the task and the conditions. The criteria are the same as for the other Level 3 physics standards: <em>demonstrate understanding</em> (Achievement), <em>in-depth understanding</em> (Merit) and <em>comprehensive understanding</em> (Excellence).
+
+<CardGrid columns={3}>
+<ContentCard tone="achieved" title="Achievement">
+
+Describe the observations and models; one-step calculations such as the energy of a photon, a threshold frequency, the energy of a level or the energy from a mass defect.
+
+</ContentCard>
+<ContentCard tone="merit" title="Merit">
+
+Explain <em>why</em>: why the photoelectric effect needs photons, why spectra are lines, why energy is released. Multi-step calculations with unit conversions (eV ↔ J, u ↔ MeV).
+
+</ContentCard>
+<ContentCard tone="excellence" title="Excellence">
+
+Comprehensive, linked explanations that bring several ideas together, for example the binding energy curve, mass defect and $\Delta E = \Delta mc^{2}$ to explain why both fission and fusion release energy, supported by correct calculations.
+
+</ContentCard>
+</CardGrid>
+
+### A structure for "explain" questions
+
+<CardGrid columns={4}>
+<ContentCard title="1 Name the model">
+
+Photon model of light, Bohr model, mass–energy equivalence, binding energy…
+
+</ContentCard>
+<ContentCard title="2 Apply it to this situation">
+
+"Each photon of UV light has energy $hf$ = 4.97 eV…"
+
+</ContentCard>
+<ContentCard title="3 Link with physics words or an equation">
+
+"…which is more than the work function of zinc (4.3 eV), so one photon gives one electron enough energy to escape."
+
+</ContentCard>
+<ContentCard title="4 Answer the question asked">
+
+"So UV light ejects electrons from zinc, but red light does not, however bright it is."
+
+</ContentCard>
+</CardGrid>
+
+<Note>Three chains cover most explanations:</Note>
+
+<Chain aria-label="Photoelectric chain"><span>Light is photons, $E = hf$</span><i>→</i><span>one photon gives all its energy to one electron</span><i>→</i><span>escapes only if $hf \ge \phi$</span><i>→</i><span>leftover energy is $E_{k(\text{max})} = hf - \phi$</span></Chain>
+
+<Chain aria-label="Spectra chain"><span>Electrons have fixed energy levels</span><i>→</i><span>a jump changes the energy by a fixed $\Delta E$</span><i>→</i><span>photon with $hf = \Delta E$</span><i>→</i><span>only certain wavelengths: a line spectrum</span></Chain>
+
+<Chain aria-label="Nuclear chain"><span>Products have more binding energy per nucleon</span><i>→</i><span>more tightly bound</span><i>→</i><span>total mass is less (mass defect)</span><i>→</i><span>energy released, $\Delta E = \Delta mc^{2}$</span></Chain>
+
+### The CEO framework for calculations
+
+<CardGrid columns={3}>
+<ContentCard title="C Conceptualise">
+
+Which model? Photon energy, Einstein's photoelectric equation, Bohr levels, Rydberg, mass defect? List knowns with units.
+
+</ContentCard>
+<ContentCard title="E Execute">
+
+Convert first: nm → m, eV → J (× 1.60 × 10⁻¹⁹), u → kg (× 1.661 × 10⁻²⁷) or u → MeV (× 931.5). Rearrange, then substitute.
+
+</ContentCard>
+<ContentCard title="O Outcomes">
+
+Visible photons are about 2–3 eV; work functions 2–5 eV; hydrogen levels −13.6 eV and above; one fission releases about 200 MeV, one fusion about 20 MeV.
+
+</ContentCard>
+</CardGrid>
+
+<WorkedExample title="CEO worked example · photoelectric effect">
+
+<b>Question:</b> Ultraviolet light of wavelength 250 nm falls on zinc, which has a work function of 4.3 eV. Calculate the maximum kinetic energy of the ejected electrons, in joules, and the stopping voltage.
+
+<b>C · Conceptualise:</b> one photon gives its energy to one electron; $\phi$ of it is needed to escape and the rest is kinetic energy: $E_{k(\text{max})} = hf - \phi$. Knowns: $\lambda = 250 \times 10^{-9}$ m, $\phi = 4.3 \times 1.60 \times 10^{-19} = 6.88 \times 10^{-19}$ J.
+
+<b>E · Execute:</b> $E = hc/\lambda = 6.63 \times 10^{-34} \times 3.00 \times 10^{8}/250 \times 10^{-9} = 7.96 \times 10^{-19}$ J. $E_{k(\text{max})} = 7.96 \times 10^{-19} - 6.88 \times 10^{-19}$ = <b>1.1 × 10⁻¹⁹ J</b>. $V_{s} = E_{k}/e = 1.08 \times 10^{-19}/1.60 \times 10^{-19}$ = <b>0.67 V</b>.
+
+<b>O · Outcomes:</b> J and V ✓. The photon energy (4.97 eV) is just above the work function, so a small $E_{k}$ is sensible ✓. Check in eV: 4.97 − 4.3 = 0.67 eV ✓.
+
+</WorkedExample>
+
+<WorkedExample title="CEO worked example · mass defect">
+
+<b>Question:</b> Calculate the energy released, in MeV and in joules, when a deuterium nucleus (2.014102 u) fuses with a tritium nucleus (3.016049 u) to form helium-4 (4.002603 u) and a neutron (1.008665 u). (Atomic masses.)
+
+<b>C · Conceptualise:</b> the products are more tightly bound, so their total mass is less. The missing mass is released as energy, $\Delta E = \Delta mc^{2}$.
+
+<b>E · Execute:</b> mass before = 5.030151 u; after = 5.011268 u; $\Delta m$ = 0.018883 u. $\Delta E = 0.018883 \times 931.5$ = <b>17.6 MeV</b>. In joules: $0.018883 \times 1.661 \times 10^{-27} \times (3.00 \times 10^{8})^{2}$ = <b>2.82 × 10⁻¹² J</b>.
+
+<b>O · Outcomes:</b> about 20 MeV, typical for fusion ✓. Keep all six decimal places in the masses: the difference is in the third decimal place, so rounding the masses early destroys the answer.
+
+</WorkedExample>
+
+### Common traps
+
+<CardGrid columns={3}>
+<ContentCard tone="warning" title="Intensity vs frequency">
+
+Brighter light means more photons per second: more electrons, more current. It does <em>not</em> change the energy of each photon or the maximum kinetic energy.
+
+<SectionLink to="photo/pe">Open 1.3 Photoelectric Lab</SectionLink>
+
+</ContentCard>
+<ContentCard tone="warning" title="eV and J">
+
+1 eV = 1.60 × 10⁻¹⁹ J. Work functions and levels are often given in eV; $h$ is in J s. Convert before you substitute.
+
+<SectionLink to="photo/intro">Open 1.1 Introduction</SectionLink>
+
+</ContentCard>
+<ContentCard tone="warning" title="&quot;Maximum&quot; kinetic energy">
+
+Electrons from deeper in the metal lose energy on the way out. $hf - \phi$ is the <em>maximum</em> kinetic energy.
+
+<SectionLink to="photo/pe">Open 1.3 Photoelectric Lab</SectionLink>
+
+</ContentCard>
+<ContentCard tone="warning" title="S and L in Rydberg">
+
+$S$ is the lower (final for emission) level and $L$ the higher. Swapping them gives a negative wavelength.
+
+<SectionLink to="atom/levels">Open 2.2 Energy Levels</SectionLink>
+
+</ContentCard>
+<ContentCard tone="warning" title="Negative energies">
+
+Level energies are negative; the photon energy is the <em>difference</em>, always positive. Ionisation from the ground state needs 13.6 eV.
+
+<SectionLink to="atom/levels">Open 2.2 Energy Levels</SectionLink>
+
+</ContentCard>
+<ContentCard tone="warning" title="Binding energy is not &quot;stored&quot;">
+
+Binding energy is the energy you must <em>supply</em> to pull a nucleus apart. More binding energy per nucleon = more stable, not more energy to release.
+
+<SectionLink to="nuc/binding">Open 3.2 Binding Energy</SectionLink>
+
+</ContentCard>
+<ContentCard tone="warning" title="Rounding masses early">
+
+Mass defects are tiny differences between big numbers. Keep every decimal place until the end.
+
+<SectionLink to="nuc/react">Open 3.3 Reaction Energy</SectionLink>
+
+</ContentCard>
+<ContentCard tone="warning" title="Balancing equations">
+
+Check both the top numbers (nucleons) and the bottom numbers (charge), and count the neutrons released in fission.
+
+<SectionLink to="nuc/react">Open 3.3 Reaction Energy</SectionLink>
+
+</ContentCard>
+<ContentCard tone="warning" title="Fission vs fusion">
+
+Fission splits heavy nuclei (right of iron); fusion joins light nuclei (left of iron). Both move towards iron.
+
+<SectionLink to="nuc/intro">Open 3.1 Introduction</SectionLink>
+
+</ContentCard>
+</CardGrid>
+
+### Significant figures and units
+
+- nm → × 10⁻⁹ m; MeV → × 1.60 × 10⁻¹³ J; 1 u = 1.661 × 10⁻²⁷ kg = 931.5 MeV.
+- Give the final answer to the same number of significant figures as the data, with a unit. In mass-defect questions, keep all the decimal places of the masses.
+- Always show the equation, then the substitution, then the answer with a unit.
+
+<Note>Standard: <a href="https://www.nzqa.govt.nz/ncea/assessment/view-detailed.do?standardNumber=91525" target="_blank" rel="noopener">NZQA AS91525</a>. Check the formulae and constants your school's assessment provides.</Note>

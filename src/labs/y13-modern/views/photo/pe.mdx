@@ -1,0 +1,206 @@
+import { LabFigure } from '../../LabFigure';
+import { Misconceptions } from '../../Misconceptions';
+import { PhotoelectricSim } from '../../sims/PhotoelectricSim';
+
+<SectionIdentity number="1.3" title="Photoelectric lab">Shine light on a metal and measure the electrons that come out.</SectionIdentity>
+
+## Photoelectric lab
+
+Light shines through the glass of an evacuated tube onto the <strong>emitter</strong> plate. Electrons freed from the emitter cross the vacuum to the <strong>collector</strong> and return through the circuit, where the <strong>microammeter</strong> (in series with the tube) measures the current. The <strong>voltmeter</strong> (across the tube) reads the collector voltage set by the variable supply: a negative voltage repels the electrons. Choose the emitter metal, the wavelength and the brightness. Find the <strong>stopping voltage</strong> where the current just falls to zero, then press <strong>Record point</strong> and build a graph of $E_{k(\text{max})}$ versus frequency.
+
+<PhotoelectricSim />
+
+### Look for these ideas
+
+- <strong>Threshold:</strong> make the wavelength longer until the electrons stop. Now turn the brightness to 100%: still nothing. Each photon has too little energy.
+- <strong>Intensity:</strong> above the threshold, brightness changes the current (how many electrons) but not the stopping voltage (how fast the fastest ones are).
+- <strong>Frequency:</strong> shorter wavelength (higher frequency) means a larger stopping voltage, because $eV_{s} = hf - \phi$.
+- <strong>The circuit:</strong> the dots in the wires show electrons returning from the collector to the emitter. They only move while photoelectrons are crossing the tube, so the microammeter reads zero below the threshold or beyond the stopping voltage.
+- <strong>The graph:</strong> record points at several wavelengths. The gradient is Planck's constant, whatever the metal. Change the metal and the line shifts sideways: a different threshold frequency, the same gradient.
+- The electrons leave with a range of speeds, because some lose energy getting out of the metal. Only the fastest have $E_{k} = hf - \phi$.
+
+### Graphs of the photoelectric effect
+
+Six graphs that come up in assessments. Open each one for what it shows, how to read it and the mistakes to avoid. You can produce most of them with the lab above.
+
+<IntroStep title="Consolidation: wave-theory predictions compared with observations">
+
+Before 1905, wave theory predicted the results in the table. Each row compares that prediction with what was observed, and then shows how the photon model explains it.
+
+<table>
+<tbody>
+<tr><th>Feature</th><th>Wave-theory prediction</th><th>Observed</th><th>Photon explanation</th></tr>
+<tr><td>Threshold frequency</td><td>No minimum frequency: any light should release electrons if it is bright enough</td><td>Emission only above a threshold frequency $f_{0}$ that depends on the metal</td><td>$hf_{0} = \phi$: a photon must carry at least $\phi$</td></tr>
+<tr><td>Time delay</td><td>Dim light should take time to build up enough energy for an electron to escape</td><td>Emission starts at once, even for dim light</td><td>One photon is absorbed by one electron, so there is no delay</td></tr>
+<tr><td>Intensity and kinetic energy</td><td>Brighter light should give the electrons more kinetic energy</td><td>Kinetic energy does not depend on intensity; even dim light gives fast electrons</td><td>Intensity changes the number of photons, not their energy</td></tr>
+<tr><td>Frequency and kinetic energy</td><td>Frequency should have no effect on kinetic energy</td><td>Maximum kinetic energy rises with frequency above $f_{0}$</td><td>Higher frequency means more energy per photon: $E_{k(\text{max})} = hf - \phi$</td></tr>
+</tbody>
+</table>
+
+Use this table to explain why the photon model won out over the wave model. The lab shows each of these observations.
+
+<em>Source: AS91525, The photoelectric effect: observations and the failure of wave theory.</em>
+
+</IntroStep>
+
+<IntroStep title="Translating between eV, joules and stopping voltage">
+
+The same electron energy can be written three ways. In an experiment you measure the stopping voltage, and the other two follow from it.
+
+<table>
+<tbody>
+<tr><th>Quantity</th><th>Relation</th><th>Sodium, with $V_s = 0.82$ V</th></tr>
+<tr><td>Stopping voltage $V_s$</td><td>measured with the voltmeter</td><td>0.82 V</td></tr>
+<tr><td>Maximum kinetic energy in eV</td><td>$E_{k(\text{max})} = eV_s$, so the number matches $V_s$ in volts</td><td>0.82 eV</td></tr>
+<tr><td>Maximum kinetic energy in joules</td><td>$E_{k(\text{max})}$ (J) = $e \times$ $E_{k(\text{max})}$ (eV), with $e = 1.60 \times 10^{-19}$ C</td><td>$0.82 \times 1.60 \times 10^{-19} = 1.3 \times 10^{-19}$ J</td></tr>
+<tr><td>Photon energy</td><td>$hf = \phi + eV_s$</td><td>$2.28 + 0.82 = 3.10$ eV</td></tr>
+</tbody>
+</table>
+
+<strong>From an experiment:</strong>
+
+1. Measure $V_s$ for several frequencies.
+2. Plot $V_s$ against $f$, as in Graph 2. The gradient is $h/e$ in V Hz⁻¹, so $h = e \times$ gradient.
+3. The intercept is $-\phi/e$ in volts, so $\phi = -e \times$ intercept in joules, or $\phi$ = −intercept in eV.
+4. Any single measured $V_s$ gives $E_{k(\text{max})}$. Multiply it by $e$ to get the value in joules.
+
+<em>Stopping voltage is also introduced in 1.1.6. The same relations are repeated here so you can use them while you work in the lab.</em>
+
+</IntroStep>
+
+<IntroStep title="Graph 1 · Maximum kinetic energy versus frequency">
+
+<LabFigure caption="Maximum kinetic energy versus frequency for two metals.">
+
+<svg viewBox="0 0 520 262" role="img" aria-label="Graph of maximum kinetic energy versus frequency: a straight line starting at the threshold frequency, with a dashed extension back to minus the work function on the energy axis, and a parallel line for a second metal."> <line x1="70" y1="170" x2="490" y2="170" className="ax" /><line x1="70" y1="20" x2="70" y2="248" className="ax" /> <line x1="70" y1="235" x2="200" y2="170" className="c1 dash" /><line x1="200" y1="170" x2="460" y2="40" className="c1" /> <line x1="300" y1="170" x2="480" y2="80" className="c2" /> <circle cx="200" cy="170" r="4" className="f1" /><circle cx="300" cy="170" r="4" className="f2" /><circle cx="70" cy="235" r="4" className="f1" /> <line x1="330" y1="105" x2="400" y2="105" className="guide" /><line x1="400" y1="105" x2="400" y2="70" className="guide" /> <text x="490" y="188" textAnchor="end" className="mu">frequency, f →</text><text x="62" y="28" textAnchor="end" className="mu">E<tspan dy="3" fontSize="9">k(max)</tspan></text> <text x="208" y="190" className="t1">f₀ (metal A)</text><text x="308" y="190" className="t2">f₀ (metal B)</text> <text x="78" y="250" className="t1">intercept = −φ</text><text x="322" y="62" textAnchor="end" className="t1">gradient = h</text> <text x="490" y="158" textAnchor="end" className="t2">metal B: larger φ</text> <text x="130" y="160" textAnchor="middle" className="mu">no electrons</text> </svg>
+
+</LabFigure>
+
+From $E_{k(\text{max})} = hf - \phi$, which has the form $y = mx + c$:
+
+- <strong>Gradient</strong> = $h$, Planck's constant. It is the same for every metal.
+- <strong>$x$-intercept</strong> = the threshold frequency $f_{0}$. Below it there are no electrons, so the line stops at the axis.
+- <strong>$y$-intercept</strong> (extending the line back, dashed) = −$\phi$, the work function.
+- A different metal gives a <strong>parallel</strong> line, shifted right if its work function is larger.
+
+<Misconceptions>
+
+- "The line goes through the origin." It does not: nothing is emitted until $f$ reaches $f_{0}$.
+- "A different metal changes the gradient." The gradient is always $h$; only the intercepts change.
+- "The dashed part is real data." Kinetic energy cannot be negative. The dashed line is only a construction to find $\phi$.
+- "Brighter light moves the line up." Intensity does not appear in the equation, so the line does not move.
+
+</Misconceptions>
+
+</IntroStep>
+
+<IntroStep title="Graph 2 · Stopping voltage versus frequency">
+
+<LabFigure caption="Stopping voltage versus frequency for two metals.">
+
+<svg viewBox="0 0 520 262" role="img" aria-label="Graph of stopping voltage versus frequency: a straight line starting at the threshold frequency, with a dashed extension back to minus the work function divided by e on the voltage axis, and a parallel line for a second metal."> <line x1="70" y1="170" x2="490" y2="170" className="ax" /><line x1="70" y1="20" x2="70" y2="248" className="ax" /> <line x1="70" y1="235" x2="200" y2="170" className="c1 dash" /><line x1="200" y1="170" x2="460" y2="40" className="c1" /> <line x1="300" y1="170" x2="480" y2="80" className="c2" /> <circle cx="200" cy="170" r="4" className="f1" /><circle cx="300" cy="170" r="4" className="f2" /><circle cx="70" cy="235" r="4" className="f1" /> <line x1="330" y1="105" x2="400" y2="105" className="guide" /><line x1="400" y1="105" x2="400" y2="70" className="guide" /> <text x="490" y="188" textAnchor="end" className="mu">frequency, f →</text><text x="62" y="28" textAnchor="end" className="mu">V<tspan dy="3" fontSize="9">s</tspan></text> <text x="208" y="190" className="t1">f₀ (metal A)</text><text x="308" y="190" className="t2">f₀ (metal B)</text> <text x="78" y="250" className="t1">intercept = −φ/e</text><text x="322" y="62" textAnchor="end" className="t1">gradient = h/e</text> <text x="490" y="158" textAnchor="end" className="t2">metal B: larger φ</text> <text x="130" y="160" textAnchor="middle" className="mu">no electrons</text> </svg>
+
+</LabFigure>
+
+The stopping voltage measures the maximum kinetic energy, $eV_{s} = E_{k(\text{max})}$, so $V_{s} = \dfrac{h}{e}f - \dfrac{\phi}{e}$. It is Graph 1 with the vertical axis divided by $e$.
+
+- <strong>Gradient</strong> = $h/e$ = 4.14 × 10⁻¹⁵ V s. Multiply the gradient by $e$ to get $h$.
+- <strong>$x$-intercept</strong> = $f_{0}$, exactly as in Graph 1.
+- <strong>$y$-intercept</strong> = −$\phi /e$. Its size in volts equals the work function in eV.
+
+<Misconceptions>
+
+- "The gradient is $h$." On a voltage axis it is $h/e$. Check the axis label before you quote a gradient.
+- "A stopping voltage of 1.5 V means 1.5 J." It means 1.5 eV = 2.4 × 10⁻¹⁹ J.
+- "The stopping voltage stops the photons." It stops the electrons. The light still reaches the metal and electrons are still freed; they are turned back before the collector.
+
+</Misconceptions>
+
+</IntroStep>
+
+<IntroStep title="Graph 3 · Current versus voltage, different intensities">
+
+<LabFigure caption="Current versus voltage: same frequency, three intensities.">
+
+<svg viewBox="0 0 520 236" role="img" aria-label="Graph of photocurrent versus collector voltage for three light intensities at the same frequency. All three curves reach zero at the same negative stopping voltage and level off at different saturation currents."> <line x1="50" y1="200" x2="490" y2="200" className="ax" /><line x1="270" y1="24" x2="270" y2="212" className="ax" /><text x="490" y="218" textAnchor="end" className="mu">collector voltage, V →</text><text x="278" y="30" className="mu">current, I</text><text x="270" y="228" textAnchor="middle" className="mu">0</text><text x="60" y="218" className="mu">negative (opposing)</text><path d="M166 200 C230 200 262 50 312 50 L480 50" className="c1" /><path d="M166 200 C230 200 262 100 312 100 L480 100" className="c3" /><path d="M166 200 C230 200 262 150 312 150 L480 150" className="c2" /> <circle cx="166" cy="200" r="4" className="f1" /><text x="158" y="190" textAnchor="end" className="t1">−Vs (same for all)</text> <text x="486" y="42" textAnchor="end" className="t1">high intensity</text><text x="486" y="92" textAnchor="end" className="t3">medium intensity</text><text x="486" y="142" textAnchor="end" className="t2">low intensity</text> </svg>
+
+</LabFigure>
+
+The frequency is fixed and only the brightness changes.
+
+- <strong>Positive voltage:</strong> every emitted electron is collected, so the current levels off at a <strong>saturation current</strong>. Brighter light means more photons per second, more electrons per second and a higher saturation current.
+- <strong>Negative voltage:</strong> the electrons are slowed, and only the faster ones arrive, so the current falls. It falls gradually because the electrons have a range of kinetic energies.
+- <strong>Stopping voltage:</strong> all three curves reach zero at the <em>same</em> $-V_{s}$, because the maximum kinetic energy depends on the frequency, not the intensity.
+
+<Misconceptions>
+
+- "Brighter light needs a bigger stopping voltage." The photons are more numerous, not more energetic, so $V_{s}$ is unchanged.
+- "Increasing the positive voltage keeps increasing the current." Once every electron is collected, a larger voltage cannot collect more. Only brighter light can.
+- "The current is zero at zero voltage." Electrons leave with kinetic energy, so they reach the collector with no help.
+
+</Misconceptions>
+
+</IntroStep>
+
+<IntroStep title="Graph 4 · Current versus voltage, different frequencies">
+
+<LabFigure caption="Current versus voltage: three frequencies, the same number of photons per second.">
+
+<svg viewBox="0 0 520 236" role="img" aria-label="Graph of photocurrent versus collector voltage for three light frequencies. The curves reach zero at different stopping voltages, the highest frequency needing the largest stopping voltage, and level off at the same saturation current."> <line x1="50" y1="200" x2="490" y2="200" className="ax" /><line x1="270" y1="24" x2="270" y2="212" className="ax" /><text x="490" y="218" textAnchor="end" className="mu">collector voltage, V →</text><text x="278" y="30" className="mu">current, I</text><text x="270" y="228" textAnchor="middle" className="mu">0</text><path d="M114 200 C211 200 262 70 312 70 L480 70" className="c1" /><path d="M166 200 C230 200 262 70 312 70 L480 70" className="c3" /><path d="M218 200 C250 200 262 70 312 70 L480 70" className="c2" /> <circle cx="114" cy="200" r="4" className="f1" /><circle cx="166" cy="200" r="4" className="f3b" /><circle cx="218" cy="200" r="4" className="f2" /> <text x="114" y="218" textAnchor="middle" className="t1">high f</text><text x="166" y="218" textAnchor="middle" className="t3">medium f</text><text x="218" y="218" textAnchor="middle" className="t2">low f</text> <text x="486" y="62" textAnchor="end" className="mu">same saturation current</text> </svg>
+
+</LabFigure>
+
+Now the frequency changes, with the same number of photons arriving per second.
+
+- Higher frequency means more energy per photon, a larger $E_{k(\text{max})}$ and so a <strong>larger stopping voltage</strong>: the curve reaches zero further to the left.
+- The saturation current is the same, because the same number of photons frees the same number of electrons each second.
+
+<Misconceptions>
+
+- "Higher frequency gives more current." Frequency sets the energy of each electron; the number of photons sets how many electrons there are.
+- "Same intensity means same saturation current." Intensity is energy per second. At a higher frequency each photon carries more energy, so the same intensity contains <em>fewer</em> photons and would give a slightly smaller current. Graphs like this one assume equal photon numbers.
+
+</Misconceptions>
+
+</IntroStep>
+
+<IntroStep title="Graph 5 · Current versus intensity">
+
+<LabFigure caption="Current versus intensity (collector positive, so every electron is collected).">
+
+<svg viewBox="0 0 520 236" role="img" aria-label="Graph of photocurrent versus light intensity. Above the threshold frequency the current is directly proportional to intensity; below the threshold frequency the current stays at zero."> <line x1="70" y1="200" x2="490" y2="200" className="ax" /><line x1="70" y1="24" x2="70" y2="200" className="ax" /> <line x1="70" y1="200" x2="460" y2="50" className="c1" /><line x1="70" y1="197" x2="470" y2="197" className="c2" /> <text x="490" y="218" textAnchor="end" className="mu">light intensity →</text><text x="78" y="30" className="mu">current, I</text> <text x="330" y="88" textAnchor="end" className="t1">f above f₀: I ∝ intensity</text><text x="470" y="188" textAnchor="end" className="t2">f below f₀: no current at any intensity</text> </svg>
+
+</LabFigure>
+
+- Above the threshold frequency the line is straight and passes through the origin: doubling the intensity doubles the number of photons per second, and so doubles the current.
+- Below the threshold frequency the current is zero at every intensity. No photon has enough energy to free an electron.
+
+<Misconceptions>
+
+- "Bright enough light will always give a current." Not below $f_{0}$: one electron absorbs one photon, and energy from several photons does not add up.
+- "Every photon frees an electron." Only a fraction do, but that fraction is constant, so the current is still proportional to intensity.
+
+</Misconceptions>
+
+</IntroStep>
+
+<IntroStep title="Graph 6 · Maximum kinetic energy versus intensity">
+
+<LabFigure caption="Maximum kinetic energy versus intensity.">
+
+<svg viewBox="0 0 520 236" role="img" aria-label="Graph of maximum kinetic energy versus light intensity: horizontal lines, one for each frequency, with the higher frequency giving the higher line."> <line x1="70" y1="200" x2="490" y2="200" className="ax" /><line x1="70" y1="24" x2="70" y2="200" className="ax" /> <line x1="80" y1="70" x2="470" y2="70" className="c1" /><line x1="80" y1="140" x2="470" y2="140" className="c3" /> <text x="490" y="218" textAnchor="end" className="mu">light intensity →</text><text x="78" y="30" className="mu">E<tspan dy="3" fontSize="9">k(max)</tspan></text> <text x="466" y="60" textAnchor="end" className="t1">higher frequency</text><text x="466" y="130" textAnchor="end" className="t3">lower frequency (still above f₀)</text> </svg>
+
+</LabFigure>
+
+- The line is horizontal. Intensity changes how many photons arrive, not the energy $hf$ of each one, so $E_{k(\text{max})} = hf - \phi$ stays the same.
+- Changing the frequency moves the whole line up or down.
+- This is the graph the wave model gets most clearly wrong: it predicts a rising line. Compare with the classical model in 1.2.
+
+<Misconceptions>
+
+- "Brighter light gives faster electrons." This is the classical expectation, and the experiment contradicts it.
+- "All the electrons have this kinetic energy." It is the maximum. Electrons from deeper in the metal lose energy on the way out and leave more slowly.
+
+</Misconceptions>
+
+</IntroStep>

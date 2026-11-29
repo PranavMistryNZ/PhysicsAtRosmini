@@ -1,0 +1,66 @@
+import { ExamQuestion, Level } from '../../ExamQuestion';
+
+<SectionIdentity number="2.5" title="Applications">Energy levels and spectra in technology and astronomy.</SectionIdentity>
+
+## Where do we use these ideas?
+
+Assessment tasks are often set in contexts like these, with the information you need supplied.
+
+<CardGrid columns={2}>
+<ContentCard title="What stars are made of">
+
+<Note>Absorption spectra</Note>
+
+Dark lines in sunlight (Fraunhofer lines) match the emission lines of hydrogen, helium, sodium, iron and more. Helium was discovered in the Sun this way.
+
+<Note>Cooler gas in the star's atmosphere absorbs exact photon energies → dark lines → identify the element</Note>
+
+<b>Exam angle:</b> absorption and emission lines have the same wavelengths.
+
+</ContentCard>
+<ContentCard title="Street lights and neon signs">
+
+<Note>Emission spectra</Note>
+
+Sodium street lamps glow yellow-orange; neon signs glow red. Each colour comes from the energy levels of the gas.
+
+<Note>Electric current excites atoms → electrons drop back → photons of fixed energies → characteristic colour</Note>
+
+<b>Exam angle:</b> the colour depends on the gas, not the voltage.
+
+</ContentCard>
+<ContentCard title="Fluorescent lights">
+
+<Note>Energy levels</Note>
+
+Mercury vapour emits ultraviolet photons; a phosphor coating absorbs them and re-emits several lower-energy visible photons.
+
+<Note>One high-energy UV photon absorbed → electron climbs high → falls in smaller steps → visible photons</Note>
+
+<b>Exam angle:</b> a big drop can be made in several smaller steps, each giving a longer wavelength.
+
+</ContentCard>
+<ContentCard title="Lasers">
+
+<Note>Energy levels</Note>
+
+All the photons in a laser beam come from the same transition, so they share one wavelength.
+
+<Note>Electrons pumped to a higher level → stimulated to drop together → identical photons → single colour, coherent beam</Note>
+
+<b>Exam angle:</b> the laser's wavelength is set by the energy gap, $\lambda = hc/\Delta E$.
+
+</ContentCard>
+</CardGrid>
+
+<ExamQuestion title="EXPLAIN IT" subject="Dark lines in sunlight · Merit / Excellence-style">
+
+The spectrum of sunlight is continuous but crossed by many faint dark lines. Some of them are at exactly the wavelengths of the bright lines emitted by a hydrogen discharge tube. Explain how the dark lines are produced and why they match.
+
+<ModelAnswer title="Show model answer">
+
+The hot, dense interior of the Sun emits a continuous spectrum, because its tightly packed atoms have a huge number of possible energy states. This light then passes through the cooler, low-density gas of the Sun's outer layers, which includes hydrogen. A hydrogen atom can only have certain energies, so it absorbs a photon only if the photon's energy exactly equals the gap between two of its levels, $hf = E_{L} - E_{S}$. The excited atom soon drops back and re-emits a photon of the same energy, but in a random direction, so much less light of that wavelength continues towards Earth: a dark line. Emission from a discharge tube uses the same pairs of levels, with the electron dropping instead of rising, so the photon energies, and therefore the wavelengths, are identical. The pattern of dark lines identifies the elements in the Sun's outer layers.
+
+</ModelAnswer>
+
+</ExamQuestion>

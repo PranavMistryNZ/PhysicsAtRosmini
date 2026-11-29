@@ -1,0 +1,66 @@
+import { ExamQuestion, Level } from '../../ExamQuestion';
+
+<SectionIdentity number="1.6" title="Applications">Photons and the photoelectric effect in technology.</SectionIdentity>
+
+## Where do we use these ideas?
+
+Assessment tasks are often set in contexts like these, with the information you need supplied.
+
+<CardGrid columns={2}>
+<ContentCard title="Light sensors and photomultipliers">
+
+<Note>Photoelectric</Note>
+
+Photomultiplier tubes in medical scanners and telescopes turn single photons into measurable pulses of current.
+
+<Note>Photon hits photocathode → one electron emitted → accelerated and multiplied → measurable current</Note>
+
+<b>Exam angle:</b> the photocathode must have a work function lower than the photon energy.
+
+</ContentCard>
+<ContentCard title="Solar cells">
+
+<Note>Photon energy</Note>
+
+A photon absorbed in a silicon solar cell frees an electron to carry current. Photons below about 1.1 eV (infrared) can't do it.
+
+<Note>Photon energy ≥ threshold → electron freed → current; extra energy above threshold → heat</Note>
+
+<b>Exam angle:</b> brighter sunlight gives more current, not higher-energy electrons.
+
+</ContentCard>
+<ContentCard title="Photocells and light meters">
+
+<Note>Photoelectric</Note>
+
+A photocell passes a current only while light falls on it, so it can switch street lights, count objects on a conveyor or measure light levels.
+
+<Note>More intense light → more photons per second → more electrons emitted → larger current</Note>
+
+<b>Exam angle:</b> the current is proportional to intensity, provided the frequency is above the threshold.
+
+</ContentCard>
+<ContentCard title="The gold-leaf electroscope">
+
+<Note>Threshold frequency</Note>
+
+A negatively charged zinc plate on an electroscope loses its charge in ultraviolet light, but not in bright visible light. This is Hallwachs's experiment.
+
+<Note>UV photon energy &gt; work function of zinc → electrons leave the plate → the leaf falls</Note>
+
+<b>Exam angle:</b> a positively charged plate does not discharge, because the emitted electrons are attracted straight back.
+
+</ContentCard>
+</CardGrid>
+
+<ExamQuestion title="EXPLAIN IT" subject="Why a photon model? · Merit / Excellence-style">
+
+Dim ultraviolet light ejects electrons from a zinc plate immediately, but very bright red light never does. Explain why this supports the photon model of light rather than the wave model.
+
+<ModelAnswer title="Show model answer">
+
+In the wave model, the energy of light depends on its intensity, and it is spread across the surface. Bright red light would deliver plenty of energy, so it should eventually eject electrons, and dim UV light should take time to build up enough energy in one electron. The observations are the opposite. In the photon model, light arrives as photons of energy $hf$, and each electron absorbs one whole photon. A UV photon has a high frequency, so $hf$ is greater than zinc's work function and the electron escapes straight away, even if there are only a few photons (dim light). A red photon has $hf$ less than the work function, so no electron ever gets enough energy to escape; making the light brighter only adds more photons that are each too weak. So the threshold frequency and the instant emission can only be explained by light being made of photons.
+
+</ModelAnswer>
+
+</ExamQuestion>

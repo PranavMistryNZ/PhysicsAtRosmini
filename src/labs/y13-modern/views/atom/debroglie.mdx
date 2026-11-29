@@ -1,0 +1,112 @@
+import { DeBroglieOrbit } from '../../sims/DeBroglieOrbit';
+import { ElectronClouds } from '../../sims/ElectronClouds';
+
+<SectionIdentity number="2.6" title="Advanced understanding">Beyond Bohr: why his orbits work, and what replaced them.</SectionIdentity>
+
+## Beyond Bohr: waves, clouds and orbitals
+
+<strong>Advanced.</strong> This section goes beyond the AS91525 standard and is not usually assessed as a specific question. It explains why Bohr's rule works, and what replaced the orbits.
+
+<IntroStep title="De Broglie's idea">
+
+In 1924 de Broglie suggested that particles, including electrons, have a wavelength given by the same kind of relation as light's:
+
+$\lambda = \dfrac{h}{p} = \dfrac{h}{mv}$
+
+Electron diffraction in 1927 (Davisson and Germer) showed that electrons do produce interference patterns, which supports the idea.
+
+</IntroStep>
+
+<IntroStep title="Why it explains Bohr's orbits">
+
+Think of the electron as a wave that must join up with itself around the orbit. That only happens if the circumference holds a whole number of wavelengths:
+
+$2\pi r = n\lambda$
+
+Substituting $\lambda = h/mv$ and rearranging gives $mvr = \dfrac{nh}{2\pi} = n\hbar$. This is Bohr's rule for angular momentum, so it is not an extra assumption. It follows from the wave picture.
+
+</IntroStep>
+
+<IntroStep title="Hydrogen, n = 1 to 4">
+
+<table>
+<tbody>
+<tr><th>n</th><th>Orbit radius $r_n$ (nm)</th><th>Speed $v_n$ (m s⁻¹)</th><th>de Broglie wavelength $\lambda_n$ (nm)</th><th>Circumference $2\pi r_n$ (nm)</th></tr>
+<tr><td>1</td><td>0.0529</td><td>2.19 × 10⁶</td><td>0.332</td><td>0.332</td></tr>
+<tr><td>2</td><td>0.212</td><td>1.09 × 10⁶</td><td>0.665</td><td>1.33</td></tr>
+<tr><td>3</td><td>0.476</td><td>7.29 × 10⁵</td><td>0.997</td><td>2.99</td></tr>
+<tr><td>4</td><td>0.847</td><td>5.47 × 10⁵</td><td>1.33</td><td>5.32</td></tr>
+</tbody>
+</table>
+
+Each orbit has a circumference equal to $n$ wavelengths, so the wave fits around it exactly. The wavelength grows with $n$ because the electron slows down in the higher orbits.
+
+</IntroStep>
+
+<IntroStep title="Interactive: standing waves around the orbit">
+
+Move the slider. The orbit is drawn with a standing wave that has $n$ lobes, one for each wavelength that fits around the circle. The right-hand panel unrolls the circle into a straight line, so you can count the wavelengths.
+
+<DeBroglieOrbit />
+
+</IntroStep>
+
+<IntroStep title="Bohr and de Broglie compared">
+
+<table>
+<tbody>
+<tr><th>Feature</th><th>Bohr model (1913)</th><th>De Broglie wave picture (1924)</th></tr>
+<tr><td>Orbit radius</td><td>Fixed by the rule $mvr = n\hbar$</td><td>Fixed by requiring a whole number of wavelengths around the orbit</td></tr>
+<tr><td>What is quantised</td><td>Angular momentum, as a rule added to the model</td><td>The same quantity, but it follows from the wave nature of the electron</td></tr>
+<tr><td>Picture of the electron</td><td>A particle in a circular orbit</td><td>A wave that fits around the orbit, so the particle picture needs care</td></tr>
+<tr><td>Main limitation</td><td>Works for hydrogen-like atoms, but not for atoms with more than one electron</td><td>Leads on to Schrödinger's wave equation, which describes electrons in more complex atoms (beyond NCEA)</td></tr>
+</tbody>
+</table>
+
+</IntroStep>
+
+<IntroStep title="Where the electron cloud came from">
+
+- <strong>1926, Schrödinger:</strong> he wrote a wave equation for the electron in an atom. Its solutions $\psi$ are allowed wave patterns, each with a set of quantum numbers. Bohr's orbit is replaced by a wave pattern around the nucleus.
+- <strong>1926, Born:</strong> he proposed that $|\psi|^2$ gives the probability of finding the electron at a point. The electron is not on a path, so the cloud is a map of likelihood.
+- <strong>1927, Heisenberg:</strong> position and momentum cannot both be known exactly, so an orbit with a definite radius and speed cannot be measured. A probability cloud is needed instead.
+
+Bohr's model still gives the right energy levels for hydrogen. The cloud model keeps those energies and changes the picture of where the electron is.
+
+</IntroStep>
+
+<IntroStep title="Interactive: 3D electron clouds, coloured by energy level">
+
+Each dot is one possible position of the electron, so the density of dots is the probability. Colours show the energy level: <span style={{ color: 'rgb(120, 217, 247)' }}>n = 1</span>, <span style={{ color: 'rgb(240, 166, 106)' }}>n = 2</span>, <span style={{ color: 'rgb(197, 162, 255)' }}>n = 3</span>. Tick orbitals to show them together. Each p or d shape is one orientation (2p along z, 3d z²); the other orientations are the same shape turned. Drag the cloud with the mouse to turn it.
+
+<ElectronClouds />
+
+</IntroStep>
+
+<IntroStep title="Shells, subshells and the letters s, p, d, f">
+
+Each energy level $n$ has subshells, labelled by a second quantum number $l$. Chemists use the letters below. Only s, p and d are shown in the simulation, and f is beyond NCEA.
+
+<table>
+<tbody>
+<tr><th>Subshell</th><th>$l$</th><th>Shape</th><th>Orbitals</th><th>Electrons</th></tr>
+<tr><td>s</td><td>0</td><td>Sphere</td><td>1</td><td>2</td></tr>
+<tr><td>p</td><td>1</td><td>Dumbbell along x, y or z</td><td>3</td><td>6</td></tr>
+<tr><td>d</td><td>2</td><td>Four-lobed and dumbbell-with-ring shapes</td><td>5</td><td>10</td></tr>
+<tr><td>f</td><td>3</td><td>More complex lobed shapes</td><td>7</td><td>14</td></tr>
+</tbody>
+</table>
+
+Each shell with a given $n$ contains $n^2$ orbitals and holds $2n^2$ electrons. The letters are why chemistry talks about s and p electrons.
+
+</IntroStep>
+
+<IntroStep title="How the model shrank the building blocks">
+
+Before 1964, physicists had found hundreds of hadrons (particles that feel the strong force, such as protons, neutrons and pions), and many seemed equally fundamental. Gell-Mann and Zweig showed that this pattern could be explained by a small set of building blocks. Three quark flavours, u, d and s, and their antiquarks were enough to build the known hadrons.
+
+This also made the proton and neutron less fundamental. Instead of being simple particles, they became combinations of three quarks. The proton is about $10^{-15}$ m across, and in experiments so far each quark has looked point-like.
+
+In 1968, experiments at SLAC fired electrons at protons and found hard scattering from point-like particles inside, which were identified with quarks. Gell-Mann received the 1969 Nobel Prize in Physics for his work on the classification of elementary particles.
+
+</IntroStep>

@@ -86,6 +86,7 @@ export const labs: readonly LabMeta[] = [
     credits: 3,
     type: 'int',
     ownsKey: (key) => key === 'modern-scope',
+    load: () => import('./y13-modern'),
   },
   {
     id: 'y13elec',

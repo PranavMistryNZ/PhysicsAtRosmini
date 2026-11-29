@@ -1,0 +1,194 @@
+import { LabFigure } from '../../LabFigure';
+
+<SectionIdentity number="01" title="The photoelectric effect">Energy comes in packets. Light arrives as photons, and one photon can free one electron from a metal.</SectionIdentity>
+
+## Quanta, photons and the photoelectric effect
+
+Seven ideas. 1.1.1 and 1.1.2 introduce quantised energy; 1.1.3 to 1.1.6 cover the photoelectric effect. See what classical physics expected in 1.2, then test it in the lab in 1.3.
+
+<IntroStep title="1.1.1 · Black-body radiation and the quantisation of energy">
+
+All hot bodies radiate. An ideal radiator is called a <strong>black body</strong>. Classical physics assumed the thermal energy of a hot body is shared among its atoms, making them vibrate and emit electromagnetic waves of every frequency.
+
+- At long wavelengths the classical prediction matched experiment.
+- At short wavelengths the predicted intensity rose towards infinity, which would break conservation of energy. This failure is called the <strong>ultraviolet catastrophe</strong>.
+
+<LabFigure caption="The ultraviolet catastrophe: classical physics agrees with experiment at long wavelengths but fails completely at short ones.">
+
+<svg viewBox="0 0 520 250" role="img" aria-label="Graph of intensity versus wavelength for a hot body. The measured curve rises to a peak and falls to zero at short wavelengths; the classical prediction keeps rising without limit."> <line x1="50" y1="215" x2="490" y2="215" className="ax" /><line x1="50" y1="215" x2="50" y2="30" className="ax" /> <path d="M490.0 211.7 L487.0 211.6 L483.9 211.5 L480.9 211.4 L477.9 211.3 L474.8 211.2 L471.8 211.1 L468.8 211.0 L465.7 210.9 L462.7 210.8 L459.7 210.7 L456.6 210.5 L453.6 210.4 L450.6 210.3 L447.5 210.1 L444.5 210.0 L441.4 209.8 L438.4 209.7 L435.4 209.5 L432.3 209.4 L429.3 209.2 L426.3 209.0 L423.2 208.8 L420.2 208.6 L417.2 208.4 L414.1 208.2 L411.1 208.0 L408.1 207.7 L405.0 207.5 L402.0 207.2 L399.0 207.0 L395.9 206.7 L392.9 206.4 L389.9 206.1 L386.8 205.8 L383.8 205.5 L380.8 205.2 L377.7 204.8 L374.7 204.4 L371.7 204.1 L368.6 203.6 L365.6 203.2 L362.6 202.8 L359.5 202.3 L356.5 201.8 L353.4 201.3 L350.4 200.8 L347.4 200.2 L344.3 199.6 L341.3 199.0 L338.3 198.4 L335.2 197.7 L332.2 197.0 L329.2 196.2 L326.1 195.4 L323.1 194.6 L320.1 193.7 L317.0 192.8 L314.0 191.8 L311.0 190.8 L307.9 189.7 L304.9 188.5 L301.9 187.3 L298.8 186.0 L295.8 184.6 L292.8 183.2 L289.7 181.6 L286.7 180.0 L283.7 178.2 L280.6 176.4 L277.6 174.4 L274.6 172.3 L271.5 170.1 L268.5 167.7 L265.4 165.2 L262.4 162.5 L259.4 159.6 L256.3 156.5 L253.3 153.2 L250.3 149.6 L247.2 145.8 L244.2 141.7 L241.2 137.3 L238.1 132.5 L235.1 127.4 L232.1 121.9 L229.0 115.9 L226.0 109.5 L223.0 102.5 L219.9 95.0 L216.9 86.8 L213.9 77.9 L210.8 68.1 L207.8 57.6 L204.8 46.0 L201.7 33.4" className="c2 dash" /><path d="M50.0 215.0 L57.6 214.5 L65.2 207.3 L72.8 184.1 L80.3 149.2 L87.9 114.9 L95.5 89.4 L103.1 75.2 L110.7 70.7 L118.3 73.3 L125.9 80.4 L133.4 89.9 L141.0 100.6 L148.6 111.4 L156.2 121.8 L163.8 131.5 L171.4 140.4 L179.0 148.4 L186.6 155.6 L194.1 161.9 L201.7 167.6 L209.3 172.6 L216.9 177.0 L224.5 180.9 L232.1 184.4 L239.7 187.4 L247.2 190.1 L254.8 192.5 L262.4 194.6 L270.0 196.5 L277.6 198.2 L285.2 199.7 L292.8 201.0 L300.3 202.2 L307.9 203.3 L315.5 204.3 L323.1 205.2 L330.7 205.9 L338.3 206.7 L345.9 207.3 L353.4 207.9 L361.0 208.4 L368.6 208.9 L376.2 209.3 L383.8 209.7 L391.4 210.1 L399.0 210.4 L406.6 210.8 L414.1 211.0 L421.7 211.3 L429.3 211.5 L436.9 211.8 L444.5 212.0 L452.1 212.1 L459.7 212.3 L467.2 212.5 L474.8 212.6 L482.4 212.8 L490.0 212.9" className="c1" /> <text x="490" y="233" textAnchor="end" className="mu">wavelength →</text><text x="52" y="233" className="mu">short (ultraviolet)</text> <text x="42" y="34" textAnchor="end" className="mu" transform="rotate(-90 42 34)">intensity</text> <text x="214" y="42" className="t2">classical prediction: rises without limit</text> <text x="84" y="201" className="t1">experiment and Planck</text> </svg>
+
+</LabFigure>
+
+In 1900 Max Planck showed the measured spectrum could be explained if the oscillators that emit the radiation can only have <strong>discrete energies</strong>: zero, or a whole-number multiple of a fixed amount, a <strong>quantum</strong>, that depends on the frequency:
+
+<Formula>
+
+$$
+E=nhf\qquad h=6.63\times10^{-34}\ \text{J s}
+$$
+
+</Formula>
+
+- At high frequency one quantum $hf$ is large, so an oscillator needs a lot of energy just to reach its first vibration state.
+- Thermal energy is shared out randomly, so a high-frequency oscillator is very unlikely to receive that much. These oscillators are effectively "switched off".
+- The intensity at high frequencies therefore falls to zero, exactly as observed.
+
+</IntroStep>
+
+<IntroStep title="1.1.2 · Photons and the electronvolt">
+
+Light spreads out like a wave (it reflects, refracts, diffracts and interferes), but it delivers its energy in packets called <strong>photons</strong>. Each photon is one quantum of energy:
+
+<Formula>
+
+$$
+E=hf=\dfrac{hc}{\lambda}
+$$
+
+</Formula>
+
+- Higher frequency (shorter wavelength) means more energy per photon: a UV photon carries more energy than a red one.
+- Brighter light of the same colour means <em>more</em> photons per second, not more energetic ones. A beam gets dimmer as it spreads out, but the energy of each photon does not change.
+
+Photon and particle energies are tiny, so we use the <strong>electronvolt</strong>: the work done on an electron when it moves through a potential difference of one volt.
+
+<Formula>
+
+$$
+E=QV\qquad 1\ \text{eV}=1.60\times10^{-19}\ \text{J}
+$$
+
+</Formula>
+
+- 1 J = 6.25 × 10¹⁸ eV.
+- Visible photons are about 1.8 eV (red) to 3.1 eV (violet).
+
+</IntroStep>
+
+<IntroStep title="1.1.3 · The photoelectric effect: discovery and observations">
+
+When some metals are illuminated by visible or ultraviolet light, electrons are emitted from the surface. This is the <strong>photoelectric effect</strong>.
+
+- <strong>1887, Hertz:</strong> a spark passes more easily between two electrodes when they are lit with ultraviolet radiation.
+- <strong>1888, Hallwachs:</strong> experiments with charged electroscopes showed that the illumination releases negatively charged particles.
+- <strong>After 1897, Lenard:</strong> once J. J. Thomson had discovered the electron, Lenard showed that the particles are electrons and measured their energies.
+
+The experiments show:
+
+- No electrons are emitted below a <strong>threshold frequency</strong> $f_{0}$, however bright the light. $f_{0}$ depends on the metal.
+- Above $f_{0}$, emission starts <strong>the instant</strong> the surface is lit, even with very dim light.
+- The electrons leave with a range of kinetic energies, from zero up to a maximum. The <strong>maximum kinetic energy</strong> increases with frequency and does not depend on intensity.
+- Above $f_{0}$, the <strong>number</strong> of electrons emitted per second (the current) is proportional to the intensity.
+
+</IntroStep>
+
+<IntroStep title="1.1.4 · Why the wave model fails">
+
+In the wave model, the energy of light is spread evenly over the wave front, so every electron in the surface absorbs an equal small share.
+
+<table>
+<tbody>
+<tr><th>Wave model predicts</th><th>Experiment shows</th></tr>
+<tr><td>Very dim light gives no electrons, or a long delay while the energy builds up.</td><td>Emission is immediate, even with very dim light.</td></tr>
+<tr><td>Brighter light delivers more energy, so the electrons should be faster.</td><td>Intensity does not change the maximum kinetic energy.</td></tr>
+<tr><td>Frequency should not affect the kinetic energy.</td><td>Maximum kinetic energy increases with frequency.</td></tr>
+<tr><td>Any frequency should work if the light is bright enough.</td><td>There is a threshold frequency below which nothing is emitted.</td></tr>
+</tbody>
+</table>
+
+None of the wave predictions matches the observations. A new model of light was needed. Watch the wave model's predictions play out in 1.2.
+
+</IntroStep>
+
+<IntroStep title="1.1.5 · Einstein's photon model and the work function">
+
+In 1905 Einstein used Planck's idea: light is made of photons, each delivering one quantum $E = hf$. When a photon meets an electron it is <strong>either</strong> reflected with no loss of energy, <strong>or</strong> it gives up <strong>all</strong> its energy to that one electron.
+
+- One photon frees at most one electron, so the number of electrons is proportional to the number of photons (the intensity).
+- An electron can leave as soon as a photon arrives, so emission is instant.
+
+Some of the photon's energy is used to overcome the forces binding the electron to the metal. The minimum energy needed is the <strong>work function $\phi$</strong>. At the threshold frequency the photon has only just enough:
+
+<Formula>
+
+$$
+hf_0=\phi
+$$
+
+</Formula>
+
+If $f > f_{0}$, the energy left over becomes kinetic energy. This is <strong>Einstein's photoelectric equation</strong>:
+
+<Formula>
+
+$$
+E_{k(\text{max})}=hf-\phi\qquad \tfrac{1}{2}mv_{\text{max}}^{2}=hf-\phi=h(f-f_0)
+$$
+
+</Formula>
+
+- It is a <em>maximum</em> because most electrons lose some energy in collisions with atoms on the way to the surface.
+- Threshold wavelength: $\lambda_{0} = hc/\phi$.
+
+</IntroStep>
+
+<IntroStep title="1.1.6 · Stopping potential">
+
+In the experiment, light of known frequency falls on the metal plate. Emitted electrons cross to a collector, and a sensitive meter shows the current. An opposing voltage $V$ is then applied, so the electrons are pulled back towards the plate they came from. The work done on each electron is $W = QV = eV$, so only electrons with enough kinetic energy still reach the collector.
+
+The <strong>stopping voltage</strong> $V_{s}$ is the voltage that only just reduces the current to zero. It stops even the fastest electrons:
+
+<Formula>
+
+$$
+eV_s=\tfrac{1}{2}mv_{\text{max}}^{2}=hf-\phi
+$$
+
+</Formula>
+
+Measuring $V_{s}$ for light of several frequencies gives a straight-line graph:
+
+<Formula>
+
+$$
+V_s=\dfrac{h}{e}f-\dfrac{\phi}{e}
+$$
+
+</Formula>
+
+<LabFigure caption="Stopping voltage versus frequency. Every metal gives the same gradient, h/e; a larger work function shifts the line to the right.">
+
+<svg viewBox="0 0 520 260" role="img" aria-label="Graph of stopping voltage versus frequency: two parallel straight lines for two metals, each starting from its threshold frequency on the frequency axis."> <line x1="70" y1="170" x2="490" y2="170" className="ax" /><line x1="70" y1="20" x2="70" y2="245" className="ax" /> <line x1="70" y1="235" x2="200" y2="170" className="c1 dash" /><line x1="200" y1="170" x2="460" y2="40" className="c1" /> <line x1="300" y1="170" x2="480" y2="80" className="c2" /> <circle cx="200" cy="170" r="4" className="f1" /><circle cx="300" cy="170" r="4" className="f2" /><circle cx="70" cy="235" r="4" className="f1" /> <text x="490" y="188" textAnchor="end" className="mu">frequency, f →</text><text x="60" y="28" textAnchor="end" className="mu">V<tspan dy="3" fontSize="9">s</tspan></text> <text x="208" y="190" className="t1">f₀ (metal A)</text><text x="308" y="190" className="t2">f₀ (metal B)</text> <text x="78" y="248" className="t1">intercept = −φ/e</text> <text x="330" y="70" textAnchor="end" className="t1">gradient = h/e</text> <text x="490" y="158" textAnchor="end" className="t2">metal B: larger φ</text> </svg>
+
+</LabFigure>
+
+- Gradient = $h/e$, the same for every metal.
+- $x$-intercept = threshold frequency $f_{0}$; $y$-intercept = −$\phi /e$.
+- Plotting $E_{k(\text{max})}$ versus $f$ instead gives gradient $h$ and $y$-intercept −$\phi$. Build this graph in 1.3.
+
+</IntroStep>
+
+<IntroStep title="1.1.7 · Wave–particle duality">
+
+Light cannot be described by one model alone. Some experiments can only be explained if light is a <strong>wave</strong>; others only if it arrives as <strong>particles</strong> (photons). Using whichever model fits the situation is called <strong>wave–particle duality</strong>.
+
+<table>
+<thead>
+<tr><th>Evidence</th><th>What is observed</th><th>Model needed</th></tr>
+</thead>
+<tbody>
+<tr><td>Interference and diffraction (double slits, gratings)</td><td>Bright and dark fringes where light from different paths overlaps</td><td><strong>Wave</strong>: only waves can superpose and cancel</td></tr>
+<tr><td>Photoelectric effect</td><td>A threshold frequency, no time delay, and $E_{k(\text{max})}$ that depends on frequency but not intensity</td><td><strong>Particle</strong>: each electron absorbs one photon of energy $hf$</td></tr>
+<tr><td>Line spectra</td><td>Atoms emit and absorb only certain frequencies</td><td><strong>Particle</strong>: one photon per electron transition, $hf = \Delta E$</td></tr>
+</tbody>
+</table>
+
+- The two models are linked by $E = hf$: the photon energy (a particle idea) is set by the frequency (a wave idea).
+- Light travels and spreads like a wave, but it transfers energy to matter in whole photons.
+- Duality is not just for light. Electrons, usually thought of as particles, also diffract and interfere like waves.
+
+<strong>Say it like this:</strong> “The photoelectric effect shows light behaving as particles, because one photon gives all of its energy to one electron. Interference shows light behaving as a wave. Light has both wave and particle properties.”
+
+<p><SectionLink to="atom/debroglie">2.6 Electron waves →</SectionLink></p>
+
+</IntroStep>
