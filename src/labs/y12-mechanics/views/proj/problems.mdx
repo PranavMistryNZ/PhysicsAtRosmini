@@ -1,0 +1,72 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 5.4 · Exam-style problems: projectile motion
+
+Two original practice questions in the style of NCEA Level 2 AS91171 papers. They are not NZQA questions. Attempt every part before opening the worked answer. Take $g = 9.8\,\mathrm{m\,s^{-2}}$.
+
+<ExamQuestion title="QUESTION ONE" subject="Cliff kick · horizontal launch">
+
+A ball is kicked **horizontally** at **12 m s⁻¹** from the top of a **20 m** cliff. Ignore air resistance.
+
+**(a)** Calculate the time the ball is in the air. <Level>A</Level>
+
+**(b)** Calculate how far from the base of the cliff the ball lands. <Level>M</Level>
+
+**(c)** Calculate the ball's velocity (size and direction) just before it lands. <Level>M</Level>
+
+**(d)** The ball is kicked at 24 m s⁻¹ instead. Explain what happens to the flight time and the range. <Level>E</Level>
+
+<ModelAnswer title="Show worked answer · Question One">
+
+**(a)** Vertically, $v_{i}$ = 0 because the kick is horizontal. $20 = \tfrac{1}{2} \times 9.8 \times t^{2}$, so $t = 2.02 \,\mathrm{s}$.
+
+**(b)** Horizontally, the velocity is constant: $d_{x} = 12 \times 2.02 = 24.2 \,\mathrm{m}$.
+
+**(c)** $v_{y} = 9.8 \times 2.02 = 19.8 \,\mathrm{m\,s^{-1}}$ down and $v_{x} = 12 \,\mathrm{m\,s^{-1}}$. $v = \sqrt{12^{2} + 19.8^{2}} = 23.2 \,\mathrm{m\,s^{-1}}$ at $\tan ^{-1}(19.8 \div 12) = 59^\circ$ below the horizontal.
+
+**(d)** The flight time depends only on the vertical motion: the same 20 m drop with $v_{y}$ starting at 0. So the time stays 2.02 s. The horizontal velocity doubles over the same time, so the range doubles to 48.5 m.
+
+<Note>
+
+Marking focus: independence of horizontal and vertical motion stated and used; vector addition for the final velocity with a direction.
+
+</Note>
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION TWO" subject="Probe launch · angled projectile">
+
+A probe is launched from level ground at **20 m s⁻¹** at **40°** above the horizontal. Ignore air resistance.
+
+**(a)** Calculate the horizontal and vertical components of the launch velocity. <Level>A</Level>
+
+**(b)** Calculate the time of flight and the range. <Level>M</Level>
+
+**(c)** Calculate the maximum height. <Level>M</Level>
+
+**(d)** Explain why a launch at 50° at the same speed lands at the same place, and describe how air resistance would change the path. <Level>E</Level>
+
+<ModelAnswer title="Show worked answer · Question Two">
+
+**(a)** $v_{x} = 20 \cos 40^\circ = 15.3 \,\mathrm{m\,s^{-1}}$, $v_{y} = 20 \sin 40^\circ = 12.9 \,\mathrm{m\,s^{-1}}$
+
+**(b)** Time to the top: $t = 12.86 \div 9.8 = 1.31 \,\mathrm{s}$. The flight is symmetric, so the total time is **2.62 s**. Range: $15.32 \times 2.62 = 40.2 \,\mathrm{m}$.
+
+**(c)** $h = v_{y}^{2} \div 2g = 12.86^{2} \div 19.6 = 8.4 \,\mathrm{m}$
+
+**(d)** At 50°, $v_{y}$ is larger (so the probe is in the air longer) but $v_{x}$ is smaller. The two changes exactly balance: 20 sin 50° and 20 cos 50° are 20 cos 40° and 20 sin 40° swapped, so the product $v_{x}$ × time is the same and the range is 40.2 m again. Angles that add to 90° give equal ranges on level ground. Air resistance acts against the velocity, so $v_{x}$ falls during the flight and the upward climb is shorter. The probe reaches a lower maximum height, has a shorter range, and comes down more steeply than it went up, so the path is no longer symmetric.
+
+<Note>
+
+Marking focus: components; the link between time, range and height; a reasoned comparison rather than a statement.
+
+</Note>
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<TopicFooter topic="proj" view="problems" />

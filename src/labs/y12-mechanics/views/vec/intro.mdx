@@ -1,0 +1,178 @@
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 2.1 · Vectors foundations
+
+Vectors are the language of the rest of mechanics: forces, momentum and projectiles all need them. Open each panel for the detail you need.
+
+<IntroStep title="Vectors">
+
+### Scalars and vectors
+
+<CardGrid columns={2}>
+
+<ContentCard title="Scalar: size only">
+
+A number with a unit. Scalars add like ordinary numbers.
+
+<Note>
+
+Examples: distance, speed, mass, time, energy, power, work, temperature.
+
+</Note>
+
+$40 \,\mathrm{m},\ 12 \,\mathrm{m\,s^{-1}},\ 65 \,\mathrm{kg},\ 3.0 \,\mathrm{s}$
+
+</ContentCard>
+
+<ContentCard title="Vector: size and direction">
+
+A number, a unit and a direction. Drawn as an arrow: its length shows the size and it points in the direction.
+
+<Note>
+
+Examples: displacement, velocity, acceleration, force, weight, momentum, impulse.
+
+</Note>
+
+$40 \,\mathrm{m}\ \text{north},\ 12 \,\mathrm{m\,s^{-1}}\ \text{left},\ 590 \,\mathrm{N}\ \text{down}$
+
+</ContentCard>
+
+</CardGrid>
+
+Many quantities come in pairs: **distance** (scalar) and **displacement** (vector), **speed** and **velocity**, **mass** and **weight**. A runner who completes one 400 m lap has run a distance of 400 m but has a displacement of zero, because they finish where they started.
+
+### Two different jobs: combining vectors and splitting into components
+
+Students often mix these up. They go in opposite directions.
+
+<CardGrid columns={2}>
+
+<ContentCard title="Adding or subtracting: many → one">
+
+<Figure caption="Two vectors A and B drawn tip to tail with the resultant from the start of A to the tip of B, marked with a double arrowhead">
+<svg viewBox="0 0 240 130" role="img" aria-label="Two vectors A and B drawn tip to tail with the resultant from the start of A to the tip of B, marked with a double arrowhead" style={{"width": "100%", "maxWidth": "280px", "height": "auto"}}>
+            <g fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M30 110h120" style={{"stroke": "var(--topic)"}}></path><path d="M140 103l10 7-10 7" style={{"stroke": "var(--topic)"}}></path>
+              <path d="M150 110V30" style={{"stroke": "#f0a66a"}}></path><path d="M143 40l7-10 7 10" style={{"stroke": "#f0a66a"}}></path>
+              <path d="M30 110L150 30" style={{"stroke": "var(--topic)"}}></path><path d="M93.1 76.4L97.5 65.0L85.3 64.7M85.6 81.4L90.0 70.0L77.8 69.7" style={{"stroke": "var(--topic)"}}></path>
+            </g>
+            <g fontFamily="JetBrains Mono" fontSize="12"><text x="80" y="126" style={{"fill": "var(--topic)"}}>A</text><text x="158" y="74" style={{"fill": "#f0a66a"}}>B</text><text x="50" y="66" style={{"fill": "var(--topic)"}}>A + B</text></g>
+          </svg>
+</Figure>
+
+Two or more **separate** vectors act together, and you combine them into **one resultant**. Draw them nose to tail. The resultant goes from the tail of the first to the nose of the last, and is marked with two arrowheads.
+
+<Note>
+
+Use it for: two forces pulling on the same object; a walk made of several legs; a boat's velocity plus the river current. Subtracting ($A - B = A + (-B)$) gives a **change**, such as $\Delta v = v_{f} + (-v_{i})$: flip the second vector, label it with a minus sign, and add it nose to tail.
+
+</Note>
+
+</ContentCard>
+
+<ContentCard title="Components: one → two">
+
+<Figure caption="One vector F at an angle, with its horizontal and vertical components both drawn from the same starting point, completing a rectangle">
+<svg viewBox="0 0 240 130" role="img" aria-label="One vector F at an angle, with its horizontal and vertical components both drawn from the same starting point, completing a rectangle" style={{"width": "100%", "maxWidth": "280px", "height": "auto"}}>
+            <g fill="none" strokeWidth="1.2" style={{"stroke": "currentColor"}} strokeDasharray="2 4"><path d="M200 110V30M80 30H200"></path></g>
+            <g fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M80 110H200" style={{"stroke": "var(--topic)"}} strokeDasharray="7 5"></path><path d="M190.0 117.0L200.0 110.0L190.0 103.0" style={{"stroke": "var(--topic)"}}></path>
+              <path d="M80 110V30" style={{"stroke": "#f0a66a"}} strokeDasharray="7 5"></path><path d="M87.0 40.0L80.0 30.0L73.0 40.0" style={{"stroke": "#f0a66a"}}></path>
+              <path d="M80 110L200 30" style={{"stroke": "var(--topic)"}}></path><path d="M195.6 41.4L200.0 30.0L187.8 29.7" style={{"stroke": "var(--topic)"}}></path>
+              <path d="M120 110a40 40 0 0 0-6-22" style={{"stroke": "currentColor"}} strokeWidth="1.5"></path>
+            </g>
+            <g fontFamily="JetBrains Mono" fontSize="12"><text x="118" y="126" style={{"fill": "var(--topic)"}}>F cos θ</text><text x="72" y="74" textAnchor="end" style={{"fill": "#f0a66a"}}>F sin θ</text><text x="124" y="62" style={{"fill": "var(--topic)"}}>F</text><text x="126" y="104" style={{"fill": "currentColor"}}>θ</text></g>
+          </svg>
+</Figure>
+
+**One** vector is split into **two perpendicular parts**, usually horizontal and vertical. Together the components have exactly the same effect as the original vector.
+
+<Note>
+
+Use it for: a projectile's launch velocity (horizontal and vertical motion are worked out separately); a rope pulling a crate at an angle; a force meter held at an angle.
+
+</Note>
+
+</ContentCard>
+
+</CardGrid>
+
+|  | Adding / subtracting | Components |
+| --- | --- | --- |
+| Starts with | two or more vectors | one vector |
+| Ends with | one resultant | two perpendicular parts |
+| Diagram | arrows tip to tail; the resultant closes the triangle | the original vector is the diagonal; the components are the sides of the right-angled triangle |
+| Maths | $R = \sqrt{A^{2} + B^{2}}$, $\tan\theta = \frac{B}{A}$ (at right angles) | horizontal $= V\cos\theta$, vertical $= V\sin\theta$ |
+
+<ContentCard title="Watch out">
+
+Components **replace** the vector, they don't add to it. Once you have split a 150 N pull into 130 N horizontal and 75 N vertical, use those two parts **or** the 150 N, never all three, or you will count the same force twice.
+
+</ContentCard>
+
+### Examples
+
+<ContentCard title="Adding at right angles">
+
+Forces of 3.0 N east and 4.0 N north act on a box.
+
+$R = \sqrt{3.0^{2} + 4.0^{2}} = 5.0 \,\mathrm{N},\ \tan \theta = 4.0 \div 3.0,\ \theta = 53^\circ$
+
+Resultant: **5.0 N at 53° north of east**.
+
+</ContentCard>
+
+<ContentCard title="Adding in a line">
+
+A 600 N push forwards and 250 N of friction backwards. Take forwards as +.
+
+$(+600) + (-250) = +350 \,\mathrm{N}$
+
+Net force: **350 N forwards**.
+
+</ContentCard>
+
+<ContentCard title="Subtracting: change in velocity">
+
+A ball hits a wall at 6.0 m s⁻¹ right and bounces back at 4.0 m s⁻¹ left. Take right as +.
+
+$\Delta v = v_{f} + (-v_{i}) = (-4.0) - (+6.0) = -10 \,\mathrm{m\,s^{-1}}$
+
+Change in velocity: **10 m s⁻¹ to the left**, much bigger than the 2 m s⁻¹ drop in speed.
+
+</ContentCard>
+
+<ContentCard title="Components">
+
+A ball is kicked at 20 m s⁻¹ at 40° above the horizontal.
+
+$v_{x} = 20 \cos 40^\circ = 15.3 \,\mathrm{m\,s^{-1}},\ v_{y} = 20 \sin 40^\circ = 12.9 \,\mathrm{m\,s^{-1}}$
+
+The ball moves sideways at 15.3 m s⁻¹ while it rises and falls as if thrown straight up at 12.9 m s⁻¹.
+
+</ContentCard>
+
+<Note>
+
+Try both in the interactive vector lab: <SectionLink to="vec/lab">phase Vector lab</SectionLink>
+
+</Note>
+
+</IntroStep>
+
+<IntroStep title="Relative velocity">
+
+Every velocity is measured relative to something. The velocity of A as seen from B is a vector subtraction: $v_{A\,\text{rel}\,B} = v_{A} - v_{B}$. Two cars travelling north at 25 m s⁻¹ and 20 m s⁻¹ see each other moving at 5 m s⁻¹.
+
+A boat in a current or a plane in a crosswind moves with its own velocity **plus** the velocity of the water or air. Add them tip to tail. The crossing time uses only the velocity component straight across; the drift is the sideways velocity × that time.
+
+<Note>
+
+<SectionLink to="vec/relvel">Try river crossings and crosswinds → phase </SectionLink>
+
+</Note>
+
+</IntroStep>
+
+<TopicFooter topic="vec" view="intro" />

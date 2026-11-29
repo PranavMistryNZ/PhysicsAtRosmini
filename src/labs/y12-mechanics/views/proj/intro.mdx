@@ -1,0 +1,69 @@
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 5.1 · Projectile foundations
+
+A projectile combines the two earlier topics: constant-acceleration motion (vertically) and vectors (to split the launch velocity). Open each panel for the detail you need.
+
+<IntroStep title="Projectiles: two motions at once">
+
+After launch, the only force on a projectile (ignoring air resistance) is its weight, which acts straight down. So the two directions behave completely differently:
+
+<CardGrid columns={2}>
+
+<ContentCard title="Horizontal">
+
+No force, so no acceleration. $v_{x}$ is constant and $d_{x} = v_{x}t$.
+
+</ContentCard>
+
+<ContentCard title="Vertical">
+
+$a = 9.8\,\mathrm{m\,s^{-2}}$ down. Use the constant-acceleration equations with $v_{y}$.
+
+</ContentCard>
+
+</CardGrid>
+
+The only thing the two directions share is **time**. Find it from whichever direction you have enough information for, then use it in the other.
+
+</IntroStep>
+
+<IntroStep title="Projectile recipe">
+
+<CardGrid columns={2}>
+
+<ContentCard title="Step 1 · Resolve">
+
+$v_{x} = v \cos \theta$ and $v_{y} = v \sin \theta$
+
+</ContentCard>
+
+<ContentCard title="Step 2 · Time from vertical">
+
+Level ground: time to the top is $t = v_{y} \div 9.8$, so flight time is double that. From a height, use $d = v_{i}t + \tfrac{1}{2}at^{2}$.
+
+</ContentCard>
+
+<ContentCard title="Step 3 · Range from horizontal">
+
+$$d_{x} = v_{x} \times t$$
+
+</ContentCard>
+
+<ContentCard title="Step 4 · Max height">
+
+At the top $v_{y}$ = 0: $0 = v_{y}^{2} - 2(9.8)h$, so $h = v_{y}^{2} \div 19.6$
+
+</ContentCard>
+
+</CardGrid>
+
+<Note>
+
+<SectionLink to="proj/lab">Launch some projectiles → phase </SectionLink>
+
+</Note>
+
+</IntroStep>
+
+<TopicFooter topic="proj" view="intro" />

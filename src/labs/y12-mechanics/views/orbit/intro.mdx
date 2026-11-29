@@ -1,0 +1,70 @@
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 3.1 · Circular motion foundations
+
+At Level 2 you study objects moving in a horizontal circle at constant speed, where one force alone provides the centripetal force.
+
+<IntroStep title="Constant speed, changing velocity">
+
+Velocity is a vector. Moving in a circle, the direction keeps changing even if the speed doesn't, so the velocity is changing and the object **is accelerating**.
+
+The velocity at any instant is along the **tangent** to the circle.
+
+</IntroStep>
+
+<IntroStep title="Centripetal acceleration points to the centre">
+
+<Figure caption="Two velocity vectors on a circle and their difference pointing towards the centre">
+<svg viewBox="0 0 420 170" role="img" aria-label="Two velocity vectors on a circle and their difference pointing towards the centre" style={{"width": "100%", "maxWidth": "480px", "height": "auto"}}>
+        <circle cx="90" cy="90" r="65" fill="none" style={{"stroke": "currentColor"}} strokeWidth="2" strokeDasharray="4 5"></circle><circle cx="90" cy="90" r="3" style={{"fill": "currentColor"}}></circle>
+        <g strokeWidth="3" strokeLinecap="round" fill="none"><path d="M90 25h60" style={{"stroke": "var(--topic)"}}></path><path d="M143 19l7 6-7 6" style={{"stroke": "var(--topic)"}}></path><path d="M136 44l42 42" style={{"stroke": "#f0a66a"}}></path><path d="M168 85l10 1-1-10" style={{"stroke": "#f0a66a"}}></path></g>
+        <g transform="translate(250 30)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none"><path d="M0 40L42 82" style={{"stroke": "#f0a66a"}}></path><path d="M34 81.3L42 82L41.3 74" style={{"stroke": "#f0a66a"}}></path><path d="M42 82L-18 82" style={{"stroke": "var(--topic)"}}></path><path d="M-10 76L-18 82L-10 88" style={{"stroke": "var(--topic)"}}></path><path d="M0 40L-18 82" style={{"stroke": "var(--topic)"}}></path><path d="M-11.5 56.7L-10.6 64.7L-4.1 59.8" style={{"stroke": "var(--topic)"}}></path><path d="M-8.3 49.3L-7.4 57.3L-1 52.5" style={{"stroke": "var(--topic)"}}></path><g fontFamily="JetBrains Mono" fontSize="11" stroke="none"><text x="30" y="56" style={{"fill": "#f0a66a"}}>v₂</text><text x="6" y="98" style={{"fill": "var(--topic)"}}>−v₁</text><text x="-34" y="60" style={{"fill": "var(--topic)"}}>Δv</text></g></g>
+        <g fontFamily="JetBrains Mono" fontSize="12"><text x="152" y="22" style={{"fill": "var(--topic)"}}>v₁</text><text x="182" y="98" style={{"fill": "#f0a66a"}}>v₂</text><text x="254" y="22" style={{"fill": "currentColor"}}>v₂ = v₁ + Δv</text><text x="304" y="112" style={{"fill": "var(--topic)"}}>Δv → centre</text></g>
+      </svg>
+</Figure>
+
+Compare the velocity at two nearby points. To find the change, start with $v_{2}$ and add $-v_{1}$ nose to tail after it. The resultant from the tail of $v_{2}$ to the nose of $-v_{1}$ is $\Delta v = v_{2} + (-v_{1})$, and it points towards the centre, so the acceleration points towards the centre too: $a_c=\frac{v^2}{r}$.
+
+</IntroStep>
+
+<IntroStep title="Centripetal force is a job, not a new force">
+
+By Newton's second law, an acceleration towards the centre needs a net force towards the centre: $F_c=\frac{mv^2}{r}$. This is not an extra force to add to a diagram. It is the role played by a real force:
+
+<CardGrid columns={3}>
+
+<ContentCard title="Ball on a string">
+
+Tension in the string
+
+</ContentCard>
+
+<ContentCard title="Car on a flat bend">
+
+Friction between tyres and road
+
+</ContentCard>
+
+<ContentCard title="Satellite">
+
+Gravity from the planet
+
+</ContentCard>
+
+</CardGrid>
+
+</IntroStep>
+
+<IntroStep title="Period and speed">
+
+The **period** T is the time for one revolution. In that time the object travels the circumference, so $v=\frac{2\pi r}{T}$. Frequency is revolutions per second: $f=\frac{1}{T}$.
+
+</IntroStep>
+
+<IntroStep title="When the force is removed">
+
+If the string snaps, there is no longer a net force. By Newton's first law the object moves off in a straight line along the tangent at constant speed. It does **not** fly outwards along the radius. There is no "centrifugal force" in this model; the feeling of being thrown outwards is your body trying to carry straight on.
+
+</IntroStep>
+
+<TopicFooter topic="orbit" view="intro" />

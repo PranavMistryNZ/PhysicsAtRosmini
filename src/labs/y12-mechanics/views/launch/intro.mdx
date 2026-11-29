@@ -1,0 +1,43 @@
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 1.3 · Motion foundations
+
+Velocity, acceleration and motion graphs underpin everything else in mechanics. Open each panel for the detail you need. Free fall has its own tab: phase 1.4 Vertical motion.
+
+<IntroStep title="Velocity and acceleration">
+
+Velocity is the rate of change of displacement: $v=\frac{\Delta d}{\Delta t}$. Acceleration is the rate of change of velocity: $a=\frac{\Delta v}{\Delta t}$, in m s⁻².
+
+An acceleration of 3 m s⁻² means the velocity changes by 3 m s⁻¹ every second. If the acceleration points opposite to the velocity, the object slows down. Exams often call this deceleration, but in the equations it is a negative a.
+
+</IntroStep>
+
+<IntroStep title="Reading motion graphs">
+
+<Figure caption="Distance-time graph curving upwards for speeding up">
+<svg viewBox="0 0 220 120" role="img" aria-label="Distance-time graph curving upwards for speeding up" style={{"width": "100%", "height": "auto"}}><path d="M30 10v95h180" fill="none" style={{"stroke": "currentColor"}} strokeWidth="2"></path><path d="M30 105 Q120 100 200 20" fill="none" style={{"stroke": "var(--topic)"}} strokeWidth="3"></path><path d="M120 92 L190 46" style={{"stroke": "#f0a66a"}} strokeWidth="2" strokeDasharray="5 4"></path><text x="8" y="16" style={{"fill": "currentColor"}} fontFamily="JetBrains Mono" fontSize="11">d</text><text x="200" y="118" style={{"fill": "currentColor"}} fontFamily="JetBrains Mono" fontSize="11">t</text><text x="132" y="64" style={{"fill": "#f0a66a"}} fontFamily="JetBrains Mono" fontSize="11">gradient = v</text></svg>
+</Figure>
+
+**d–t graph:** the gradient is the velocity. A straight line means constant velocity. A curve getting steeper means speeding up.
+
+<Figure caption="Velocity-time graph straight line with shaded area beneath">
+<svg viewBox="0 0 220 120" role="img" aria-label="Velocity-time graph straight line with shaded area beneath" style={{"width": "100%", "height": "auto"}}><path d="M30 105 L190 30 L190 105Z" style={{"fill": "color-mix(in srgb, var(--topic) 15%, transparent)"}}></path><path d="M30 10v95h180" fill="none" style={{"stroke": "currentColor"}} strokeWidth="2"></path><path d="M30 105 L190 30" style={{"stroke": "var(--topic)"}} strokeWidth="3"></path><text x="8" y="16" style={{"fill": "currentColor"}} fontFamily="JetBrains Mono" fontSize="11">v</text><text x="200" y="118" style={{"fill": "currentColor"}} fontFamily="JetBrains Mono" fontSize="11">t</text><text x="120" y="95" style={{"fill": "var(--topic)"}} fontFamily="JetBrains Mono" fontSize="11">area = d</text><text x="60" y="60" style={{"fill": "#f0a66a"}} fontFamily="JetBrains Mono" fontSize="11">gradient = a</text></svg>
+</Figure>
+
+**v–t graph:** the gradient is the acceleration and the area under the line is the displacement.
+
+<Figure caption="Acceleration-time graph: a horizontal line with the area under it shaded">
+<svg viewBox="0 0 220 120" role="img" aria-label="Acceleration-time graph: a horizontal line with the area under it shaded" style={{"width": "100%", "height": "auto"}}><path d="M30 50h160v55H30z" style={{"fill": "color-mix(in srgb, var(--topic) 15%, transparent)"}}></path><path d="M30 10v95h180" fill="none" style={{"stroke": "currentColor"}} strokeWidth="2"></path><path d="M30 50h160" style={{"stroke": "#c5a2ff"}} strokeWidth="3"></path><text x="8" y="16" style={{"fill": "currentColor"}} fontFamily="JetBrains Mono" fontSize="11">a</text><text x="200" y="118" style={{"fill": "currentColor"}} fontFamily="JetBrains Mono" fontSize="11">t</text><text x="70" y="85" style={{"fill": "var(--topic)"}} fontFamily="JetBrains Mono" fontSize="11">area = Δv</text></svg>
+</Figure>
+
+**a–t graph:** the height is the acceleration and the area under the line is the change in velocity. A horizontal line means constant acceleration.
+
+<Note>
+
+Moving between graphs: the gradient of each graph gives the next one down (d–t → v–t → a–t), and the area under each gives the change in the one above (a–t → v–t → d–t).
+
+</Note>
+
+</IntroStep>
+
+<TopicFooter topic="launch" view="intro" />

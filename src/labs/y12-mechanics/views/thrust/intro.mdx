@@ -1,0 +1,77 @@
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 2.1 · Force foundations
+
+Forces are pushes and pulls, measured in newtons. Every force is a vector, so direction matters as much as size.
+
+<IntroStep title="Newton's three laws">
+
+<CardGrid columns={3}>
+
+<ContentCard title="First law">
+
+If the net force is zero, an object stays at rest or keeps moving at a constant velocity.
+
+</ContentCard>
+
+<ContentCard title="Second law">
+
+A net force causes acceleration in the direction of the net force: $F = ma$.
+
+</ContentCard>
+
+<ContentCard title="Third law">
+
+If A pushes on B, B pushes back on A with an equal and opposite force. The pair act on **different** objects, so they never cancel.
+
+</ContentCard>
+
+</CardGrid>
+
+</IntroStep>
+
+<IntroStep title="Net force and free-body diagrams">
+
+Draw the object as a dot or box and add an arrow for every force acting **on** it, starting at the object. Add the forces as vectors to find the **net force**. Only the net force goes into $F = ma$.
+
+<Figure caption="Free-body diagram of a car: driving force forward, friction backward, weight down, support force up">
+<svg viewBox="0 0 360 170" role="img" aria-label="Free-body diagram of a car: driving force forward, friction backward, weight down, support force up" style={{"width": "100%", "maxWidth": "420px", "height": "auto"}}>
+        <rect x="140" y="65" width="80" height="40" rx="6" style={{"fill": "var(--tile)", "stroke": "currentColor"}} strokeWidth="2"></rect>
+        <g strokeWidth="3" strokeLinecap="round" fill="none"><path d="M220 85h90" style={{"stroke": "var(--topic)"}}></path><path d="M302 78l8 7-8 7" style={{"stroke": "var(--topic)"}}></path><path d="M140 85H80" style={{"stroke": "#f0a66a"}}></path><path d="M88 78l-8 7 8 7" style={{"stroke": "#f0a66a"}}></path><path d="M180 105v50" style={{"stroke": "var(--topic)"}}></path><path d="M173 147l7 8 7-8" style={{"stroke": "var(--topic)"}}></path><path d="M180 65V15" style={{"stroke": "#5fd39a"}}></path><path d="M173 23l7-8 7 8" style={{"stroke": "#5fd39a"}}></path></g>
+        <g fontFamily="JetBrains Mono" fontSize="12"><text x="246" y="76" style={{"fill": "var(--topic)"}}>thrust</text><text x="62" y="76" style={{"fill": "#f0a66a"}}>friction</text><text x="190" y="150" style={{"fill": "var(--topic)"}}>weight mg</text><text x="190" y="24" style={{"fill": "#5fd39a"}}>support</text></g>
+      </svg>
+</Figure>
+
+Here the vertical forces balance. The horizontal net force is thrust minus friction, and that sets the acceleration.
+
+</IntroStep>
+
+<IntroStep title="Mass and weight">
+
+**Mass** (kg) is the amount of matter and resists acceleration. **Weight** (N) is the gravitational force on that mass: $F_{g} = mg$. A 60 kg astronaut weighs 588 N on Earth, about 97 N on the Moon, but still has a mass of 60 kg.
+
+</IntroStep>
+
+<IntroStep title="Adding and resolving forces">
+
+Add forces tip to tail. For forces at right angles, use Pythagoras for the size and trigonometry for the direction.
+
+Any single force can be split into two perpendicular **components** that together have the same effect: $F_{x} = F \cos \theta$, $F_{y} = F \sin \theta$ (θ measured from the horizontal).
+
+</IntroStep>
+
+<IntroStep title="Torque and equilibrium">
+
+A **torque** is the turning effect of a force: $\tau = Fd$, where d is the perpendicular distance from the pivot to the line of the force.
+
+An object is in **equilibrium** when both conditions hold: the net force is zero (so it doesn't accelerate) **and** the net torque about any point is zero (so it doesn't start to rotate). The weight of a uniform object acts at its centre.
+
+</IntroStep>
+
+<IntroStep title="Springs: Hooke's law">
+
+Up to its limit of proportionality, a spring's extension is proportional to the force: $F = -kx$. The minus sign shows the spring pulls back, opposite to the extension. A stiffer spring has a larger k (N m⁻¹).
+
+</IntroStep>
+
+<TopicFooter topic="thrust" view="intro" />
