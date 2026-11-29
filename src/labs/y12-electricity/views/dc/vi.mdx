@@ -1,0 +1,21 @@
+import { VoltageCurrentLab } from '../../VoltageCurrentLab';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 0.0 · V–I graphs lab: ohmic and non-ohmic
+
+Change the voltage across a component and record the current. A straight line through the origin means the component is **ohmic**. Try the resistor, then the filament lamp and the diode.
+
+<VoltageCurrentLab />
+
+<ContentCard title="The physics">
+
+- **Ohmic conductor** (a resistor at constant temperature): V is proportional to I, so the graph is a straight line through the origin and R is constant. This is Ohm's law, $V = \mathrm{I}R$.
+- **Filament lamp**: non-ohmic. The filament heats up as the current rises, and a hotter filament has a larger resistance.
+- **Diode**: non-ohmic. It conducts in one direction only, once the voltage passes about 0.6 V.
+- For any component, the resistance at one point is $R = \frac{V}{\mathrm{I}}$ using the values **at that point**.
+
+Here V is on the vertical axis, so a steeper line means a larger resistance. If a graph has I on the vertical axis instead, a steeper line means a smaller resistance.
+
+</ContentCard>
+
+<TopicFooter topic="dc" view="vi" />

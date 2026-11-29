@@ -1,0 +1,67 @@
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 2.5 · Exam-style problems: DC electricity
+
+Three original practice questions in the style of NCEA Level 2 AS91173 papers.
+
+### Question one: Phone charging · charge and energy
+
+A phone charger delivers a current of **2.0 A** at **5.0 V** for **45 minutes**.
+
+**(a)** Calculate the charge that flows. (A)
+
+**(b)** Calculate the number of electrons this represents. (M)
+
+**(c)** Calculate the energy delivered and the power of the charger. (M)
+
+<ModelAnswer title="Show worked answer: Question One">
+
+**(a)** 45 min = 2700 s. $q = \mathrm{I}t = 2.0 \times 2700 = 5400\,\mathrm{C}$
+
+**(b)** $n = \frac{5400}{1.60 \times 10^{-19}} = 3.4 \times 10^{22}$ electrons.
+
+**(c)** $\Delta E = qV = 5400 \times 5.0 = 2.7 \times 10^{4}\,\mathrm{J}$. $P = \mathrm{I}V = 2.0 \times 5.0 = 10\,\mathrm{W}$ (check: $\frac{27\,000}{2700} = 10\,\mathrm{W}$).
+
+</ModelAnswer>
+
+### Question two: Lamp circuit · combination
+
+A **12 V** supply is connected to resistor $R_{1} = 4.0\,\Omega$ in series with two lamps in parallel, $R_{2} = 6.0\,\Omega$ and $R_{3} = 12\,\Omega$. Treat the lamps as having constant resistance.
+
+**(a)** Calculate the total resistance. (M)
+
+**(b)** Calculate the current through each lamp. (M)
+
+**(c)** Lamp $R_{3}$ blows. Explain, with calculations, what happens to the brightness of lamp $R_{2}$. (E)
+
+<ModelAnswer title="Show worked answer: Question Two">
+
+**(a)** $\frac{1}{R_{\parallel}} = \frac{1}{6.0} + \frac{1}{12} = 0.25$, so $R_{\parallel} = 4.0\,\Omega$. $R_{T} = 4.0 + 4.0 = 8.0\,\Omega$
+
+**(b)** $\mathrm{I} = \frac{12}{8.0} = 1.5\,\mathrm{A}$. $V_{1} = 1.5 \times 4.0 = 6.0\,\mathrm{V}$, so the lamps have 6.0 V across them. $\mathrm{I}_{2} = \frac{6.0}{6.0} = 1.0\,\mathrm{A}$, $\mathrm{I}_{3} = \frac{6.0}{12} = 0.50\,\mathrm{A}$ (they add to 1.5 A ✓).
+
+**(c)** With $R_{3}$ gone, $R_{1}$ and $R_{2}$ are in series: $R_{T} = 10\,\Omega$, $\mathrm{I} = 1.2\,\mathrm{A}$. Now $V_{1} = 4.8\,\mathrm{V}$ and $V_{2} = 7.2\,\mathrm{V}$. The total resistance went up, so the supply current fell, so $R_{1}$ takes less of the voltage and lamp $R_{2}$ gets more (7.2 V instead of 6.0 V). Its power rises from $1.0 \times 6.0 = 6.0\,\mathrm{W}$ to $1.2 \times 7.2 = 8.6\,\mathrm{W}$, so lamp $R_{2}$ gets **brighter**.
+
+</ModelAnswer>
+
+### Question three: Filament lamp · non-ohmic
+
+A student measures a filament lamp: at **2.0 V** the current is **0.20 A**; at **6.0 V** it is **0.30 A**.
+
+**(a)** Calculate the lamp's resistance at each voltage. (A)
+
+**(b)** Describe the shape of the lamp's V–I graph and explain why it is not a straight line. (M)
+
+**(c)** Explain why the lamp is most likely to blow just as it is switched on. (E)
+
+<ModelAnswer title="Show worked answer: Question Three">
+
+**(a)** $R = \frac{V}{\mathrm{I}} = \frac{2.0}{0.20} = 10\,\Omega$ and $\frac{6.0}{0.30} = 20\,\Omega$.
+
+**(b)** With I on the y-axis against V, the graph starts as a straight-ish line through the origin and then curves over, becoming less steep. A bigger current heats the filament more; at a higher temperature the metal's atoms vibrate more and get in the way of the electrons more, so the resistance increases. The current doesn't rise in proportion to the voltage, so the lamp is non-ohmic.
+
+**(c)** When the lamp is first switched on the filament is cold, so its resistance is low. The current is therefore much bigger than normal for an instant, and the power $P = \frac{V^{2}}{R}$ delivered to the filament is much bigger, heating it very quickly. That surge stresses any thin, weak spot in the filament, which can melt and break.
+
+</ModelAnswer>
+
+<TopicFooter topic="dc" view="problems" />

@@ -1,0 +1,28 @@
+import { ScopeChecklist } from '../../../../components/content/ScopeChecklist';
+import { RATINGS_KEY } from '../../storage';
+import { scopeGroups } from '../../scope';
+
+## Phase 0.2 · Course map: what AS91173 covers
+
+This is the whole standard on one page. Rate yourself on each "I can..." statement, then follow the link to the place in this lab that teaches it. Ticking an item in the checklist at the bottom of a topic marks that statement as Confident. Your ratings are saved on this device.
+
+<FactGrid>
+  <Fact label="Standard">AS91173 · 2.6</Fact>
+  <Fact label="Credits">6 · external</Fact>
+  <Fact label="Charge on an electron">−1.60 × 10⁻¹⁹ C</Fact>
+  <Fact label="Mass of an electron">9.11 × 10⁻³¹ kg</Fact>
+</FactGrid>
+
+<Note>
+**The big idea that links everything: charges, fields and energy.** Every part of this standard is about forces on charges and the energy they carry. An electric field pushes on a charge ($F = Eq$) and gives it energy ($\Delta E_{p} = Eqd$). In a circuit, the battery does the same: each coulomb gains $V = \frac{\Delta E}{q}$ joules and spends them in the resistors. A magnetic field pushes on moving charges ($F = Bqv$), which gives the force on a current ($F = BIL$) and, when the conductor itself moves, the induced voltage ($V = BvL$).
+</Note>
+
+<ScopeChecklist storageKey={RATINGS_KEY} groups={scopeGroups()} />
+
+### Suggested route through the lab (the order we teach it)
+
+1. <SectionLink to="field/intro">Electric fields</SectionLink> (Textbook ch. 17)
+2. <SectionLink to="dc/intro">DC electricity</SectionLink> (Textbook ch. 18)
+3. <SectionLink to="mag/intro">Magnetism</SectionLink> (Textbook ch. 19)
+4. <SectionLink to="induct/intro">Electromagnetic induction</SectionLink> (Textbook ch. 20)
+5. <SectionLink to="map/challenge">Mixed challenge</SectionLink> (the whole standard)
