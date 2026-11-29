@@ -46,14 +46,15 @@ Playwright is already installed (`@playwright/test`). Add no other browser packa
 ```js
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(`${process.argv[2]}/package.json`)('@playwright/test');
-const browser = await chromium.launch();
-const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark' });
+// Browser-level block: every host except localhost fails to resolve, for every context.
+const browser = await chromium.launch({ args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1'] });
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark', serviceWorkers: 'block' });
+// Context-level route, before any page opens, so popups are covered and a blocked request is reported.
+await context.route((url) => !['localhost', '127.0.0.1'].includes(url.hostname), (route) => route.abort());
 const page = await context.newPage();
-// Before the first goto: nothing leaves localhost, analytics included.
-await page.route((url) => !['localhost', '127.0.0.1'].includes(url.hostname), (route) => route.abort());
 ```
 
-Run it with `node <script> <repo root>`.
+Every extra context needs the same route before its first page. Close the browser in a `finally`. Run the script with `node <script> <repo root>`.
 
 ## 3. Act and read
 
