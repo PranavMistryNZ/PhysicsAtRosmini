@@ -9,6 +9,7 @@ A single-page app for NCEA physics revision: React, strict TypeScript, MUI, Reac
 - `npm test`: Vitest, once (never watch mode).
 - `npm run build`: typecheck, then Vite build into `dist/`. It also copies `index.html` to `404.html` for GitHub Pages deep links.
 - `npm run preview`: serve `dist/` at `/PhysicsAtRosmini/`.
+- `npm run test:e2e`: Playwright against the built app on port 4173. Run `npm run build` first, and `npx playwright install chromium` once.
 - `node scripts/make-code-fixtures.mjs`: rebuild `src/progress/fixtures/legacy-codes.json` from `legacy/assets/progress.js`.
 
 There is no lint script: typescript-eslint does not support the installed TypeScript yet.
@@ -25,6 +26,9 @@ There is no lint script: typescript-eslint does not support the installed TypeSc
 - `src/pages/`: Home, My progress, Teacher.
 - `mdxOptions.ts`: MDX settings shared by the build and the tests.
 - `lessonSearchText.ts`: makes the readable lesson text behind `.mdx?search` imports.
+- `e2e/`: Playwright tests. Use `test` and `newVisit` from `e2e/fixtures.ts`, which block every other site. Never call `browser.newContext()` in a test: a production build sends real analytics.
+- `.agents/skills/live-debug/`: how to check a running copy of the app by eye.
+- `.github/workflows/pages.yml`: tests every pull request, and deploys `main` to GitHub Pages.
 
 ## Rules
 
