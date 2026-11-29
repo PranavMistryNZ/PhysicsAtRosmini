@@ -11,6 +11,17 @@ export const dot = (context: Context, x: number, y: number, radius: number, colo
   context.globalAlpha = 1;
 };
 
+export type Rgb = readonly [number, number, number];
+
+/** Reads a #rrggbb colour. */
+export const hexToRgb = (hex: string): Rgb => {
+  const value = Number.parseInt(hex.slice(1), 16);
+
+  return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
+};
+
+export const mixRgb = (from: Rgb, to: Rgb, amount: number): Rgb => [from[0] + (to[0] - from[0]) * amount, from[1] + (to[1] - from[1]) * amount, from[2] + (to[2] - from[2]) * amount];
+
 /** A horizontal span with a short tick at each end. */
 export const bracket = (context: Context, x1: number, x2: number, y: number, color: string, width = 1.5, tick = 5) => {
   line(context, x1, y, x2, y, color, width);
