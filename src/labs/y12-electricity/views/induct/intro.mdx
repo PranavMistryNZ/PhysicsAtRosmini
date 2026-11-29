@@ -1,0 +1,47 @@
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 4.1 · Electromagnetic induction foundations
+
+Move a wire across a magnetic field and you get a voltage. This is how almost all of New Zealand's electricity is made, in the generators at hydro, geothermal and wind stations.
+
+<IntroStep title="Where the voltage comes from">
+
+A metal rod contains free electrons. Moving the rod across a magnetic field moves those electrons across the field too, so each feels a force $F = Bqv$, along the length of the rod. Electrons pile up at one end, leaving the other end positive: there is now a voltage across the rod.
+
+$$V = BvL$$
+
+L is the length of rod in the field, v its speed at right angles to the field. Faster, a stronger field or a longer rod gives a bigger voltage. A rod moving parallel to the field (not cutting field lines) has no voltage induced.
+
+**Example.** A 0.50 m rod moving at 4.0 m s⁻¹ across a 0.20 T field: $V = 0.20 \times 4.0 \times 0.50 = 0.40\,\mathrm{V}$.
+
+</IntroStep>
+
+<IntroStep title="Induced current">
+
+If the rod is part of a complete circuit (for example, sliding along metal rails joined by a resistor), the induced voltage drives a current $\mathrm{I} = \frac{V}{R}$. The moving rod acts like a battery. Inside the rod, conventional current flows the way the magnetic force pushes positive charges (slap rule with your thumb along the velocity).
+
+</IntroStep>
+
+<IntroStep title="Lenz's law: the induced current opposes the change">
+
+The induced current flows through the rod, which is in the magnetic field, so the rod now feels a force $F = BIL$. That force always **opposes the motion** that caused it. This is Lenz's law.
+
+It has to be this way because energy is conserved. If the force helped the motion, the rod would speed up and make more current, which would speed it up more: energy from nothing. Instead, you must keep pushing to keep the rod moving at constant speed, and the work you do becomes electrical energy:
+
+$$P_{\text{mechanical}} = Fv = BILv = (BvL)\mathrm{I} = V\mathrm{I} = P_{\text{electrical}}$$
+
+The same idea explains magnetic braking: a magnet falling through a copper pipe induces currents that oppose its fall, so it drifts down slowly.
+
+<SectionLink to="induct/rails">Try it in the sliding rod lab →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="Magnets and coils, generators">
+
+Pushing a magnet into a coil connected to a meter gives a reading while the magnet moves. Faster movement, a stronger magnet or more turns give a bigger voltage. Holding the magnet still gives nothing; pulling it out gives a reading in the opposite direction. The induced current makes the coil an electromagnet that repels the approaching magnet (or attracts the leaving one): Lenz's law again.
+
+A **generator** spins a coil in a magnetic field. Each side of the coil cuts the field lines, first one way and then the other, so the induced voltage reverses every half turn: alternating current (AC). The turbine does work against the opposing force, and that work becomes electrical energy.
+
+</IntroStep>
+
+<TopicFooter topic="induct" view="intro" />

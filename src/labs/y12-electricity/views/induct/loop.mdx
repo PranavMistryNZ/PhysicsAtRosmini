@@ -1,0 +1,22 @@
+import { LoopFieldLab } from '../../LoopFieldLab';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 0.0 · Loop through a field lab
+
+Pull a wire loop through a region of magnetic field. A voltage is induced only while one side of the loop is cutting field lines: on the way in and on the way out. Drag the loop yourself, fast or slow, or press Move.
+
+<LoopFieldLab />
+
+<ContentCard title="The physics">
+
+<Formula>$V = BvL$</Formula>
+
+- **Entering:** the leading side cuts field lines, a voltage is induced, and current flows around the loop.
+- **Fully inside:** both sides cut field lines equally, their voltages cancel, and there is no current.
+- **Leaving:** only the trailing side is cutting field lines, so the voltage and the current are reversed.
+- The induced current always feels a force that **opposes the motion** (Lenz's law). Work done against this force becomes electrical energy.
+- Move faster, use a stronger field or a taller loop, and the induced voltage is bigger. Stop moving and it is zero.
+
+</ContentCard>
+
+<TopicFooter topic="induct" view="loop" />
