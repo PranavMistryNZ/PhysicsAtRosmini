@@ -48,6 +48,19 @@ describe('Quiz', () => {
     for (const button of within(questionRegion(1)).getAllByRole('button')) expect(button).toHaveAttribute('aria-disabled', 'true');
   });
 
+  it('typesets formulas in the prompt, the options and the explanation', async () => {
+    const mathQuestion: QuizQuestion = { id: 'm', prompt: 'Find $E = mc^2$', options: ['$v = f\\lambda$', 'plain'], answerIndex: 0, explanation: 'Because $p = mv$.' };
+    render(<Quiz questions={[mathQuestion]} />);
+    const region = within(questionRegion(1));
+    expect(region.getAllByRole('button')[0]?.querySelector('.katex')).not.toBeNull();
+
+    await userEvent.click(region.getAllByRole('button')[0] as HTMLElement);
+
+    expect(region.getByRole('status').querySelector('.katex')).not.toBeNull();
+    expect(questionRegion(1).querySelectorAll('.katex')).toHaveLength(3);
+    expect(questionRegion(1)).not.toHaveTextContent('$');
+  });
+
   it('keeps keyboard focus on the option that was chosen', async () => {
     render(<Quiz questions={questions} />);
 

@@ -19,6 +19,20 @@ describe('MDX lessons', () => {
     expect(screen.getByText('Check the units.')).toBeInTheDocument();
   });
 
+  it('renders maths in a heading', () => {
+    render(
+      <MdxProvider>
+        <Sample />
+      </MdxProvider>,
+    );
+
+    const headings = screen.getAllByRole('heading', { level: 2 });
+
+    expect(headings).toHaveLength(2);
+    expect(headings[1]?.querySelector('.katex')).not.toBeNull();
+    expect(headings[1]).not.toHaveTextContent('$');
+  });
+
   it('renders a table with maths in its cells as a table that scrolls sideways', () => {
     render(
       <MdxProvider>

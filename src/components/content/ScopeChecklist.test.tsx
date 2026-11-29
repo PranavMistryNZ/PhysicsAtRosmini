@@ -31,6 +31,26 @@ const savedRatings = () => JSON.parse(localStorage.getItem(KEY) ?? 'null');
 
 const rate = (itemText: string, label: string) => userEvent.click(within(screen.getByRole('group', { name: `Rate yourself: ${itemText}` })).getByRole('button', { name: label }));
 
+describe('ScopeChecklist maths', () => {
+  const mathGroups: ScopeGroup[] = [{ title: 'Waves $v = f\\lambda$', items: [{ ratingId: '0.1', text: 'use $E = mc^2$ well', to: 'intro/model' }] }];
+
+  it('typesets formulas in item text and group titles, and names the controls in plain text', () => {
+    render(
+      <MemoryRouter>
+        <LabPathContext value="/y13/modern">
+          <ScopeChecklist storageKey={KEY} groups={mathGroups} />
+        </LabPathContext>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('heading', { level: 3 }).querySelector('.katex')).not.toBeNull();
+    expect(document.querySelector('p .katex')).not.toBeNull();
+    expect(document.body).not.toHaveTextContent('$');
+    expect(screen.getByRole('group', { name: 'Rate yourself: use E = mc^2 well' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Go to the section for: use E = mc^2 well' })).toBeInTheDocument();
+  });
+});
+
 describe('ScopeChecklist', () => {
   it('saves a rating under the exact item id as 0, 1 or 2', async () => {
     renderChecklist();
