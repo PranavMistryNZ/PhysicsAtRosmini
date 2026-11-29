@@ -10,7 +10,7 @@ export const levelOf = (year: number) => `NCEA Level ${year - 10}`;
 
 export const yearColor = (year: number): HubColor => (year === 12 ? 'y12' : 'y13');
 
-export const hubColor =(theme: Theme, color: HubColor): string => {
+export const hubColor = (theme: Theme, color: HubColor): string => {
   const { palette } = theme.vars;
   const colors = {
     all: palette.tone.merit,
