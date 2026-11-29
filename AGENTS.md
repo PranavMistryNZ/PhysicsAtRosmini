@@ -1,0 +1,54 @@
+# Physics@Rosmini
+
+A single-page app for NCEA physics revision: React, strict TypeScript, MUI, React Router and MDX. The old static site is kept in `legacy/` as the migration reference. Do not edit it.
+
+## Commands
+
+- `npm run dev`: dev server.
+- `npm run typecheck`: `tsc --noEmit`.
+- `npm test`: Vitest, once (never watch mode).
+- `npm run build`: typecheck, then Vite build into `dist/`. It also copies `index.html` to `404.html` for GitHub Pages deep links.
+- `npm run preview`: serve `dist/` at `/PhysicsAtRosmini/`.
+- `node scripts/make-code-fixtures.mjs`: rebuild `src/progress/fixtures/legacy-codes.json` from `legacy/assets/progress.js`.
+
+There is no lint script: typescript-eslint does not support the installed TypeScript yet.
+
+## Layout
+
+- `src/app/`: router, root layout (theme, page views), error pages, analytics.
+- `src/labs/`: `catalog.ts` lists every lab and the saved keys it owns. `LabDefinition.ts` is the shape a lab provides. A lab lives in `src/labs/<year>-<slug>/`.
+- `src/components/layout/`: the lab frame (header, rail, tabs, search).
+- `src/components/content/`: building blocks for lesson text and the MDX provider.
+- `src/simulation/`: `SimulationCanvas`, drawing helpers, number formatting, controls.
+- `src/progress/`: saved data. `storage.ts` is the only code that touches `localStorage`.
+- `src/theme/`: MUI theme and the session-only light and dark choice.
+- `src/pages/`: Home, My progress, Teacher.
+- `mdxOptions.ts`: MDX settings shared by the build and the tests.
+
+## Rules
+
+- Saved work must survive. Never change a `localStorage` key, a value shape or a progress code format. `src/progress/fixtures/legacy-codes.json` holds codes made by the old site and the tests must keep reading them.
+- All reading and writing of saved data goes through `src/progress/storage.ts` (`usePersistentState` in components).
+- A bad formula must fail the build. Do not catch KaTeX errors.
+- No suppressions (`@ts-expect-error`, `eslint-disable`, `.skip`) and no weakened checks.
+- Plain ASCII punctuation in code, comments and docs.
+- Do not edit `CHANGELOG.md`.
+
+## Add a lab
+
+1. Add a folder `src/labs/<year>-<slug>/` with `index.ts` default-exporting a `LabDefinition`: topics, views, `snapshot()` (same fields as `SiteLab.snapshot()` in the old site) and `loadSearchSources()`.
+2. Create each view with `lazy(() => import('./views/<topic>/<view>.mdx'))` at module level.
+3. Give the lab's entry in `src/labs/catalog.ts` a `load: () => import('../labs/<folder>')`. Keep its `ownsKey` rule: it decides which saved keys go into progress codes. Add every key the lab saves, and a row for it in `src/labs/catalog.test.ts`.
+4. Keep existing topic and view ids so old links and saved state still match.
+
+## Add a view
+
+Write `<view>.mdx` and add a `LabView` to its topic. Lesson text uses the components provided by `MdxProvider` (see `src/components/content/MdxProvider.tsx`), so no imports are needed in MDX. Quiz and checklist data stay in TypeScript beside the view.
+
+## Add a simulation
+
+Use `SimulationCanvas` with `onDraw` (draw from state held in a ref), `onAdvance` (physics step, animated sims only) and `onReadout` (copy values into React state, at most ten times a second). Draw with the helpers in `src/simulation/drawing.ts` and the colours in `palette.ts`. A static drawing passes no `onAdvance`. Test anything with its own rules (see `SimulationCanvas.test.tsx` for how to fake the browser).
+
+## Tests
+
+Vitest with jsdom. Name each test for the behaviour it protects. `src/test/` has the shared setup, a fake lab and browser fakes.
