@@ -19,7 +19,13 @@ const LEGEND = [
 const COLORS: Record<DampingKind, string> = { none: palette.violet, light: palette.violet, heavy: palette.cyan, critical: palette.green, over: palette.red };
 const LIQUID: Record<DampingKind, string> = { none: 'rgba(0,0,0,0)', light: 'rgba(120,217,247,.10)', heavy: 'rgba(120,217,247,.28)', critical: 'rgba(95,211,154,.38)', over: 'rgba(255,138,122,.42)' };
 const DAMPER: Record<DampingKind, string> = { none: 'no damper', light: 'damper: air', heavy: 'damper: water', critical: 'damper: oil', over: 'damper: thick oil' };
-const KIND_OPTIONS = KINDS.map((value) => ({ value, label: value === 'over' ? 'Over-damped' : value[0]!.toUpperCase() + value.slice(1) }));
+const KIND_OPTIONS: { value: DampingKind; label: string }[] = [
+  { value: 'none', label: 'None' },
+  { value: 'light', label: 'Light' },
+  { value: 'heavy', label: 'Heavy' },
+  { value: 'critical', label: 'Critical' },
+  { value: 'over', label: 'Over-damped' },
+];
 const GRAPH_RANGE = 0.115;
 
 type Params = { readonly kind: DampingKind; readonly T: number; readonly A: number };

@@ -7,7 +7,7 @@ import { SimLegend } from '../../../simulation/SimLegend';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { ActionButton, ButtonRow, MechReadout, ToggleBox } from './MechControls';
 import { bar, isNarrow, panel, plain, TAU } from './mechCommon';
-import { advance, dampingWord, derive, momentAt, newRun, PAGE_PERIODS, periodOf, type ShmDerived, type ShmMode, type ShmParams, type ShmRun } from './shm';
+import { advance, dampingWord, derive, momentAt, newRun, PAGE_PERIODS, periodOf, type ShmDerived, type ShmMode, type ShmParams, type SharedValues, type ShmRun } from './shm';
 import { directionArrow, dot, energyGraph, GUIDE, LINK, positionEnergyGraph, timeGraph, trail } from './shmDrawing';
 
 const DEFAULTS: ShmParams = { mode: 'spring', m: 0.5, k: 20, l: 1, A: 0.1, b: 0 };
@@ -288,8 +288,13 @@ const draw = ({ context, width, height }: CanvasFrame, p: ShmParams, run: ShmRun
   else drawSpring(context, width, d, run, view, narrow);
 };
 
-export const ShmSim = () => {
-  const [p, setP] = useState(DEFAULTS);
+export const ShmSim = ({ shared, onShared }: { shared: SharedValues; onShared: (values: SharedValues) => void }) => {
+  const [own, setOwn] = useState(DEFAULTS);
+  const p: ShmParams = { ...own, ...shared };
+  const setP = (next: ShmParams) => {
+    setOwn(next);
+    onShared({ m: next.m, k: next.k, A: next.A });
+  };
   const [view, setView] = useState<View>({ link: true, velocityAcceleration: true });
   const [playing, setPlaying] = useState(true);
   const [slow, setSlow] = useState(false);

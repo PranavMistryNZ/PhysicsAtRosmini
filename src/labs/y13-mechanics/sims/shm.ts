@@ -7,6 +7,8 @@ const MIN_FREQUENCY_SQUARED = 1e-6;
 
 export type ShmMode = 'spring' | 'pend';
 export type ShmParams = { readonly mode: ShmMode; readonly m: number; readonly k: number; readonly l: number; readonly A: number; readonly b: number };
+/** The values the 2D lab and the 3D phasor share. */
+export type SharedValues = Pick<ShmParams, 'm' | 'k' | 'A'>;
 export type ShmDerived = { readonly mode: ShmMode; readonly m: number; readonly k: number; readonly l: number; readonly A: number; readonly w: number; readonly gam: number; readonly wd: number };
 export type ShmMoment = { readonly x: number; readonly v: number; readonly a: number };
 export type ShmRun = { t: number; playing: boolean; slow: boolean; hist: [number, number, number, number][]; page: number };

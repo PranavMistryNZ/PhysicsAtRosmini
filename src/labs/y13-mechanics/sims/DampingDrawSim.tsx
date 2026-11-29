@@ -256,7 +256,7 @@ const draw = ({ context: c, width, height }: CanvasFrame, coach: Coach, n: numbe
 };
 
 export const DampingDrawSim = () => {
-  const [coach, setCoach] = useState<Coach>({ crit: false, N: 3, F: 0.5, start: 'cos' });
+  const [coach, setCoach] = useState<Coach>({ crit: false, N: 4, F: 0.2, start: 'cos' });
   const [step, setStep] = useState(1);
   const steps = stepsOf(coach);
   const n = Math.min(step, steps.length);
@@ -271,20 +271,20 @@ export const DampingDrawSim = () => {
           label="Damping"
           value={coach.crit ? 'crit' : 'light'}
           options={[
-            { value: 'light', label: 'Light damping' },
-            { value: 'crit', label: 'Critical damping' },
+            { value: 'light', label: 'Light damping: oscillates and dies away' },
+            { value: 'crit', label: 'Critical damping: back to equilibrium in about one period' },
           ]}
           onChange={(kind) => change({ ...coach, crit: kind === 'crit' })}
         />
-        {!coach.crit && <SliderControl label="Given: number of periods, N" value={coach.N} text={`${coach.N} period${coach.N > 1 ? 's' : ''}`} min={1} max={5} step={1} onChange={(N) => change({ ...coach, N })} />}
-        {!coach.crit && <SliderControl label="Given: fraction of A left, F" value={coach.F} text={`${fixed(coach.F, 2)}A`} min={0.05} max={0.9} step={0.05} onChange={(F) => change({ ...coach, F })} />}
+        {!coach.crit && <SliderControl label="Given: amplitude after" value={coach.N} text={`${coach.N} period${coach.N > 1 ? 's' : ''}`} min={1} max={5} step={1} onChange={(N) => change({ ...coach, N })} />}
+        {!coach.crit && <SliderControl label="has fallen to" value={coach.F} text={`${fixed(coach.F, 2)}A`} min={0.05} max={0.9} step={0.05} onChange={(F) => change({ ...coach, F })} />}
         <SelectControl
-          label="Starts"
+          label="How it starts"
           value={coach.start}
           options={[
-            { value: 'cos', label: 'Released from rest at +A' },
-            { value: 'sin', label: 'Pushed from equilibrium' },
-            ...(coach.crit ? [{ value: 'push', label: 'At +A, pushed towards equilibrium' }] : []),
+            { value: 'cos', label: 'Released from rest at +A (cosine)' },
+            { value: 'sin', label: 'Pushed from equilibrium (sine)' },
+            ...(coach.crit ? [{ value: 'push', label: 'From +A, pushed towards equilibrium (critical only)' }] : []),
           ]}
           onChange={(start) => change({ ...coach, start: start as Start })}
         />

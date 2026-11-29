@@ -7,6 +7,7 @@ import { SimLegend } from '../../../simulation/SimLegend';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { ActionButton, ButtonRow, MechReadout, ToggleBox } from './MechControls';
 import { plain, TAU } from './mechCommon';
+import type { SharedValues } from './shm';
 import { advance, newRun, omegaOf, phaseAtZero, readingsAt, SECONDS_LENGTH, setView, spiralPoints, timeForAngle, VIEWS, WINDOW_SECONDS, wrap, type PhasorParams, type PhasorRun, type StartKind, type ViewName } from './phasor';
 
 const DEFAULTS: PhasorParams = { m: 0.5, k: 20, A: 0.1, start: 'sin' };
@@ -193,8 +194,13 @@ type Gesture = { mode: 'grab' | 'orbit' | undefined; x: number; y: number; moved
 
 const clampTo = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 
-export const PhasorSim = () => {
-  const [p, setP] = useState(DEFAULTS);
+export const PhasorSim = ({ shared, onShared }: { shared: SharedValues; onShared: (values: SharedValues) => void }) => {
+  const [own, setOwn] = useState(DEFAULTS);
+  const p: PhasorParams = { ...own, ...shared };
+  const setP = (next: PhasorParams) => {
+    setOwn(next);
+    onShared({ m: next.m, k: next.k, A: next.A });
+  };
   const [layers, setLayers] = useState<Layers>({ velocity: false, acceleration: false, mass: true, shadows: false, grid: true });
   const [playing, setPlaying] = useState(true);
   const [slow, setSlow] = useState(false);
