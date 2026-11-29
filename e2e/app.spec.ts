@@ -41,7 +41,7 @@ test('an unknown address shows the not-found page with a way home', async ({ pag
 test.describe('theme', () => {
   test.use({ colorScheme: 'light' });
 
-  test('a dark choice lasts through reloads and navigation, and not into a new visit', async ({ page, browser }) => {
+  test('a dark choice lasts through reloads and navigation, and not into a new visit', async ({ page, newVisit }) => {
     await page.goto('./');
     await expect(page.locator('html')).not.toHaveClass(/dark/);
 
@@ -54,11 +54,8 @@ test.describe('theme', () => {
     await expect(page.locator('html')).toHaveClass(/dark/);
     expect(await page.evaluate(() => localStorage.length)).toBe(0);
 
-    const newVisit = await browser.newContext({ colorScheme: 'light' });
-    const freshPage = await newVisit.newPage();
-    await freshPage.goto(page.url());
-    await expect(freshPage.locator('html')).not.toHaveClass(/dark/);
-    await newVisit.close();
+    await newVisit.goto(page.url());
+    await expect(newVisit.locator('html')).not.toHaveClass(/dark/);
   });
 
   test('the system dark setting is followed when nothing was chosen', async ({ page }) => {

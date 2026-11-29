@@ -10,6 +10,9 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}${BASE_PATH}`,
     trace: 'retain-on-failure',
+    serviceWorkers: 'block',
+    // Browser-level block: every host except localhost fails to resolve, whatever a context does or forgets.
+    launchOptions: { args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1'] },
   },
   // Tests the production build in dist/, so run `npm run build` first. A server already on the port fails the run.
   webServer: {
