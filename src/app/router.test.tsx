@@ -4,6 +4,8 @@ import { createMemoryRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { LabDefinition } from '../labs/LabDefinition';
+import type { LabSnapshot } from '../progress/summary';
+import { writeValue } from '../progress/storage';
 import { deferredView, fakeDefinition, labMeta } from '../test/fakeLab';
 import { routes } from './router';
 
@@ -98,6 +100,44 @@ describe('opening a view that is still downloading', () => {
     await act(async () => slow.finish());
 
     expect(await screen.findByText('Content of Slow view')).toBeInTheDocument();
+  });
+});
+
+describe('moving to another lab', () => {
+  const otherLab = labMeta('y13mech');
+
+  const labWith = (searchText: string, snapshot?: () => LabSnapshot): LabDefinition => ({
+    ...fakeDefinition(snapshot),
+    loadSearchSources: async () => ({ 'first/intro': searchText }),
+  });
+
+  afterEach(() => Reflect.deleteProperty(otherLab, 'load'));
+
+  it('searches the new lab, not the text of the lab left behind', async () => {
+    openLab(async () => ({ default: labWith('alpha lesson') }));
+    Object.assign(otherLab, { load: async () => ({ default: labWith('beta lesson') }) });
+    const router = visit('/y13/modern/first/intro');
+    await userEvent.type(await screen.findByRole('searchbox', { name: 'Search this lab' }), 'lesson');
+    await screen.findByRole('link', { name: 'First topic: Intro' });
+
+    await act(() => router.navigate('/y13/mechanics/first/intro'));
+    await userEvent.type(await screen.findByRole('searchbox', { name: 'Search this lab' }), 'beta');
+
+    expect(await screen.findByRole('link', { name: 'First topic: Intro' })).toHaveAttribute('href', '/y13/mechanics/first/intro');
+  });
+
+  it('still publishes the summary of the lab left behind', async () => {
+    openLab(async () => ({ default: labWith('alpha', () => ({ total: 10, conf: 4, get: 0, not: 0 })) }));
+    Object.assign(otherLab, { load: async () => ({ default: labWith('beta') }) });
+    const router = visit('/y13/modern/first/intro');
+    await screen.findByText('Content of Intro');
+    localStorage.removeItem('site-sum-y13modern');
+    writeValue('modern-scope', { a: 1 });
+
+    await act(() => router.navigate('/y13/mechanics/first/intro'));
+    await screen.findByText('Content of Intro');
+
+    expect(JSON.parse(localStorage.getItem('site-sum-y13modern') ?? 'null')).toMatchObject({ id: 'y13modern', conf: 4 });
   });
 });
 
