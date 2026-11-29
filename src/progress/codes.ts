@@ -19,7 +19,8 @@ export const NAME_KEY = 'site-me';
 const COMPRESSED_PREFIX = 'PR1.';
 const PLAIN_PREFIX = 'PR0.';
 const BASE64_CHUNK = 0x8000;
-const CODE_PATTERN = /\b(?:PR[01]\.[A-Za-z0-9_-]{8,}|(?:W13|E13|W12|M12|E12|N12|P12)\.[A-Za-z0-9_-]{8,})/g;
+const CODE_PREFIXES = ['PR[01]\\.', ...legacyCodes.map(({ prefix }) => prefix.replace('.', '\\.'))];
+const CODE_PATTERN = new RegExp(`\\b(?:${CODE_PREFIXES.join('|')})[A-Za-z0-9_-]{8,}`, 'g');
 
 const ownsKey = (key: string) => labs.some((lab) => lab.ownsKey(key));
 const labIds = new Set<string>(labs.map((lab) => lab.id));

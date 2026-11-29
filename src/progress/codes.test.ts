@@ -48,6 +48,32 @@ describe('encode', () => {
   });
 });
 
+describe('a pasted summary with a malformed part', () => {
+  const good = fixtures.data.s.y12mech;
+  const goodExam = { d: '1 Jan', timed: true, q: ['Q'], g: ['Achieved'] };
+
+  const decodedSummaries = async (summary: unknown) =>
+    (await decode(await encode({ ...(await decode(fixtures.pr1)), s: { y12mech: summary } as never }))).s;
+
+  it('keeps a good summary', async () => {
+    expect(await decodedSummaries({ ...good, exams: [goodExam] })).toEqual({ y12mech: { ...good, exams: [goodExam] } });
+  });
+
+  it.each([
+    ['an exam that is not an object', { exams: ['x'] }],
+    ['an exam whose q is not a list', { exams: [{ d: 'd', q: 'x', g: [] }] }],
+    ['an exam with no grades', { exams: [{ d: 'd', q: ['a'] }] }],
+    ['an exam grade that is an object', { exams: [{ d: 'd', q: ['a'], g: [{}] }] }],
+    ['a weak item that is a number', { weak: [1] }],
+    ['a quiz entry of the wrong shape', { quiz: [['name', 'high', 5]] }],
+    ['a ceo that is not a pair', { ceo: [1] }],
+    ['a spot that is a string', { spot: 'x' }],
+    ['a draw that is not a number', { draw: 'x' }],
+  ])('drops the summary for %s', async (_name, change) => {
+    expect(await decodedSummaries({ ...good, ...change })).toEqual({});
+  });
+});
+
 describe('collect', () => {
   it('gathers the saved keys and summaries the old site gathered', () => {
     seed(fixtures.state);
@@ -63,6 +89,10 @@ describe('findCodes', () => {
     const text = `hello ${fixtures.pr1} and ${fixtures.legacyCodes['W13.'].code}, bye`;
 
     expect(findCodes(text)).toEqual([fixtures.pr1, fixtures.legacyCodes['W13.'].code]);
+  });
+
+  it.each(Object.entries(fixtures.legacyCodes))('finds an old %s code', (_prefix, { code }) => {
+    expect(findCodes(`before ${code} after`)).toEqual([code]);
   });
 });
 

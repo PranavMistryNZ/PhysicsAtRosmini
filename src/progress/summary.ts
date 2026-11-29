@@ -84,12 +84,36 @@ export const isStarted = (summary: LabSummary | undefined): summary is LabSummar
   return recorded > 0;
 };
 
-/** Saved data can come from a pasted code, so check the parts the report reads. */
+const isNumber = (value: unknown): value is number => typeof value === 'number';
+const isString = (value: unknown): value is string => typeof value === 'string';
+const isListOf = <T>(value: unknown, isItem: (item: unknown) => item is T): value is readonly T[] => Array.isArray(value) && value.every(isItem);
+
+const isQuizBest = (value: unknown): value is readonly [string, number, number] =>
+  Array.isArray(value) && value.length === 3 && isString(value[0]) && isNumber(value[1]) && isNumber(value[2]);
+
+const isGrade = (value: unknown): value is string | number => isString(value) || isNumber(value);
+
+const isExamRecord = (value: unknown): value is ExamRecord =>
+  isRecord(value) &&
+  isString(value.d) &&
+  (value.timed === undefined || typeof value.timed === 'boolean') &&
+  isListOf(value.q, isString) &&
+  isListOf(value.g, isGrade);
+
+/** The ceo field is [how many answers were built, a lab-specific sum] or null. */
+const isCeo = (value: unknown): value is LabSummary['ceo'] => value === null || (Array.isArray(value) && value.length === 2 && isNumber(value[0]));
+
+/** Saved data can come from a pasted code, so check every part the report and My progress read. */
 export const isLabSummary = (value: unknown): value is LabSummary =>
   isRecord(value) &&
-  typeof value.id === 'string' &&
-  [value.conf, value.get, value.not, value.total].every((count) => typeof count === 'number') &&
-  [value.weak, value.quiz, value.exams].every(Array.isArray);
+  isString(value.id) &&
+  [value.total, value.conf, value.get, value.not, value.quizN, value.draw, value.rr].every(isNumber) &&
+  (value.spot === null || isNumber(value.spot)) &&
+  (value.t === undefined || isNumber(value.t)) &&
+  isListOf(value.weak, isString) &&
+  isListOf(value.quiz, isQuizBest) &&
+  isListOf(value.exams, isExamRecord) &&
+  isCeo(value.ceo);
 
 /** Published summaries by lab id. Labs with nothing published are absent. */
 export const readSummaries = (): Partial<Record<LabId, LabSummary>> => {
