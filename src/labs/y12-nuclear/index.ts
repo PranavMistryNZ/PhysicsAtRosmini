@@ -25,6 +25,12 @@ const Formulas = lazy(() => import('./views/map/formulas.mdx'));
 const Terms = lazy(() => import('./views/map/terms.mdx'));
 const Challenge = lazy(() => import('./views/map/challenge.mdx'));
 
+const AtomIntro = lazy(() => import('./views/atom/intro.mdx'));
+const AtomFoil = lazy(() => import('./views/atom/foil.mdx'));
+const AtomIsotopes = lazy(() => import('./views/atom/isotopes.mdx'));
+const AtomCheck = lazy(() => import('./views/atom/check.mdx'));
+const AtomProblems = lazy(() => import('./views/atom/problems.mdx'));
+
 const definition: LabDefinition = {
   eyebrow: 'Physics Level 2',
   details: ['Atomic & nuclear physics', '3 credits', 'internal'],
@@ -41,6 +47,19 @@ const definition: LabDefinition = {
         { id: 'formulas', title: 'Formula & data sheet', Content: Formulas },
         { id: 'terms', title: 'Key terms', Content: Terms },
         { id: 'challenge', title: 'Mixed challenge', Content: Challenge },
+      ],
+    },
+    {
+      id: 'atom',
+      title: 'ATOMIC STRUCTURE',
+      railLabel: 'Atomic structure',
+      color: { dark: '#5ee3ff', light: '#0b6f8a' },
+      views: [
+        { id: 'intro', title: 'Foundations', Content: AtomIntro },
+        { id: 'foil', title: 'Gold foil lab', Content: AtomFoil },
+        { id: 'isotopes', title: 'Isotope builder', Content: AtomIsotopes },
+        { id: 'check', title: 'Quick check', Content: AtomCheck },
+        { id: 'problems', title: 'Problems', Content: AtomProblems },
       ],
     },
   ],
