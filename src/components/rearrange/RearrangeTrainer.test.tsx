@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { describe, expect, it } from 'vitest';
@@ -9,11 +9,24 @@ import { formulasIn } from './selection';
 import { StepText } from './StepText';
 
 const KEY = 'test-rr-done';
-const first = rearrangeFormulas[0]!;
-const second = rearrangeFormulas[1]!;
+
+const defined = <T,>(value: T | undefined): T => {
+  if (value === undefined) throw new Error('expected a value');
+
+  return value;
+};
+
+const first = defined(rearrangeFormulas[0]);
+const second = defined(rearrangeFormulas[1]);
 
 const saved = () => JSON.parse(localStorage.getItem(KEY) ?? 'null');
 const field = () => screen.getByRole('textbox', { name: 'Your rearranged expression' });
+const inputField = () => {
+  const input = field();
+  if (!(input instanceof HTMLInputElement)) throw new Error('the answer field is not an input');
+
+  return input;
+};
 
 describe('RearrangeTrainer', () => {
   it('starts on the first formula that is not done', () => {
@@ -104,26 +117,25 @@ describe('RearrangeTrainer', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Electricity' }));
 
-    const electricity = rearrangeFormulas.find((formula) => formula.standard === '91173')!;
+    const electricity = defined(rearrangeFormulas.find((formula) => formula.standard === '91173'));
     expect(screen.getByRole('heading', { name: electricity.name })).toBeTruthy();
     expect(screen.queryByRole('button', { name: new RegExp(`^${first.name}$`) })).toBeNull();
   });
 
   it('inserts keypad text at the cursor and replaces a selection', async () => {
     render(<RearrangeTrainer storageKey={KEY} startingStandard="91170" />);
-    const input = field() as HTMLInputElement;
-    const keypad = screen.getByRole('group', { name: 'Keypad' });
+    const input = inputField();
+    const keypad = within(screen.getByRole('group', { name: 'Keypad' }));
 
     await userEvent.type(input, 'ab');
     act(() => input.setSelectionRange(1, 1));
-    await userEvent.click(screen.getByRole('button', { name: '2' }));
+    await userEvent.click(keypad.getByRole('button', { name: '2' }));
     expect(input.value).toBe('a2b');
 
     act(() => input.setSelectionRange(0, 2));
-    await userEvent.click(screen.getByRole('button', { name: '1' }));
+    await userEvent.click(keypad.getByRole('button', { name: '1' }));
     expect(input.value).toBe('1b');
     expect(document.activeElement).toBe(input);
-    expect(keypad).toBeTruthy();
   });
 
   it('resets progress to an empty object', async () => {

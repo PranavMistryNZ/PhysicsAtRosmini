@@ -17,8 +17,15 @@ export type Values = Readonly<Record<string, number>>;
 
 const RADIANS_PER_DEGREE = Math.PI / 180;
 
-const startsOperand = (token: Token | undefined) =>
-  token !== undefined && (token.kind === 'number' || token.kind === 'pi' || token.kind === 'variable' || token.kind === 'function' || (token.kind === 'symbol' && token.symbol === '('));
+const startsOperand = (token: Token | undefined) => {
+  if (token === undefined) return false;
+
+  const isValue = token.kind === 'number' || token.kind === 'pi' || token.kind === 'variable';
+  const isFunction = token.kind === 'function';
+  const isOpeningBracket = token.kind === 'symbol' && token.symbol === '(';
+
+  return isValue || isFunction || isOpeningBracket;
+};
 
 const isSymbol = (token: Token | undefined, ...symbols: readonly string[]) => token?.kind === 'symbol' && symbols.includes(token.symbol);
 

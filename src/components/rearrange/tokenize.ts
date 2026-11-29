@@ -9,10 +9,11 @@ export type Token =
   | { readonly kind: 'function'; readonly name: FunctionName }
   | { readonly kind: 'symbol'; readonly symbol: SymbolCharacter };
 
-type SymbolCharacter =(typeof SYMBOLS)[number];
+type SymbolCharacter = (typeof SYMBOLS)[number];
 
 const FUNCTION_NAMES: readonly FunctionName[] = ['sqrt', 'asin', 'sin', 'cos', 'tan'];
 const SYMBOLS = ['+', '-', '*', '/', '^', '(', ')'] as const;
+const PI_SPELLINGS = ['π', 'pi'];
 const NUMBER_CHARACTERS = /[0-9.]/;
 const NUMBER = /^(\d+\.?\d*|\.\d+)$/;
 
@@ -80,10 +81,10 @@ export const tokenize = (text: string, variables: readonly string[]): Token[] =>
       continue;
     }
 
-    const piLength = source.startsWith('π', index) ? 1 : source.startsWith('pi', index) ? 2 : 0;
-    if (piLength) {
+    const piSpelling = PI_SPELLINGS.find((spelling) => source.startsWith(spelling, index));
+    if (piSpelling) {
       tokens.push({ kind: 'pi' });
-      index += piLength;
+      index += piSpelling.length;
       continue;
     }
 
