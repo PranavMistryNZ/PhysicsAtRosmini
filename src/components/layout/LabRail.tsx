@@ -39,6 +39,7 @@ export const LabRail = ({ labPath, label, topics, activeTopicId }: LabRailProps)
             textAlign: 'right',
             textDecoration: 'none',
             whiteSpace: 'pre-line',
+            overflowWrap: 'anywhere',
             fontWeight: 800,
             fontSize: 12,
             letterSpacing: '.04em',
