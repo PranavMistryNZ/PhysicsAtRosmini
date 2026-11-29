@@ -1,0 +1,93 @@
+import { act, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { createMemoryRouter } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { LabDefinition } from '../labs/LabDefinition';
+import { fakeDefinition, labMeta } from '../test/fakeLab';
+import { routes } from './router';
+
+const lab = labMeta('y13modern');
+
+const openLab = (load: () => Promise<{ default: LabDefinition }>) => {
+  Object.assign(lab, { load });
+};
+
+const visit = (path: string) => {
+  const router = createMemoryRouter(routes, { initialEntries: [path] });
+  render(<RouterProvider router={router} />);
+
+  return router;
+};
+
+beforeEach(() => {
+  openLab(async () => ({ default: fakeDefinition() }));
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+});
+
+afterEach(() => {
+  Reflect.deleteProperty(lab, 'load');
+  vi.restoreAllMocks();
+});
+
+describe('lab address', () => {
+  it('redirects a bare lab address to its first topic and view without adding history', async () => {
+    const router = visit('/y13/modern');
+
+    expect(await screen.findByText('Content of Intro')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/y13/modern/first/intro');
+    expect(router.state.historyAction).toBe('REPLACE');
+  });
+
+  it('redirects a topic address to the first view of that topic', async () => {
+    const router = visit('/y13/modern/second');
+
+    expect(await screen.findByText('Content of Only view')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/y13/modern/second/only');
+  });
+
+  it.each([
+    ['an unknown year', '/y99/modern/first/intro'],
+    ['an unknown lab', '/y13/nothing/first/intro'],
+    ['an unknown topic', '/y13/modern/nothing/intro'],
+    ['an unknown view', '/y13/modern/first/nothing'],
+    ['a lab not yet moved onto the app', '/y13/waves/first/intro'],
+    ['an unknown page', '/nothing/at/all/really/deep'],
+  ])('shows page not found for %s', async (_name, path) => {
+    visit(path);
+
+    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+  });
+
+  it('goes Back to the previous view after opening another tab', async () => {
+    const router = visit('/y13/modern/first/intro');
+    await screen.findByText('Content of Intro');
+
+    await userEvent.click(screen.getByRole('link', { name: 'Model' }));
+    expect(await screen.findByText('Content of Model')).toBeInTheDocument();
+
+    await act(() => router.navigate(-1));
+
+    expect(await screen.findByText('Content of Intro')).toBeInTheDocument();
+  });
+
+  it('marks the open tab and topic as the current page', async () => {
+    visit('/y13/modern/first/model');
+    await screen.findByText('Content of Model');
+
+    expect(screen.getByRole('link', { name: 'Model' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'First' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Second' })).not.toHaveAttribute('aria-current');
+  });
+});
+
+describe('a lab that fails to download', () => {
+  it('offers a reload instead of a blank page', async () => {
+    openLab(() => Promise.reject(new Error('network down')));
+
+    visit('/y13/modern/first/intro');
+
+    expect(await screen.findByRole('heading', { name: 'This page could not load' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Reload' })).toBeInTheDocument();
+  });
+});

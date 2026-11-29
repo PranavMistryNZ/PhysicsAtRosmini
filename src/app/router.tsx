@@ -1,5 +1,6 @@
 import { createBrowserRouter, type RouteObject } from 'react-router';
 import { LabRoute } from './LabRoute';
+import { Loading } from './Loading';
 import { NotFound } from './NotFound';
 import { RootLayout } from './RootLayout';
 import { RouteErrorPage } from './RouteErrorPage';
@@ -9,6 +10,7 @@ export const routes: RouteObject[] = [
   {
     path: '/',
     Component: RootLayout,
+    HydrateFallback: Loading,
     ErrorBoundary: RouteErrorPage,
     children: [
       { index: true, lazy: () => import('../pages/HomePage') },
