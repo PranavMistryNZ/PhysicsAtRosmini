@@ -27,11 +27,16 @@ const student = (name: string, d = '2026-03-14', s: StudentRecord['s'] = { y13wa
 const codeFor = (name: string, d: string) => encode({ v: 1, n: name, d, k: {}, s: { y13waves: waves } } satisfies ProgressData);
 
 describe('parseClass', () => {
-  it('keeps every good student and drops only the bad ones', () => {
+  it('keeps every good student and drops only the ones that are not students', () => {
     const good = student('Ana');
-    const badSummary = { name: 'Bo', d: '', s: { y13waves: { id: 'y13waves' } } };
 
-    expect(parseClass([good, badSummary, 'x', { name: 1, d: '', s: {} }, student('Cy')])).toEqual([good, student('Cy')]);
+    expect(parseClass([good, 'x', { name: 1, d: '', s: {} }, student('Cy')])).toEqual([good, student('Cy')]);
+  });
+
+  it('keeps a student whose other summaries are bad or belong to no lab, and drops only those summaries', () => {
+    const saved = { name: 'Bo', d: '2026-03-14', s: { y13waves: waves, y12mech: { id: 'y12mech' }, nolab: mech } };
+
+    expect(parseClass([saved])).toEqual([student('Bo', '2026-03-14', { y13waves: waves })]);
   });
 
   it('gives undefined for a saved value that is not a list so it is left alone', () => {

@@ -29,14 +29,19 @@ const labIds = new Set<string>(labs.map((lab) => lab.id));
 /** Students are the same person when their names match ignoring case. */
 export const studentKey = (name: string) => name.toLowerCase();
 
-const isRecordOfSummaries = (value: unknown): value is StudentRecord['s'] =>
-  isRecord(value) && Object.entries(value).every(([id, summary]) => labIds.has(id) && isLabSummary(summary));
+/** The student, with only the summaries that can be read. Undefined when it is not a student at all. */
+const readStudent = (value: unknown): StudentRecord | undefined => {
+  if (!isRecord(value) || typeof value.name !== 'string' || typeof value.d !== 'string' || !isRecord(value.s)) return undefined;
 
-const isStudentRecord = (value: unknown): value is StudentRecord =>
-  isRecord(value) && typeof value.name === 'string' && typeof value.d === 'string' && isRecordOfSummaries(value.s);
+  const readable = Object.entries(value.s).filter(([id, summary]) => labIds.has(id) && isLabSummary(summary));
 
-/** Keeps every good student and drops the ones that cannot be read. Undefined when the saved value is not a list. */
-export const parseClass = (saved: unknown): StudentRecord[] | undefined => (Array.isArray(saved) ? saved.filter(isStudentRecord) : undefined);
+  // Each entry was checked above.
+  return { name: value.name, d: value.d, s: Object.fromEntries(readable) as StudentRecord['s'] };
+};
+
+/** Keeps every student that can be read, with the summaries that can be read. Undefined when the saved value is not a list. */
+export const parseClass = (saved: unknown): StudentRecord[] | undefined =>
+  Array.isArray(saved) ? saved.map(readStudent).filter((student) => student !== undefined) : undefined;
 
 /** Finds and decodes every progress code in the text, without touching any class list. */
 export const readCodes = async (text: string): Promise<CodesRead> => {
