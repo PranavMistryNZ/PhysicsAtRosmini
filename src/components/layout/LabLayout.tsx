@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import CircularProgress from '@mui/material/CircularProgress';
 import { Suspense } from 'react';
 import type { LabDefinition, LabTopic, LabView } from '../../labs/LabDefinition';
-import type { LabMeta } from '../../labs/catalog';
+import { labPath, type LabMeta } from '../../labs/catalog';
 import { usePublishSummary } from '../../progress/usePublishSummary';
 import { MdxProvider } from '../content/MdxProvider';
 import { LabHeader } from './LabHeader';
@@ -24,11 +24,11 @@ export type LabLayoutProps = {
 export const LabLayout = ({ lab, definition, topic, view }: LabLayoutProps) => {
   usePublishSummary(lab, definition);
 
-  const labPath = `/y${lab.year}/${lab.slug}`;
+  const path = labPath(lab);
   const { Content } = view;
 
   return (
-    <LabPathContext value={labPath}>
+    <LabPathContext value={path}>
       <title>{`${view.title} - ${lab.title} - Physics@Rosmini`}</title>
       <Box sx={(theme) => ({ ...topicVars(theme, topic.color), p: '16px', [theme.breakpoints.down('md')]: { p: '10px' } })}>
         <LabHeader eyebrow={definition.eyebrow} title={lab.title} details={[lab.standard, ...definition.details]} />
@@ -40,10 +40,10 @@ export const LabLayout = ({ lab, definition, topic, view }: LabLayoutProps) => {
             [theme.breakpoints.down('md')]: { gridTemplateColumns: '92px 1fr', columnGap: 1 },
           })}
         >
-          <LabRail labPath={labPath} label={`${lab.title} topics`} topics={definition.topics} activeTopicId={topic.id} />
+          <LabRail labPath={path} label={`${lab.title} topics`} topics={definition.topics} activeTopicId={topic.id} />
           <Box sx={(theme) => ({ minWidth: 0, [theme.breakpoints.down('md')]: { display: 'contents' } })}>
-            <LabTabs topicPath={`${labPath}/${topic.id}`} label={`${topic.title} views`} views={topic.views} activeViewId={view.id} />
-            <LabSearch labPath={labPath} definition={definition} />
+            <LabTabs topicPath={`${path}/${topic.id}`} label={`${topic.title} views`} views={topic.views} activeViewId={view.id} />
+            <LabSearch labPath={path} definition={definition} />
             <Box
               component="main"
               sx={(theme) => ({

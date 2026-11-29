@@ -1,6 +1,6 @@
 import { replace, type LoaderFunctionArgs } from 'react-router';
 import type { LabDefinition, LabTopic, LabView } from '../labs/LabDefinition';
-import { labs, type LabMeta } from '../labs/catalog';
+import { labPath, labs, type LabMeta } from '../labs/catalog';
 
 export type LabRouteData = {
   readonly lab: LabMeta;
@@ -17,7 +17,6 @@ export const labLoader = async ({ params }: LoaderFunctionArgs): Promise<LabRout
   if (!lab?.load) throw notFound();
 
   const { default: definition } = await lab.load();
-  const labPath = `/y${lab.year}/${lab.slug}`;
 
   const topic = params.topic === undefined ? definition.topics[0] : definition.topics.find((candidate) => candidate.id === params.topic);
   if (!topic) throw notFound();
@@ -25,7 +24,7 @@ export const labLoader = async ({ params }: LoaderFunctionArgs): Promise<LabRout
   const view = params.view === undefined ? topic.views[0] : topic.views.find((candidate) => candidate.id === params.view);
   if (!view) throw notFound();
 
-  if (params.topic === undefined || params.view === undefined) throw replace(`${labPath}/${topic.id}/${view.id}`);
+  if (params.topic === undefined || params.view === undefined) throw replace(`${labPath(lab)}/${topic.id}/${view.id}`);
 
   return { lab, definition, topic, view };
 };
