@@ -46,14 +46,14 @@ describe('RearrangeTrainer', () => {
 
   it('does not save an extra challenge', async () => {
     render(<RearrangeTrainer storageKey={KEY} startingStandard="91170" />);
-    const other = variablesOf(first).find((variable) => variable !== first.target)!;
 
-    await userEvent.selectOptions(screen.getByLabelText('Extra challenge: rearrange for'), other);
+    await userEvent.selectOptions(screen.getByLabelText('Extra challenge: rearrange for'), 'f');
     expect(screen.getByText('(extra challenge)')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Show the steps' }).hasAttribute('disabled')).toBe(true);
 
-    await userEvent.type(field(), `${first.equation.split('=')[1]}{Enter}`);
+    await userEvent.type(field(), '1/(1/d_o + 1/d_i){Enter}');
 
+    expect(screen.getByRole('status').textContent).toContain('Correct!');
     expect(saved()).toBeNull();
   });
 
@@ -78,6 +78,25 @@ describe('RearrangeTrainer', () => {
 
     for (let i = 1; i < formulasIn('91170').length; i++) await next();
     expect(screen.getByRole('heading', { name: first.name })).toBeTruthy();
+  });
+
+  it('keeps focus on Next and the extra challenge menu, and clears the answer, verdict and help', async () => {
+    render(<RearrangeTrainer storageKey={KEY} startingStandard="91170" />);
+    const menu = screen.getByLabelText('Extra challenge: rearrange for');
+    const next = screen.getByRole('button', { name: 'Next formula →' });
+
+    await userEvent.type(field(), `${first.answer}{Enter}`);
+    await userEvent.click(screen.getByRole('button', { name: 'Hint' }));
+    await userEvent.selectOptions(menu, 'f');
+    expect(document.activeElement).toBe(menu);
+    expect(screen.getByRole('status').textContent).toBe('');
+    expect(screen.queryByText(/^Hint 1 of/)).toBeNull();
+    expect(field().getAttribute('value')).toBe('');
+
+    await userEvent.type(field(), 'x');
+    await userEvent.click(next);
+    expect(document.activeElement).toBe(next);
+    expect(field().getAttribute('value')).toBe('');
   });
 
   it('switches standard and lists that standard only', async () => {

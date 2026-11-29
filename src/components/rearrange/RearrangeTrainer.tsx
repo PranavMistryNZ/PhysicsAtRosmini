@@ -46,7 +46,7 @@ export const RearrangeTrainer = ({ storageKey, startingStandard }: RearrangeTrai
         onReset={() => setCompleted({})}
       />
       <TaskCard
-        key={task.serial}
+        serial={task.serial}
         formula={task.formula}
         target={task.target}
         position={`${formulas.indexOf(task.formula) + 1} of ${formulas.length}`}
