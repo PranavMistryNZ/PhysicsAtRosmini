@@ -1,0 +1,91 @@
+import Slider from '@mui/material/Slider';
+import TextField from '@mui/material/TextField';
+import { styled } from '@mui/material/styles';
+import { useId } from 'react';
+
+/** Panel under a canvas. Put SliderControl, SelectControl, buttons and a Readout inside. */
+export const ControlBar = styled('div')(({ theme }) => ({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
+  gap: '8px 18px',
+  alignItems: 'start',
+  marginTop: 6,
+  padding: '10px 14px 12px',
+  background: theme.vars.palette.surface.inset,
+  border: `1px solid ${theme.vars.palette.divider}`,
+  borderTop: '3px solid var(--topic)',
+  borderRadius: 8,
+}));
+
+export const Readout = styled('div')(({ theme }) => ({
+  gridColumn: '1 / -1',
+  padding: '9px 12px',
+  background: theme.vars.palette.surface.inset,
+  borderLeft: '5px solid var(--topic)',
+  fontSize: 13,
+  lineHeight: 1.55,
+  fontVariantNumeric: 'tabular-nums',
+  '& strong': { color: 'var(--topic)' },
+}));
+
+const ControlLabel = styled('label')({
+  display: 'flex',
+  justifyContent: 'space-between',
+  gap: 8,
+  fontSize: 13,
+  '& output': { color: 'var(--topic)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' },
+});
+
+export type SliderControlProps = {
+  readonly label: string;
+  readonly value: number;
+  /** The current value as shown, with its unit. */
+  readonly text: string;
+  readonly min: number;
+  readonly max: number;
+  readonly step: number;
+  readonly onChange: (value: number) => void;
+};
+
+export const SliderControl = ({ label, value, text, min, max, step, onChange }: SliderControlProps) => {
+  const labelId = useId();
+
+  return (
+    <div>
+      <ControlLabel id={labelId}>
+        <span>{label}</span>
+        <output>{text}</output>
+      </ControlLabel>
+      <Slider
+        aria-labelledby={labelId}
+        aria-valuetext={text}
+        size="small"
+        value={value}
+        min={min}
+        max={max}
+        step={step}
+        sx={{ color: 'var(--topic)' }}
+        onChange={(_event, next) => onChange(Array.isArray(next) ? (next[0] ?? value) : next)}
+      />
+    </div>
+  );
+};
+
+export type SelectOption = { readonly value: string; readonly label: string };
+
+export type SelectControlProps = {
+  readonly label: string;
+  readonly value: string;
+  readonly options: readonly SelectOption[];
+  readonly onChange: (value: string) => void;
+};
+
+export const SelectControl = ({ label, value, options, onChange }: SelectControlProps) => (
+  <TextField select size="small" label={label} value={value} slotProps={{ select: { native: true } }} onChange={(event) => onChange(event.target.value)}>
+    {options.map((option) => (
+      <option key={option.value} value={option.value}>
+        {option.label}
+      </option>
+    ))}
+  </TextField>
+);

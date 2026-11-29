@@ -1,0 +1,175 @@
+import { palette } from './palette';
+import { drawRichText } from './richText';
+
+type Context = CanvasRenderingContext2D;
+
+export type Point = readonly [number, number];
+export type PlotArea = { readonly x: number; readonly y: number; readonly width: number; readonly height: number };
+export type PlotRange = { readonly xMin: number; readonly xMax: number; readonly yMin: number; readonly yMax: number };
+export type PlotLabels = {
+  readonly y: string;
+  readonly x?: string;
+  /** Formats the numbers shown at the top and bottom of the y axis. Absent for no numbers. */
+  readonly formatY?: (value: number) => string;
+};
+
+const GRID_LINES = 5;
+const DEFAULT_LINE_WIDTH = 1;
+const AXIS_LINE_WIDTH = 1.3;
+const DEFAULT_PATH_WIDTH = 2.4;
+const DEFAULT_ARROW_WIDTH = 2.4;
+const DEFAULT_ARROW_HEAD = 9;
+const ARROW_HEAD_SPREAD = 0.42;
+const SHORTEST_ARROW = 2;
+const WAVY_HEAD = 9;
+
+export const clear = (context: Context, width: number, height: number) => {
+  context.fillStyle = palette.background;
+  context.fillRect(0, 0, width, height);
+};
+
+export const line = (context: Context, x1: number, y1: number, x2: number, y2: number, color: string, width = DEFAULT_LINE_WIDTH, dash: number[] = []) => {
+  context.strokeStyle = color;
+  context.lineWidth = width;
+  context.setLineDash(dash);
+  context.beginPath();
+  context.moveTo(x1, y1);
+  context.lineTo(x2, y2);
+  context.stroke();
+  context.setLineDash([]);
+};
+
+/** Draws the grid, axes and labels of a graph and returns the maps from data to canvas positions. */
+export const plotFrame = (context: Context, area: PlotArea, range: PlotRange, labels: PlotLabels) => {
+  const { x, y, width, height } = area;
+  const { xMin, xMax, yMin, yMax } = range;
+  const toX = (value: number) => x + ((value - xMin) / (xMax - xMin)) * width;
+  const toY = (value: number) => y + ((yMax - value) / (yMax - yMin)) * height;
+
+  for (let i = 0; i < GRID_LINES; i++) {
+    const gridY = y + (height * i) / (GRID_LINES - 1);
+    line(context, x, gridY, x + width, gridY, palette.grid, DEFAULT_LINE_WIDTH);
+  }
+
+  const crossesZero = yMin < 0 && yMax > 0;
+  const axisY = crossesZero ? toY(0) : y + height;
+  line(context, x, axisY, x + width, axisY, palette.axis, AXIS_LINE_WIDTH);
+  line(context, x, y, x, y + height, palette.axis, AXIS_LINE_WIDTH);
+
+  drawRichText(context, labels.y, x + 4, y + 12, palette.ink, 12);
+  if (labels.formatY) {
+    drawRichText(context, labels.formatY(yMax), x - 4, y + 4, palette.muted, 10, 'right', 'middle');
+    drawRichText(context, labels.formatY(yMin), x - 4, y + height, palette.muted, 10, 'right', 'middle');
+  }
+  if (labels.x) drawRichText(context, labels.x, x + width - 3, y + height - 5, palette.muted, 10, 'right');
+
+  return { toX, toY };
+};
+
+/** Draws a curve through data points, mapped with the functions plotFrame returned. */
+export const path = (
+  context: Context,
+  points: readonly Point[],
+  toX: (value: number) => number,
+  toY: (value: number) => number,
+  color: string,
+  width = DEFAULT_PATH_WIDTH,
+) => {
+  if (points.length < 2) return;
+
+  context.strokeStyle = color;
+  context.lineWidth = width;
+  context.beginPath();
+  points.forEach(([px, py], index) => (index ? context.lineTo(toX(px), toY(py)) : context.moveTo(toX(px), toY(py))));
+  context.stroke();
+};
+
+export const arrow = (context: Context, x1: number, y1: number, x2: number, y2: number, color: string, width = DEFAULT_ARROW_WIDTH, head = DEFAULT_ARROW_HEAD) => {
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  if (length < SHORTEST_ARROW) return;
+
+  const headLength = Math.min(head, length * 0.6);
+  const angle = Math.atan2(y2 - y1, x2 - x1);
+
+  context.strokeStyle = color;
+  context.fillStyle = color;
+  context.lineWidth = width;
+  context.beginPath();
+  context.moveTo(x1, y1);
+  context.lineTo(x2 - headLength * 0.7 * Math.cos(angle), y2 - headLength * 0.7 * Math.sin(angle));
+  context.stroke();
+
+  context.beginPath();
+  context.moveTo(x2, y2);
+  context.lineTo(x2 - headLength * Math.cos(angle - ARROW_HEAD_SPREAD), y2 - headLength * Math.sin(angle - ARROW_HEAD_SPREAD));
+  context.lineTo(x2 - headLength * Math.cos(angle + ARROW_HEAD_SPREAD), y2 - headLength * Math.sin(angle + ARROW_HEAD_SPREAD));
+  context.closePath();
+  context.fill();
+};
+
+/** A sine-shaped arrow, for light and other waves. */
+export const wavy = (context: Context, x1: number, y1: number, x2: number, y2: number, color: string) => {
+  const length = Math.hypot(x2 - x1, y2 - y1);
+
+  context.save();
+  context.translate(x1, y1);
+  context.rotate(Math.atan2(y2 - y1, x2 - x1));
+  context.strokeStyle = color;
+  context.lineWidth = 2;
+  context.beginPath();
+  for (let step = 0; step <= length - 8; step += 1) context.lineTo(step, Math.sin(step / 4) * 4);
+  context.stroke();
+
+  context.fillStyle = color;
+  context.beginPath();
+  context.moveTo(length, 0);
+  context.lineTo(length - WAVY_HEAD, -5);
+  context.lineTo(length - WAVY_HEAD, 5);
+  context.closePath();
+  context.fill();
+  context.restore();
+};
+
+const ULTRAVIOLET_COLOR = '#9a8cc4';
+const INFRARED_COLOR = '#8a5a5a';
+const VISIBLE_MIN_NM = 380;
+const VISIBLE_MAX_NM = 750;
+
+const toHex = (channel: number, brightness: number) =>
+  Math.round(255 * Math.pow(channel * brightness, 0.8))
+    .toString(16)
+    .padStart(2, '0');
+
+/** Approximate colour of light. Outside the visible range: grey-violet for ultraviolet, dark red-grey for infrared. */
+export const wavelengthColor = (nm: number) => {
+  if (nm < VISIBLE_MIN_NM) return ULTRAVIOLET_COLOR;
+  if (nm > VISIBLE_MAX_NM) return INFRARED_COLOR;
+
+  let red = 0;
+  let green = 0;
+  let blue = 0;
+  if (nm < 440) {
+    red = (440 - nm) / 60;
+    blue = 1;
+  } else if (nm < 490) {
+    green = (nm - 440) / 50;
+    blue = 1;
+  } else if (nm < 510) {
+    green = 1;
+    blue = (510 - nm) / 20;
+  } else if (nm < 580) {
+    red = (nm - 510) / 70;
+    green = 1;
+  } else if (nm < 645) {
+    red = 1;
+    green = (645 - nm) / 65;
+  } else {
+    red = 1;
+  }
+
+  let brightness = 1;
+  if (nm < 420) brightness = 0.35 + (0.65 * (nm - 380)) / 40;
+  else if (nm > 700) brightness = 0.35 + (0.65 * (750 - nm)) / 50;
+
+  return `#${toHex(red, brightness)}${toHex(green, brightness)}${toHex(blue, brightness)}`;
+};
