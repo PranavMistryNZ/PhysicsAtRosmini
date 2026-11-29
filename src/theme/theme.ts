@@ -10,15 +10,25 @@ type Surfaces = {
   readonly tabText: string;
 };
 
+/** Grade colours for cards and ratings. */
+type Tones = {
+  readonly achieved: string;
+  readonly merit: string;
+  readonly excellence: string;
+  readonly warning: string;
+};
+
 declare module '@mui/material/styles' {
   interface CssThemeVariables {
     enabled: true;
   }
   interface Palette {
     surface: Surfaces;
+    tone: Tones;
   }
   interface PaletteOptions {
     surface?: Surfaces;
+    tone?: Tones;
   }
 }
 
@@ -43,6 +53,7 @@ export const theme = createTheme({
         text: { primary: '#f3edf5', secondary: '#c2bed4' },
         divider: '#41445b',
         surface: { raised: '#1c2238', inset: '#080d1b', tab: '#3b3850', tabText: '#ffffff' },
+        tone: { achieved: '#87bbec', merit: '#f2c35b', excellence: '#5fd39a', warning: '#f07a7a' },
       },
     },
     light: {
@@ -55,6 +66,7 @@ export const theme = createTheme({
         text: { primary: '#1b2430', secondary: '#536274' },
         divider: '#c6d0db',
         surface: { raised: '#f5f8fc', inset: '#eef3f8', tab: '#d7dee8', tabText: '#24303d' },
+        tone: { achieved: '#2d5f99', merit: '#a8741a', excellence: '#2d7a4f', warning: '#b0325a' },
       },
     },
   },
