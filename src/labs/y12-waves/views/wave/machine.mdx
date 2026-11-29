@@ -1,0 +1,23 @@
+import { TopicFooter } from '../../TopicFooter';
+import { PredictCheck } from '../../PredictCheck';
+import { WaveMachine } from '../../sims/WaveMachine';
+
+## Phase 1.2 · Wave machine: v = fλ
+
+A row of particles carries a wave from left to right. Watch the highlighted particle: it only vibrates about its own rest position, while the wave pattern (and its energy) moves along. Change the frequency and see what happens to the wavelength in the same medium.
+
+<WaveMachine />
+
+<Note>Double the frequency and the wavelength halves, because the speed is set by the medium. Change the speed (a new medium) at the same frequency and the wavelength changes in proportion.</Note>
+
+<PredictCheck
+  prompt="Predict: with v = 2.0 m s⁻¹ and f = 0.5 Hz, the wavelength is"
+  label="Your predicted wavelength in metres"
+  unit="m"
+  want={4.0}
+  tolerance={0.05}
+  good="$\lambda = \frac{v}{f} = \frac{2.0}{0.5} = 4.0\,\mathrm{m}$. Set the sliders to check it on the graph."
+  bad="Use $\lambda = \frac{v}{f} = \frac{2.0}{0.5}$."
+/>
+
+<TopicFooter topic="wave" view="machine" />
