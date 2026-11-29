@@ -1,6 +1,6 @@
 import { fmt } from '../../simulation/format';
 import { ExpressionError } from './ExpressionError';
-import { evaluate,parseExpression, usesVariable, type Expression, type Values } from './expression';
+import { evaluate, parseExpression, usesVariable, type Expression, type Values } from './expression';
 import { variablesOf, variableName, type RearrangeFormula, type RearrangeTrap } from './formulas';
 
 export type AnswerResult = { readonly kind: 'correct'; readonly expression: Expression } | { readonly kind: 'incorrect'; readonly message: string };
@@ -34,18 +34,26 @@ const isClose = (a: number, b: number, rounding = 0) => Math.abs(a - b) <= RELAT
 /** The right-hand side of what was typed, or the reason it cannot be accepted. Only unreadable text is turned into a message. */
 const readAnswer = (text: string, variables: readonly string[], target: string): Expression | Incorrect => {
   const sides = text.split('=');
+  const [leftSide] = sides;
+
+  if (sides.length > 1 && leftSide !== undefined && isReadableOtherVariable(leftSide, variables, target)) return incorrect(LEFT_SIDE_MESSAGE);
 
   try {
-    const expression = parseExpression(sides.at(-1) ?? '', variables);
-    const [leftSide] = sides;
-    if (sides.length > 1 && leftSide !== undefined) {
-      const left = parseExpression(leftSide.trim(), variables);
-      if (!(left.kind === 'variable' && left.name === target)) return incorrect(LEFT_SIDE_MESSAGE);
-    }
-
-    return expression;
+    return parseExpression(sides.at(-1) ?? '', variables);
   } catch (error) {
     if (error instanceof ExpressionError) return incorrect(error.message);
+    throw error;
+  }
+};
+
+/** True when the left side reads as something other than the target. One that cannot be read is ignored, as the old checker did. */
+const isReadableOtherVariable = (leftSide: string, variables: readonly string[], target: string) => {
+  try {
+    const left = parseExpression(leftSide.trim(), variables);
+
+    return !(left.kind === 'variable' && left.name === target);
+  } catch (error) {
+    if (error instanceof ExpressionError) return false;
     throw error;
   }
 };
@@ -106,7 +114,6 @@ export const checkAnswer = (formula: RearrangeFormula, target: string, text: str
 
   const samples = Array.from({ length: SAMPLE_COUNT }, (): Sample => {
     const values = formula.generateValues();
-
     const rounding = ROUNDING_SHARE_OF_LARGEST_VALUE * Math.max(...Object.values(values).map(Math.abs));
 
     return { values, got: evaluate(expression, values), want: values[target] ?? Number.NaN, rounding };

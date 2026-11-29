@@ -88,6 +88,11 @@ describe('checkAnswer feedback', () => {
     expect(checkAnswer(formulaNamed('ohm'), 'R', 'R = V/I').kind).toBe('correct');
   });
 
+  it('ignores a left side that is empty or cannot be read, as the old checker did', () => {
+    expect(isAccepted('ohm', 'R', '= V/I')).toBe(true);
+    expect(isAccepted('ohm', 'R', '1.2.3 = V/I')).toBe(true);
+  });
+
   it('says when the answer divides by zero', () => {
     expect(messageFor(formulaNamed('ohm'), 'R', 'V/(I - I)')).toBe(
       "Your expression can't be worked out (it divides by zero or square-roots a negative number). Check the order of the terms.",
