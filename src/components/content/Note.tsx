@@ -1,5 +1,4 @@
-import Typography from '@mui/material/Typography';
-import type { ComponentProps } from 'react';
+import Typography, { type TypographyProps } from '@mui/material/Typography';
 
-/** A smaller aside under a figure or formula. */
-export const Note = (props: ComponentProps<typeof Typography>) => <Typography component="div" variant="body2" sx={{ color: 'text.secondary', my: 1 }} {...props} />;
+/** A smaller aside under a figure or formula. A div, because lesson paragraphs and lists can sit inside it. */
+export const Note = (props: TypographyProps<'div'>) => <Typography component="div" variant="body2" sx={{ color: 'text.secondary', my: 1 }} {...props} />;
