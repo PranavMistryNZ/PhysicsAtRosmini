@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isAtEnd, played, withHalfLife, withTime } from './graphReader';
+import { isAtEnd, played, withHalfLife, withTime } from './graphMarker';
 
 describe('half-life graph marker', () => {
   it('stays on the plot when the half-life is lowered under it', () => {

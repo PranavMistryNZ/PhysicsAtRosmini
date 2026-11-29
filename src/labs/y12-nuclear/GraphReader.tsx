@@ -9,7 +9,7 @@ import { drawRichText } from '../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { GRAPH_HALF_LIVES, amountLeft, graphTimeLimit, halfLivesElapsed } from './physics';
 import { drawGrip } from './grip';
-import { isAtEnd, played, withHalfLife, withTime, type GraphMarker } from './graphReader';
+import { isAtEnd, played, withHalfLife, withTime, type GraphMarker } from './graphMarker';
 
 const DEFAULT_START = 800;
 const DEFAULT_HALF_LIFE_H = 4;
