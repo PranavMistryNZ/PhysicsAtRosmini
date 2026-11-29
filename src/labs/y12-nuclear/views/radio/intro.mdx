@@ -1,0 +1,107 @@
+import { TopicFooter } from '../../TopicFooter';
+
+An unstable nucleus becomes more stable by giving out radiation. You can't predict when any one nucleus will decay, but with billions of them the pattern is perfectly regular.
+
+<IntroStep title="Alpha, beta and gamma">
+
+| | Alpha, α | Beta, β | Gamma, γ |
+| --- | --- | --- | --- |
+| What it is | 2 protons + 2 neutrons (a helium nucleus), $^{4}_{2}\mathrm{He}$ | A fast electron from the nucleus, $^{\;\,0}_{-1}e$ | High-energy electromagnetic radiation |
+| Charge | +2 | −1 | 0 |
+| Mass | 4 u (heavy) | $\frac{1}{1840}$ u (light) | 0 |
+| Speed | About 5% of c | Up to 99% of c | c |
+| Ionising | Strongly | Moderately | Weakly |
+| Stopped by | Paper, skin, a few cm of air | A few mm of aluminium | Reduced by several cm of lead or metres of concrete |
+| In electric and magnetic fields | Deflected a little | Deflected a lot, the opposite way | Not deflected |
+
+</IntroStep>
+
+<IntroStep title="Why ionising and penetrating are opposites">
+
+Radiation ionises atoms by knocking electrons off them, and each ionisation uses up some of its energy. An alpha particle is big, slow and doubly charged, so it interacts with almost every atom it passes: it causes about 10 000 ionisations per centimetre of air and loses all its energy within a few centimetres. Beta is smaller, faster and singly charged, so it ionises less and travels further. Gamma has no charge and rarely interacts, so it ionises least and penetrates furthest.
+
+That explains the safety rules: outside the body, alpha is the least dangerous (your dead skin stops it); inside the body (breathed in or swallowed), alpha is the most dangerous, because all its ionisation happens in living cells.
+
+</IntroStep>
+
+<IntroStep title="Deflection in fields">
+
+Alpha and beta are charged, so electric and magnetic fields push them sideways, in opposite directions (opposite charges). Beta is deflected far more, because its mass is about 7000 times smaller, even though its charge is half as big. Gamma has no charge and goes straight on.
+
+<SectionLink to="radio/pen">See it in the radiation lab →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="Nuclear equations">
+
+In every nuclear change, the total mass number (top) and the total atomic number (bottom) are the same on both sides.
+
+<CardGrid columns={3}>
+<ContentCard title="Alpha decay">
+
+$^{226}_{88}\mathrm{Ra} \rightarrow{}^{222}_{86}\mathrm{Rn} +{}^{4}_{2}\mathrm{He}$
+
+A falls by 4, Z falls by 2: a new element.
+
+</ContentCard>
+<ContentCard title="Beta decay">
+
+$^{14}_{6}\mathrm{C} \rightarrow{}^{14}_{7}\mathrm{N} +{}^{\;\,0}_{-1}e$
+
+A neutron turns into a proton and an electron: Z rises by 1, A stays the same.
+
+</ContentCard>
+<ContentCard title="Gamma emission">
+
+$^{60}_{28}\mathrm{Ni}^{*} \rightarrow{}^{60}_{28}\mathrm{Ni} + \gamma$
+
+The nucleus loses energy only; A and Z don't change. Usually follows alpha or beta decay.
+
+</ContentCard>
+</CardGrid>
+
+<SectionLink to="radio/equations">Practise in the decay equation builder →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="Half-life">
+
+Decay is random: every unstable nucleus has the same chance of decaying in the next second, whatever has happened before. So in each equal time a fixed fraction decays. The **half-life** is the time for half the radioactive nuclei in a sample to decay, which is also the time for the activity (decays per second, becquerels, Bq) to halve.
+
+$$N = N_{0}\left(\tfrac{1}{2}\right)^{n}, \quad n = \frac{t}{t_{1/2}}$$
+
+**Example.** Iodine-131 has a half-life of 8.0 days. A sample of 400 MBq after 24 days (3 half-lives): 400 → 200 → 100 → 50 MBq. After 32 days, $\frac{1}{16}$ of the activity, 25 MBq, remains.
+
+Half-lives range from fractions of a second to billions of years (uranium-238: 4.5 billion years). The half-life can't be changed by heating, pressure or chemistry.
+
+<SectionLink to="radio/halflife">Watch it in the half-life lab →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="Background radiation, uses and safety">
+
+**Background radiation** is always present: radon gas from rocks and soil, cosmic rays, food and water (potassium-40), buildings, medical scans. Subtract the background count from every measurement.
+
+<CardGrid columns={3}>
+<ContentCard title="Uses of alpha">
+
+Smoke detectors (americium-241): alpha ionises the air so a small current flows; smoke absorbs the alpha and the current drops.
+
+</ContentCard>
+<ContentCard title="Uses of beta">
+
+Thickness control for paper or foil: more absorbed, the sheet is too thick. Tracers. Radiocarbon dating (carbon-14, half-life 5730 years).
+
+</ContentCard>
+<ContentCard title="Uses of gamma">
+
+Medical imaging (technetium-99m), killing cancer cells, sterilising equipment and food, finding leaks in pipes.
+
+</ContentCard>
+</CardGrid>
+
+**Safety:** keep exposure short, stay far away, use shielding, and handle sources with tongs, never pointing them at people.
+
+</IntroStep>
+
+<TopicFooter topic="radio" view="intro" />
