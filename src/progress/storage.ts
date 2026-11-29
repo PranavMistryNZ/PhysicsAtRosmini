@@ -86,6 +86,56 @@ export const writeValue = (key: string, value: unknown) => {
   }
 };
 
+const putBack = (storage: Storage | undefined, key: string, raw: string) => {
+  try {
+    if (!storage) throw new StorageError(`restore ${key}: storage is blocked`);
+    storage.setItem(key, raw);
+  } catch {
+    // Better in memory for this visit than lost.
+    unsaved.set(key, raw);
+  }
+};
+
+/**
+ * Removes the given keys and saves the new texts as one step. Listeners hear about it once, when it is finished.
+ * If storage refuses a value, every key goes back to what it was, saved or in memory, and the StorageError is thrown.
+ */
+export const replaceAll = (removed: readonly string[], writes: ReadonlyMap<string, string>) => {
+  const storage = backend();
+  const keys = [...new Set([...removed, ...writes.keys()])];
+  const saved = new Map<string, string>();
+  const inMemory = new Map<string, string>();
+  for (const key of keys) {
+    const savedRaw = storage?.getItem(key);
+    const memoryRaw = unsaved.get(key);
+    if (savedRaw != null) saved.set(key, savedRaw);
+    if (memoryRaw !== undefined) inMemory.set(key, memoryRaw);
+  }
+
+  const forget = (key: string) => {
+    unsaved.delete(key);
+    storage?.removeItem(key);
+  };
+
+  try {
+    removed.forEach(forget);
+    for (const [key, raw] of writes) {
+      forget(key);
+      if (!storage) throw new StorageError(`save ${key}: storage is blocked`);
+      storage.setItem(key, raw);
+    }
+  } catch (cause) {
+    keys.forEach(forget);
+    saved.forEach((raw, key) => putBack(storage, key, raw));
+    inMemory.forEach((raw, key) => unsaved.set(key, raw));
+    notify(null);
+
+    throw cause instanceof StorageError ? cause : new StorageError('save progress: storage refused the value', { cause });
+  }
+
+  notify(null);
+};
+
 export const removeValue = (key: string) => {
   unsaved.delete(key);
   backend()?.removeItem(key);

@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import fixtures from './fixtures/legacy-codes.json';
 import { collect, decode, encode, findCodes, load } from './codes';
-import { readValue } from './storage';
+import { limitStorage } from '../test/browserFakes';
+import { readValue, StorageError, subscribe, writeValue } from './storage';
 
 const seed = (state: Record<string, unknown>) => {
   for (const [key, value] of Object.entries(state)) localStorage.setItem(key, JSON.stringify(value));
@@ -125,5 +126,52 @@ describe('load', () => {
 
     setItem.mockRestore();
     expect(snapshot()).toEqual(before);
+  });
+
+  describe('when storage fills up part way through', () => {
+    const oldState = { 'mech-scope': { a: 'x'.repeat(60) }, 'nx-scope': { b: 'y'.repeat(60) }, 'site-me': { name: 'Existing' } };
+    const oldSize = Object.entries(oldState).reduce((total, [key, value]) => total + key.length + JSON.stringify(value).length, 0);
+
+    it('puts back every old value exactly, even though the new values filled the space', async () => {
+      seed(oldState);
+      const before = snapshot();
+      const data = await decode(fixtures.pr1);
+      limitStorage(oldSize + 40);
+
+      expect(() => load(data)).toThrow(StorageError);
+
+      expect(snapshot()).toEqual(before);
+    });
+
+    it('keeps an old value that only existed in memory', async () => {
+      const data = await decode(fixtures.pr1);
+      limitStorage(0);
+      writeValue('nx-scope', { onlyHere: 1 });
+
+      expect(() => load(data)).toThrow(StorageError);
+
+      expect(readValue('nx-scope')).toEqual({ onlyHere: 1 });
+    });
+
+    it('tells components once, after the final state is in place', async () => {
+      seed(oldState);
+      const data = await decode(fixtures.pr1);
+      limitStorage(oldSize + 40);
+      const seen: unknown[] = [];
+      const unsubscribe = subscribe(() => seen.push(readValue('nx-scope')));
+
+      expect(() => load(data)).toThrow(StorageError);
+      unsubscribe();
+
+      expect(seen).toEqual([oldState['nx-scope']]);
+    });
+  });
+
+  it('replaces only the covered labs and keeps the rest when everything fits', async () => {
+    seed({ 'nx-scope': { keep: 1 }, 'y12mech-ratings': { gone: 1 }, 'y12waves-ratings': { stay: 1 } });
+
+    load(await decode(fixtures.legacyCodes['M12.'].code));
+
+    expect([readValue('nx-scope'), readValue('y12waves-ratings')]).toEqual([{ keep: 1 }, { stay: 1 }]);
   });
 });

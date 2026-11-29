@@ -1,6 +1,6 @@
 import { labs, legacyCodes, type LabId } from '../labs/catalog';
 import { isRecord } from './guards';
-import { readValue, removeValue, readRaw, storageKeys, writeRawStrict } from './storage';
+import { readValue, replaceAll, storageKeys } from './storage';
 import { isLabSummary, summaryKey, SUMMARY_PREFIX, type LabSummary } from './summary';
 
 /** The whole site as one object: saved keys, lab summaries and who and when. */
@@ -140,26 +140,17 @@ export const load = (data: ProgressData) => {
   const isReplaced = (key: string) =>
     covered.some((lab) => lab.ownsKey(key)) || (key.startsWith(SUMMARY_PREFIX) && (!data.old || key === summaryKey(data.old)));
 
-  const writes = [
+  const values = [
     ...Object.entries(data.k).filter(([key]) => ownsKey(key)),
     ...Object.values(data.s).map((summary) => [summaryKey(summary.id), summary] as const),
   ];
 
-  const removed = storageKeys().filter(isReplaced);
   const nameSaved = readValue(NAME_KEY);
   const me = isRecord(nameSaved) ? nameSaved : {};
-  if (data.n && !me.name) writes.push([NAME_KEY, { ...me, name: data.n }]);
+  if (data.n && !me.name) values.push([NAME_KEY, { ...me, name: data.n }]);
 
-  const before = new Map([...removed, ...writes.map(([key]) => key), NAME_KEY].map((key) => [key, readRaw(key)]));
-  removed.forEach(removeValue);
-
-  try {
-    writes.forEach(([key, value]) => writeRawStrict(key, JSON.stringify(value)));
-  } catch (error) {
-    for (const [key, raw] of before) {
-      if (raw === undefined) removeValue(key);
-      else writeRawStrict(key, raw);
-    }
-    throw error;
-  }
+  replaceAll(
+    storageKeys().filter(isReplaced),
+    new Map(values.map(([key, value]) => [key, JSON.stringify(value)])),
+  );
 };

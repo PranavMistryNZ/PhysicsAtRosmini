@@ -55,6 +55,19 @@ export const installCanvasBrowser = () => {
   };
 };
 
+/** Makes localStorage refuse a write that would take the total of all keys and values over the limit, like a real quota. Call inside a test. */
+export const limitStorage = (maxCharacters: number) => {
+  const originalSetItem = Storage.prototype.setItem;
+  const sizeOf = (storage: Storage) => Object.keys(storage).reduce((total, key) => total + key.length + (storage.getItem(key) ?? '').length, 0);
+
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (this: Storage, key, value) {
+    const replaced = this.getItem(key);
+    const after = sizeOf(this) - (replaced === null ? 0 : key.length + replaced.length) + key.length + value.length;
+    if (after > maxCharacters) throw new DOMException('quota exceeded', 'QuotaExceededError');
+    originalSetItem.call(this, key, value);
+  });
+};
+
 /** Makes document.hidden follow the given value and tells listeners. Call inside act. */
 export const setPageHidden = (isHidden: boolean) => {
   vi.spyOn(document, 'hidden', 'get').mockReturnValue(isHidden);
