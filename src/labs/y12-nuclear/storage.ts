@@ -1,3 +1,4 @@
+import { parseBestScore } from '../../progress/bestScore';
 import { isRecord } from '../../progress/guards';
 import { NO_RATINGS, parseRatings, summarizeRatings } from '../../progress/ratings';
 import { readValue } from '../../progress/storage';
@@ -14,8 +15,6 @@ export const REARRANGED_KEY = `${PREFIX}rr-done`;
 export type BestScoreName = 'mixed' | 'atom' | 'radio' | 'energy';
 
 export const bestScoreKey = (name: BestScoreName) => `${PREFIX}best-${name}`;
-
-export const parseBestScore: Parse<number> = (saved) => (typeof saved === 'number' ? saved : undefined);
 
 /** The formula ids the old rearranger marked done. Only the count is read here. */
 export const parseDone: Parse<Readonly<Record<string, unknown>>> = (saved) => (isRecord(saved) ? saved : undefined);
