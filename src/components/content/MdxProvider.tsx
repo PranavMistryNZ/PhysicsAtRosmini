@@ -2,6 +2,7 @@ import { MDXProvider } from '@mdx-js/react';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
+import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
@@ -27,7 +28,11 @@ const components = {
   ol: (props: ComponentProps<'ol'>) => <Typography component="ol" sx={{ pl: 2.75, my: 1 }} {...props} />,
   li: (props: ComponentProps<'li'>) => <Typography component="li" sx={{ my: 0.6 }} {...props} />,
   a: MdxLink,
-  table: (props: ComponentProps<'table'>) => <Table size="small" {...props} />,
+  table: (props: ComponentProps<'table'>) => (
+    <TableContainer sx={{ overflowX: 'auto', my: 1 }}>
+      <Table size="small" {...props} />
+    </TableContainer>
+  ),
   thead: TableHead,
   tbody: TableBody,
   tr: TableRow,

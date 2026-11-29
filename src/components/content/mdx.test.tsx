@@ -19,6 +19,22 @@ describe('MDX lessons', () => {
     expect(screen.getByText('Check the units.')).toBeInTheDocument();
   });
 
+  it('renders a table with maths in its cells as a table that scrolls sideways', () => {
+    render(
+      <MdxProvider>
+        <Sample />
+      </MdxProvider>,
+    );
+
+    const table = screen.getByRole('table');
+    const energyCell = screen.getByRole('cell', { name: /E\s*=\s*m\s*c/ });
+
+    expect(screen.getAllByRole('columnheader').map((cell) => cell.textContent)).toEqual(['Quantity', 'Formula']);
+    expect(energyCell.querySelector('.katex')).not.toBeNull();
+    expect(table.closest('.MuiTableContainer-root')).not.toBeNull();
+    expect(getComputedStyle(table.closest('.MuiTableContainer-root') as HTMLElement).overflowX).toBe('auto');
+  });
+
   it('gives the untouched source for search when imported with ?raw', () => {
     expect(rawSample).toContain('$E = mc^2$');
     expect(rawSample).toContain('<Note>');

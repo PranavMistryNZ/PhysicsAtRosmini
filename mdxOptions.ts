@@ -1,5 +1,6 @@
 import type { Options } from '@mdx-js/rollup';
 import rehypeKatex from 'rehype-katex';
+import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 
 const KATEX_SOURCE = 'rehype-katex';
@@ -13,6 +14,6 @@ const failOnMathErrors: NonNullable<Options['rehypePlugins']>[number] = () => (_
 /** Shared by the build and its tests, so the tests check the real settings. */
 export const mdxOptions: Options = {
   providerImportSource: '@mdx-js/react',
-  remarkPlugins: [remarkMath],
+  remarkPlugins: [remarkGfm, remarkMath],
   rehypePlugins: [rehypeKatex, failOnMathErrors],
 };
