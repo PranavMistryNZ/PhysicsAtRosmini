@@ -63,6 +63,21 @@ describe('page views', () => {
     );
   });
 
+  it('counts the page not found shown for a topic that does not exist', async () => {
+    visit('/y13/modern/nothing/intro');
+    await screen.findByRole('heading', { name: 'Page not found' });
+
+    await waitFor(() => expect(pageViews().map((view) => view.page_title)).toEqual(['Page not found - Physics@Rosmini']));
+  });
+
+  it('counts the error page shown when a lab fails to download', async () => {
+    Object.assign(lab, { load: () => Promise.reject(new Error('network down')) });
+    visit('/y13/modern/first/intro');
+    await screen.findByRole('heading', { name: 'This page could not load' });
+
+    await waitFor(() => expect(pageViews().map((view) => view.page_title)).toEqual(['Page failed to load - Physics@Rosmini']));
+  });
+
   it('is titled for the new view while its content is still downloading', async () => {
     let finish: () => void = () => {};
     const slow = fakeDefinition();

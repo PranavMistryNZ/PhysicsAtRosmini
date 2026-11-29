@@ -10,13 +10,18 @@ export const routes: RouteObject[] = [
     path: '/',
     Component: RootLayout,
     HydrateFallback: Loading,
-    ErrorBoundary: RouteErrorPage,
     children: [
-      { index: true, lazy: () => import('../pages/HomePage') },
-      { path: 'progress', lazy: () => import('../pages/ProgressPage') },
-      { path: 'teacher', lazy: () => import('../pages/TeacherPage') },
-      { path: ':year/:lab/:topic?/:view?', loader: labLoader, lazy: () => import('./LabRoute') },
-      { path: '*', Component: NotFound },
+      {
+        // Errors show here, inside RootLayout, so the error page keeps the theme and page view tracking.
+        ErrorBoundary: RouteErrorPage,
+        children: [
+          { index: true, lazy: () => import('../pages/HomePage') },
+          { path: 'progress', lazy: () => import('../pages/ProgressPage') },
+          { path: 'teacher', lazy: () => import('../pages/TeacherPage') },
+          { path: ':year/:lab/:topic?/:view?', loader: labLoader, lazy: () => import('./LabRoute') },
+          { path: '*', Component: NotFound },
+        ],
+      },
     ],
   },
 ];

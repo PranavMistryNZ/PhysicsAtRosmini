@@ -91,3 +91,33 @@ describe('a lab that fails to download', () => {
     expect(screen.getByRole('button', { name: 'Reload' })).toBeInTheDocument();
   });
 });
+
+describe('error pages', () => {
+  const emotionCss = () => Array.from(document.querySelectorAll('style')).map((style) => style.textContent).join('');
+
+  /** Whether the element got the app theme's colours, which are CSS variables, not the plain MUI defaults. */
+  const hasAppTheme = (element: HTMLElement) => {
+    const emotionClass = element.className.split(' ').find((name) => name.startsWith('css-'));
+
+    return new RegExp(`\\.${emotionClass}\\{[^}]*var\\(--mui-palette-primary-main`).test(emotionCss());
+  };
+
+  const failToDownload = () => openLab(() => Promise.reject(new Error('network down')));
+
+  it('are shown inside the theme when a lab fails to download', async () => {
+    failToDownload();
+    visit('/y13/modern/first/intro');
+
+    const reload = await screen.findByRole('button', { name: 'Reload' });
+
+    expect(hasAppTheme(reload)).toBe(true);
+  });
+
+  it('are shown inside the theme when the loader says the page does not exist', async () => {
+    visit('/y13/modern/nothing/intro');
+
+    const home = await screen.findByRole('link', { name: 'Home' });
+
+    expect(hasAppTheme(home)).toBe(true);
+  });
+});
