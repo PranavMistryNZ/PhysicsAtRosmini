@@ -23,6 +23,7 @@ const DockImpulse = lazy(() => import('./views/dock/impulse.mdx'));
 const DockCheck = lazy(() => import('./views/dock/check.mdx'));
 const DockProblems = lazy(() => import('./views/dock/problems.mdx'));
 const ProjIntro = lazy(() => import('./views/proj/intro.mdx'));
+const ProjLab = lazy(() => import('./views/proj/lab.mdx'));
 const ProjCheck = lazy(() => import('./views/proj/check.mdx'));
 const ProjProblems = lazy(() => import('./views/proj/problems.mdx'));
 const OrbitIntro = lazy(() => import('./views/orbit/intro.mdx'));
@@ -103,6 +104,7 @@ const definition: LabDefinition = {
       color: { dark: '#4ade80', light: '#15803d' },
       views: [
         { id: 'intro', title: 'Foundations', Content: ProjIntro },
+        { id: 'lab', title: 'Projectile lab', Content: ProjLab },
         { id: 'check', title: 'Quick check', Content: ProjCheck },
         { id: 'problems', title: 'Problems', Content: ProjProblems },
       ],
