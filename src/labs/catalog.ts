@@ -143,6 +143,7 @@ export const labs: readonly LabMeta[] = [
     credits: 6,
     type: 'ext',
     ownsKey: prefixed(Y12_ELECTRICITY, Y12_ELECTRICITY_KEYS),
+    load: () => import('./y12-electricity'),
   },
   {
     id: 'y12prac',
