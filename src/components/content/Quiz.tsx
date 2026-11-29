@@ -1,7 +1,6 @@
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import { visuallyHidden } from '@mui/utils';
 import { useState } from 'react';
 import { MathText } from './MathText';
 
@@ -19,6 +18,12 @@ export type QuizProps = {
   /** Called once the last question is answered, so a lab can save a best score. The quiz saves nothing itself. */
   readonly onComplete?: (score: number, total: number) => void;
 };
+
+/** Each outcome has a word as well as a colour, so it does not depend on seeing the colour. */
+const OUTCOMES = {
+  correct: { label: 'Correct answer', color: 'tone.excellence' },
+  wrong: { label: 'Your answer, not correct', color: 'tone.warning' },
+} as const;
 
 const READY_SHARE = 0.7;
 const NEARLY_SHARE = 0.5;
@@ -71,35 +76,44 @@ export const Quiz = ({ questions, onComplete }: QuizProps) => {
               {question.options.map((option, optionIndex) => {
                 const isCorrectOption = isAnswered && optionIndex === question.answerIndex;
                 const isWrongPick = isAnswered && optionIndex === picked && !isRight;
+                const outcome = isCorrectOption ? OUTCOMES.correct : isWrongPick ? OUTCOMES.wrong : undefined;
 
                 return (
                   <Button
                     key={`${question.id}-${optionIndex}`}
                     variant="outlined"
-                    disabled={isAnswered}
-                    onClick={() => choose(question, optionIndex)}
+                    // Not disabled: a disabled button drops keyboard focus, and MUI's disabled style would override the answer colours.
+                    aria-disabled={isAnswered}
+                    onClick={() => !isAnswered && choose(question, optionIndex)}
                     sx={{
                       justifyContent: 'flex-start',
                       textAlign: 'left',
                       textTransform: 'none',
                       color: 'text.primary',
-                      ...(isCorrectOption && { borderColor: 'tone.excellence', bgcolor: 'surface.raised' }),
-                      ...(isWrongPick && { borderColor: 'tone.warning', bgcolor: 'surface.raised' }),
+                      ...(isAnswered && { cursor: 'default', '&:hover': { bgcolor: 'transparent' } }),
+                      ...(outcome && { borderColor: outcome.color, borderWidth: 2, bgcolor: 'surface.raised', '&:hover': { bgcolor: 'surface.raised' } }),
                     }}
                   >
                     <MathText>{option}</MathText>
-                    {isCorrectOption ? <Box component="span" sx={visuallyHidden}> (correct answer)</Box> : null}
-                    {isWrongPick ? <Box component="span" sx={visuallyHidden}> (your answer, not correct)</Box> : null}
+                    {outcome ? (
+                      <Box component="span" sx={{ ml: 1, fontWeight: 700, color: outcome.color }}>
+                        {' '}
+                        {outcome.label}
+                      </Box>
+                    ) : null}
                   </Button>
                 );
               })}
             </Box>
-            {isAnswered ? (
-              <Typography sx={{ mt: 1, fontSize: 14 }}>
-                {isRight ? 'Correct. ' : 'Not quite. '}
-                <MathText>{question.explanation}</MathText>
-              </Typography>
-            ) : null}
+            {/* Always rendered, so a screen reader is already watching it when the explanation arrives. */}
+            <Typography role="status" sx={{ mt: 1, fontSize: 14 }}>
+              {isAnswered ? (
+                <>
+                  {isRight ? 'Correct. ' : 'Not quite. '}
+                  <MathText>{question.explanation}</MathText>
+                </>
+              ) : null}
+            </Typography>
           </Box>
         );
       })}
