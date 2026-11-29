@@ -1,0 +1,19 @@
+import { GraphReader } from '../../GraphReader';
+import { TopicFooter } from '../../TopicFooter';
+
+The count of a radioactive sample halves every half-life. Drag along the time axis (or press Play) to read the count at any time, and see how many half-lives have passed.
+
+<GraphReader />
+
+<ContentCard title="The physics">
+
+$$N = N_{0}\left(\tfrac{1}{2}\right)^{n}, \quad n = \frac{t}{\tau}$$
+
+- Half-life is the time for half of the nuclei to decay, whatever the starting amount.
+- Use the number of half-lives, $n$, rather than the time, when you have a whole number of half-lives.
+
+Carbon-14 has a half-life of 5 730 years, which is why it can date old organic material.
+
+</ContentCard>
+
+<TopicFooter topic="radio" view="graph" />

@@ -1,0 +1,79 @@
+import { TopicFooter } from '../../TopicFooter';
+
+Four original questions in the style of AS91172 assessments. Levels: (A) achieved, (M) merit, (E) excellence.
+
+### Question one: identifying a source, absorbers
+
+A student measures the count rate from a source with different absorbers. The background count is 38 per minute.
+
+| Absorber | none | paper | 3 mm aluminium | 2 cm lead |
+| --- | --- | --- | --- | --- |
+| Count rate [min⁻¹] | 680 | 675 | 40 | 38 |
+
+**(a)** Explain why the background count must be subtracted. (A)
+
+**(b)** Identify the radiation the source emits, giving reasons. (M)
+
+<ModelAnswer title="Show model answer: Question one">
+
+**(a)** The counter also detects radiation from the surroundings (rocks, air, cosmic rays). Only the count above background comes from the source.
+
+**(b)** Corrected counts: 642, 637, 2, 0. Paper made almost no difference, so the source emits no (or very little) alpha. 3 mm of aluminium stopped almost everything, so the radiation is beta. The count behind lead is only background, so there is no gamma (gamma would mostly pass through the aluminium). The source is a **beta emitter**.
+
+</ModelAnswer>
+
+### Question two: decay chain, nuclear equations
+
+**(a)** Radium-226 ($^{226}_{88}\mathrm{Ra}$) decays by alpha emission. Write the equation, naming the daughter. (A)
+
+**(b)** Strontium-90 ($^{90}_{38}\mathrm{Sr}$) decays by beta emission. Write the equation and explain what happens inside the nucleus. (M)
+
+**(c)** Uranium-238 (Z = 92) eventually becomes lead-206 (Z = 82) through a series of alpha and beta decays. Show how many of each there must be. (E)
+
+<ModelAnswer title="Show model answer: Question two">
+
+**(a)** $^{226}_{88}\mathrm{Ra} \rightarrow{}^{222}_{86}\mathrm{Rn} +{}^{4}_{2}\mathrm{He}$: radon-222. (226 = 222 + 4; 88 = 86 + 2.)
+
+**(b)** $^{90}_{38}\mathrm{Sr} \rightarrow{}^{90}_{39}\mathrm{Y} +{}^{\;\,0}_{-1}e$: yttrium-90. A neutron in the nucleus changes into a proton, which stays, and an electron, which is ejected at high speed as the beta particle. The nucleon number stays at 90 but there is one more proton, so Z rises from 38 to 39 and the element changes.
+
+**(c)** Only alpha decay changes A, by 4 each time: 238 − 206 = 32, so there are **8 alpha decays**. They lower Z by 8 × 2 = 16, from 92 to 76. But lead has Z = 82, so Z must have gone back up by 6: **6 beta decays**, each raising Z by 1 without changing A.
+
+</ModelAnswer>
+
+### Question three: medical tracer, half-life
+
+Iodine-131 (half-life 8.0 days) is used to treat thyroid conditions. A patient is given a dose with an activity of 400 MBq.
+
+**(a)** Calculate the activity after 24 days. (A)
+
+**(b)** Calculate how long it takes for the activity to fall to 25 MBq. (M)
+
+**(c)** Explain why a medical isotope should have a short half-life, but not too short. (E)
+
+<ModelAnswer title="Show model answer: Question three">
+
+**(a)** 24 ÷ 8.0 = 3 half-lives: 400 → 200 → 100 → 50 MBq.
+
+**(b)** 400 → 25 is a factor of 16 = 2⁴, so 4 half-lives = 32 days.
+
+**(c)** The radiation ionises the patient's cells, so the activity should drop quickly once it has done its job: a short half-life keeps the total dose low and the patient isn't radioactive for long. But if the half-life were too short (minutes), much of the activity would have gone before the isotope could be made, transported and reach the right part of the body, so a bigger initial dose would be needed. A half-life of hours to days balances these.
+
+</ModelAnswer>
+
+### Question four: smoke detector, choosing a source
+
+Smoke detectors contain a tiny amount of americium-241, an alpha emitter with a half-life of 432 years.
+
+**(a)** Explain how the alpha particles allow the detector to sense smoke. (M)
+
+**(b)** Discuss why americium-241 is a good choice, and why it is safe in a home. (E)
+
+<ModelAnswer title="Show model answer: Question four">
+
+**(a)** The alpha particles strongly ionise the air between two charged plates, so ions carry a small current across the gap. Smoke particles absorb the alpha particles and attach to the ions, so fewer ions reach the plates, the current falls, and the alarm sounds.
+
+**(b)** Alpha is the most ionising radiation, so a tiny source gives a measurable current; it is also the least penetrating, so it can't get out of the plastic casing (or travel more than a few centimetres in air), keeping the radiation inside the detector. A 432-year half-life means the activity barely changes over the detector's 10-year life, so it doesn't need recalibrating. The danger would only come from getting the americium inside the body, where the alpha would ionise living cells: so detectors must not be broken open.
+
+</ModelAnswer>
+
+<TopicFooter topic="radio" view="problems" />

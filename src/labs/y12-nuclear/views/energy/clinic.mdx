@@ -1,0 +1,18 @@
+import { EnergyCalculator } from '../../EnergyCalculator';
+import { TopicFooter } from '../../TopicFooter';
+
+Nuclear energy calculations follow the same chain every time: mass lost → energy → power.
+
+<FactGrid>
+<Fact label="Mass lost">Total mass before − total mass after, in kg.</Fact>
+<Fact label="Energy">$E = mc^{2}$ with $c^{2} = 9.00 \times 10^{16}$.</Fact>
+<Fact label="Per second">Number of reactions per second × energy per reaction = power.</Fact>
+<Fact label="Power">$P = \frac{E}{t}$, with t in seconds.</Fact>
+<Fact label="Check">MeV? × 1.60 × 10⁻¹³ for J. Grams? ÷ 1000.</Fact>
+</FactGrid>
+
+### Mass–energy calculator
+
+<EnergyCalculator />
+
+<TopicFooter topic="energy" view="clinic" />

@@ -1,0 +1,25 @@
+import { ScopeChecklist } from '../../../../components/content/ScopeChecklist';
+import { RATINGS_KEY } from '../../storage';
+import { scopeGroups } from '../../scope';
+
+This is the whole standard on one page. Rate yourself on each "I can..." statement, then follow the link to the place in this lab that teaches it. Ticking an item in the checklist at the bottom of a topic marks that statement as Confident. Your ratings are saved on this device.
+
+<FactGrid>
+  <Fact label="Standard">AS91172 · 2.5</Fact>
+  <Fact label="Credits">3 · internal</Fact>
+  <Fact label="Speed of light, c">$3.00 \times 10^{8}\,\mathrm{m\,s^{-1}}$</Fact>
+  <Fact label="1 MeV">$1.60 \times 10^{-13}\,\mathrm{J}$</Fact>
+</FactGrid>
+
+<Note>
+**The big idea that links everything: the nucleus.** Rutherford's experiment showed that an atom's mass and positive charge sit in a tiny nucleus. Some nuclei are unstable and change into others by giving out radiation (radioactivity). Very heavy nuclei can split (fission) and very light ones can join (fusion). In every one of these changes, the numbers of nucleons and of protons are conserved, and any mass that disappears is turned into energy, $E = mc^{2}$.
+</Note>
+
+<ScopeChecklist storageKey={RATINGS_KEY} groups={scopeGroups()} />
+
+### Suggested route through the lab (the order we teach it)
+
+1. <SectionLink to="atom/intro">Atomic structure</SectionLink> (Textbook ch. 15)
+2. <SectionLink to="radio/intro">Radioactivity</SectionLink> (Textbook ch. 15)
+3. <SectionLink to="energy/intro">Nuclear energy</SectionLink> (Textbook ch. 16)
+4. <SectionLink to="map/challenge">Mixed challenge</SectionLink> (the whole standard)

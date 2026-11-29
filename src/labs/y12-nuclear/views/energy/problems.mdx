@@ -1,0 +1,65 @@
+import { TopicFooter } from '../../TopicFooter';
+
+Three original questions in the style of AS91172 assessments. $c = 3.00 \times 10^{8}\,\mathrm{m\,s^{-1}}$. Levels: (A) achieved, (M) merit, (E) excellence.
+
+### Question one: fission of uranium-235
+
+$$^{1}_{0}n +{}^{235}_{92}\mathrm{U} \rightarrow{}^{141}_{56}\mathrm{Ba} +{}^{92}_{36}\mathrm{Kr} + x\,{}^{1}_{0}n$$
+
+**(a)** Find x, showing that mass number and atomic number are conserved. (A)
+
+**(b)** The products have $3.09 \times 10^{-28}$ kg less mass than the reactants. Calculate the energy released. (M)
+
+**(c)** Explain how this reaction can become a chain reaction, and how a reactor keeps it under control. (E)
+
+<ModelAnswer title="Show model answer: Question one">
+
+**(a)** Mass numbers: 1 + 235 = 236 = 141 + 92 + x, so **x = 3**. Atomic numbers: 0 + 92 = 56 + 36 + 3(0) = 92 ✓.
+
+**(b)** $E = mc^{2} = 3.09 \times 10^{-28} \times (3.00 \times 10^{8})^{2} = 2.78 \times 10^{-11}\,\mathrm{J}$ (about 174 MeV).
+
+**(c)** Each fission releases 3 neutrons. If these are absorbed by other U-235 nuclei, each causes another fission releasing 3 more neutrons, so the number of fissions can multiply rapidly. In a reactor, the moderator slows the neutrons so U-235 can capture them, and the control rods absorb some of the neutrons. They are adjusted so that, on average, exactly one neutron from each fission causes another fission. The rate of fission then stays constant, giving a steady power output. Pushing the rods further in absorbs more neutrons and the reaction slows or stops.
+
+</ModelAnswer>
+
+### Question two: power station, $P = E/t$
+
+A nuclear power station produces $3.0 \times 10^{9}$ W of heat from fission. Each fission releases $2.78 \times 10^{-11}$ J.
+
+**(a)** Calculate the energy produced in one day. (A)
+
+**(b)** Calculate the mass converted into energy in one day. (M)
+
+**(c)** Calculate the number of fissions per second, and explain why the mass of uranium used each day is much larger than your answer to (b). (E)
+
+<ModelAnswer title="Show model answer: Question two">
+
+**(a)** $E = Pt = 3.0 \times 10^{9} \times 86\,400 = 2.6 \times 10^{14}\,\mathrm{J}$
+
+**(b)** $m = \frac{E}{c^{2}} = \frac{2.59 \times 10^{14}}{9.00 \times 10^{16}} = 2.9 \times 10^{-3}\,\mathrm{kg}$ (about 3 g).
+
+**(c)** $\frac{3.0 \times 10^{9}}{2.78 \times 10^{-11}} = 1.1 \times 10^{20}$ fissions per second. Only the mass *lost* in each fission (about 0.08% of the uranium nucleus's mass) becomes energy; the rest of the uranium becomes the fission products. So the uranium-235 that splits each day is about 1300 times more than 3 g: roughly 3.6 kg. In practice the fuel is mostly U-238, which hardly splits, so many tonnes of fuel are loaded at a time.
+
+</ModelAnswer>
+
+### Question three: fusion, the Sun and future reactors
+
+$$^{2}_{1}\mathrm{H} +{}^{3}_{1}\mathrm{H} \rightarrow{}^{4}_{2}\mathrm{He} +{}^{1}_{0}n$$
+
+**(a)** The mass lost in each reaction is $3.135 \times 10^{-29}$ kg. Calculate the energy released in joules and in MeV. (M)
+
+**(b)** The Sun's power output is $3.8 \times 10^{26}$ W. Calculate the mass it loses every second. (M)
+
+**(c)** Explain why fusion only happens at extremely high temperatures, and discuss one advantage and one difficulty of fusion compared with fission for generating electricity. (E)
+
+<ModelAnswer title="Show model answer: Question three">
+
+**(a)** $E = mc^{2} = 3.135 \times 10^{-29} \times 9.00 \times 10^{16} = 2.82 \times 10^{-12}\,\mathrm{J}$; in MeV: $\frac{2.82 \times 10^{-12}}{1.60 \times 10^{-13}} = 17.6\,\mathrm{MeV}$.
+
+**(b)** In one second $E = Pt = 3.8 \times 10^{26}\,\mathrm{J}$, so $m = \frac{3.8 \times 10^{26}}{9.00 \times 10^{16}} = 4.2 \times 10^{9}\,\mathrm{kg}$ every second.
+
+**(c)** Both nuclei are positively charged, so they repel. The strong force that joins them only acts at about $10^{-15}$ m, so they must collide fast enough to overcome the repulsion and get that close. Only at temperatures of many millions of degrees are the nuclei moving fast enough. Advantage: the fuel (deuterium from seawater) is plentiful, there is no long-lived radioactive waste, and a runaway chain reaction can't happen. Difficulty: no material can hold a plasma at 100 million °C, so it has to be held by magnetic fields; so far, fusion reactors haven't produced much more energy than is needed to run them.
+
+</ModelAnswer>
+
+<TopicFooter topic="energy" view="problems" />

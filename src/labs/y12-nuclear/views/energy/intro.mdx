@@ -1,0 +1,88 @@
+import { TopicFooter } from '../../TopicFooter';
+
+Nuclear reactions release millions of times more energy per kilogram than burning fuel. Where does it come from? From mass itself.
+
+<IntroStep title="Mass-energy equivalence: $E = mc^{2}$">
+
+Einstein showed that mass is a form of energy. When a nuclear reaction happens, the particles that come out have slightly less mass than those that went in. That missing mass (the **mass defect**) has been converted into energy, mostly the kinetic energy of the products:
+
+$$E = mc^{2}$$
+
+Because $c^{2} = 9.00 \times 10^{16}$, a tiny mass gives a huge energy. **Example.** Converting 1.0 g ($1.0 \times 10^{-3}$ kg) completely: $E = 1.0 \times 10^{-3} \times 9.00 \times 10^{16} = 9.0 \times 10^{13}\,\mathrm{J}$, about the energy of 2000 tonnes of petrol.
+
+</IntroStep>
+
+<IntroStep title="Fission">
+
+A uranium-235 nucleus absorbs a slow neutron, becomes very unstable and splits into two medium-sized nuclei, releasing 2 or 3 fast neutrons and a typical 200 MeV of energy. One possibility:
+
+$$^{1}_{0}n +{}^{235}_{92}\mathrm{U} \rightarrow{}^{141}_{56}\mathrm{Ba} +{}^{92}_{36}\mathrm{Kr} + 3\,{}^{1}_{0}n$$
+
+Check: top 1 + 235 = 141 + 92 + 3 = 236; bottom 0 + 92 = 56 + 36 + 0 = 92. The products have about $3.09 \times 10^{-28}$ kg less mass, so $E = 3.09 \times 10^{-28} \times 9.00 \times 10^{16} = 2.78 \times 10^{-11}\,\mathrm{J}$ (about 174 MeV) per fission.
+
+</IntroStep>
+
+<IntroStep title="Chain reactions">
+
+Each fission releases 2-3 neutrons, which can cause more fissions, which release more neutrons... If on average more than one neutron from each fission causes another fission, the reaction grows explosively (a bomb). If exactly one does, it runs steadily (a reactor). If fewer, it dies out.
+
+A lump of uranium smaller than the **critical mass** loses too many neutrons through its surface for a chain reaction to keep going.
+
+<SectionLink to="energy/chain">Try the chain reaction lab</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="Inside a nuclear reactor">
+
+<CardGrid columns={3}>
+
+<ContentCard title="Fuel rods">Uranium enriched in U-235. Fission heats them.</ContentCard>
+
+<ContentCard title="Moderator">Water or graphite slows the fast neutrons down, because U-235 captures slow neutrons far more easily.</ContentCard>
+
+<ContentCard title="Control rods">Boron or cadmium **absorb** neutrons. Lowering them in slows the chain reaction; raising them speeds it up; dropping them fully shuts it down.</ContentCard>
+
+<ContentCard title="Coolant">Water or gas carries heat from the core to make steam.</ContentCard>
+
+<ContentCard title="Turbine & generator">Steam spins a turbine connected to a generator, as in any thermal power station.</ContentCard>
+
+<ContentCard title="Shielding & waste">Thick concrete stops the radiation. The fission products are intensely radioactive, some with very long half-lives, and must be stored safely for thousands of years.</ContentCard>
+
+</CardGrid>
+
+</IntroStep>
+
+<IntroStep title="Fusion">
+
+Two light nuclei join to form a heavier one, again with a loss of mass. The reaction planned for fusion reactors:
+
+$$^{2}_{1}\mathrm{H} +{}^{3}_{1}\mathrm{H} \rightarrow{}^{4}_{2}\mathrm{He} +{}^{1}_{0}n$$
+
+The mass lost is $3.135 \times 10^{-29}$ kg, releasing $2.82 \times 10^{-12}$ J (17.6 MeV). That's less per reaction than fission, but far more per kilogram of fuel, because the nuclei are so light.
+
+Both nuclei are positive and repel strongly. To get close enough for the strong force to take over, they must collide at enormous speeds, which means temperatures of over 100 million °C. In the Sun, gravity squeezes the core to about 15 million °C and huge densities, and fusion turns hydrogen into helium. The Sun loses about $4 \times 10^{9}$ kg of mass every second.
+
+</IntroStep>
+
+<IntroStep title="Comparing fission and fusion">
+
+| | Fission | Fusion |
+| --- | --- | --- |
+| What happens | A heavy nucleus splits | Light nuclei join |
+| Fuel | Uranium-235, plutonium-239 (limited, mined) | Hydrogen isotopes (deuterium from seawater) |
+| Conditions | A neutron to start it; works at ordinary temperatures | Over 100 million °C and high pressure |
+| Energy per kg of fuel | Very high | About 4 times higher still |
+| Waste | Long-lived radioactive fission products | Helium (not radioactive); some short-lived activated materials |
+| Used in | Today's nuclear power stations | The Sun and stars; experimental reactors |
+
+</IntroStep>
+
+<IntroStep title="Power: $P = \frac{E}{t}$">
+
+Power is the rate of energy transfer, in watts (J s⁻¹). A reactor producing $3.0 \times 10^{9}$ W of heat needs $\frac{3.0 \times 10^{9}}{2.78 \times 10^{-11}} = 1.1 \times 10^{20}$ fissions every second, and converts $\frac{3.0 \times 10^{9}}{9.00 \times 10^{16}} = 3.3 \times 10^{-8}$ kg of mass to energy every second: about 3 g a day.
+
+<SectionLink to="energy/clinic">Practise in the energy clinic</SectionLink>
+
+</IntroStep>
+
+<TopicFooter topic="energy" view="intro" />
