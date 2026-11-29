@@ -51,7 +51,7 @@ describe('page views', () => {
 
   it('sends one event for a navigation, titled for the new page, even through a redirect from a short lab address', async () => {
     visit('/');
-    await userEvent.click(await screen.findByRole('link', { name: 'Modern Physics' }));
+    await userEvent.click(await screen.findByRole('link', { name: /Modern Physics/ }));
     await screen.findByText('Content of Intro');
 
     await waitFor(() =>
