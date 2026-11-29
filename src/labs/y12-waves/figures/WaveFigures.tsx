@@ -1,6 +1,6 @@
 import { LabFigure } from '../../../components/content/LabFigure';
 import { palette } from '../../../simulation/palette';
-import { BOUNDARY_X, chevronPath, phaseShift, sinePath, wavefronts, type Segment } from './waveFigures';
+import { BOUNDARY_X, chevronPath, phaseShift, sinePath, wavefronts, type Segment } from './waveFiguresMaths';
 
 const GRAPH_LEFT = 80;
 const GRAPH_WAVELENGTH = 260;

@@ -23,7 +23,7 @@ import {
   listenerVerdict,
   loudness,
   speakerPositions,
-} from './loudspeakers';
+} from './loudspeakersMaths';
 
 type View = 'live' | 'avg';
 type Room = { readonly view: View; readonly flip: 0 | 1; readonly frequency: number; readonly separation: number; readonly x: number; readonly y: number };

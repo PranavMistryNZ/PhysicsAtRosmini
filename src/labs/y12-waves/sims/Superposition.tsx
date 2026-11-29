@@ -8,7 +8,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { polyline } from './canvasKit';
-import { WAVE_SHIFT_PRESETS, resultantAmplitude, shiftInWavelengths, superpositionVerdict, superposedHeights, wavelengthLabel } from './superposition';
+import { WAVE_SHIFT_PRESETS, resultantAmplitude, shiftInWavelengths, superpositionVerdict, superposedHeights, wavelengthLabel } from './superpositionMaths';
 
 const ROWS = [
   { at: 0.22, label: 'Wave 1', color: palette.cyan },

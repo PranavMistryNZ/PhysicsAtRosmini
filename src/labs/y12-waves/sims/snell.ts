@@ -1,6 +1,6 @@
 import { fmt } from '../../../simulation/format';
 import { texNumber } from '../../../simulation/texNumber';
-import type { Verdict } from './superposition';
+import type { Verdict } from './superpositionMaths';
 
 export type Material = { readonly name: string; readonly index: number };
 

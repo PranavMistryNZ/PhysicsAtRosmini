@@ -11,7 +11,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { clamp, pointerOnCanvas } from './canvasKit';
-import { pulseDuration, pulseReadings, ropeEndX, ropeHeight, type PulseMode, type Rope } from './pulses';
+import { pulseDuration, pulseReadings, ropeEndX, ropeHeight, type PulseMode, type Rope } from './pulsesMaths';
 
 const BOUNDARY_GRAB_PX = 16;
 const SOURCE_GRAB_PX = 20;

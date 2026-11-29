@@ -25,7 +25,7 @@ import {
   wavelengthOf,
   wavesOnScreen,
   type MachineSettings,
-} from './waveMachine';
+} from './waveMachineMaths';
 
 type WaveType = 'transverse' | 'longitudinal';
 

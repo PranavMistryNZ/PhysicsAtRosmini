@@ -25,7 +25,7 @@ import {
   twoSourcePositions,
   type Point,
   type RippleField,
-} from './rippleTank';
+} from './rippleTankMaths';
 
 type Mode = 'gap' | 'two';
 type View = 'live' | 'avg';

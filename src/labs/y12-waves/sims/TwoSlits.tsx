@@ -8,7 +8,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { hexToRgb } from './canvasKit';
-import { BANDS, LIGHT_COLORS, bandLabel, bandSpacing, screenBrightness, slitReading } from './twoSlits';
+import { BANDS, LIGHT_COLORS, bandLabel, bandSpacing, screenBrightness, slitReading } from './twoSlitsMaths';
 
 const REFERENCE_FRONT_PX = 15;
 const REFERENCE_NM = 532;

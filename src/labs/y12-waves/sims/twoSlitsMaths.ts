@@ -1,4 +1,4 @@
-import type { Verdict } from './superposition';
+import type { Verdict } from './superpositionMaths';
 
 export const LIGHT_COLORS = [
   { nm: 650, name: 'Red', hex: '#ff3b3b' },

@@ -8,7 +8,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { pointerOnCanvas } from './canvasKit';
-import { DEEP_SPEED, MAX_ANGLE_DEG, angleFromDrag, wavefrontRefraction } from './wavefrontRefraction';
+import { DEEP_SPEED, MAX_ANGLE_DEG, angleFromDrag, wavefrontRefraction } from './wavefrontRefractionMaths';
 
 const GRIP_RADIUS = 22;
 const SHALLOW_TINT = `${palette.cyan}22`;

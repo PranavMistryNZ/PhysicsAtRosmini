@@ -1,4 +1,4 @@
-import type { Verdict } from './superposition';
+import type { Verdict } from './superpositionMaths';
 
 export const SPEED_OF_SOUND = 340;
 export const ROOM_WIDTH_M = 8;

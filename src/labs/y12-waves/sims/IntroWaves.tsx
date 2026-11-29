@@ -4,7 +4,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { dot } from './canvasKit';
-import { NARROW_CANVAS_PX, bandPosition, compressionLevel, cyclesAcross, longitudinalShift, maxLongitudinalShift, transverseDisplacement } from './introWaves';
+import { NARROW_CANVAS_PX, bandPosition, compressionLevel, cyclesAcross, longitudinalShift, maxLongitudinalShift, transverseDisplacement } from './introWavesMaths';
 
 type Context = CanvasFrame['context'];
 
