@@ -16,7 +16,7 @@ const THIRDS: Record<QuarkFlavour, number> = { u: 2, d: -1, s: -1 };
 const quark = (flavour: QuarkFlavour): Quark => ({ flavour, anti: false });
 const antiquark = (flavour: QuarkFlavour): Quark => ({ flavour, anti: true });
 
-export const particles: readonly Particle[] = [
+export const particles: readonly [Particle, ...Particle[]] = [
   { id: 'proton', button: 'proton', name: 'proton (p)', quarks: [quark('u'), quark('u'), quark('d')] },
   { id: 'neutron', button: 'neutron', name: 'neutron (n)', quarks: [quark('u'), quark('d'), quark('d')] },
   { id: 'pi+', button: 'π⁺', name: 'pion π⁺', quarks: [quark('u'), antiquark('d')] },

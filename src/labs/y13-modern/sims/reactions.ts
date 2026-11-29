@@ -23,7 +23,7 @@ const ANTINEUTRINO: Particle = { symbol: 'ν̄', a: 0, z: 0, mass: 0, kind: 'ant
 const DEUTERIUM = atom('H', 2, 1, 2.014102);
 const URANIUM_235 = atom('U', 235, 92, 235.04393);
 
-export const REACTIONS: readonly Reaction[] = [
+export const REACTIONS: readonly [Reaction, ...Reaction[]] = [
   { name: 'Deuterium–tritium fusion', before: [DEUTERIUM, atom('H', 3, 1, 3.016049)], after: [ALPHA, NEUTRON] },
   { name: 'Deuterium–deuterium fusion', before: [DEUTERIUM, DEUTERIUM], after: [atom('He', 3, 2, 3.016029), NEUTRON] },
   {

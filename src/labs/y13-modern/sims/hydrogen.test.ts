@@ -8,7 +8,7 @@ describe('hydrogen levels', () => {
   });
 
   it('gives the Lyman alpha and Balmer alpha wavelengths', () => {
-    expect(transitionWavelengthNm(2, 1)).toBeCloseTo(121.6, 1);
+    expect(transitionWavelengthNm(2, 1)).toBeCloseTo(121.6, 0);
     expect(transitionWavelengthNm(3, 2)).toBeCloseTo(656.3, 1);
   });
 

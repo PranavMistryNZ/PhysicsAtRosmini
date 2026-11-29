@@ -55,7 +55,15 @@ export const labs: readonly LabMeta[] = [
     ownsKey: matching(/^nx-(scope|exam-last|exam-hist|ceo|spot|draw|best-(mixed|standing|em|doppler))$/),
   },
   { id: 'y13mech', year: 13, slug: 'mechanics', title: 'Mechanical Systems', standard: 'AS91524', ownsKey: (key) => key === 'mech-scope' },
-  { id: 'y13modern', year: 13, slug: 'modern', title: 'Modern Physics', standard: 'AS91525', ownsKey: (key) => key === 'modern-scope' },
+  {
+    id: 'y13modern',
+    year: 13,
+    slug: 'modern',
+    title: 'Modern Physics',
+    standard: 'AS91525',
+    ownsKey: (key) => key === 'modern-scope',
+    load: () => import('./y13-modern'),
+  },
   {
     id: 'y13elec',
     year: 13,

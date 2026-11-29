@@ -119,7 +119,7 @@ export const ElectronClouds = () => {
             key={name}
             label={name}
             control={<Checkbox size="small" checked={shown.includes(name)} onChange={(event) => toggle(name, event.target.checked)} />}
-            slotProps={{ typography: { fontSize: 13 } }}
+            sx={{ '& .MuiFormControlLabel-label': { fontSize: 13 } }}
           />
         ))}
       </Box>
