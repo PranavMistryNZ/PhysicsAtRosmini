@@ -1,0 +1,66 @@
+import { RcSim, RcTable } from '../../sims/RcSim';
+import { CapZoomSim } from '../../sims/CapZoomSim';
+
+<SectionIdentity number="2.3" title="RC circuit">Charge and discharge a capacitor through a resistor; compare with the LR lab (3.6).</SectionIdentity>
+
+## RC circuit lab
+
+A two-way switch connects the capacitor either to the battery through $R$ (<strong>A, charge</strong>) or straight across $R$ with the battery removed (<strong>B, discharge</strong>). The current graph is signed: discharge current flows the opposite way and shows as negative.
+
+<small><strong>Watch the charges.</strong> Brighter, bigger dots carry more energy per coulomb (higher potential). Charging: they gain $\varepsilon$ in the cell, lose $V_{R}$ in the resistor and arrive at the plate with $V_{C}$ per coulomb, so as $V_{C}$ builds up, less is lost in $R$. Discharging: the capacitor is the source, and the charges lose its energy in the resistor.</small>
+
+<RcSim />
+
+### Look for these ideas
+
+<ul><li>At the start of charging, $V_{C} = 0$, so all of $\varepsilon$ is across $R$ and the current is at its maximum, $\varepsilon /R$.</li><li>At every instant, $V_{C} + V_{R} = \varepsilon$ while charging (Kirchhoff's loop rule).</li><li>Switch to B partway through charging: the capacitor discharges from whatever voltage it had reached.</li><li>Double $R$ or double $C$: $\tau$ doubles. Only $R$ changes the starting current.</li></ul>
+
+### The numbers: charging and discharging equations
+
+These values use the emf, $R$ and $C$ set in the lab above, and the row nearest the current time lights up. $V_{\text{max}} = \varepsilon$ (the capacitor charges until $V_{C} = \varepsilon$), $\mathrm{I}_{\text{max}} = \varepsilon /R$, and $V_{0}$ is the voltage when discharging starts (here $\varepsilon$). Every value is just $e^{-t/\tau }$ (or $1 - e^{-t/\tau }$) times the starting value. The discharge current is negative because it flows the opposite way to the charging current.
+
+<RcTable />
+
+<small>After $1\tau$ a charging capacitor is at 63% of $V_{\text{max}}$; a discharging one has fallen to 37% of $V_{0}$. After about $5\tau$ it is treated as fully charged or discharged (99.3%).</small>
+
+### Zoom in: why does the current stop?
+
+This is the capacitor from the lab above, magnified, and it follows the same switch. Watch the electrons: the supply pushes them onto the right-hand plate and pulls them off the left-hand plate. Every electron already on the − plate <strong>repels</strong> the next one arriving. Compare the two arrows on the circled electron.
+
+<CapZoomSim />
+
+<strong>Exam answer: how and why does the charging current stop?</strong>
+
+<ol><li>When the switch closes, the supply pushes electrons onto one plate and pulls the same number off the other plate, so the plates gain charges $-Q$ and $+Q$. No charge crosses the gap.</li><li>Electrons already on the negative plate <strong>repel</strong> further electrons arriving (and the positive plate holds on to its remaining electrons). This build-up of charge makes a p.d. $V_{C} = Q/C$ across the capacitor that <strong>opposes</strong> the emf of the supply.</li><li>So the p.d. across the resistor, $V_{R} = \varepsilon - V_{C}$, gets smaller, and the current $\mathrm{I} = V_{R}/R$ decreases.</li><li>The current stops when $V_{C} = \varepsilon$: the repulsion from the charge on the plate balances the push from the supply, so $V_{R} = 0$ and $\mathrm{I} = 0$.</li></ol>
+
+<small><strong>Avoid:</strong> "the capacitor is full". It is not full: with a bigger emf it would store more charge. The current stops because $V_{C}$ has risen to equal $\varepsilon$.</small>
+
+### Energy in a capacitor: where and how?
+
+Exams often ask <em>where</em> the energy is stored and <em>how</em> it got there. Try each question yourself, then open it to check.
+
+<WorkedExample title="Where is the energy stored in a charged capacitor?">
+
+In the <strong>electric field between the plates</strong> (in the gap or the dielectric). It is not stored "in the charge" or in the metal of the plates.
+
+</WorkedExample>
+
+<WorkedExample title="How does the energy get stored?">
+
+Charging separates charge: the supply moves electrons off one plate and onto the other. Each extra charge has to be pushed onto the plate <strong>against the repulsion</strong> of the charge already there (and away from the attraction of the opposite plate). The work done against these electric forces is stored as electric potential energy in the field between the plates.
+
+Because $V = Q/C$ rises as the charge builds up, the average voltage during charging is $\tfrac{1}{2}V$, so the energy stored is $E = \tfrac{1}{2}QV = \tfrac{1}{2}CV^{2} = \dfrac{Q^{2}}{2C}$: the area under the $V$–$Q$ graph (2.2).
+
+</WorkedExample>
+
+<WorkedExample title="The battery supplies energy QV. Why is only tfrac12QV stored?">
+
+The battery gives every coulomb the full energy $\varepsilon$, but early on the capacitor's voltage is low, so most of that energy is turned into <strong>heat in the resistor</strong>. Over a full charge exactly half of the battery's energy ends up as heat and half is stored, whatever the value of $R$.
+
+</WorkedExample>
+
+<WorkedExample title="Where does the energy go when the capacitor discharges?">
+
+The field pushes the charge back round the circuit. The stored energy becomes <strong>heat in the resistor</strong> (or light, sound or motion in whatever is connected, such as a camera flash).
+
+</WorkedExample>

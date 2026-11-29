@@ -1,0 +1,23 @@
+import { PlateSim } from '../../sims/PlateSim';
+
+<SectionIdentity number="2.2" title="Parallel-plate builder">Change the plates and the gap, slide a dielectric in, and watch $C$, $Q$, $V$ and the stored energy.</SectionIdentity>
+
+## Parallel-plate capacitor
+
+
+
+$$
+C = \dfrac{\varepsilon _{0}\varepsilon _{r}A}{d}
+$$
+
+
+
+given in the NCEA formula sheet · $\varepsilon _{0} = 8.85 \times 10^{-12} \,\mathrm{F} \,\mathrm{m}^{-1}$ · $\varepsilon _{r}$ = relative permittivity (1 for air)
+
+The diagram shows the charge on each plate and the field between them. <strong>Drag the dielectric down into the gap</strong> (or use the slider) and watch the capacitance grow. The graph plots $V$ against $Q$: $V = \tfrac{1}{C}Q$, so its <strong>gradient is $1/C$</strong>. More capacitance means a flatter line. The shaded area under the line is the energy stored, $\tfrac{1}{2}QV$. Switch between <strong>connected</strong> (the battery holds $V$ fixed) and <strong>disconnected</strong> ($Q$ is trapped on the plates) and change the gap. This is a classic Excellence question.
+
+<PlateSim />
+
+### Look for these ideas
+
+<ul><li><strong>Connected, widen the gap:</strong> $C$ falls and $V$ stays fixed, so $Q = CV$ falls: charge flows back into the battery. Energy $\tfrac{1}{2}CV^{2}$ falls.</li><li><strong>Disconnected, widen the gap:</strong> $Q$ can't change, so $V = Q/C$ rises. Energy $\tfrac{1}{2}Q^{2}/C$ <em>rises</em>. The extra energy comes from the work you do pulling the attracting plates apart.</li><li><strong>Slide the dielectric in, connected:</strong> $C$ rises in proportion to how much of the gap is filled: the filled part and the empty part act like two capacitors in parallel. Fully in, $C = \dfrac{\varepsilon _{0}\varepsilon _{r}A}{d}$ is $\varepsilon _{r}$ times the air value. The graph gets flatter (smaller $1/C$) and more charge flows on. Notice the plate charge crowds beside the dielectric.</li><li><strong>Insert a dielectric while disconnected:</strong> $C$ rises, so $V$ falls and the stored energy falls. The dielectric is pulled into the gap.</li></ul>

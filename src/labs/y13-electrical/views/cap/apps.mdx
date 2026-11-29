@@ -1,0 +1,107 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+
+<SectionIdentity number="2.7" title="Applications of capacitors">Quick bursts of energy, timing, smoothing and sensing.</SectionIdentity>
+
+## Where do we use capacitors?
+
+Capacitors can release their energy far faster than a battery, their RC time constant makes a built-in timer, and changing their plates or dielectric makes them sensors.
+
+<CardGrid columns={2}>
+
+<ContentCard title="Camera flash">
+
+<Note>Energy $\tfrac{1}{2}CV^{2}$</Note>
+
+A battery slowly charges a capacitor to a few hundred volts. Pressing the shutter discharges it through the flash tube in about a millisecond.
+
+<Note>Slow charge (large $R$, long $\tau$) → energy stored → very fast discharge (tiny $R$, tiny $\tau$) → high power flash</Note>
+
+<b>Exam angle:</b> the same energy released in a much shorter time means a much larger power. The "whine" you hear is the charging circuit.
+
+</ContentCard>
+
+<ContentCard title="Defibrillators">
+
+<Note>Energy $\tfrac{1}{2}CV^{2}$</Note>
+
+An AED charges a capacitor to store around 150–200 J, then delivers it through the patient's chest in a few milliseconds to restart a normal heart rhythm.
+
+<Note>Charge for several seconds → large $\tfrac{1}{2}CV^{2}$ → rapid discharge through the body's resistance</Note>
+
+<b>Exam angle:</b> the discharge time depends on $\tau = RC$, with $R$ the resistance of the patient's chest.
+
+</ContentCard>
+
+<ContentCard title="Touchscreens">
+
+<Note>Changing $C$</Note>
+
+Phone screens have a grid of transparent electrodes forming tiny capacitors. A finger is a conductor and changes the capacitance where it touches.
+
+<Note>Finger near electrodes → capacitance changes → charging time changes → chip locates the touch</Note>
+
+<b>Exam angle:</b> gloves are insulators, so they don't change $C$. That's why touchscreens ignore them.
+
+</ContentCard>
+
+<ContentCard title="Timing circuits">
+
+<Note>$\tau = RC$</Note>
+
+Flashing indicators, delay timers for hallway lights and many electronic oscillators use an RC circuit as a clock.
+
+<Note>Capacitor charges through $R$ → reaches a trigger voltage after a time set by RC → circuit switches → repeat</Note>
+
+<b>Exam angle:</b> change $R$ or $C$ to change the delay. A bigger RC gives a slower flash rate.
+
+</ContentCard>
+
+<ContentCard title="Smoothing power supplies">
+
+<Note>Stores charge</Note>
+
+Chargers convert AC to a bumpy DC. A large capacitor across the output fills the gaps between the bumps.
+
+<Note>Voltage peaks → capacitor charges → voltage dips → capacitor discharges into the load → a much steadier output</Note>
+
+<b>Exam angle:</b> a larger $C$ or a smaller load current (larger $R$) means a longer $\tau$, so less drop between peaks.
+
+</ContentCard>
+
+<ContentCard title="Condenser microphones">
+
+<Note>$C = \varepsilon _{0}$A/$d$</Note>
+
+A thin, flexible plate sits very close to a fixed plate, forming a capacitor with a voltage across it.
+
+<Note>Sound moves the thin plate → gap $d$ changes → $C$ changes → charge flows on and off → electrical signal</Note>
+
+<b>Exam angle:</b> a smaller gap gives a bigger capacitance, the parallel-plate formula in action.
+
+</ContentCard>
+
+<ContentCard title="Supercapacitors">
+
+<Note>Fast charge</Note>
+
+Supercapacitors have capacitances of thousands of farads. They are used to catch regenerative braking energy in buses and trams, and as backup power.
+
+<Note>Huge effective area and tiny gap → enormous $C$ → large energy that can go in and out very quickly</Note>
+
+<b>Exam angle:</b> they store less energy than a battery of the same size, but can charge and discharge much faster and for many more cycles.
+
+</ContentCard>
+
+</CardGrid>
+
+<ExamQuestion title="EXPLAIN IT" subject="Camera flash · Excellence-style">
+
+A camera flash capacitor takes several seconds to charge but discharges in about a millisecond. Explain why, and why this makes a bright flash.
+
+<ModelAnswer title="Show model answer">
+
+The charging and discharging times depend on the time constant $\tau = RC$. The capacitor is charged through a circuit with a relatively large resistance, so $\tau$ is long, of the order of seconds. When the flash fires, the capacitor discharges through the flash tube, whose resistance is very small once the gas conducts, so $\tau$ is very short, about a millisecond. The energy stored, $\tfrac{1}{2}CV^{2}$, is the same either way. Since power = energy ÷ time, releasing it in a thousandth of the time gives a power thousands of times larger, producing a very bright, short flash.
+
+</ModelAnswer>
+
+</ExamQuestion>
