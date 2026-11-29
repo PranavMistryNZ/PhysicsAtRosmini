@@ -8,7 +8,7 @@ export const texNumber = (value: number, figures?: number) =>
   fmt(value, figures).replace(POWER_OF_TEN, (_match, exponent: string) => {
     const digits = [...exponent].map((char) => (char === '⁻' ? '-' : SUPERSCRIPT_DIGITS.indexOf(char))).join('');
 
-    return `\\times 10^{${digits}}`;
+    return ` \\times 10^{${digits}}`;
   });
 
 /** Reads a typed quantity such as "3e8", "3 x 10^8" or "-2", and gives NaN when it is not a number. */
