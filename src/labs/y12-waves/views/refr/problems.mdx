@@ -1,0 +1,69 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 3.5 · Exam-style problems: refraction
+
+Three original practice questions in the style of NCEA Level 2 AS91170 papers. Take $n_{\text{air}} = 1.00$.
+
+<ExamQuestion title="QUESTION ONE" subject="Fish tank · Snell's law">
+
+A ray of light in air strikes the water surface of a fish tank at **50°** to the normal. Water has a refractive index of **1.33**.
+
+**(a)** Calculate the angle of refraction. <Level>A</Level>
+
+**(b)** Calculate the speed of light in the water. <Level>A</Level>
+
+**(c)** The light has a wavelength of 590 nm in air. Calculate its wavelength in water, and explain why its colour does not change. <Level>M</Level>
+
+<ModelAnswer title="Show worked answer · Question One">
+
+**(a)** $\sin\theta_{2} = \frac{n_{1}\sin\theta_{1}}{n_{2}} = \frac{1.00 \times \sin 50^\circ}{1.33} = 0.576$, so $\theta_{2} = 35^\circ$ (35.2°).
+
+**(b)** $\frac{n_{1}}{n_{2}} = \frac{v_{2}}{v_{1}}$: $v_{2} = \frac{1.00 \times 3.00 \times 10^{8}}{1.33} = 2.26 \times 10^{8}\,\mathrm{m\,s^{-1}}$
+
+**(c)** $\lambda_{2} = \frac{n_{1}\lambda_{1}}{n_{2}} = \frac{590}{1.33} = 444\,\mathrm{nm}$. Colour depends on frequency, and the frequency is set by the source: every wave crest that reaches the surface carries on into the water, so the same number pass each second. The speed falls, so by $v = f\lambda$ the wavelength falls in proportion while f, and the colour, stay the same.
+
+</ModelAnswer>
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION TWO" subject="Optical fibre · total internal reflection">
+
+An optical fibre has a glass core of refractive index **1.52**, surrounded by cladding of refractive index **1.46**.
+
+**(a)** Calculate the critical angle at the core–cladding boundary. <Level>M</Level>
+
+**(b)** Explain why the light stays inside the core even when the fibre bends gently. <Level>M</Level>
+
+**(c)** Explain why the cladding must have a lower refractive index than the core, and why a fibre with no cladding (core in air) is less reliable, even though its critical angle is smaller. <Level>E</Level>
+
+<ModelAnswer title="Show worked answer · Question Two">
+
+**(a)** $\sin\theta_{c} = \frac{n_{2}}{n_{1}} = \frac{1.46}{1.52} = 0.961$, so $\theta_{c} = 74^\circ$ (73.9°).
+
+**(b)** Light travelling nearly along the fibre hits the core–cladding boundary at a large angle of incidence, measured from the normal. As long as that angle is bigger than 74°, the light can't refract out and is totally internally reflected. It zig-zags along the core by repeated TIR. A gentle bend only changes the angle a little, so it stays above the critical angle.
+
+**(c)** TIR only happens when light goes from a higher to a lower refractive index; if the cladding had the higher n the light would always refract into it. With no cladding the critical angle at glass–air is smaller ($\sin\theta_{c} = \frac{1.00}{1.52}$, 41°), but the bare surface touches whatever is around it: scratches, dirt, water or other fibres change the conditions at the surface so light leaks out or crosses into a neighbouring fibre. The cladding protects the boundary and keeps the conditions for TIR the same all the way along.
+
+</ModelAnswer>
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION THREE" subject="Projector and magnifying glass · lenses">
+
+A converging lens has a focal length of **12 cm**.
+
+**(a)** A slide is placed **15 cm** from the lens. Calculate where the image forms and its magnification. <Level>M</Level>
+
+**(b)** Describe the image fully and explain whether it could be shown on a screen. <Level>M</Level>
+
+**(c)** The same lens is used as a magnifying glass to read print **8.0 cm** away. Calculate the image distance and magnification, and explain why the image can't be caught on a screen. <Level>E</Level>
+
+<ModelAnswer title="Show worked answer · Question Three">
+
+**(a)** $\frac{1}{d_{i}} = \frac{1}{12} - \frac{1}{15} = \frac{1}{60}$, so $d_{i} = 60\,\mathrm{cm}$ on the far side. $m = \frac{60}{15} = 4.0$.
+
+**(b)** Real, inverted, magnified four times. The rays from each point on the slide actually meet 60 cm beyond the lens, so a screen placed there catches a sharp image. (That's why slides go into a projector upside down.)
+
+**(c)** $\frac{1}{d_{i}} = \frac{1}{12} - \frac{1}{8.0} = -\frac{1}{24}$, so $d_{i} = -24\,\mathrm{cm}$, and $m = \frac{24}{8.0} = 3.0$. The print is inside F, so the lens can't bend the rays enough to make them meet: they still spread apart after the lens. They only appear to come from a point 24 cm behind the lens, on the same side as the print, where the dashed extensions cross. No light actually reaches that point, so the image is virtual (and upright), and a screen there would stay blank.
+
+</ModelAnswer>
+</ExamQuestion>

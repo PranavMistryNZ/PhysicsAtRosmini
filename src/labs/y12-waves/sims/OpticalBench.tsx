@@ -10,7 +10,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { dot } from './canvasKit';
-import { benchEquation, benchImage, benchRays, benchVerdict, type BenchControls, type BenchImage, type BenchKind } from './opticalBench';
+import { benchEquation, benchImage, benchRays, benchVerdict, type BenchControls, type BenchImage, type BenchKind } from './imageFormation';
 
 type Props = { readonly kinds: readonly BenchKind[]; readonly label: string };
 

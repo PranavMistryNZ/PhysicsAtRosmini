@@ -1,0 +1,95 @@
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 3.1 · Refraction: foundations
+
+Light slows down in glass, water and plastic. When it crosses a boundary at an angle, that change of speed bends it. Everything in this topic follows from that one fact.
+
+<IntroStep title="Why light bends">
+
+When a wavefront reaches a slower medium at an angle, one side of it slows down first. The wavefront swings round, just like water waves entering shallow water, and the ray changes direction.
+
+<CardGrid columns={2}>
+<ContentCard title="Into a slower medium (higher n)">Bends **towards** the normal: air → glass.</ContentCard>
+<ContentCard title="Into a faster medium (lower n)">Bends **away from** the normal: glass → air.</ContentCard>
+</CardGrid>
+
+A ray travelling along the normal (angle of incidence 0°) slows down but doesn't bend. Some light is always reflected at the boundary as well.
+
+</IntroStep>
+
+<IntroStep title="Refractive index">
+
+The refractive index n compares the speed of light in a vacuum with its speed in the material: $n = \frac{c}{v}$. It has no unit. Air ≈ 1.00, water 1.33, glass about 1.5, diamond 2.42.
+
+Between any two materials:
+
+<Formula>$$\frac{n_{1}}{n_{2}} = \frac{v_{2}}{v_{1}} = \frac{\lambda_{2}}{\lambda_{1}}$$</Formula>
+
+The frequency (the colour) doesn't change, so the wavelength shrinks in the same ratio as the speed. **Example.** Red light, λ = 650 nm in air, enters water: $\lambda_{2} = \frac{n_{1}\lambda_{1}}{n_{2}} = \frac{1.00 \times 650}{1.33} = 489\,\mathrm{nm}$. Its speed in water is $\frac{3.00 \times 10^{8}}{1.33} = 2.26 \times 10^{8}\,\mathrm{m\,s^{-1}}$.
+
+</IntroStep>
+
+<IntroStep title="Snell's law">
+
+<Formula>$$n_{1}\sin\theta_{1} = n_{2}\sin\theta_{2}$$</Formula>
+
+$\theta_{1}$ and $\theta_{2}$ are measured from the normal. **Example.** Light in air hits glass (n = 1.50) at 40°: $\sin\theta_{2} = \frac{1.00\sin 40^\circ}{1.50} = 0.429$, so $\theta_{2} = 25^\circ$. It bent towards the normal, as expected for a slower medium.
+
+<SectionLink to="refr/snell">Try it in the Snell's law lab →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="Critical angle and total internal reflection">
+
+Going from a **higher** n into a **lower** n (glass → air), the ray bends away from the normal. As the angle of incidence increases, the refracted ray gets closer to the surface. At the **critical angle** $\theta_{c}$ it runs along the surface ($\theta_{2} = 90^\circ$). Put that into Snell's law with $\sin 90^\circ = 1$:
+
+<Formula>$$\sin\theta_{c} = \frac{n_{2}}{n_{1}} \quad (n_{1} > n_{2})$$</Formula>
+
+Beyond the critical angle no light can refract out: all of it reflects back inside. This is **total internal reflection** (TIR). Glass to air: $\sin\theta_{c} = \frac{1.00}{1.50}$, $\theta_{c} = 41.8^\circ$.
+
+- **Optical fibres** keep light inside a thin glass core by repeated TIR, for internet cables and endoscopes. The core has a higher n than the cladding round it.
+- **Prisms** in binoculars and periscopes turn light through 90° or 180° using TIR, which reflects better than a mirror.
+- **Diamonds** sparkle because their huge n gives a small critical angle (24°), so light bounces around inside many times.
+
+TIR can **never** happen going into a higher n (air → glass), because the ray bends towards the normal and can always get through.
+
+</IntroStep>
+
+<IntroStep title="Lenses">
+
+<CardGrid columns={2}>
+<ContentCard title="Converging (convex) lens">Thicker in the middle. Parallel rays refract through the principal focus F on the far side. Positive f.</ContentCard>
+<ContentCard title="Diverging (concave) lens">Thinner in the middle. Parallel rays spread out as if they came from F on the near side. Negative f.</ContentCard>
+</CardGrid>
+
+A lens has a focal point on each side, the same distance f from the centre. The three easy rays:
+
+- Parallel to the axis → through F on the far side (converging), or away from F on the near side (diverging).
+- Through the centre of the lens → straight on, undeviated.
+- Through F on the near side (converging) or towards F on the far side (diverging) → comes out parallel to the axis.
+
+</IntroStep>
+
+<IntroStep title="Images formed by lenses">
+
+| Object position (converging lens) | Image                                                       | Use                |
+| --------------------------------- | ----------------------------------------------------------- | ------------------ |
+| Beyond 2F                         | Real, inverted, diminished, between F and 2F on the far side | Camera, eye        |
+| At 2F                             | Real, inverted, same size, at 2F                            | Photocopier at 100% |
+| Between 2F and F                  | Real, inverted, magnified, beyond 2F                        | Projector          |
+| At F                              | No image: rays come out parallel                            | Lighthouse beam    |
+| Inside F                          | Virtual, upright, magnified, on the same side as the object | Magnifying glass   |
+
+A **diverging** lens always gives a virtual, upright, diminished image (glasses for short sight). The lens formula and magnification are the same as for mirrors: $\frac{1}{f} = \frac{1}{d_{o}} + \frac{1}{d_{i}}$, $m = \frac{d_{i}}{d_{o}} = \frac{h_{i}}{h_{o}}$. For a lens, a real image is on the far side and a virtual image (negative $d_{i}$) is on the same side as the object.
+
+<SectionLink to="refr/lens">Draw them in the lens lab →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="Dispersion">
+
+Glass has a slightly bigger refractive index for violet light than for red, so violet slows down more and bends more. White light entering a prism at an angle spreads into a spectrum. Raindrops do the same, refracting and reflecting sunlight to make rainbows.
+
+</IntroStep>
+
+<TopicFooter topic="refr" view="intro" />
