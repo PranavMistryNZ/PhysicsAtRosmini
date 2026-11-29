@@ -32,8 +32,8 @@ declare module '@mui/material/styles' {
   }
 }
 
-/** The topic colour a lab uses until a topic sets its own. */
-export const DEFAULT_TOPIC = { color: '#f2d16b', contrast: '#1a1505' };
+/** Text on a topic colour: the topic colours are bright in dark mode and deep in light mode. */
+export const TOPIC_CONTRAST = { dark: '#1a1505', light: '#ffffff' };
 
 export const PHONE_BREAKPOINT = 700;
 

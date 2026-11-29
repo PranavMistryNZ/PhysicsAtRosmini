@@ -1,0 +1,57 @@
+import Box from '@mui/material/Box';
+import { Link as RouterLink } from 'react-router';
+import type { LabView } from '../../labs/LabDefinition';
+
+export type LabTabsProps = {
+  readonly topicPath: string;
+  readonly label: string;
+  readonly views: readonly LabView[];
+  readonly activeViewId: string;
+};
+
+/** The views of the open topic. Each is a link, so a new tab, copy link and Back all work. */
+export const LabTabs = ({ topicPath, label, views, activeViewId }: LabTabsProps) => (
+  <Box
+    component="nav"
+    aria-label={label}
+    sx={(theme) => ({
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: 0.9,
+      mb: 1.9,
+      [theme.breakpoints.down('md')]: { gridColumn: 2, gridRow: 1, flexWrap: 'nowrap', overflowX: 'auto', pb: 0.75, mb: 0 },
+    })}
+  >
+    {views.map((view) => {
+      const isActive = view.id === activeViewId;
+
+      return (
+        <Box
+          key={view.id}
+          component={RouterLink}
+          to={`${topicPath}/${view.id}`}
+          aria-current={isActive ? 'page' : undefined}
+          sx={(theme) => ({
+            flex: 1,
+            minWidth: 120,
+            p: '13px 18px',
+            textAlign: 'center',
+            textDecoration: 'none',
+            textTransform: 'uppercase',
+            fontSize: 13,
+            fontWeight: 700,
+            fontVariantNumeric: 'tabular-nums',
+            borderRadius: '16px 16px 0 0',
+            bgcolor: isActive ? 'var(--topic)' : 'surface.tab',
+            color: isActive ? 'var(--topic-contrast)' : 'surface.tabText',
+            transition: 'transform .15s, filter .15s',
+            '&:hover, &:focus-visible': isActive ? {} : { transform: 'translateY(-3px)', filter: 'brightness(1.18)' },
+            [theme.breakpoints.down('md')]: { flex: '0 0 auto', minWidth: 0, fontSize: 11, p: '12px 10px', whiteSpace: 'nowrap' },
+          })}
+        >
+          {view.title}
+        </Box>
+      );
+    })}
+  </Box>
+);
