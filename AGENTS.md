@@ -53,6 +53,24 @@ Write `<view>.mdx` and add a `LabView` to its topic. Lesson text uses the compon
 
 Use `SimulationCanvas` with a `height` of `{ wide, narrow }` (CSS reserves it, and it switches at one container width, `NARROW_WIDTH_PX`), `onDraw` (draw from state held in a ref), `onAdvance` (physics step, animated sims only) and `onReadout` (copy values into React state, at most ten times a second, and once more when the simulation stops). Draw with the helpers in `src/simulation/drawing.ts` and the colours in `palette.ts`. A static drawing passes no `onAdvance`. Test anything with its own rules (see `SimulationCanvas.test.tsx` for how to fake the browser).
 
+## Shared lab parts
+
+A lab keeps its data and passes it into these. Import them from their path in MDX.
+
+- `src/components/content/KeyTerms.tsx`, `KeyTerms({ groups })`, `TermGroup = { title, to, linkText, terms: { name, meaning }[] }`: filterable glossary.
+- `src/components/content/PracticeQuiz.tsx`, `PracticeQuiz({ storageKey, size, createQuestions })`: fresh random quiz set that saves the best score (`parseBestScore` in `src/progress/bestScore.ts`).
+- `src/components/content/TopicFooter.tsx`, `TopicFooter({ ratingsKey, statements, tip, topic, view })`, `statements = { id, text }[]`: topic checklist and exam tip.
+- `src/components/content/ExamQuestion.tsx`, `ExamQuestion({ title, subject })` and `Level`: a framed exam question and its mark level.
+- `src/components/content/Misconceptions.tsx`, `Misconceptions`: "Common misconceptions" panel, bulleted list inside.
+- `src/components/content/LabFigure.tsx`, `LabFigure` (same props as `Figure`): SVG figure with the drawing classes.
+- `src/simulation/SimLegend.tsx`, `SimLegend({ items: { color, label }[] })`: colour key under a canvas.
+- `src/simulation/grip.ts`, `drawGrip(context, x, y)`: drag handle on a canvas.
+- `src/simulation/random.ts`: `gauss`, `poisson` and the `Random` type for seeded tests.
+- `src/simulation/texNumber.ts`: `texNumber(value, figures?)` to TeX, `parseQuantity(text)`.
+- `src/simulation/format.ts`: `fmt`, `eng`, `fixed(value, places)`, `sci(value, figures?)`.
+- `src/labs/searchSources.ts`, `loadSearchTexts(sources)`: the `topic/view` record for `loadSearchSources`, from the lab's own `import.meta.glob<string>`.
+- `src/progress/ratings.ts`, `summarizeRatings(ratings, statements)` returns `{ conf, get, not, total, weak }` for `snapshot()`.
+
 ## Tests
 
 Vitest with jsdom. Name each test for the behaviour it protects. `src/test/` has the shared setup, a fake lab and browser fakes.
