@@ -12,7 +12,7 @@ export const RootLayout = () => {
   useEffect(() => trackPageView(pathname), [pathname]);
 
   return (
-    <ThemeProvider theme={theme} defaultMode="system" storageManager={sessionThemeStorage} modeStorageKey={THEME_MODE_KEY}>
+    <ThemeProvider theme={theme} defaultMode="system" storageManager={sessionThemeStorage} modeStorageKey={THEME_MODE_KEY} noSsr>
       <CssBaseline enableColorScheme />
       <Outlet />
       <ScrollRestoration />
