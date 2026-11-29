@@ -1,0 +1,178 @@
+import type { QuizQuestion } from '../../components/content/Quiz';
+
+export const photoQuiz: readonly QuizQuestion[] = [
+  {
+    id: 'photo-0',
+    prompt: 'A photon of light has a wavelength of 500 nm. Its energy is about…',
+    options: ['4.0 × 10⁻¹⁹ J', '3.3 × 10⁻²⁷ J', '1.0 × 10⁻¹⁵ J', '2.0 × 10⁻²⁵ J'],
+    answerIndex: 0,
+    explanation: '$E = hc/\\lambda = 6.63 \\times 10^{-34} \\times 3.00 \\times 10^{8}/500 \\times 10^{-9} = 4.0 \\times 10^{-19}$ J (2.5 eV).',
+  },
+  {
+    id: 'photo-1',
+    prompt: 'Light below the threshold frequency shines on a metal. Making it much brighter…',
+    options: ['ejects electrons after a delay', 'ejects more energetic electrons', 'still ejects no electrons', 'ejects electrons slowly'],
+    answerIndex: 2,
+    explanation: 'Each photon still has too little energy ($hf < \\phi$). Brighter means more photons, not more energetic ones, and one electron absorbs one photon.',
+  },
+  {
+    id: 'photo-2',
+    prompt: 'Above the threshold, the intensity of the light is doubled. The maximum kinetic energy of the electrons…',
+    options: ['doubles', 'is unchanged', 'halves', 'quadruples'],
+    answerIndex: 1,
+    explanation: '$E_{k} = hf - \\phi$ depends on frequency only. Twice the intensity means twice as many photons, so twice the current.',
+  },
+  {
+    id: 'photo-3',
+    prompt: 'On a graph of $E_{k(\\text{max})}$ versus $f$, the gradient is…',
+    options: ['the work function', 'Planck\'s constant', 'the threshold frequency', 'the charge on an electron'],
+    answerIndex: 1,
+    explanation: '$E_{k} = hf - \\phi$ is $y = mx + c$: gradient $h$, $y$-intercept −$\\phi$, $x$-intercept $f_{0}$.',
+  },
+  {
+    id: 'photo-4',
+    prompt: 'A metal has a work function of 3.0 eV. Its threshold frequency is about…',
+    options: ['7.2 × 10¹⁴ Hz', '4.5 × 10¹⁴ Hz', '3.0 × 10¹⁵ Hz', '1.4 × 10¹⁴ Hz'],
+    answerIndex: 0,
+    explanation: '$f_{0} = \\phi /h = 3.0 \\times 1.6 \\times 10^{-19}/6.63 \\times 10^{-34} = 7.2 \\times 10^{14}$ Hz. Convert eV to J first.',
+  },
+  {
+    id: 'photo-5',
+    prompt: 'The stopping voltage for some photoelectrons is 1.5 V. Their maximum kinetic energy is…',
+    options: ['1.5 J', '1.5 eV', '2.4 × 10⁻¹⁸ J', '0.94 eV'],
+    answerIndex: 1,
+    explanation: '$E_{k(\\text{max})} = eV_{s}$ = 1.5 eV = 2.4 × 10⁻¹⁹ J.',
+  },
+  {
+    id: 'photo-6',
+    prompt: 'Planck explained the black-body spectrum by assuming that…',
+    options: ['light is a wave', 'oscillators can only have energies that are whole-number multiples of $hf$', 'hot bodies do not radiate ultraviolet', 'electrons orbit the nucleus'],
+    answerIndex: 1,
+    explanation: 'Energy is quantised: $E = nhf$. A high-frequency quantum is too large for thermal energy to supply, so the intensity falls at short wavelengths and the ultraviolet catastrophe is avoided.',
+  },
+  {
+    id: 'photo-7',
+    prompt: 'On a graph of stopping voltage $V_{s}$ versus $f$, the gradient is…',
+    options: ['$h$', '$h/e$', '$\\phi /e$', '$e/h$'],
+    answerIndex: 1,
+    explanation: '$eV_{s} = hf - \\phi$, so $V_{s} = (h/e)f - \\phi /e$: gradient $h/e$, $y$-intercept −$\\phi /e$.',
+  },
+];
+
+export const atomQuiz: readonly QuizQuestion[] = [
+  {
+    id: 'atom-0',
+    prompt: 'The energy levels of hydrogen are negative because…',
+    options: ['electrons have negative charge', 'zero is defined as the energy of a free (ionised) electron, and bound electrons have less', 'energy is lost when the atom forms', 'the nucleus is negative'],
+    answerIndex: 1,
+    explanation: 'A bound electron needs energy to escape to $E$ = 0, so its energy is below zero.',
+  },
+  {
+    id: 'atom-1',
+    prompt: 'An electron drops from n = 3 to n = 2 in hydrogen. The emitted light is…',
+    options: ['ultraviolet (Lyman)', 'visible red (Balmer, 656 nm)', 'infrared (Paschen)', 'X-rays'],
+    answerIndex: 1,
+    explanation: '$1/\\lambda = R(1/2^{2} - 1/3^{2})$ gives 656 nm. All transitions ending on n = 2 form the Balmer series.',
+  },
+  {
+    id: 'atom-2',
+    prompt: 'A line spectrum shows that…',
+    options: ['atoms can only have certain fixed energies', 'light is a wave', 'electrons orbit at any radius', 'all elements emit the same colours'],
+    answerIndex: 0,
+    explanation: 'Only certain energy differences are possible, so only certain photon energies, frequencies and wavelengths are emitted.',
+  },
+  {
+    id: 'atom-3',
+    prompt: 'White light passes through cool hydrogen gas. The spectrum shows…',
+    options: ['bright lines on a dark background', 'dark lines at the same wavelengths as hydrogen\'s emission lines', 'a continuous spectrum only', 'only red light'],
+    answerIndex: 1,
+    explanation: 'The atoms absorb photons whose energy exactly matches a transition, then re-emit them in all directions, so those wavelengths are missing in the beam.',
+  },
+  {
+    id: 'atom-4',
+    prompt: 'Rutherford\'s nuclear model predicts that an orbiting electron should…',
+    options: ['stay in its orbit for ever', 'radiate energy and spiral into the nucleus', 'jump between fixed levels', 'be pushed away from the nucleus'],
+    answerIndex: 1,
+    explanation: 'An orbiting electron is accelerating, and an accelerating charge radiates. It should lose energy and spiral in, but atoms are stable, so the model is incomplete.',
+  },
+  {
+    id: 'atom-5',
+    prompt: 'The minimum energy needed to ionise a hydrogen atom in its ground state is…',
+    options: ['3.4 eV', '10.2 eV', '13.6 eV', '1.51 eV'],
+    answerIndex: 2,
+    explanation: 'The ground state is at −13.6 eV and a free electron has zero energy, so 13.6 eV must be supplied.',
+  },
+  {
+    id: 'atom-6',
+    prompt: 'A hot, dense solid gives a continuous spectrum because…',
+    options: ['its atoms have no energy levels', 'its tightly packed atoms interact, creating a huge number of possible energy states', 'it only emits infrared', 'its electrons are all free'],
+    answerIndex: 1,
+    explanation: 'Atoms that vibrate, collide and exert forces on each other have so many energy states that the lines merge into a continuous range.',
+  },
+  {
+    id: 'atom-7',
+    prompt: 'In the Rydberg formula, the Balmer series has…',
+    options: ['$S$ = 1', '$S$ = 2', '$S$ = 3', '$L$ = 2'],
+    answerIndex: 1,
+    explanation: 'Balmer lines end on $n$ = 2, so $S$ = 2 and $L$ = 3, 4, 5, … Lyman has $S$ = 1 and Paschen $S$ = 3.',
+  },
+];
+
+export const nucQuiz: readonly QuizQuestion[] = [
+  {
+    id: 'nuc-0',
+    prompt: 'The mass of a helium-4 nucleus is less than the total mass of its separate protons and neutrons because…',
+    options: ['some nucleons decayed', 'energy was released when the nucleus formed, and energy has mass', 'electrons were lost', 'the strong force has negative mass'],
+    answerIndex: 1,
+    explanation: 'The mass defect $\\Delta m$ corresponds to the binding energy $\\Delta E = \\Delta mc^{2}$ released when the nucleons came together.',
+  },
+  {
+    id: 'nuc-1',
+    prompt: 'Binding energy is…',
+    options: ['the energy stored inside a nucleus that is released when it splits', 'the energy needed to separate a nucleus completely into its nucleons', 'the kinetic energy of the nucleons', 'the energy of the electrons'],
+    answerIndex: 1,
+    explanation: 'It is the work needed to pull every nucleon apart. A larger binding energy per nucleon means a more stable nucleus.',
+  },
+  {
+    id: 'nuc-2',
+    prompt: 'The nucleus with the highest binding energy per nucleon is close to…',
+    options: ['hydrogen-2', 'helium-4', 'iron-56', 'uranium-235'],
+    answerIndex: 2,
+    explanation: 'Iron and nickel sit at the peak of the curve (about 8.8 MeV per nucleon), so they are the most stable.',
+  },
+  {
+    id: 'nuc-3',
+    prompt: 'Both fission of uranium and fusion of hydrogen release energy because…',
+    options: ['both make heavier nuclei', 'in both, the products have a higher binding energy per nucleon than the reactants', 'both destroy protons', 'both are chemical reactions'],
+    answerIndex: 1,
+    explanation: 'Both move towards the peak of the curve. The products are more tightly bound, so their total mass is less, and the difference is released as energy.',
+  },
+  {
+    id: 'nuc-4',
+    prompt: '1 u of mass is equivalent to about…',
+    options: ['931.5 MeV', '1.66 MeV', '9.0 × 10¹⁶ J', '0.511 MeV'],
+    answerIndex: 0,
+    explanation: '$E = mc^{2} = 1.661 \\times 10^{-27} \\times (3.00 \\times 10^{8})^{2} = 1.49 \\times 10^{-10}$ J = 931.5 MeV.',
+  },
+  {
+    id: 'nuc-5',
+    prompt: 'In $^{235}_{92}$U + $^{1}_{0}$n → $^{141}_{56}$Ba + $^{92}_{36}$Kr + x $^{1}_{0}$n, x is…',
+    options: ['1', '2', '3', '4'],
+    answerIndex: 2,
+    explanation: 'Nucleon numbers: 235 + 1 = 141 + 92 + x, so x = 3. Charge: 92 = 56 + 36 ✓.',
+  },
+  {
+    id: 'nuc-6',
+    prompt: 'Fusion needs extremely high temperatures because…',
+    options: ['the neutrons must be slowed down', 'the nuclei must move fast enough to overcome their electrostatic repulsion and get close enough for the strong force', 'hot hydrogen is heavier', 'it is a chemical reaction'],
+    answerIndex: 1,
+    explanation: 'Nuclei are positively charged and repel. Only at millions of degrees are they fast enough to get within range of the short-range strong force.',
+  },
+  {
+    id: 'nuc-7',
+    prompt: 'A chain reaction in a reactor is controlled by…',
+    options: ['the moderator speeding up neutrons', 'control rods that absorb neutrons, so on average one neutron per fission causes another fission', 'adding more uranium', 'cooling the fuel'],
+    answerIndex: 1,
+    explanation: 'Control rods (boron or cadmium) absorb neutrons. The moderator slows neutrons so they are more likely to cause fission.',
+  },
+];
