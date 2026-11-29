@@ -101,6 +101,22 @@ describe('opening a view that is still downloading', () => {
   });
 });
 
+describe('a view that fails to download', () => {
+  it('shows a reload page and reports the error to the console', async () => {
+    const broken = deferredView('broken', 'Broken view');
+    openLab(async () => ({ default: fakeDefinition(undefined, broken.view) }));
+    visit('/y13/modern/first/intro');
+    await screen.findByText('Content of Intro');
+
+    await userEvent.click(screen.getByRole('link', { name: 'Broken view' }));
+    await act(async () => broken.fail(new Error('view chunk missing')));
+
+    expect(await screen.findByRole('heading', { name: 'This page could not load' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Reload' })).toBeInTheDocument();
+    expect(console.error).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ message: 'view chunk missing' }));
+  });
+});
+
 describe('a lab that fails to download', () => {
   it('offers a reload instead of a blank page', async () => {
     openLab(() => Promise.reject(new Error('network down')));
@@ -109,6 +125,24 @@ describe('a lab that fails to download', () => {
 
     expect(await screen.findByRole('heading', { name: 'This page could not load' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Reload' })).toBeInTheDocument();
+  });
+});
+
+describe('a lab whose snapshot throws', () => {
+  it('keeps the page working, keeps the last saved summary and reports the error to the console', async () => {
+    const saved = { id: 'y13modern', total: 10, conf: 3, get: 0, not: 0, weak: [], quiz: [], quizN: 0, exams: [], ceo: null, spot: null, draw: 0, rr: 0, t: 5 };
+    localStorage.setItem('site-sum-y13modern', JSON.stringify(saved));
+    openLab(async () => ({
+      default: fakeDefinition(() => {
+        throw new Error('snapshot broke');
+      }),
+    }));
+
+    visit('/y13/modern/first/intro');
+
+    expect(await screen.findByText('Content of Intro')).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem('site-sum-y13modern') ?? 'null')).toEqual(saved);
+    expect(console.error).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ message: 'snapshot broke' }));
   });
 });
 
