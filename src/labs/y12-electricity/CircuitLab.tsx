@@ -8,47 +8,21 @@ import Typography from '@mui/material/Typography';
 import { useRef, useState } from 'react';
 import { MathText } from '../../components/content/MathText';
 import { ControlBar, Readout, SelectControl, SliderControl } from '../../simulation/controls';
-import { clear } from '../../simulation/drawing';
+import { clear, type Point } from '../../simulation/drawing';
 import { fmt } from '../../simulation/format';
 import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { texNumber } from '../../simulation/texNumber';
+import { flowDots } from './flowDots';
 import { CIRCUIT_LAYOUT_OPTIONS, MAX_RESISTANCE_OHMS, MAX_SUPPLY_VOLTS, MIN_RESISTANCE_OHMS, MIN_SUPPLY_VOLTS, isCircuitLayout, solveCircuit, withResistance, type CircuitLayout, type Resistances } from './circuits';
 
 const DEFAULT_VOLTS = 12;
 const DEFAULT_RESISTANCES: Resistances = [4, 6, 12];
 const DOT_SPEED_PX_PER_S_PER_A = 60;
-const DOT_GAP_PX = 24;
 
-type Point = readonly [number, number];
 type Wire = { readonly points: readonly Point[]; readonly current: number };
 type Part = { readonly x: number; readonly y: number; readonly isVertical: boolean };
-
-/** Dots that move along a polyline to show conventional current. */
-const flowDots = (context: CanvasRenderingContext2D, points: readonly Point[], phase: number) => {
-  let total = 0;
-  const segments = points.slice(1).map((end, index) => {
-    const start = points[index] ?? end;
-    const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
-    const segment = { start, end, length, offset: total };
-    total += length;
-
-    return segment;
-  });
-  if (total < 1) return;
-
-  context.fillStyle = palette.orange;
-  for (let distance = ((phase % DOT_GAP_PX) + DOT_GAP_PX) % DOT_GAP_PX; distance < total; distance += DOT_GAP_PX) {
-    const segment = segments.find((candidate) => distance <= candidate.offset + candidate.length);
-    if (!segment) continue;
-
-    const fraction = (distance - segment.offset) / (segment.length || 1);
-    context.beginPath();
-    context.arc(segment.start[0] + (segment.end[0] - segment.start[0]) * fraction, segment.start[1] + (segment.end[1] - segment.start[1]) * fraction, 3, 0, Math.PI * 2);
-    context.fill();
-  }
-};
 
 export const CircuitLab = () => {
   const [layout, setLayout] = useState<CircuitLayout>('series');
