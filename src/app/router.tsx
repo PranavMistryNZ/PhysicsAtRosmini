@@ -1,5 +1,4 @@
 import { createBrowserRouter, type RouteObject } from 'react-router';
-import { LabRoute } from './LabRoute';
 import { Loading } from './Loading';
 import { NotFound } from './NotFound';
 import { RootLayout } from './RootLayout';
@@ -16,7 +15,7 @@ export const routes: RouteObject[] = [
       { index: true, lazy: () => import('../pages/HomePage') },
       { path: 'progress', lazy: () => import('../pages/ProgressPage') },
       { path: 'teacher', lazy: () => import('../pages/TeacherPage') },
-      { path: ':year/:lab/:topic?/:view?', loader: labLoader, Component: LabRoute },
+      { path: ':year/:lab/:topic?/:view?', loader: labLoader, lazy: () => import('./LabRoute') },
       { path: '*', Component: NotFound },
     ],
   },
