@@ -19,6 +19,11 @@ export type LabMeta = {
   readonly title: string;
   /** For example 'AS91525'. */
   readonly standard: string;
+  /** One line for the home page card. */
+  readonly blurb: string;
+  readonly credits: number;
+  /** External is an exam, internal is assessed in class. */
+  readonly type: 'ext' | 'int';
   /** Whether a saved key belongs to this lab. Same rules as LABS in the old progress.js. */
   readonly ownsKey: (key: string) => boolean;
   /** Absent until the lab is moved onto the app. */
@@ -52,26 +57,75 @@ export const labs: readonly LabMeta[] = [
     slug: 'waves',
     title: 'Wave Systems',
     standard: 'AS91523',
+    blurb: 'Interference, gratings, standing waves, beats, Doppler.',
+    credits: 4,
+    type: 'ext',
     ownsKey: matching(/^nx-(scope|exam-last|exam-hist|ceo|spot|draw|best-(mixed|standing|em|doppler))$/),
   },
-  { id: 'y13mech', year: 13, slug: 'mechanics', title: 'Mechanical Systems', standard: 'AS91524', ownsKey: (key) => key === 'mech-scope' },
-  { id: 'y13modern', year: 13, slug: 'modern', title: 'Modern Physics', standard: 'AS91525', ownsKey: (key) => key === 'modern-scope' },
+  {
+    id: 'y13mech',
+    year: 13,
+    slug: 'mechanics',
+    title: 'Mechanical Systems',
+    standard: 'AS91524',
+    blurb: 'Momentum, circular motion & gravity, rotation, SHM.',
+    credits: 6,
+    type: 'ext',
+    ownsKey: (key) => key === 'mech-scope',
+  },
+  {
+    id: 'y13modern',
+    year: 13,
+    slug: 'modern',
+    title: 'Modern Physics',
+    standard: 'AS91525',
+    blurb: 'Photoelectric effect, energy levels, nuclear reactions.',
+    credits: 3,
+    type: 'int',
+    ownsKey: (key) => key === 'modern-scope',
+  },
   {
     id: 'y13elec',
     year: 13,
     slug: 'electrical',
     title: 'Electrical Systems',
     standard: 'AS91526',
+    blurb: 'Resistors, capacitors and inductors in DC circuits; AC.',
+    credits: 6,
+    type: 'ext',
     ownsKey: matching(/^emag-(scope|exam-last|exam-hist|ceo|spot)$/),
   },
-  { id: 'y12waves', year: 12, slug: 'waves', title: 'Waves', standard: 'AS91170', ownsKey: prefixed(Y12_WAVES, Y12_EXTENDED_KEYS) },
-  { id: 'y12mech', year: 12, slug: 'mechanics', title: 'Mechanics', standard: 'AS91171', ownsKey: prefixed(Y12_MECH, Y12_MECH_KEYS) },
+  {
+    id: 'y12waves',
+    year: 12,
+    slug: 'waves',
+    title: 'Waves',
+    standard: 'AS91170',
+    blurb: 'Wave behaviour, reflection of light, refraction and lenses.',
+    credits: 4,
+    type: 'ext',
+    ownsKey: prefixed(Y12_WAVES, Y12_EXTENDED_KEYS),
+  },
+  {
+    id: 'y12mech',
+    year: 12,
+    slug: 'mechanics',
+    title: 'Mechanics',
+    standard: 'AS91171',
+    blurb: 'Motion, projectiles, forces, torque, circular motion, momentum and energy.',
+    credits: 6,
+    type: 'ext',
+    ownsKey: prefixed(Y12_MECH, Y12_MECH_KEYS),
+  },
   {
     id: 'y12nuc',
     year: 12,
     slug: 'nuclear',
     title: 'Atomic & Nuclear Physics',
     standard: 'AS91172',
+    blurb: 'Atomic structure, radioactivity, half-life, fission and fusion.',
+    credits: 3,
+    type: 'int',
     ownsKey: prefixed(Y12_NUCLEAR, Y12_EXTENDED_KEYS),
   },
   {
@@ -80,6 +134,9 @@ export const labs: readonly LabMeta[] = [
     slug: 'electricity',
     title: 'Electricity & Electromagnetism',
     standard: 'AS91173',
+    blurb: 'Electric fields, DC circuits, magnetism and induction.',
+    credits: 6,
+    type: 'ext',
     ownsKey: prefixed(Y12_ELECTRICITY, Y12_ELECTRICITY_KEYS),
   },
   {
@@ -88,6 +145,9 @@ export const labs: readonly LabMeta[] = [
     slug: 'practical',
     title: 'Practical Investigation',
     standard: 'AS91168',
+    blurb: 'Investigating a non-linear mathematical relationship.',
+    credits: 4,
+    type: 'int',
     ownsKey: prefixed(Y12_PRACTICAL, Y12_EXTENDED_KEYS),
   },
 ];
