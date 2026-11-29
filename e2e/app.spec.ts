@@ -2,7 +2,8 @@ import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 
 const MISSING_PAGE = 'no-such-page';
-const THEME_MODE_KEY = 'physics-theme';
+/** The dark theme's primary colour, as the browser reports it. */
+const DARK_PRIMARY = 'rgb(169, 155, 228)';
 
 /** Set on the window so a full page load, which drops it, can be told apart from client-side navigation. */
 const markPageLoad = (page: Page) => page.evaluate(() => Object.assign(window, { loadMarker: true }));
@@ -45,7 +46,9 @@ test.describe('theme', () => {
     await page.goto('./');
     await expect(page.locator('html')).not.toHaveClass(/dark/);
 
-    await page.evaluate((key) => sessionStorage.setItem(key, 'dark'), THEME_MODE_KEY);
+    await page.getByRole('switch', { name: 'Use light mode' }).click();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+
     await page.reload();
     await expect(page.locator('html')).toHaveClass(/dark/);
 
@@ -64,6 +67,31 @@ test.describe('theme', () => {
 
     await expect(page.locator('html')).toHaveClass(/dark/);
   });
+
+  test('a dark page does not start out light', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.addInitScript(() => {
+      const changedColors: string[] = [];
+      Object.assign(window, { changedColors });
+      document.addEventListener('transitionrun', ({ propertyName }) => {
+        if (propertyName.includes('color')) changedColors.push(propertyName);
+      });
+    });
+
+    await page.goto('progress');
+    await expect(page.getByRole('button', { name: 'Load a file' })).toHaveCSS('color', DARK_PRIMARY);
+
+    expect(await page.evaluate(() => Reflect.get(window, 'changedColors'))).toEqual([]);
+  });
+});
+
+test('the keyboard can open the file picker for a progress code', async ({ page }) => {
+  await page.goto('progress');
+  await page.getByRole('button', { name: 'Load a file' }).focus();
+
+  const fileChooser = page.waitForEvent('filechooser');
+  await page.keyboard.press('Enter');
+  expect((await fileChooser).isMultiple()).toBe(false);
 });
 
 test('no page scrolls sideways', async ({ page }) => {
