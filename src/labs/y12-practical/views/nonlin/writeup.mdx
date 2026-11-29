@@ -1,0 +1,116 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 3.4 · Writing it up: the rolling trolley
+
+These are the questions your write-up must answer, with model answers for the worked-example data in <SectionLink to="nonlin/linearise">Linearising</SectionLink> (t against √d, gradient 2.0 s m<sup>−½</sup>). Write your own answer first, then compare. Your answers must be about _your_ measurements, not general statements.
+
+<ExamQuestion title="ANALYSIS AND CONCLUSION" subject="Rolling trolley">
+
+**1.** Which is the independent variable? <Level>Achievement</Level>
+
+<ModelAnswer title="Model answer">
+
+The distance d from the start line to the mark, in metres. I chose it by placing the tape marks.
+
+</ModelAnswer>
+
+**2.** What type of relationship is there between distance and time? <Level>Achievement</Level>
+
+<ModelAnswer title="Model answer">
+
+Time is proportional to the square root of distance, $t \propto \sqrt{d}$ (equivalently $d \propto t^{2}$). The raw graph of t against d curves, rising quickly then flattening, and t against √d is a straight line through the origin.
+
+</ModelAnswer>
+
+**3-4.** Calculate the gradient of the straight-line graph, with its unit. <Level>Merit</Level>
+
+<ModelAnswer title="Model answer">
+
+Using a large triangle on the line from (0, 0) to (1.00 m<sup>½</sup>, 2.00 s): $\text{gradient} = \frac{2.00\,\mathrm{s}}{1.00\,\mathrm{m^{1/2}}} = 2.0\,\mathrm{s\,m^{-1/2}}$.
+
+</ModelAnswer>
+
+**5.** State the equation of the relationship between d and t. <Level>Merit</Level>
+
+<ModelAnswer title="Model answer">
+
+$t = 2.0\sqrt{d}$, with t in seconds and d in metres.
+
+</ModelAnswer>
+
+**6.** Use your equation and the theory to find the acceleration of the trolley. <Level>Merit</Level>
+
+<ModelAnswer title="Model answer">
+
+Theory: $t = \sqrt{\frac{2}{a}}\sqrt{d}$. My graph: $t = 2.0\sqrt{d}$. So $\sqrt{\frac{2}{a}} = 2.0$, $\frac{2}{a} = 4.0$, **$a = 0.50\,\mathrm{m\,s^{-2}}$**.
+
+</ModelAnswer>
+
+**7.** What did you do to improve accuracy, and why? <Level>Merit</Level> <Level>Excellence</Level>
+
+<ModelAnswer title="Model answer">
+
+**Timed each distance three times and averaged.** Starting and stopping the stopwatch by hand adds a random reaction-time error of about 0.1-0.2 s, which is up to a fifth of the 0.87 s time for the shortest distance. Averaging three readings reduces that random error, and let me spot and repeat a reading that was clearly wrong.
+
+**Released the trolley from rest with its front edge on the start line every time.** A small push would give it a starting speed, so every time would be too short and the graph would no longer go through the origin.
+
+**Watched the mark from directly above when stopping the clock.** Looking from an angle (parallax) makes the trolley appear to reach the mark early or late.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="DISCUSSION" subject="Rolling trolley">
+
+**8-9.** Which variables did you control, and why did they need controlling? <Level>Merit</Level>
+
+<ModelAnswer title="Model answer">
+
+The height of the raised end (two blocks every time), the same trolley, the same start line, release from rest, the same bench surface and the same person timing. Each of these affects the trolley's acceleration or the timing, so if one changed, part of the change in time would be caused by it instead of by the distance, and the points wouldn't lie on one line.
+
+</ModelAnswer>
+
+**10.** Justify in depth why one control variable needed controlling. <Level>Excellence</Level>
+
+<ModelAnswer title="Model answer">
+
+The slope. The trolley accelerates because a component of its weight acts down the slope, $mg\sin\theta$, minus friction. Raising the bench further increases θ and so increases a. The gradient of my graph is $\sqrt{\frac{2}{a}}$, so it only gives one value of a if a is the same for every run. If the slope had changed between runs, the points would come from different accelerations, wouldn't lie on one straight line, and the calculated a would be meaningless.
+
+</ModelAnswer>
+
+**11.** Give a reason for the limit at each end of your range of distances. <Level>Excellence</Level>
+
+<ModelAnswer title="Model answer">
+
+**Lower limit, 0.20 m:** shorter distances take less than about 0.8 s, so a reaction-time error of 0.2 s would be 25% or more of the measured time, too big for a reliable point. **Upper limit, 1.00 m:** the bench was only about 1.2 m long, and the trolley needed room to be stopped safely before the end.
+
+</ModelAnswer>
+
+**12.** Describe any difficulties in making the measurements and how you overcame them. <Level>Excellence</Level>
+
+<ModelAnswer title="Model answer">
+
+Starting the stopwatch exactly when the trolley was released was hard when one person did both. My partner released the trolley on a count of "3, 2, 1, go" so I could start the clock on "go". The trolley also drifted sideways on longer runs; we laid a metre ruler along the bench as a guide so it ran straight and travelled the measured distance.
+
+</ModelAnswer>
+
+**13.** Describe any unexpected results, a possible cause, and their effect on your conclusion. <Level>Excellence</Level>
+
+<ModelAnswer title="Model answer">
+
+The point at 0.20 m sat slightly above the line: its time was too long. The most likely cause is reaction time, which matters most for the shortest, fastest run. I re-timed it and the new mean was closer to the line. Because I drew a line of best fit through all the points (and the origin), one slightly high point had little effect on the gradient, so the conclusion is still valid.
+
+</ModelAnswer>
+
+**14.** Relate your findings to the physics ideas. <Level>Excellence</Level>
+
+<ModelAnswer title="Model answer">
+
+A straight line of t against √d through the origin shows that $d = \tfrac{1}{2}at^{2}$ holds, which is only true for constant acceleration from rest. That makes sense: the forces on the trolley (the weight component down the slope and friction) stay the same all the way down, so by Newton's second law the acceleration is constant. Without friction, $a = g\sin\theta$; for a bench raised 0.06 m over 1.2 m, $\sin\theta = 0.05$ and $g\sin\theta = 0.49\,\mathrm{m\,s^{-2}}$, very close to my 0.50 m s⁻². A measured value well below $g\sin\theta$ would show that friction and the rotating wheels take some of the energy.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<TopicFooter topic="nonlin" view="writeup" />

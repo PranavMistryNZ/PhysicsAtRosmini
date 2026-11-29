@@ -1,0 +1,48 @@
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 4.5 · The pole vaulter: a formative task
+
+After seeing a vaulting pole snap on TV, Hemi models a pole with a strand of spaghetti. He holds the bottom 1 cm of a long strand fixed upright on graph paper, pushes sideways on it with a pen at a height h above the fixed part, and marks where the spaghetti is when it snaps. He measures how far the strand has bent sideways (d) at that moment, then repeats for different heights.
+
+<CardGrid columns={2}>
+<ContentCard title="Theory (simplified)">
+
+$d = \frac{k}{\pi r^{2}} \times h^{2}$ or $h = \sqrt{\frac{\pi r^{2}}{k}} \times \sqrt{d}$, where r is the radius of the spaghetti and k is an elasticity constant, about $1.76 \times 10^{-5}$ for dry, uncooked spaghetti.
+
+</ContentCard>
+<ContentCard title="Your report">
+
+**Method:** variables, controls, accuracy techniques. **Data:** a headed table with units. **Analysis:** raw graph with a smooth curve, the relationship, a linearised graph. **Conclusion:** the equation. **Discussion:** limits of the range, physics ideas, unexpected results, controls, difficulties, accuracy techniques.
+
+</ContentCard>
+</CardGrid>
+
+### Sample results to practise with
+
+From one spaghetti strand of diameter 1.8 mm, each height repeated three times and averaged.
+
+| height (h) [m] | 0.050 | 0.070 | 0.090 | 0.110 | 0.130 | 0.150 |
+| --- | --- | --- | --- | --- | --- | --- |
+| sideways distance (d) [m] | 0.018 | 0.033 | 0.057 | 0.083 | 0.118 | 0.155 |
+
+<SectionLink to="lin/plotter?preset=pole">Check in the plotter →</SectionLink>
+
+<ModelAnswer title="Show a model analysis">
+
+**Variables.** Independent: the height h where the pen pushes (x-axis). Dependent: the sideways distance d at the moment of snapping (y-axis). Controls: the same packet and thickness of spaghetti (r), dry and uncooked (k), the same 1 cm fixed at the bottom, pushing horizontally.
+
+**Relationship.** d curves upwards as h increases: $d \propto h^{2}$. Column $h^{2}$ [m²]: 0.0025, 0.0049, 0.0081, 0.0121, 0.0169, 0.0225.
+
+**Gradient and equation.** d against $h^{2}$ is a straight line through the origin with gradient ≈ $6.9\,\mathrm{m^{-1}}$, so $d = 6.9\,h^{2}$.
+
+**Compare with theory.** $\frac{k}{\pi r^{2}} = \frac{1.76 \times 10^{-5}}{\pi \times (0.9 \times 10^{-3})^{2}} = 6.9\,\mathrm{m^{-1}}$. The result agrees with the theory for spaghetti 1.8 mm thick.
+
+**Limits.** Below about 5 cm the strand snaps after bending only a few millimetres, too small to measure accurately on the graph paper. Above about 15 cm the strand bends so far it slides off the pen or curls rather than snapping cleanly.
+
+</ModelAnswer>
+
+<Note>
+Source: the structure, experiments and practice data on this page are adapted from J Harris's Year 12 A.S. 2.1 (91168) Experimental Physics booklet (2021). The original's videos and answer files are at [qrme.nz/2.1](https://www.qrme.nz/2.1).
+</Note>
+
+<TopicFooter topic="hw" view="pole" />

@@ -1,0 +1,27 @@
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 4.4 · Excellence skills
+
+A trolley is released from rest at the top of a bench raised at one end on 4 textbooks. Distance d [m] is the independent variable and time t [s] the dependent variable. Theory: $d = \tfrac{1}{2}at^{2}$, or $t = \sqrt{\frac{2}{a}}\sqrt{d}$. The results were:
+
+| distance (d) [m] | 0 | 0.20 | 0.40 | 0.60 | 0.80 | 1.00 |
+| --- | --- | --- | --- | --- | --- | --- |
+| time (t) [s] | 0 | 0.68 | 1.10 | 1.36 | 1.63 | 1.80 |
+
+1. Explain the upper and lower limits of the independent variable.
+2. Give four control variables, and explain one in detail.
+3. Show that the acceleration of the trolley is about 0.6 m s⁻².
+
+<SectionLink to="lin/plotter?preset=donow">Check in the plotter →</SectionLink>
+
+<ModelAnswer title="Show worked answers">
+
+**1.** Lower limit 0.20 m: below this the trolley takes less than about 0.7 s, so a stopwatch reaction-time error of about 0.2 s would be over 25% of the time, too large for reliable data. Upper limit 1.00 m: the length of the bench (and room to stop the trolley safely) means it can't travel further.
+
+**2.** The bench height (4 books), the same trolley, the same start line with release from rest, the same surface, the same timer. _In detail:_ the height sets the slope θ, and the trolley's acceleration depends on $g\sin\theta$ minus friction. The gradient of t against √d is $\sqrt{\frac{2}{a}}$, which only stands for one acceleration if the slope never changes; a different slope part-way through would mix data from different accelerations and the calculated a would mean nothing.
+
+**3.** On the graph of t against √d (column √d: 0, 0.447, 0.632, 0.775, 0.894, 1.00) the line passes through (1.00, 1.80), so $\text{gradient} = 1.80\,\mathrm{s\,m^{-1/2}}$. Then $\sqrt{\frac{2}{a}} = 1.80$, $\frac{2}{a} = 3.24$, and $a = \frac{2}{3.24} = 0.62\,\mathrm{m\,s^{-2}}$, about 0.6 m s⁻².
+
+</ModelAnswer>
+
+<TopicFooter topic="hw" view="excel" />
