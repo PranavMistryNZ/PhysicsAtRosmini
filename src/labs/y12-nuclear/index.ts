@@ -39,6 +39,14 @@ const RadioGraph = lazy(() => import('./views/radio/graph.mdx'));
 const RadioCheck = lazy(() => import('./views/radio/check.mdx'));
 const RadioProblems = lazy(() => import('./views/radio/problems.mdx'));
 
+const EnergyIntro = lazy(() => import('./views/energy/intro.mdx'));
+const EnergyChain = lazy(() => import('./views/energy/chain.mdx'));
+const EnergyClinic = lazy(() => import('./views/energy/clinic.mdx'));
+const EnergyBind = lazy(() => import('./views/energy/bind.mdx'));
+const EnergyStation = lazy(() => import('./views/energy/station.mdx'));
+const EnergyCheck = lazy(() => import('./views/energy/check.mdx'));
+const EnergyProblems = lazy(() => import('./views/energy/problems.mdx'));
+
 const definition: LabDefinition = {
   eyebrow: 'Physics Level 2',
   details: ['Atomic & nuclear physics', '3 credits', 'internal'],
@@ -83,6 +91,21 @@ const definition: LabDefinition = {
         { id: 'graph', title: 'Half-life graph reader', Content: RadioGraph },
         { id: 'check', title: 'Quick check', Content: RadioCheck },
         { id: 'problems', title: 'Problems', Content: RadioProblems },
+      ],
+    },
+    {
+      id: 'energy',
+      title: 'NUCLEAR ENERGY',
+      railLabel: 'Nuclear energy',
+      color: { dark: '#c4a5ff', light: '#6d28d9' },
+      views: [
+        { id: 'intro', title: 'Foundations', Content: EnergyIntro },
+        { id: 'chain', title: 'Chain reaction lab', Content: EnergyChain },
+        { id: 'clinic', title: 'Clinic', Content: EnergyClinic },
+        { id: 'bind', title: 'Binding energy lab', Content: EnergyBind },
+        { id: 'station', title: 'Power station lab', Content: EnergyStation },
+        { id: 'check', title: 'Quick check', Content: EnergyCheck },
+        { id: 'problems', title: 'Problems', Content: EnergyProblems },
       ],
     },
   ],
