@@ -12,7 +12,7 @@ export const labMeta = (id: LabId): LabMeta => {
 
 export const EMPTY_SNAPSHOT: LabSnapshot = { total: 10, conf: 0, get: 0, not: 0 };
 
-export const fakeView = (id: string, title: string, text = title): LabView => ({
+export const fakeView = (id: string, title: string, text = `Content of ${title}`): LabView => ({
   id,
   title,
   Content: lazy(async () => ({ default: () => text })),
