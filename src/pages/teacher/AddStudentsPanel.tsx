@@ -1,8 +1,9 @@
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import { useState, type ChangeEvent } from 'react';
+import { useState } from 'react';
 import { mergeRecords, readCodes, type CodesRead, type Merged, type StudentRecord } from '../../progress/classList';
+import { FileButton } from '../FileButton';
 import { Panel } from '../Panel';
 import { StatusMessage, type Message } from '../StatusMessage';
 
@@ -54,10 +55,7 @@ export const AddStudentsPanel = ({ onStudentsChange }: AddStudentsPanelProps) =>
     setText('');
   };
 
-  const addFiles = async (event: ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(event.target.files ?? []);
-    event.target.value = '';
-
+  const addFiles = async (files: File[]) => {
     const contents = await Promise.all(files.map((file) => file.text()));
     await add(contents.join('\n'));
   };
@@ -78,10 +76,7 @@ export const AddStudentsPanel = ({ onStudentsChange }: AddStudentsPanelProps) =>
         <Button variant="contained" onClick={() => add(text)}>
           Add to the class table
         </Button>
-        <Button variant="outlined" component="label">
-          Add from files
-          <input type="file" accept=".txt,.eml,text/plain" multiple hidden onChange={addFiles} />
-        </Button>
+        <FileButton label="Add from files" accept=".txt,.eml,text/plain" multiple onFiles={addFiles} />
       </Box>
       <StatusMessage message={message} />
     </Panel>

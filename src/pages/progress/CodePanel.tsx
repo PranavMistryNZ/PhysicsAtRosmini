@@ -1,11 +1,12 @@
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import { useState, type ChangeEvent } from 'react';
+import { useState } from 'react';
 import { labs } from '../../labs/catalog';
 import { decode, findCodes, load, type ProgressData } from '../../progress/codes';
 import { StorageError } from '../../progress/storage';
 import { copyText, downloadText } from '../browserActions';
+import { FileButton } from '../FileButton';
 import { Panel } from '../Panel';
 import { StatusMessage, type Message } from '../StatusMessage';
 
@@ -108,11 +109,7 @@ export const CodePanel = ({ makeCode, confirm }: CodePanelProps) => {
     setMessage(loaded(data));
   };
 
-  const loadFile = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    event.target.value = '';
-    if (file) await loadText(await file.text());
-  };
+  const loadFile = async (file: File) => loadText(await file.text());
 
   return (
     <Panel accent="secondary" title="Move my progress to another device" noPrint>
@@ -139,10 +136,7 @@ export const CodePanel = ({ makeCode, confirm }: CodePanelProps) => {
         <Button variant="outlined" onClick={() => loadText(code)}>
           Load the code
         </Button>
-        <Button variant="outlined" component="label">
-          Load a file
-          <input type="file" accept=".txt,text/plain" hidden onChange={loadFile} />
-        </Button>
+        <FileButton label="Load a file" accept=".txt,text/plain" onFiles={([file]) => file && loadFile(file)} />
       </Box>
       <StatusMessage message={message} />
     </Panel>
