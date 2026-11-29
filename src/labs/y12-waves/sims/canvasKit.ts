@@ -29,6 +29,15 @@ export const bracket = (context: Context, x1: number, x2: number, y: number, col
   line(context, x2, y - tick, x2, y + tick, color, width);
 };
 
+/** Pointer position in canvas pixels, from the canvas the handler is attached to. */
+export const pointerOnCanvas = (event: { readonly clientX: number; readonly clientY: number; readonly currentTarget: HTMLCanvasElement }): readonly [number, number] => {
+  const box = event.currentTarget.getBoundingClientRect();
+
+  return [event.clientX - box.left, event.clientY - box.top];
+};
+
+export const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+
 /** Lines through the given canvas points, as one stroked path. */
 export const polyline = (context: Context, points: readonly (readonly [number, number])[], color: string, width: number) => {
   context.strokeStyle = color;
