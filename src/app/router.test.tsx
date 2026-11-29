@@ -101,6 +101,25 @@ describe('opening a view that is still downloading', () => {
   });
 });
 
+describe('scroll position', () => {
+  it('is restored when going Back to a view, and a new view starts at the top', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo');
+    const router = visit('/y13/modern/first/intro');
+    await screen.findByText('Content of Intro');
+
+    Object.defineProperty(window, 'scrollY', { value: 400, configurable: true });
+    await userEvent.click(screen.getByRole('link', { name: 'Model' }));
+    await screen.findByText('Content of Model');
+    expect(scrollTo).toHaveBeenLastCalledWith(0, 0);
+
+    Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+    await act(() => router.navigate(-1));
+    await screen.findByText('Content of Intro');
+
+    expect(scrollTo).toHaveBeenLastCalledWith(0, 400);
+  });
+});
+
 describe('a view that fails to download', () => {
   it('shows a reload page and reports the error to the console', async () => {
     const broken = deferredView('broken', 'Broken view');
