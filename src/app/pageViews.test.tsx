@@ -1,11 +1,10 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { lazy } from 'react';
 import { createMemoryRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { LabDefinition } from '../labs/LabDefinition';
-import { fakeDefinition, labMeta } from '../test/fakeLab';
+import { deferredView, fakeDefinition, labMeta } from '../test/fakeLab';
 import { routes } from './router';
 
 type GtagWindow = Window & { dataLayer?: ArrayLike<unknown>[] };
@@ -79,16 +78,14 @@ describe('page views', () => {
   });
 
   it('is titled for the new view while its content is still downloading', async () => {
-    let finish: () => void = () => {};
-    const slow = fakeDefinition();
-    const slowView = { id: 'slow', title: 'Slow view', Content: lazy(() => new Promise<{ default: () => string }>((resolve) => (finish = () => resolve({ default: () => 'Slow text' })))) };
-    openLab({ ...slow, topics: [{ ...slow.topics[0], views: [slow.topics[0].views[0], slowView] }, ...slow.topics.slice(1)] });
+    const slow = deferredView('slow', 'Slow view');
+    openLab(fakeDefinition(undefined, slow.view));
     const router = visit('/y13/modern/first/intro');
     await screen.findByText('Content of Intro');
 
     await act(() => router.navigate('/y13/modern/first/slow'));
-    expect(screen.queryByText('Slow text')).toBeNull();
-    await act(async () => finish());
+    expect(screen.queryByText('Content of Slow view')).toBeNull();
+    await act(async () => slow.finish());
 
     await waitFor(() =>
       expect(pageViews().map((view) => view.page_title)).toEqual(['Intro - Modern Physics - Physics@Rosmini', 'Slow view - Modern Physics - Physics@Rosmini']),

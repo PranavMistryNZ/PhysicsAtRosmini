@@ -1,12 +1,12 @@
 import { replace, type LoaderFunctionArgs } from 'react-router';
-import type { LabDefinition } from '../labs/LabDefinition';
+import type { LabDefinition, LabTopic, LabView } from '../labs/LabDefinition';
 import { labs, type LabMeta } from '../labs/catalog';
 
 export type LabRouteData = {
   readonly lab: LabMeta;
   readonly definition: LabDefinition;
-  readonly topicId: string;
-  readonly viewId: string;
+  readonly topic: LabTopic;
+  readonly view: LabView;
 };
 
 const notFound = () => new Response('Not found', { status: 404, statusText: 'Not Found' });
@@ -27,5 +27,5 @@ export const labLoader = async ({ params }: LoaderFunctionArgs): Promise<LabRout
 
   if (params.topic === undefined || params.view === undefined) throw replace(`${labPath}/${topic.id}/${view.id}`);
 
-  return { lab, definition, topicId: topic.id, viewId: view.id };
+  return { lab, definition, topic, view };
 };

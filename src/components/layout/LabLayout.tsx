@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box';
 import CircularProgress from '@mui/material/CircularProgress';
 import { Suspense } from 'react';
-import type { LabDefinition } from '../../labs/LabDefinition';
+import type { LabDefinition, LabTopic, LabView } from '../../labs/LabDefinition';
 import type { LabMeta } from '../../labs/catalog';
 import { usePublishSummary } from '../../progress/usePublishSummary';
 import { MdxProvider } from '../content/MdxProvider';
@@ -15,18 +15,16 @@ import { topicVars } from './topicVars';
 export type LabLayoutProps = {
   readonly lab: LabMeta;
   readonly definition: LabDefinition;
-  /** The router has already checked that both ids exist. */
-  readonly topicId: string;
-  readonly viewId: string;
+  /** The open topic and view, already checked against the address by the router. */
+  readonly topic: LabTopic;
+  readonly view: LabView;
 };
 
 /** The frame every lab shares. The header and rail stay put while a view downloads. */
-export const LabLayout = ({ lab, definition, topicId, viewId }: LabLayoutProps) => {
+export const LabLayout = ({ lab, definition, topic, view }: LabLayoutProps) => {
   usePublishSummary(lab, definition);
 
   const labPath = `/y${lab.year}/${lab.slug}`;
-  const topic = definition.topics.find((candidate) => candidate.id === topicId) ?? definition.topics[0];
-  const view = topic.views.find((candidate) => candidate.id === viewId) ?? topic.views[0];
   const { Content } = view;
 
   return (
@@ -58,7 +56,8 @@ export const LabLayout = ({ lab, definition, topicId, viewId }: LabLayoutProps) 
               })}
             >
               <MdxProvider>
-                <Suspense fallback={<CircularProgress aria-label="Loading" />}>
+                {/* The key makes each view a new boundary, so its loading state shows here while the router keeps the page in place. */}
+                <Suspense key={`${topic.id}/${view.id}`} fallback={<CircularProgress aria-label="Loading" />}>
                   <Content />
                 </Suspense>
               </MdxProvider>

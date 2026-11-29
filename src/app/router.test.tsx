@@ -4,7 +4,7 @@ import { createMemoryRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { LabDefinition } from '../labs/LabDefinition';
-import { fakeDefinition, labMeta } from '../test/fakeLab';
+import { deferredView, fakeDefinition, labMeta } from '../test/fakeLab';
 import { routes } from './router';
 
 const lab = labMeta('y13modern');
@@ -78,6 +78,26 @@ describe('lab address', () => {
     expect(screen.getByRole('link', { name: 'Model' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('link', { name: 'First' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('link', { name: 'Second' })).not.toHaveAttribute('aria-current');
+  });
+});
+
+describe('opening a view that is still downloading', () => {
+  it('shows loading in the pane while the header and rail stay in place, instead of keeping the old view', async () => {
+    const slow = deferredView('slow', 'Slow view');
+    openLab(async () => ({ default: fakeDefinition(undefined, slow.view) }));
+    visit('/y13/modern/first/intro');
+    await screen.findByText('Content of Intro');
+
+    await userEvent.click(screen.getByRole('link', { name: 'Slow view' }));
+
+    expect(await screen.findByRole('progressbar', { name: 'Loading' })).toBeInTheDocument();
+    expect(screen.queryByText('Content of Intro')).toBeNull();
+    expect(screen.getByRole('navigation', { name: 'Modern Physics topics' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Slow view' })).toHaveAttribute('aria-current', 'page');
+
+    await act(async () => slow.finish());
+
+    expect(await screen.findByText('Content of Slow view')).toBeInTheDocument();
   });
 });
 
