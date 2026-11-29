@@ -4,8 +4,6 @@ import { Link as RouterLink } from 'react-router';
 import type { LabMeta } from '../labs/catalog';
 import { hubColor, yearColor } from './hubColors';
 
-export const labPath = (lab: LabMeta) => `/y${lab.year}/${lab.slug}`;
-
 /** The grid the cards of one year sit in. */
 export const LabCardGrid = ({ children }: { readonly children: ReactNode }) => (
   <Box

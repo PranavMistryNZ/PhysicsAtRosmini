@@ -1,7 +1,8 @@
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import type { LabMeta } from '../../labs/catalog';
-import { labPath, LabCardFrame } from '../LabCardFrame';
+import { labPath } from '../../labs/catalog';
+import { LabCardFrame } from '../LabCardFrame';
 
 const TYPE_NAMES = { ext: 'External', int: 'Internal' };
 

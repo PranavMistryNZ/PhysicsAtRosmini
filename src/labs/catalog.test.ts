@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { labMeta as lab } from '../test/fakeLab';
-import { labs, type LabId } from './catalog';
+import { labPath, labs, type LabId } from './catalog';
+
+describe('lab address', () => {
+  it('is the year and slug of the lab', () => {
+    expect(labPath(lab('y13modern'))).toBe('/y13/modern');
+    expect(labPath(lab('y12mech'))).toBe('/y12/mechanics');
+  });
+});
 
 /** Every row: the lab, a key it must keep owning, and why. These are the rules of the old progress.js. */
 const owned: readonly (readonly [LabId, string])[] = [

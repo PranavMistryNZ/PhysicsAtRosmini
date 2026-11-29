@@ -30,6 +30,9 @@ export type LabMeta = {
   readonly load?: () => Promise<{ readonly default: LabDefinition }>;
 };
 
+/** The address of a lab, without the base path. */
+export const labPath = (lab: LabMeta) => `/y${lab.year}/${lab.slug}`;
+
 /** Old progress codes ('W13.' and so on) name the lab and leave the key prefix off for Year 12. */
 export type LegacyCode = {
   readonly prefix: string;

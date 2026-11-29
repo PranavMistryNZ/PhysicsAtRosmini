@@ -5,7 +5,8 @@ import { Link as RouterLink } from 'react-router';
 import type { LabMeta } from '../../labs/catalog';
 import { formatDate } from '../../progress/report';
 import { isStarted, type LabSummary } from '../../progress/summary';
-import { LabCardFrame, labPath } from '../LabCardFrame';
+import { labPath } from '../../labs/catalog';
+import { LabCardFrame } from '../LabCardFrame';
 import { RatingBar } from '../RatingBar';
 
 const QUICK_CHECK_SUFFIX = / quick check$/;
