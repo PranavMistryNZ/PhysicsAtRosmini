@@ -17,6 +17,8 @@ const LaunchClinic = lazy(() => import('./views/launch/clinic.mdx'));
 const LaunchCheck = lazy(() => import('./views/launch/check.mdx'));
 const LaunchProblems = lazy(() => import('./views/launch/problems.mdx'));
 const VecIntro = lazy(() => import('./views/vec/intro.mdx'));
+const VecLab = lazy(() => import('./views/vec/lab.mdx'));
+const VecRelvel = lazy(() => import('./views/vec/relvel.mdx'));
 const VecCheck = lazy(() => import('./views/vec/check.mdx'));
 const ThrustIntro = lazy(() => import('./views/thrust/intro.mdx'));
 const ThrustCheck = lazy(() => import('./views/thrust/check.mdx'));
@@ -78,6 +80,8 @@ const definition: LabDefinition = {
       color: { dark: '#ffb547', light: '#c2410c' },
       views: [
         { id: 'intro', title: 'Foundations', Content: VecIntro },
+        { id: 'lab', title: 'Vector lab', Content: VecLab },
+        { id: 'relvel', title: 'Relative velocity', Content: VecRelvel },
         { id: 'check', title: 'Quick check', Content: VecCheck },
       ],
     },

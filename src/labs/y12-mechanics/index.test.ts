@@ -8,7 +8,7 @@ describe('Y12 Mechanics lab definition', () => {
     expect(ids).toEqual([
       ['map', ['skills', 'formulas', 'challenge']],
       ['launch', ['intro', 'graphs', 'vertical', 'stopping', 'clinic', 'check', 'problems']],
-      ['vec', ['intro', 'check']],
+      ['vec', ['intro', 'lab', 'relvel', 'check']],
       ['thrust', ['intro', 'check', 'problems']],
       ['dock', ['intro', 'collide', 'impulse', 'check', 'problems']],
       ['proj', ['intro', 'lab', 'check', 'problems']],
