@@ -10,7 +10,7 @@ describe('Y12 Mechanics lab definition', () => {
       ['launch', ['intro', 'check', 'problems']],
       ['vec', ['intro', 'check']],
       ['thrust', ['intro', 'check', 'problems']],
-      ['dock', ['intro', 'check', 'problems']],
+      ['dock', ['intro', 'collide', 'impulse', 'check', 'problems']],
       ['proj', ['intro', 'check', 'problems']],
       ['orbit', ['intro', 'check', 'problems']],
       ['fuel', ['intro', 'check', 'problems']],

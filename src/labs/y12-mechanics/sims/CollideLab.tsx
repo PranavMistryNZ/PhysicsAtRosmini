@@ -1,0 +1,229 @@
+import Button from '@mui/material/Button';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
+import { useRef, useState } from 'react';
+import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
+import { arrow, clear, line } from '../../../simulation/drawing';
+import { fmt } from '../../../simulation/format';
+import { palette } from '../../../simulation/palette';
+import { drawRichText } from '../../../simulation/richText';
+import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { isGuessOnTarget, solveCollision, type CollisionSettings, type CollisionType } from './collideMaths';
+import { SegmentedControl } from './SegmentedControl';
+import { signed } from './signed';
+
+type Phase = 'ready' | 'run' | 'done';
+type Run = { phase: Phase; xa: number; xb: number; ca: number; cb: number; hit: boolean; t: number; after: number };
+
+const RAIL_METRES = 14;
+const START_A = 4;
+const START_B = 9.5;
+const MAX_RUN_S = 14;
+const AFTER_HIT_S = 3;
+const EDGE = 20;
+const DEFAULT_SETTINGS: CollisionSettings = { mA: 2, vA: 3, mB: 3, vB: 0 };
+const KINDS = [
+  ['stick', 'Dock (stick together)'],
+  ['elastic', 'Elastic bounce'],
+] as const;
+
+const width = (mass: number) => 0.5 + 0.16 * mass;
+const newRun = (settings: CollisionSettings, phase: Phase): Run => ({ phase, xa: START_A, xb: START_B, ca: settings.vA, cb: settings.vB, hit: false, t: 0, after: 0 });
+
+export const CollideLab = () => {
+  const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+  const [type, setType] = useState<CollisionType>('stick');
+  const [phase, setPhase] = useState<Phase>('ready');
+  const [showGuess, setShowGuess] = useState(false);
+  const [guessText, setGuessText] = useState('');
+  const [guess, setGuess] = useState<number>();
+  const [verdict, setVerdict] = useState('');
+  const run = useRef(newRun(DEFAULT_SETTINGS, 'ready'));
+  const result = solveCollision(settings, type);
+  const isDone = phase === 'done';
+
+  const reset = (nextSettings: CollisionSettings) => {
+    run.current = newRun(nextSettings, 'ready');
+    setPhase('ready');
+    setVerdict('');
+  };
+
+  const start = (nextGuess?: number) => {
+    run.current = newRun(settings, 'run');
+    setGuess(nextGuess);
+    setPhase('run');
+  };
+
+  const change = (patch: Partial<CollisionSettings>) => {
+    const next = { ...settings, ...patch };
+    setSettings(next);
+    reset(next);
+  };
+
+  const lockIn = () => {
+    const value = parseFloat(guessText);
+    if (!isFinite(value)) {
+      setVerdict("Type A's velocity after the collision first (use a minus sign for left).");
+      return;
+    }
+    setVerdict(`Prediction locked: ${signed(value, 2, true)} m s⁻¹.`);
+    start(value);
+  };
+
+  const advance = (dt: number) => {
+    const state = run.current;
+    if (state.phase !== 'run') return;
+
+    state.t += dt;
+    state.xa += state.ca * dt;
+    state.xb += state.cb * dt;
+    const halfWidths = (width(result.mA) + width(result.mB)) / 2;
+    if (!state.hit && result.meets && state.xb - state.xa - halfWidths <= 0) {
+      const overlap = halfWidths - (state.xb - state.xa);
+      state.hit = true;
+      state.xa -= overlap / 2;
+      state.xb += overlap / 2;
+      state.ca = result.fa;
+      state.cb = result.fb;
+    }
+    if (state.hit) state.after += dt;
+
+    const isOffRail = (position: number) => position < -2 || position > RAIL_METRES + 2;
+    if (state.after > AFTER_HIT_S || state.t > MAX_RUN_S || (isOffRail(state.xa) && isOffRail(state.xb))) {
+      state.phase = 'done';
+      setPhase('done');
+      if (guess !== undefined) {
+        setVerdict(
+          isGuessOnTarget(guess, result.fa)
+            ? `Docked on target: A's velocity after is ${signed(result.fa, 2, true)} m s⁻¹.`
+            : `A's velocity after is ${signed(result.fa, 2, true)} m s⁻¹, not ${signed(guess, 2, true)}. Write total momentum before = total momentum after, with signs.`,
+        );
+        setGuess(undefined);
+      }
+    }
+  };
+
+  const draw = ({ context, width: w, height: h }: CanvasFrame) => {
+    clear(context, w, h);
+    const state = run.current;
+    const scale = (w - 2 * EDGE) / RAIL_METRES;
+    const toX = (metres: number) => EDGE + metres * scale;
+    const railY = Math.max(96, Math.round(h * 0.38));
+    const arrowScale = Math.min(14, scale * 0.9);
+
+    line(context, EDGE, railY, w - EDGE, railY, palette.axis, 3);
+    const trolley = (x: number, mass: number, color: string, tag: string, velocity: number, showVelocity: boolean) => {
+      const left = toX(x - width(mass) / 2);
+      const wide = width(mass) * scale;
+      context.fillStyle = color;
+      context.fillRect(left, railY - 34, wide, 24);
+      drawRichText(context, tag, left + wide / 2, railY - 16, palette.background, 12, 'center');
+      drawRichText(context, `${mass.toFixed(1)} kg`, left + wide / 2, railY + 24, palette.muted, 10, 'center');
+      if (!showVelocity) return;
+      arrow(context, left + wide / 2, railY - 62, left + wide / 2 + velocity * arrowScale, railY - 62, color, 3, 9);
+      drawRichText(context, `${signed(velocity, 1, true)} m s⁻¹`, left + wide / 2, railY - 72, palette.muted, 11, 'center');
+    };
+    const isJoined = state.hit && type === 'stick';
+    trolley(state.xa, result.mA, palette.cyan, 'A', state.ca, !isJoined);
+    trolley(state.xb, result.mB, palette.orange, 'B', state.cb, !isJoined);
+    if (isJoined) {
+      const middle = (toX(state.xa - width(result.mA) / 2) + toX(state.xb + width(result.mB) / 2)) / 2;
+      arrow(context, middle, railY - 62, middle + state.ca * arrowScale, railY - 62, palette.ink, 3, 9);
+      drawRichText(context, `joined ${signed(state.ca, 1, true)} m s⁻¹`, middle, railY - 72, palette.muted, 11, 'center');
+    }
+
+    const first = result.mA * result.vA;
+    const second = result.mB * result.vB;
+    const afterA = result.mA * result.fa;
+    const afterB = result.mB * result.fb;
+    const biggest = Math.max(5, Math.abs(first) + Math.abs(second), Math.abs(afterA) + Math.abs(afterB));
+    const middleX = w / 2;
+    const barScale = (w / 2 - 90) / biggest;
+    const top = railY + 44;
+    drawRichText(context, 'MOMENTUM (kg m s⁻¹) · B added nose to tail after A', EDGE, top - 8, palette.muted, 10);
+    line(context, middleX, top, middleX, h - 14, palette.axis, 1);
+    const row = (y: number, a: number, b: number, label: string, show: boolean) => {
+      drawRichText(context, label, EDGE, y + 12, palette.muted, 11);
+      if (!show) return drawRichText(context, '?', middleX + 10, y + 13, palette.muted, 13);
+      context.fillStyle = palette.cyan;
+      context.fillRect(Math.min(middleX, middleX + a * barScale), y, Math.abs(a * barScale), 16);
+      context.fillStyle = palette.orange;
+      context.fillRect(Math.min(middleX + a * barScale, middleX + (a + b) * barScale), y + 2, Math.abs(b * barScale), 12);
+      const total = middleX + (a + b) * barScale;
+      line(context, total, y - 4, total, y + 20, palette.ink, 2);
+      drawRichText(context, `total ${signed(a + b, 1, true)}`, total + (a + b >= 0 ? 6 : -6), y + 32, palette.ink, 11, a + b >= 0 ? 'left' : 'right');
+    };
+    const rowGap = Math.min(44, (h - top - 20) / 2);
+    row(top + 6, first, second, 'BEFORE', true);
+    row(top + 6 + rowGap, afterA, afterB, 'AFTER', state.phase === 'done');
+  };
+
+  const joinedNote = () => {
+    const lost = result.ekBefore - result.ekAfter;
+    const percent = result.ekBefore > 0 ? (100 * lost) / result.ekBefore : 0;
+
+    return `Total momentum is ${signed(result.pBefore, 1, true)} kg m s⁻¹ before and after: conserved. Kinetic energy fell from ${fmt(result.ekBefore)} J to ${fmt(result.ekAfter)} J, so ${percent.toFixed(2)}% was transformed into heat, sound and deformation. This is an inelastic collision.`;
+  };
+  const elasticNote = `Momentum (${signed(result.pBefore, 1, true)} kg m s⁻¹) and kinetic energy (${fmt(result.ekBefore)} J) are both the same before and after: an elastic collision.${
+    Math.abs(result.mA - result.mB) < 1e-9 ? ' With equal masses, the craft simply swap velocities.' : ''
+  }`;
+  let note = 'Total momentum before the collision is shown. Predict the velocities after, then press RUN.';
+  if (!result.meets) note = "These craft never meet: A has to be moving to the right faster than B. Increase A's velocity or make B's velocity smaller or negative.";
+  else if (isDone) note = type === 'stick' ? joinedNote() : elasticNote;
+
+  const status = phase === 'ready' ? 'READY' : phase === 'run' ? 'RUNNING' : 'COMPLETE';
+  const after = (text: string) => (isDone ? text : '?');
+
+  return (
+    <div>
+      <SegmentedControl label="Collision type" value={type} options={KINDS} onChange={(next) => { setType(next); reset(settings); }} />
+      <SimulationCanvas
+        label="Two craft colliding on a rail with momentum bars"
+        height={{ wide: 360, narrow: 300 }}
+        isPaused={phase !== 'run'}
+        onDraw={draw}
+        onAdvance={advance}
+      />
+      <ControlBar>
+        <Typography sx={{ gridColumn: '1 / -1', fontSize: 12, color: 'text.secondary' }}>{status}</Typography>
+        <SliderControl label="Mass of A" value={settings.mA} text={`${settings.mA.toFixed(1)} kg`} min={0.5} max={5} step={0.5} onChange={(mA) => change({ mA })} />
+        <SliderControl label="Velocity of A" value={settings.vA} text={`${signed(settings.vA, 1, true)} m s⁻¹`} min={-4} max={6} step={0.5} onChange={(vA) => change({ vA })} />
+        <SliderControl label="Mass of B" value={settings.mB} text={`${settings.mB.toFixed(1)} kg`} min={0.5} max={5} step={0.5} onChange={(mB) => change({ mB })} />
+        <SliderControl label="Velocity of B" value={settings.vB} text={`${signed(settings.vB, 1, true)} m s⁻¹`} min={-6} max={4} step={0.5} onChange={(vB) => change({ vB })} />
+        <Button size="small" variant="contained" onClick={() => { setVerdict(''); start(); }}>
+          RUN
+        </Button>
+        <Button size="small" variant="outlined" onClick={() => setShowGuess((current) => !current)}>
+          Predict first
+        </Button>
+        {showGuess && (
+          <div>
+            <TextField
+              size="small"
+              type="number"
+              label="Velocity of A after (m s⁻¹, with sign):"
+              value={guessText}
+              slotProps={{ htmlInput: { step: 0.1, inputMode: 'decimal' } }}
+              onChange={(event) => setGuessText(event.target.value)}
+              onKeyDown={(event) => event.key === 'Enter' && lockIn()}
+            />
+            <Button size="small" variant="contained" onClick={lockIn}>
+              PREDICT &amp; RUN
+            </Button>
+          </div>
+        )}
+        {verdict && (
+          <Readout role="status" aria-live="polite">
+            {verdict}
+          </Readout>
+        )}
+        <Readout>
+          Total p before <strong>{signed(result.pBefore, 1, true)} kg m s⁻¹</strong> · Total p after <strong>{after(`${signed(result.pAfter, 1, true)} kg m s⁻¹`)}</strong> · v<sub>A</sub> after{' '}
+          <strong>{after(`${signed(result.fa, 2, true)} m s⁻¹`)}</strong> · v<sub>B</sub> after <strong>{after(`${signed(result.fb, 2, true)} m s⁻¹`)}</strong> · E<sub>k</sub> before{' '}
+          <strong>{fmt(result.ekBefore)} J</strong> · E<sub>k</sub> after <strong>{after(`${fmt(result.ekAfter)} J`)}</strong>
+        </Readout>
+        <Typography sx={{ gridColumn: '1 / -1', fontSize: 13 }}>{note}</Typography>
+      </ControlBar>
+    </div>
+  );
+};

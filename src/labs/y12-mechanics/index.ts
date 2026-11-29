@@ -18,6 +18,8 @@ const ThrustIntro = lazy(() => import('./views/thrust/intro.mdx'));
 const ThrustCheck = lazy(() => import('./views/thrust/check.mdx'));
 const ThrustProblems = lazy(() => import('./views/thrust/problems.mdx'));
 const DockIntro = lazy(() => import('./views/dock/intro.mdx'));
+const DockCollide = lazy(() => import('./views/dock/collide.mdx'));
+const DockImpulse = lazy(() => import('./views/dock/impulse.mdx'));
 const DockCheck = lazy(() => import('./views/dock/check.mdx'));
 const DockProblems = lazy(() => import('./views/dock/problems.mdx'));
 const ProjIntro = lazy(() => import('./views/proj/intro.mdx'));
@@ -88,6 +90,8 @@ const definition: LabDefinition = {
       color: { dark: '#ff7eb3', light: '#db2777' },
       views: [
         { id: 'intro', title: 'Foundations', Content: DockIntro },
+        { id: 'collide', title: 'Collisions', Content: DockCollide },
+        { id: 'impulse', title: 'Impulse', Content: DockImpulse },
         { id: 'check', title: 'Quick check', Content: DockCheck },
         { id: 'problems', title: 'Problems', Content: DockProblems },
       ],
