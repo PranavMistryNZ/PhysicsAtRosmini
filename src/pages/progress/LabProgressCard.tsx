@@ -2,10 +2,9 @@ import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Link from '@mui/material/Link';
 import { Link as RouterLink } from 'react-router';
-import type { LabMeta } from '../../labs/catalog';
+import { labPath, type LabMeta } from '../../labs/catalog';
 import { formatDate } from '../../progress/report';
 import { isStarted, type LabSummary } from '../../progress/summary';
-import { labPath } from '../../labs/catalog';
 import { LabCardFrame } from '../LabCardFrame';
 import { RatingBar } from '../RatingBar';
 

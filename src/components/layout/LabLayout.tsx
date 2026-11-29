@@ -43,7 +43,7 @@ export const LabLayout = ({ lab, definition, topic, view }: LabLayoutProps) => {
           <LabRail labPath={path} label={`${lab.title} topics`} topics={definition.topics} activeTopicId={topic.id} />
           <Box sx={(theme) => ({ minWidth: 0, [theme.breakpoints.down('md')]: { display: 'contents' } })}>
             <LabTabs topicPath={`${path}/${topic.id}`} label={`${topic.title} views`} views={topic.views} activeViewId={view.id} />
-            <LabSearch labPath={path}definition={definition} />
+            <LabSearch labPath={path} definition={definition} />
             <Box
               component="main"
               sx={(theme) => ({
