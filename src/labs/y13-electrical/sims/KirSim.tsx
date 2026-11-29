@@ -7,6 +7,7 @@ import { clear, line } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { Lines } from './Lines';
 import { GREEN, ROSE, WIRE, arrowHead, cellV, chevron, dot, resistorV } from './circuitDrawing';
 import { DEFAULT_CHOICES, arrowUp, junctionEquation, loopEquation, negativeCurrents, signedCurrents, solveCircuit, twoPlaces, type KirchhoffChoices } from './kirchhoffMaths';
 
@@ -199,6 +200,7 @@ export const KirSim = ({ children }: KirSimProps) => {
         </Button>
       </ControlBar>
       <Readout>
+        <div style={{ overflowX: 'auto' }}>
         <table>
           <tbody>
             <tr>
@@ -214,11 +216,13 @@ export const KirSim = ({ children }: KirSimProps) => {
             {row('Right loop', `$\\Sigma V = 0$, ${right.isClockwise ? 'clockwise' : 'anticlockwise'}`, right)}
           </tbody>
         </table>
-        {charging && <p>{charging.trim()}</p>}
+        </div>
+        {charging &&<p>{charging.trim()}</p>}
       </Readout>
 
       {children}
 
+      <div style={{ overflowX: 'auto' }}>
       <table>
         <thead>
           <tr>
@@ -241,7 +245,7 @@ export const KirSim = ({ children }: KirSimProps) => {
           </tr>
           <tr>
             <td>
-              <MathText>{`3 Junction Y: $\\Sigma \\mathrm{I} = 0$. Count currents arriving at Y as + and leaving as −. With your arrows, ${junction.words}.`}</MathText>
+              <Lines lines={[`3 **Junction Y: $\\Sigma \\mathrm{I} = 0$.** Count currents arriving at Y as + and leaving as −. With your arrows, ${junction.words}.`]} />
             </td>
             <td>
               <MathText>{`$${junction.tex}$`}</MathText>
@@ -249,7 +253,7 @@ export const KirSim = ({ children }: KirSimProps) => {
           </tr>
           <tr>
             <td>
-              <MathText>{`4 Left loop: $\\Sigma V = 0$, ${left.isClockwise ? 'clockwise' : 'anticlockwise'}. ${left.words}`}</MathText>
+              <Lines lines={[`4 **Left loop: $\\Sigma V = 0$, ${left.isClockwise ? 'clockwise' : 'anticlockwise'}.** ${left.words}`]} />
             </td>
             <td>
               <MathText>{`$${left.tex}$`}</MathText>
@@ -257,7 +261,7 @@ export const KirSim = ({ children }: KirSimProps) => {
           </tr>
           <tr>
             <td>
-              <MathText>{`5 Right loop: $\\Sigma V = 0$, ${right.isClockwise ? 'clockwise' : 'anticlockwise'}. ${right.words}`}</MathText>
+              <Lines lines={[`5 **Right loop: $\\Sigma V = 0$, ${right.isClockwise ? 'clockwise' : 'anticlockwise'}.** ${right.words}`]} />
             </td>
             <td>
               <MathText>{`$${right.tex}$`}</MathText>
@@ -265,7 +269,7 @@ export const KirSim = ({ children }: KirSimProps) => {
           </tr>
           <tr>
             <td>
-              <MathText>{`6 Solve the three equations. A negative answer means that current really flows against your arrow. Your equations are still correct: the minus sign takes care of it.${negativeText}${charging}`}</MathText>
+              <Lines lines={[`6 **Solve the three equations.** A negative answer means that current really flows against your arrow. Your equations are still correct: the minus sign takes care of it.${negativeText}${charging}`]} />
             </td>
             <td>
               <MathText>{`$\\mathrm{I}_1=${twoPlaces(values[0])}\\ \\text{A},\\ \\mathrm{I}_2=${twoPlaces(values[1])}\\ \\text{A},\\ \\mathrm{I}_3=${twoPlaces(values[2])}\\ \\text{A}$`}</MathText>
@@ -283,6 +287,7 @@ export const KirSim = ({ children }: KirSimProps) => {
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
   );
 };
