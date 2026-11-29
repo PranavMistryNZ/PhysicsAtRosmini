@@ -22,7 +22,7 @@ describe('field lines', () => {
   test('a solenoid line that leaves the canvas still comes back to the other pole when the pad is wide', () => {
     const north: PointCharge = { x: 100, y: 100, sign: 1 };
     const south: PointCharge = { x: 200, y: 100, sign: -1 };
-    const points = traceFieldLine([north, south], north, Math.PI, 300, 200, 1, { padPx: 2500, maxSteps: 4000 });
+    const points = traceFieldLine([north, south], north, 2.4, 300, 200, 1, { padPx: 2500, maxSteps: 4000 });
     const [lastX, lastY] = points.at(-1) ?? [0, 0];
 
     expect(Math.hypot(lastX - south.x, lastY - south.y)).toBeLessThan(20);
