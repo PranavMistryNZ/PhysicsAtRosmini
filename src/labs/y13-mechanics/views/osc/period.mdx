@@ -1,0 +1,16 @@
+import { PeriodSim } from '../../sims/PeriodSim';
+
+<SectionIdentity number="4.3" title="Period graphs">Find a spring constant or $g$ from the gradient of a straight-line graph.</SectionIdentity>
+
+## Period investigation
+
+Time 10 oscillations for different masses (spring) or lengths (pendulum) and record each reading. The timings include a little human reaction-time error, like a real experiment. The graph plots $T^{2}$ against $m$ or $l$ and fits a line through the origin.
+
+<PeriodSim />
+
+### Look for these ideas
+
+- Rearrange the formula into $y = mx$ form: $T^{2} = (4\pi^{2}/k)\,m$ or $T^{2} = (4\pi^{2}/g)\,l$. Then the gradient is $4\pi^{2}/k$ or $4\pi^{2}/g$.
+- So $k = 4\pi^{2}/\text{gradient}$ and $g = 4\pi^{2}/\text{gradient}$. This is the step the 2023 examiners said many candidates missed.
+- Timing 10 oscillations divides the reaction-time error by 10. Several points and a line of best fit average out the rest.
+- A graph of $T$ against $m$ would curve. Squaring $T$ makes it straight, which makes the gradient easy to use.

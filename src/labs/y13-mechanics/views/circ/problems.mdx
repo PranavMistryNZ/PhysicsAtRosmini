@@ -1,0 +1,71 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+
+## Circular motion &amp; gravity · exam-style problems
+
+Original practice questions in the style of AS91524. These are not NZQA questions. Take $g$ = 9.8 m s⁻².
+
+<ExamQuestion title="QUESTION ONE" subject="Roller coaster loop">
+
+A <strong>500 kg</strong> roller coaster car goes round a vertical loop of radius <strong>8.0 m</strong>. Ignore friction.
+
+<strong>(a)</strong> Draw the forces on the car at the top of the loop and calculate the minimum speed it needs there. <Level>Achievement</Level>
+
+<strong>(b)</strong> The car has exactly this speed at the top. Calculate its speed at the bottom. <Level>Merit</Level>
+
+<strong>(c)</strong> Calculate the support force on the car at the bottom, and explain why the riders feel heavy there. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question One">
+
+<strong>(a)</strong> At the top, weight (down) and support force (down, from the track) both point to the centre. At the minimum speed the support force is zero: $mg = mv^{2}/r$, so $v = \sqrt{gr} = \sqrt{9.8 \times 8.0} = 8.9$ m s⁻¹.
+
+<strong>(b)</strong> Energy: $\tfrac{1}{2}mv_{b}^{2} = \tfrac{1}{2}mv_{t}^{2} + mg(2r)$, so $v_{b}^{2} = 78.4 + 2 \times 9.8 \times 16 = 392$ and $v_{b} = 19.8$ m s⁻¹ (20 m s⁻¹). Remember the car still has kinetic energy at the top.
+
+<strong>(c)</strong> At the bottom the net force is up, towards the centre: $N - mg = mv^{2}/r$, so $N = 500 \times 9.8 + 500 \times 392/8.0 = 4900 + 24\,500 = 29\,400$ N, six times the weight. The seat must push up on the riders with six times their weight to provide the large centripetal force as well as balancing gravity. That large support force is what they feel as their "weight", so they feel six times heavier.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION TWO" subject="Banked motorway exit">
+
+A curve of radius <strong>75 m</strong> is banked so that a <strong>1200 kg</strong> car can go round at <strong>20 m s⁻¹</strong> without needing any friction.
+
+<strong>(a)</strong> Calculate the centripetal force on the car. <Level>Achievement</Level>
+
+<strong>(b)</strong> Draw a vector diagram and calculate the bank angle. <Level>Merit</Level>
+
+<strong>(c)</strong> A second car takes the curve at 30 m s⁻¹. Explain what extra force it needs and its direction. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Two">
+
+<strong>(a)</strong> $F_{c} = mv^{2}/r = 1200 \times 400/75 = 6400$ N.
+
+<strong>(b)</strong> Weight (down) + support force (at right angles to the road) = net force (horizontal, towards the centre). $\tan\theta = F_{c}/mg = v^{2}/rg = 400/(75 \times 9.8) = 0.544$, so $\theta = 28.6°$ (29°).
+
+<strong>(c)</strong> At 30 m s⁻¹ the car needs $mv^{2}/r = 14\,400$ N towards the centre, more than the horizontal component of the support force provides at this angle. The extra inward force must come from friction between the tyres and the road, acting <em>down</em> the slope. If the road is too slippery to provide it, the car slides up and out of the curve.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION THREE" subject="Navigation satellite">
+
+A navigation satellite orbits the Earth at a height of <strong>20 200 km</strong>. Earth: mass $5.97 \times 10^{24}$ kg, radius $6.37 \times 10^{6}$ m. $G = 6.67 \times 10^{-11}$ N m² kg⁻².
+
+<strong>(a)</strong> State what provides the centripetal force on the satellite. <Level>Achievement</Level>
+
+<strong>(b)</strong> Show that its orbital speed is about 3.9 km s⁻¹. <Level>Merit</Level>
+
+<strong>(c)</strong> Calculate its period in hours, and explain why a satellite in a higher orbit would take longer to go round. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Three">
+
+<strong>(a)</strong> The gravitational attraction of the Earth, which is the only force acting on it.
+
+<strong>(b)</strong> $r = 6.37 \times 10^{6} + 2.02 \times 10^{7} = 2.657 \times 10^{7}$ m. $GMm/r^{2} = mv^{2}/r$, so $v = \sqrt{GM/r} = \sqrt{(6.67 \times 10^{-11} \times 5.97 \times 10^{24})/2.657 \times 10^{7}} = 3871$ m s⁻¹ ≈ 3.9 km s⁻¹.
+
+<strong>(c)</strong> $T = 2\pi r/v = 2\pi \times 2.657 \times 10^{7}/3871 = 4.31 \times 10^{4}$ s = 12.0 h. A higher orbit has a larger circumference, and because gravity is weaker further out, a smaller centripetal force is available, so the orbital speed $\sqrt{GM/r}$ is lower. Longer path at lower speed: a longer period ($T^{2} \propto r^{3}$).
+
+</ModelAnswer>
+
+</ExamQuestion>

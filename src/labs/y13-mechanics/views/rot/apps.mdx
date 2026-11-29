@@ -1,0 +1,88 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+
+<SectionIdentity number="3.7" title="Applications of rotating systems">Flywheels, divers, doors and neutron stars.</SectionIdentity>
+
+## Where do we use rotation?
+
+Look for the linear twin in each one: torque ↔ force, rotational inertia ↔ mass, angular momentum ↔ momentum.
+
+<CardGrid columns={2}>
+<ContentCard title="Divers and gymnasts">
+
+<Note>Conserving $L$</Note>
+
+A diver leaves the board with some angular momentum, then tucks to spin fast and opens out before entering the water.
+
+<Note>Tuck → $I$ decreases → $L$ constant → $\omega$ increases → more somersaults</Note>
+
+<b>Exam angle:</b> once airborne, no external torque acts about the centre of mass (gravity acts <em>at</em> it).
+
+</ContentCard>
+<ContentCard title="Flywheel energy storage">
+
+<Note>$\tfrac{1}{2}I\omega^{2}$</Note>
+
+Heavy flywheels store energy for buses, trams and backup power supplies; F1 cars have used them to store braking energy.
+
+<Note>Mass near the rim → large $I$ → large $\tfrac{1}{2}I\omega^{2}$ at high speed</Note>
+
+<b>Exam angle:</b> doubling $\omega$ stores four times the energy.
+
+</ContentCard>
+<ContentCard title="Doors and spanners">
+
+<Note>Torque</Note>
+
+Door handles are placed far from the hinges, and long spanners loosen tight nuts.
+
+<Note>Larger perpendicular distance $r$ → larger $\tau = Fr$ for the same force</Note>
+
+<b>Exam angle:</b> only the part of the force at right angles to the lever arm produces torque.
+
+</ContentCard>
+<ContentCard title="Bicycle wheels">
+
+<Note>Rotational inertia</Note>
+
+Racing cyclists pay a lot for light rims; weight saved at the rim matters more than weight saved in the frame.
+
+<Note>Rim mass is at large $r$ → large share of $I$ → harder to accelerate the wheel</Note>
+
+<b>Exam angle:</b> a rolling wheel needs energy for both $\tfrac{1}{2}mv^{2}$ and $\tfrac{1}{2}I\omega^{2}$.
+
+</ContentCard>
+<ContentCard title="Neutron stars and pulsars">
+
+<Note>Conserving $L$</Note>
+
+When a large star collapses to a city-sized neutron star, its slow rotation becomes hundreds of turns per second.
+
+<Note>Radius shrinks enormously → $I$ falls hugely → $L$ constant → $\omega$ becomes enormous</Note>
+
+<b>Exam angle:</b> the same physics as a skater, on a cosmic scale.
+
+</ContentCard>
+<ContentCard title="Yo-yos">
+
+<Note>Torque &amp; rolling</Note>
+
+A yo-yo falls much more slowly than a dropped stone, because the string's tension both slows its fall and spins it.
+
+<Note>Tension × axle radius = torque → spins up → much of $E_{p}$ becomes rotational $E_{k}$</Note>
+
+<b>Exam angle:</b> exactly the torque lab (3.2), with the wheel falling too.
+
+</ContentCard>
+</CardGrid>
+
+<ExamQuestion title="EXPLAIN IT" subject="A diver's tuck · Merit / Excellence-style">
+
+Explain how a diver can complete more somersaults by pulling into a tight tuck, and why she opens out before entering the water.
+
+<ModelAnswer title="Show model answer">
+
+Once the diver leaves the board, no external torque acts on her about her centre of mass, so her angular momentum $L = I\omega$ is conserved. Pulling into a tuck brings her mass closer to the axis of rotation, and since $I = \Sigma mr^{2}$, her rotational inertia decreases. To keep $L$ constant, her angular velocity must increase by the same factor, so she somersaults faster and fits more rotations into the time before she reaches the water. Opening out increases $I$ again, which reduces $\omega$, so she can enter the water in a controlled, nearly non-rotating, straight position.
+
+</ModelAnswer>
+
+</ExamQuestion>

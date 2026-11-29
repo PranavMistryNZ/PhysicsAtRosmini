@@ -1,0 +1,88 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+
+<SectionIdentity number="4.6" title="Applications of oscillating systems">Clocks, buildings, cars and musical instruments.</SectionIdentity>
+
+## Where do we use oscillations?
+
+Anything with a restoring force proportional to displacement oscillates with SHM. Damping decides how long it lasts.
+
+<CardGrid columns={2}>
+<ContentCard title="Pendulum clocks">
+
+<Note>$T = 2\pi\sqrt{l/g}$</Note>
+
+A pendulum keeps time because its period doesn't depend on the size of the swing.
+
+<Note>Period set by $l$ only → small swings stay in time → clock adjusted by moving the bob up or down</Note>
+
+<b>Exam angle:</b> a clock that runs slow needs a shorter pendulum.
+
+</ContentCard>
+<ContentCard title="Earthquake engineering">
+
+<Note>Damping</Note>
+
+New Zealand buildings such as Te Papa sit on base isolators: lead-rubber bearings that let the building sway slowly and absorb energy.
+
+<Note>Ground shakes → bearings flex → lead core deforms → energy becomes heat → building's amplitude is reduced</Note>
+
+<b>Exam angle:</b> explain damping as an energy transfer, not just "it stops it".
+
+</ContentCard>
+<ContentCard title="Car suspension">
+
+<Note>Spring + damper</Note>
+
+Springs let the wheels follow the road; shock absorbers stop the body bouncing afterwards.
+
+<Note>Bump → spring compresses → oscillation → damper turns energy into heat → car settles quickly</Note>
+
+<b>Exam angle:</b> a heavier load lowers the frequency, $T = 2\pi\sqrt{m/k}$.
+
+</ContentCard>
+<ContentCard title="Quartz watches">
+
+<Note>Natural frequency</Note>
+
+A tiny quartz tuning fork vibrates at exactly 32 768 Hz; the watch counts the vibrations.
+
+<Note>Stiff crystal + tiny mass → very high natural frequency → very stable timing</Note>
+
+<b>Exam angle:</b> the frequency depends on stiffness and mass, like a spring.
+
+</ContentCard>
+<ContentCard title="Bungy jumping">
+
+<Note>Energy in SHM</Note>
+
+Once the cord is stretched, the jumper bounces up and down with roughly SHM, with damping from air resistance and the cord itself.
+
+<Note>$E_{p}$ (gravity) → $E_{k}$ → elastic $E_{p}$ in the cord → repeated, losing a little each bounce</Note>
+
+<b>Exam angle:</b> the lowest point has maximum acceleration, upwards.
+
+</ContentCard>
+<ContentCard title="Tuned mass dampers">
+
+<Note>Oscillators</Note>
+
+Tall towers such as Taipei 101 hang a huge pendulum near the top that swings against the building's sway.
+
+<Note>Building sways → pendulum swings out of phase → pulls the building back → dampers absorb the energy</Note>
+
+<b>Exam angle:</b> the pendulum's length is chosen so its period matches the building's.
+
+</ContentCard>
+</CardGrid>
+
+<ExamQuestion title="EXPLAIN IT" subject="Why the period stays the same · Merit / Excellence-style">
+
+Explain why a mass on a spring takes the same time for each oscillation, whether it is pulled down 2 cm or 4 cm before release.
+
+<ModelAnswer title="Show model answer">
+
+The spring's restoring force is proportional to the displacement, $F = -kx$, so the acceleration is $a = -(k/m)x$: this is SHM with $\omega^{2} = k/m$. Pulling it down twice as far doubles the restoring force and so doubles the acceleration at every corresponding point. The mass has twice as far to travel, but it is accelerated twice as hard and reaches twice the speed, so it covers the larger distance in the same time. The period, $T = 2\pi\sqrt{m/k}$, depends only on the mass and the spring constant, not on the amplitude.
+
+</ModelAnswer>
+
+</ExamQuestion>

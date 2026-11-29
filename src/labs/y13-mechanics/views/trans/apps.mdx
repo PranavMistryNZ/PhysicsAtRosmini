@@ -1,0 +1,88 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+
+<SectionIdentity number="1.5" title="Applications of translational motion">Momentum, impulse and the centre of mass in sport, safety and space.</SectionIdentity>
+
+## Where do we use these ideas?
+
+Exam questions are often set in contexts like these, with the information you need supplied.
+
+<CardGrid columns={2}>
+<ContentCard title="Car safety">
+
+<Note>Impulse</Note>
+
+Crumple zones, airbags and seatbelts all stretch out the time a passenger takes to stop.
+
+<Note>Same $\Delta p$ → longer $\Delta t$ → smaller $F = \Delta p/\Delta t$ → less injury</Note>
+
+<b>Exam angle:</b> the change in momentum is fixed by the speed and mass; only the time can be changed.
+
+</ContentCard>
+<ContentCard title="Snooker and pool">
+
+<Note>2D collisions</Note>
+
+A cue ball hitting an object ball off-centre sends them apart at close to 90°, because the balls have equal mass and the collision is nearly elastic.
+
+<Note>Equal masses + elastic → momentum triangle is right-angled → 90° split</Note>
+
+<b>Exam angle:</b> players use this "90° rule" to predict where the cue ball goes.
+
+</ContentCard>
+<ContentCard title="Rockets">
+
+<Note>Conservation</Note>
+
+A rocket pushes exhaust gas backwards; the gas pushes the rocket forwards. No air is needed.
+
+<Note>Gas gains backward momentum → rocket gains equal forward momentum → total momentum unchanged</Note>
+
+<b>Exam angle:</b> the forces between rocket and gas are internal to the rocket–gas system.
+
+</ContentCard>
+<ContentCard title="High jump and gymnastics">
+
+<Note>Centre of mass</Note>
+
+A Fosbury-flop high jumper arches over the bar so that their centre of mass can pass <em>under</em> it.
+
+<Note>Body bends round the bar → centre of mass lies outside the body → less height gain needed</Note>
+
+<b>Exam angle:</b> once airborne, the jumper's centre of mass follows a parabola, whatever their limbs do.
+
+</ContentCard>
+<ContentCard title="Recoil">
+
+<Note>Explosions</Note>
+
+A rifle kicks back when it fires; a cannon on wheels rolls backwards.
+
+<Note>Total momentum zero before → bullet forward $mv$ → rifle backward $mv$ → heavier rifle recoils slower</Note>
+
+<b>Exam angle:</b> the bullet gets most of the kinetic energy, because $E_{k} = p^{2}/2m$ and its mass is small.
+
+</ContentCard>
+<ContentCard title="Crash investigation">
+
+<Note>Vector momentum</Note>
+
+Police measure skid marks after a collision at an intersection and work backwards to the speeds before the crash.
+
+<Note>Directions and speeds after → momentum vectors after → add them → momentum before → speed of each car</Note>
+
+<b>Exam angle:</b> exactly a 2D momentum vector diagram, run backwards.
+
+</ContentCard>
+</CardGrid>
+
+<ExamQuestion title="EXPLAIN IT" subject="Bending your knees · Merit / Excellence-style">
+
+Explain why a person who jumps off a wall and bends their knees on landing is less likely to be injured than one who lands stiff-legged.
+
+<ModelAnswer title="Show model answer">
+
+Both people hit the ground at the same speed, and both end up at rest, so their change in momentum $\Delta p = mv$ is the same. The impulse from the ground equals this change in momentum: $F\Delta t = \Delta p$. Bending the knees makes the stopping take longer, so $\Delta t$ increases. Since $\Delta p$ is fixed, a larger $\Delta t$ means a smaller average force $F$ from the ground on the legs, and so less chance of injury.
+
+</ModelAnswer>
+
+</ExamQuestion>

@@ -1,0 +1,88 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+
+<SectionIdentity number="2.7" title="Applications of circular motion">Rides, roads and satellites: where the net force points to the centre.</SectionIdentity>
+
+## Where do we use circular motion?
+
+Each example below needs a net force towards a centre. Ask: which real force provides it?
+
+<CardGrid columns={2}>
+<ContentCard title="Roller coasters">
+
+<Note>Vertical circle</Note>
+
+Modern loops are teardrop-shaped (clothoid): tighter at the top, wider at the bottom.
+
+<Note>Smaller $r$ at the top → enough centripetal force at lower speed. Larger $r$ at the bottom → smaller $mv^{2}/r$ → riders feel less crushed</Note>
+
+<b>Exam angle:</b> use energy for the speeds, and $F_{\text{net}} = mv^{2}/r$ at each point.
+
+</ContentCard>
+<ContentCard title="Banked race tracks">
+
+<Note>Banking</Note>
+
+Velodromes and motor-racing ovals are steeply banked so riders can corner fast without relying on friction.
+
+<Note>Bank tilts $N$ inwards → horizontal component of $N$ provides $F_{c}$ → $\tan\theta = v^{2}/rg$</Note>
+
+<b>Exam angle:</b> the net force is horizontal. Draw it that way.
+
+</ContentCard>
+<ContentCard title="Geostationary satellites">
+
+<Note>Orbits</Note>
+
+Weather and TV satellites sit above the equator at about 36 000 km, going round once a day.
+
+<Note>$T$ = 1 day → $T^{2} \propto r^{3}$ fixes $r$ → only one possible height</Note>
+
+<b>Exam angle:</b> $r$ is from the Earth's centre: about 42 000 km.
+
+</ContentCard>
+<ContentCard title="Spin dryers and centrifuges">
+
+<Note>Inertia</Note>
+
+The drum pushes the clothes round in a circle, but water can escape through the holes.
+
+<Note>No force on the water at a hole → water continues in a straight line (tangent) → leaves the drum</Note>
+
+<b>Exam angle:</b> water flies off along a tangent, not outwards along a radius.
+
+</ContentCard>
+<ContentCard title="Pilots pulling out of a dive">
+
+<Note>"g-force"</Note>
+
+At the bottom of a tight loop, a pilot can feel many times their normal weight, and blood drains from the brain.
+
+<Note>Large $v$, small $r$ → huge $mv^{2}/r$ → seat pushes up with $N = mg + mv^{2}/r$</Note>
+
+<b>Exam angle:</b> "feeling heavy" = a large support force, not a change in gravity.
+
+</ContentCard>
+<ContentCard title="The ISS and astronauts">
+
+<Note>Free fall</Note>
+
+The station orbits about 400 km up, at around 7.7 km s⁻¹, every 90 minutes.
+
+<Note>Gravity ≈ 90% of surface value → provides $F_{c}$ → station and astronauts fall together → no support force → weightless</Note>
+
+<b>Exam angle:</b> "no gravity in space" is wrong and loses marks.
+
+</ContentCard>
+</CardGrid>
+
+<ExamQuestion title="EXPLAIN IT" subject="Light at the top · Merit / Excellence-style">
+
+A rider on a Ferris wheel feels lighter at the top of the ride and heavier at the bottom. Explain why, using a force diagram for each position.
+
+<ModelAnswer title="Show model answer">
+
+The rider moves in a circle at steady speed, so the net force on them must point to the centre of the wheel and have size $mv^{2}/r$. At the top, the centre is below the rider: weight acts down and the seat's support force acts up, so $mg - N = mv^{2}/r$ and $N = mg - mv^{2}/r$, less than their weight. At the bottom, the centre is above: $N - mg = mv^{2}/r$ and $N = mg + mv^{2}/r$, more than their weight. What a person feels as their weight is the support force, so they feel lighter at the top and heavier at the bottom. Their actual weight $mg$ is the same everywhere.
+
+</ModelAnswer>
+
+</ExamQuestion>
