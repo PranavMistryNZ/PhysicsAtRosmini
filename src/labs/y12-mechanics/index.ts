@@ -10,6 +10,10 @@ const MapSkills = lazy(() => import('./views/map/skills.mdx'));
 const MapFormulas = lazy(() => import('./views/map/formulas.mdx'));
 const MapChallenge = lazy(() => import('./views/map/challenge.mdx'));
 const LaunchIntro = lazy(() => import('./views/launch/intro.mdx'));
+const LaunchGraphs = lazy(() => import('./views/launch/graphs.mdx'));
+const LaunchVertical = lazy(() => import('./views/launch/vertical.mdx'));
+const LaunchStopping = lazy(() => import('./views/launch/stopping.mdx'));
+const LaunchClinic = lazy(() => import('./views/launch/clinic.mdx'));
 const LaunchCheck = lazy(() => import('./views/launch/check.mdx'));
 const LaunchProblems = lazy(() => import('./views/launch/problems.mdx'));
 const VecIntro = lazy(() => import('./views/vec/intro.mdx'));
@@ -59,6 +63,10 @@ const definition: LabDefinition = {
       color: { dark: '#5ee3ff', light: '#0b6f8a' },
       views: [
         { id: 'intro', title: 'Foundations', Content: LaunchIntro },
+        { id: 'graphs', title: 'Graphs', Content: LaunchGraphs },
+        { id: 'vertical', title: 'Vertical motion', Content: LaunchVertical },
+        { id: 'stopping', title: 'Stopping distance', Content: LaunchStopping },
+        { id: 'clinic', title: 'Clinic', Content: LaunchClinic },
         { id: 'check', title: 'Quick check', Content: LaunchCheck },
         { id: 'problems', title: 'Problems', Content: LaunchProblems },
       ],
