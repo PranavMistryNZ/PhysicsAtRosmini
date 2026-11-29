@@ -41,8 +41,12 @@ const fromBase64Url = (text: string) => {
   return Uint8Array.from(binary, (char) => char.charCodeAt(0));
 };
 
-const pipeBytes = async (bytes: Uint8Array<ArrayBuffer>, transform: CompressionStream | DecompressionStream) =>
-  new Response(new Blob([bytes]).stream().pipeThrough(transform)).arrayBuffer();
+const pipeBytes = async (bytes: Uint8Array<ArrayBuffer>, transform: CompressionStream | DecompressionStream) => {
+  const { body } = new Response(bytes);
+  if (!body) throw new Error('transform progress code: the browser gave no stream for the bytes');
+
+  return new Response(body.pipeThrough(transform)).arrayBuffer();
+};
 
 const localDate = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 
