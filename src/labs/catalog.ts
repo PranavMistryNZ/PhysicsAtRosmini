@@ -1,0 +1,103 @@
+import type { LabDefinition } from './LabDefinition';
+
+export type LabId =
+  | 'y13waves'
+  | 'y13mech'
+  | 'y13modern'
+  | 'y13elec'
+  | 'y12waves'
+  | 'y12mech'
+  | 'y12nuc'
+  | 'y12elec'
+  | 'y12prac';
+
+export type LabMeta = {
+  readonly id: LabId;
+  readonly year: 12 | 13;
+  /** Used in the address, for example 'nuclear'. */
+  readonly slug: string;
+  readonly title: string;
+  /** For example 'AS91525'. */
+  readonly standard: string;
+  /** Whether a saved key belongs to this lab. Same rules as LABS in the old progress.js. */
+  readonly ownsKey: (key: string) => boolean;
+  /** Absent until the lab is moved onto the app. */
+  readonly load?: () => Promise<{ readonly default: LabDefinition }>;
+};
+
+/** Old progress codes ('W13.' and so on) name the lab and leave the key prefix off for Year 12. */
+export type LegacyCode = {
+  readonly prefix: string;
+  readonly labId: LabId;
+  readonly keyPrefix: string;
+};
+
+const Y12_WAVES = 'y12waves-';
+const Y12_MECH = 'y12mech-';
+const Y12_NUCLEAR = 'y12nuc-';
+const Y12_ELECTRICITY = 'y12elec-';
+const Y12_PRACTICAL = 'y12prac-';
+
+const Y12_EXTENDED_KEYS = /^(ratings|rr-done|best-[a-z]+|ex-[a-z0-9-]+|exm-[a-z0-9-]+)$/;
+const Y12_MECH_KEYS = /^(ratings|order-2026|rr-done|ceo|spot|exam-last|exam-hist|best-[a-z]+)$/;
+const Y12_ELECTRICITY_KEYS = /^(ratings|rr-done|best-[a-z]+)$/;
+
+const matching = (rule: RegExp) => (key: string) => rule.test(key);
+const prefixed = (prefix: string, rule: RegExp) => (key: string) => key.startsWith(prefix) && rule.test(key.slice(prefix.length));
+
+export const labs: readonly LabMeta[] = [
+  {
+    id: 'y13waves',
+    year: 13,
+    slug: 'waves',
+    title: 'Wave Systems',
+    standard: 'AS91523',
+    ownsKey: matching(/^nx-(scope|exam-last|exam-hist|ceo|spot|draw|best-(mixed|standing|em|doppler))$/),
+  },
+  { id: 'y13mech', year: 13, slug: 'mechanics', title: 'Mechanical Systems', standard: 'AS91524', ownsKey: (key) => key === 'mech-scope' },
+  { id: 'y13modern', year: 13, slug: 'modern', title: 'Modern Physics', standard: 'AS91525', ownsKey: (key) => key === 'modern-scope' },
+  {
+    id: 'y13elec',
+    year: 13,
+    slug: 'electrical',
+    title: 'Electrical Systems',
+    standard: 'AS91526',
+    ownsKey: matching(/^emag-(scope|exam-last|exam-hist|ceo|spot)$/),
+  },
+  { id: 'y12waves', year: 12, slug: 'waves', title: 'Waves', standard: 'AS91170', ownsKey: prefixed(Y12_WAVES, Y12_EXTENDED_KEYS) },
+  { id: 'y12mech', year: 12, slug: 'mechanics', title: 'Mechanics', standard: 'AS91171', ownsKey: prefixed(Y12_MECH, Y12_MECH_KEYS) },
+  {
+    id: 'y12nuc',
+    year: 12,
+    slug: 'nuclear',
+    title: 'Atomic & Nuclear Physics',
+    standard: 'AS91172',
+    ownsKey: prefixed(Y12_NUCLEAR, Y12_EXTENDED_KEYS),
+  },
+  {
+    id: 'y12elec',
+    year: 12,
+    slug: 'electricity',
+    title: 'Electricity & Electromagnetism',
+    standard: 'AS91173',
+    ownsKey: prefixed(Y12_ELECTRICITY, Y12_ELECTRICITY_KEYS),
+  },
+  {
+    id: 'y12prac',
+    year: 12,
+    slug: 'practical',
+    title: 'Practical Investigation',
+    standard: 'AS91168',
+    ownsKey: prefixed(Y12_PRACTICAL, Y12_EXTENDED_KEYS),
+  },
+];
+
+export const legacyCodes: readonly LegacyCode[] = [
+  { prefix: 'W13.', labId: 'y13waves', keyPrefix: '' },
+  { prefix: 'E13.', labId: 'y13elec', keyPrefix: '' },
+  { prefix: 'W12.', labId: 'y12waves', keyPrefix: Y12_WAVES },
+  { prefix: 'M12.', labId: 'y12mech', keyPrefix: Y12_MECH },
+  { prefix: 'E12.', labId: 'y12elec', keyPrefix: Y12_ELECTRICITY },
+  { prefix: 'N12.', labId: 'y12nuc', keyPrefix: Y12_NUCLEAR },
+  { prefix: 'P12.', labId: 'y12prac', keyPrefix: Y12_PRACTICAL },
+];
