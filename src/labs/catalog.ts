@@ -73,6 +73,7 @@ export const labs: readonly LabMeta[] = [
     title: 'Atomic & Nuclear Physics',
     standard: 'AS91172',
     ownsKey: prefixed(Y12_NUCLEAR, Y12_EXTENDED_KEYS),
+    load: () => import('./y12-nuclear'),
   },
   {
     id: 'y12elec',
