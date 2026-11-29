@@ -4,7 +4,8 @@ import { useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SelectControl } from '../../../simulation/controls';
 import { NARROW_WIDTH_PX, SimulationCanvas } from '../../../simulation/SimulationCanvas';
-import { ELEMENTARY_CHARGE, PLANCK, fixed, sci } from './constants';
+import { fixed, sci } from '../../../simulation/format';
+import { ELEMENTARY_CHARGE, PLANCK } from './constants';
 import {
   ANIMATION_SECONDS,
   HISTORY_LENGTH,
@@ -16,7 +17,7 @@ import {
   type SpectrumMode,
 } from './energyLevelsDrawing';
 import { IONISED, LEVELS, levelEnergy, lowerLevel, seriesOf, transitionWavelength, transitionWavelengthNm, type Jump } from './hydrogen';
-import { SimLegend } from './SimLegend';
+import { SimLegend } from '../../../simulation/SimLegend';
 
 const SAME_LINE_TOLERANCE_M = 1e-12;
 const FIRST_SERIES_TOP_LEVEL = 6;

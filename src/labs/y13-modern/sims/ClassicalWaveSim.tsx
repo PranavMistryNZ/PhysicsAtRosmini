@@ -4,10 +4,10 @@ import { useRef, useState } from 'react';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
 import { palette } from '../../../simulation/palette';
 import { SimulationCanvas } from '../../../simulation/SimulationCanvas';
-import { fixed } from './constants';
+import { fixed } from '../../../simulation/format';
 import { ESCAPE_ENERGY, advanceRun, energyRate, newRun, predictedDelay, type WaveRun } from './classicalWave';
 import { drawWaves } from './classicalWaveDrawing';
-import { SimLegend } from './SimLegend';
+import { SimLegend } from '../../../simulation/SimLegend';
 
 const DEFAULT_AMPLITUDE = 3;
 const DEFAULT_FREQUENCY = 0.6;

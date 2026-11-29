@@ -55,6 +55,12 @@ export const fmt = (value: number, figures = DEFAULT_SIGNIFICANT_FIGURES) => {
   return (+value.toPrecision(figures)).toString();
 };
 
+/** Fixed decimal places as text, for readouts. */
+export const fixed = (value: number, places: number) => value.toFixed(places);
+
+/** Scientific notation with spaces around the multiplication sign, for readouts. */
+export const sci = (value: number, figures = DEFAULT_SIGNIFICANT_FIGURES) => fmt(value, figures).replace('×', ' × ');
+
 /** Engineering notation with an SI prefix, for example '4.7 kΩ'. */
 export const eng = (value: number, unit: string, figures = DEFAULT_SIGNIFICANT_FIGURES) => {
   if (value === 0) return `0 ${unit}`;

@@ -1,7 +1,7 @@
 import { arrow, line, path, plotFrame, wavelengthColor, wavy, type PlotArea } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
-import { fixed } from './constants';
+import { fixed } from '../../../simulation/format';
 import {
   FREQUENCY_MAX,
   FREQUENCY_UNIT,

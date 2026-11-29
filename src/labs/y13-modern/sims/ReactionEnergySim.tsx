@@ -6,7 +6,7 @@ import { clear } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas } from '../../../simulation/SimulationCanvas';
-import { fixed, sci } from './constants';
+import { fixed, sci } from '../../../simulation/format';
 import { JOULES_PER_MEV } from './nuclides';
 import { REACTIONS, chargeTotal, grouped, massTotal, nucleonTotal, reactionEnergy, type Particle } from './reactions';
 

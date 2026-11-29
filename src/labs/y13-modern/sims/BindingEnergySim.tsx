@@ -8,9 +8,9 @@ import { arrow, clear, plotFrame, type PlotArea } from '../../../simulation/draw
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas } from '../../../simulation/SimulationCanvas';
-import { fixed, sci } from './constants';
+import { fixed, sci } from '../../../simulation/format';
 import { JOULES_PER_MEV, KG_PER_U, NUCLIDES, findNuclide, nuclideName, summarise, type Nuclide } from './nuclides';
-import { SimLegend } from './SimLegend';
+import { SimLegend } from '../../../simulation/SimLegend';
 
 const A_MAX = 250;
 const ENERGY_MAX = 9.5;

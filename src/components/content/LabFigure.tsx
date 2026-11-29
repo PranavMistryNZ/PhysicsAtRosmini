@@ -1,5 +1,5 @@
 import { styled } from '@mui/material/styles';
-import { Figure, type FigureProps } from '../../components/content/Figure';
+import { Figure, type FigureProps } from './Figure';
 import { palette } from '../../simulation/palette';
 
 /** Drawing colours that need a darker form on the light theme. */

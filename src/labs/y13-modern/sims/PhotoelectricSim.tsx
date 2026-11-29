@@ -5,7 +5,8 @@ import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SelectControl, SliderControl } from '../../../simulation/controls';
 import { SimulationCanvas, NARROW_WIDTH_PX } from '../../../simulation/SimulationCanvas';
 import { palette } from '../../../simulation/palette';
-import { ELEMENTARY_CHARGE, fixed, sci } from './constants';
+import { fixed, sci } from '../../../simulation/format';
+import { ELEMENTARY_CHARGE } from './constants';
 import {
   DEFAULT_METAL,
   FREQUENCY_MAX,
@@ -27,7 +28,7 @@ import {
   type RecordedPoint,
 } from './photoelectric';
 import { drawPhotoelectric, type GraphArea, type Photoelectron, type YAxisQuantity } from './photoelectricDrawing';
-import { SimLegend } from './SimLegend';
+import { SimLegend } from '../../../simulation/SimLegend';
 
 const DEFAULT_FREQUENCY_UNITS = 7.5;
 const DEFAULT_INTENSITY = 60;
