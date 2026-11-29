@@ -2,11 +2,12 @@ const MEASUREMENT_ID = 'G-SY24GC7K0S';
 
 type GtagWindow = Window & { dataLayer?: unknown[] };
 
-const gtag = (...args: unknown[]) => {
+// gtag.js only reads Arguments objects from dataLayer, not arrays, so this cannot be a rest-parameter arrow.
+function gtag(..._args: unknown[]) {
   const target: GtagWindow = window;
   target.dataLayer ??= [];
-  target.dataLayer.push(args);
-};
+  target.dataLayer.push(arguments);
+}
 
 /** Loads Google Analytics in production only. Page views are sent per route by trackPageView. */
 export const initAnalytics = () => {
