@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 4173;
+/** Set E2E_PORT when another server is already using the usual port. */
+const PORT = Number(process.env.E2E_PORT ?? 4173);
 const BASE_PATH = '/PhysicsAtRosmini/';
 
 export default defineConfig({
