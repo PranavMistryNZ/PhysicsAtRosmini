@@ -11,6 +11,14 @@ export const NO_RATINGS: Ratings = {};
 
 const isRating = (value: unknown): value is Rating => value === 0 || value === 1 || value === 2;
 
-const isRatings = (value: unknown): value is Ratings => isRecord(value) && Object.values(value).every(isRating);
+/** Keeps each good rating and ignores the bad ones, so one bad value never costs the student the rest. */
+export const parseRatings: Parse<Ratings> = (saved) => {
+  if (!isRecord(saved)) return undefined;
 
-export const parseRatings: Parse<Ratings> = (saved) => (isRatings(saved) ? saved : undefined);
+  const ratings: Record<string, Rating> = {};
+  for (const [id, rating] of Object.entries(saved)) {
+    if (isRating(rating)) ratings[id] = rating;
+  }
+
+  return ratings;
+};

@@ -59,6 +59,15 @@ describe('ScopeChecklist', () => {
     expect(localStorage.getItem(KEY)).toBe('{"0.1":"high"}');
   });
 
+  it('keeps every good rating when one saved value is bad and the student rates another item', async () => {
+    localStorage.setItem(KEY, '{"0.1":2,"0.2":"high","0.3":1}');
+    renderChecklist();
+
+    await rate('explain the second thing', 'Getting there');
+
+    expect(savedRatings()).toEqual({ '0.1': 2, '0.2': 1, '0.3': 1 });
+  });
+
   it('resets every rating', async () => {
     writeValue(KEY, { '0.1': 2 });
     renderChecklist();
