@@ -1,0 +1,246 @@
+## Exam skills · writing electrical systems answers
+
+What the examiners look for, built from the NZQA 2025 assessment report for AS91526 and the achievement criteria.
+
+<CardGrid columns={3}>
+<ContentCard tone="achieved" title="Achievement">
+
+Single ideas and one-step calculations: terminal voltage, a time constant, maximum current, identifying resonance when $X_{L} = X_{C}$; sketching the basic shape of a charge or decay curve.
+
+</ContentCard>
+<ContentCard tone="merit" title="Merit">
+
+Link two ideas: explain why internal resistance lowers terminal voltage; graph exponential decay accurately; explain that at resonance $X_{L}$ and $X_{C}$ cancel so $Z = R$.
+
+</ContentCard>
+<ContentCard tone="excellence" title="Excellence">
+
+Complete chains using two concepts: how series/parallel changes voltage, capacitance and $\tau$; resonance as minimum impedance and maximum current; matching energy stored in a capacitor and an inductor.
+
+</ContentCard>
+</CardGrid>
+
+### A structure for "explain" questions
+
+<CardGrid columns={4}>
+<ContentCard title="1 Name the principle">
+
+Kirchhoff's rules, $Q = CV$, Faraday's law, Lenz's law, reactance…
+
+</ContentCard>
+<ContentCard title="2 Apply it to this circuit">
+
+Say what is happening here: charge building on the plates, current changing in the coil, flux changing in the core.
+
+</ContentCard>
+<ContentCard title="3 Link with physics words or an equation">
+
+"As $V_{C}$ rises, $V_{R} = \varepsilon - V_{C}$ falls, so $\mathrm{I} = V_{R}/R$ falls."
+
+</ContentCard>
+<ContentCard title="4 Answer the question asked">
+
+Finish with the conclusion: "so the current decreases to zero when $V_{C} = \varepsilon$."
+
+</ContentCard>
+</CardGrid>
+
+<Note>Merit and Excellence explanations link ideas in order and name the physics principle behind each step. Two chains cover most questions:</Note>
+
+<Chain>Change in current or motion<i>→</i>change in flux<i>→</i>induced emf (Faraday)<i>→</i>opposes the change (Lenz)<i>→</i>effect on current, time or energy</Chain>
+
+<Chain>Charge builds on plates<i>→</i>$V_{C} = Q/C$ rises<i>→</i>$V_{R} = \varepsilon - V_{C}$ falls<i>→</i>current $\mathrm{I} = V_{R}/R$ falls<i>→</i>charging slows (exponential)</Chain>
+
+### The CEO framework · for calculate and explain questions
+
+<Note>One structure works for every question: <b>C</b>onceptualise, <b>E</b>xecute and <b>O</b>utcomes. For <b>calculate</b>, <b>determine</b> or <b>show that</b>, follow the three boxes below. For <b>explain</b>, the same three letters hold the steps above: C names the principle and describes the situation, E is the chain of reasoning, and O is the conclusion that answers the question.</Note>
+
+<CardGrid columns={3}>
+<ContentCard title="C Conceptualise">
+
+Understand the circuit before you write any maths.
+
+<ul><li><b>Core physics:</b> which principle applies? Internal resistance, Kirchhoff, RC or LR time constant, Faraday, transformer, reactance…</li><li><b>Visualise:</b> sketch the circuit and mark current directions, + and − ends, and the loop you will follow. Label knowns and unknowns with units.</li><li><b>Define the system:</b> series or parallel? Charging or discharging? Switch just closed, or steady state? AC or DC? rms or peak?</li></ul>
+
+</ContentCard>
+<ContentCard title="E Execute">
+
+Turn the concept into a solution.
+
+<ul><li><b>Select equations</b> that link the knowns to the unknown (see 0.3 Formula Sheet).</li><li><b>Solve symbolically first:</b> rearrange for the unknown before you put numbers in.</li><li><b>Substitute</b> values in SI units (µF, mH, kΩ and ms converted), then calculate.</li></ul>
+
+</ContentCard>
+<ContentCard title="O Outcomes">
+
+Check the answer makes physical sense.
+
+<ul><li><b>Units:</b> Ω, F, H, s for $\tau$, J for energy, A or V for rms values.</li><li><b>Reality check:</b> $r$ is usually a few ohms or less; terminal voltage is below the emf when a cell supplies current; a capacitor can't charge above $\varepsilon$; a step-down transformer has $V_{s} < V_{p}$ but $\mathrm{I}_{s} > \mathrm{I}_{p}$.</li><li><b>Cross-check:</b> Kirchhoff loops should sum to zero; $\tfrac{1}{2}QV$ and $\tfrac{1}{2}CV^{2}$ should agree; at resonance $X_{L} = X_{C}$.</li></ul>
+
+</ContentCard>
+</CardGrid>
+
+<WorkedExample title="CEO worked example · battery with internal resistance">
+
+<b>Question:</b> A battery has an emf of 9.0 V. When it supplies a current of 0.60 A to a lamp, the voltage across its terminals is 8.1 V. Calculate the internal resistance of the battery and the resistance of the lamp.
+
+<b>C · Conceptualise:</b> a real cell has internal resistance $r$, so some of its emf is "lost" inside it: $\varepsilon = V + \mathrm{I}r$. The lamp has the terminal voltage across it. Knowns: $\varepsilon$ = 9.0 V, $V$ = 8.1 V, $\mathrm{I}$ = 0.60 A. Unknowns: $r$ and $R$.
+
+<b>E · Execute:</b> $r = \dfrac{\varepsilon - V}{\mathrm{I}} = \dfrac{9.0 - 8.1}{0.60}$ = <b>1.5 Ω</b>. The lamp: $R = \dfrac{V}{\mathrm{I}} = \dfrac{8.1}{0.60}$ = 13.5 Ω = <b>14 Ω</b> (2 s.f.).
+
+<b>O · Outcomes:</b> both answers are in ohms ✓. $r$ is much smaller than $R$, as it should be for a useful battery ✓. Check with the whole loop: $\mathrm{I}(R + r) = 0.60 \times (13.5 + 1.5)$ = 9.0 V = $\varepsilon$ ✓.
+
+</WorkedExample>
+
+<WorkedExample title="CEO worked example · charging a capacitor">
+
+<b>Question:</b> A 470 µF capacitor is charged through a 22 kΩ resistor from a 12 V supply. Calculate the time constant, and the charge and energy stored once it is fully charged.
+
+<b>C · Conceptualise:</b> this is an RC charging circuit. The current falls as charge builds up, and the capacitor is fully charged when $V_{C} = \varepsilon$ and $\mathrm{I} = 0$. Knowns: $C = 470 \times 10^{-6}$ F, $R = 22 \times 10^{3}$ Ω, $\varepsilon$ = 12 V. Unknowns: $\tau$, $Q$, $E$.
+
+<b>E · Execute:</b> $\tau = RC = 22 \times 10^{3} \times 470 \times 10^{-6}$ = 10.34 s = <b>10 s</b> (2 s.f.). $Q = CV = 470 \times 10^{-6} \times 12$ = <b>5.6 × 10⁻³ C</b>. $E = \tfrac{1}{2}QV = 0.5 \times 5.64 \times 10^{-3} \times 12$ = <b>3.4 × 10⁻² J</b>.
+
+<b>O · Outcomes:</b> the units are s, C and J ✓. With $\tau$ ≈ 10 s it takes about $5\tau$ ≈ 50 s to charge fully, which is believable for a large capacitor and resistor ✓. Cross-check: $\tfrac{1}{2}CV^{2} = 0.5 \times 470 \times 10^{-6} \times 12^{2}$ = 3.4 × 10⁻² J, the same ✓. The unrounded 5.64 × 10⁻³ C was carried into the energy step and rounded only at the end ✓.
+
+</WorkedExample>
+
+### CEO for “explain” questions · model answers
+
+<Note>Read the question, cover the answer and write your own C, E and O first. Then compare. Notice that every answer names the principle, says what <b>increases</b>, <b>decreases</b> or stays <b>constant</b>, and ends by answering the question that was asked.</Note>
+
+<WorkedExample title="CEO explain example · terminal voltage and current">
+
+<b>Question:</b> A battery is connected to a variable resistor. Explain why the terminal voltage of the battery falls when the resistance is reduced.
+
+<b>C · Conceptualise:</b> a real battery has <b>internal resistance</b> $r$. The emf $\varepsilon$ is the energy given to each coulomb by the battery; some of that energy is dissipated inside the battery, and the rest is the terminal voltage.
+
+<b>E · Execute:</b> reducing the resistance reduces the total resistance of the circuit, so the current increases. The lost volts across the internal resistance, $\mathrm{I}r$, therefore <b>increase</b>. The emf is <b>constant</b>, so the terminal voltage $V = \varepsilon - \mathrm{I}r$ <b>decreases</b>.
+
+<b>O · Outcomes:</b> so the terminal voltage falls as the current rises ✓. Check: with no current, $\mathrm{I}r = 0$ and $V = \varepsilon$, which is why a voltmeter alone reads the emf ✓. The emf itself has not changed ✓.
+
+</WorkedExample>
+
+<WorkedExample title="CEO explain example · why the charging current falls">
+
+<b>Question:</b> An uncharged capacitor is connected in series with a resistor and a battery. Explain why the current is largest at the start and then decreases to zero.
+
+<b>C · Conceptualise:</b> charge flows onto one plate and off the other, so the capacitor charges. Around the loop, the battery voltage is shared: $\varepsilon = V_R + V_C$ (Kirchhoff's loop rule).
+
+<b>E · Execute:</b> at the start there is no charge on the capacitor, so $V_C = 0$ and the whole battery voltage is across the resistor: the current $\mathrm{I} = \varepsilon/R$ is a maximum. As charge builds up, $V_C = Q/C$ <b>increases</b>, so $V_R = \varepsilon - V_C$ <b>decreases</b> and the current $\mathrm{I} = V_R/R$ <b>decreases</b>. A smaller current adds charge more slowly, so the current falls at a decreasing rate.
+
+<b>O · Outcomes:</b> so the current decays exponentially from $\varepsilon/R$ to zero, reaching zero when $V_C = \varepsilon$ ✓. Check: after one time constant $\tau = RC$ the current is 37% of its initial value ✓. No charge has crossed the gap between the plates ✓.
+
+</WorkedExample>
+
+<WorkedExample title="CEO explain example · why the current in an inductor rises gradually">
+
+<b>Question:</b> A coil with a large inductance is connected in series with a lamp and a battery. When the switch is closed the lamp takes a noticeable time to reach full brightness. Explain why.
+
+<b>C · Conceptualise:</b> the coil is an <b>inductor</b>. A changing current in the coil changes the magnetic flux through it, and a changing flux induces an emf (Faraday). By Lenz's law this <b>back emf</b> opposes the change in current.
+
+<b>E · Execute:</b> when the switch is closed the current starts to increase, so the flux through the coil is increasing. The back emf opposes this increase, so the current cannot jump to its final value; at the first instant the back emf is almost equal to the battery voltage and the current is almost zero. As the current rises, its rate of change <b>decreases</b>, so the back emf <b>decreases</b> and more of the battery voltage is across the lamp.
+
+<b>O · Outcomes:</b> so the current, and the brightness of the lamp, rise gradually (exponentially) to a steady value ✓. Check: once the current is steady the flux is not changing, so there is no back emf and the coil has no further effect ✓. The time taken depends on $\tau = L/R$: a larger inductance takes longer but reaches the same final current ✓.
+
+</WorkedExample>
+
+<WorkedExample title="CEO explain example · why the current is a maximum at resonance">
+
+<b>Question:</b> A resistor, an inductor and a capacitor are connected in series to an AC supply. The frequency is changed, and at one frequency the current is a maximum. Explain why.
+
+<b>C · Conceptualise:</b> this is <b>resonance</b> in a series LCR circuit. The current is the same in every component. The voltage across the inductor leads the current by 90° and the voltage across the capacitor lags it by 90°, so $V_L$ and $V_C$ are <b>180° out of phase</b> with each other.
+
+<b>E · Execute:</b> the reactances depend on frequency: $X_L = \omega L$ increases with frequency and $X_C = 1/\omega C$ decreases. At one frequency they are <b>equal</b>. Then $V_L$ and $V_C$ are equal in size and opposite in phase, so they cancel. The impedance $Z = \sqrt{R^2 + (X_L - X_C)^2}$ falls to its <b>minimum</b> value, $Z = R$.
+
+<b>O · Outcomes:</b> so the current $\mathrm{I} = V/Z$ is a maximum at this frequency, $f_0 = 1/(2\pi\sqrt{LC})$ ✓. Check: at resonance the supply voltage equals $V_R$ and is in phase with the current ✓. $V_L$ and $V_C$ are not zero; each can be larger than the supply voltage ✓.
+
+</WorkedExample>
+
+Now you try: <SectionLink to="map/explain">0.4 Build a CEO answer</SectionLink> <SectionLink to="map/exam">0.5 Timed exam set</SectionLink>
+
+### Traps the 2025 examiners reported
+
+<CardGrid columns={3}>
+<ContentCard tone="warning" title="&quot;Path of least resistance&quot;">
+
+Current does not "choose" one path. It divides between branches according to their resistances, and every closed path carries some current.
+
+<SectionLink to="dc/intro">Open 1.1 Introduction</SectionLink>
+
+</ContentCard>
+<ContentCard tone="warning" title="emf vs terminal voltage">
+
+Many could not explain emf outside induction. emf is the energy given to each coulomb by the source; terminal voltage is what's left after the "lost volts" $\mathrm{I}r$.
+
+<SectionLink to="dc/battery">Open 1.2 Battery Lab</SectionLink>
+
+</ContentCard>
+<ContentCard tone="warning" title="Capacitors in parallel with a switch">
+
+Students misread what parallel capacitors do when a switch is opened or closed. Track where the charge can go, and remember parallel capacitors share the same voltage.
+
+<SectionLink to="cap/combine">Open 2.4 Combining</SectionLink>
+
+</ContentCard>
+<ContentCard tone="warning" title="Inductor ≠ capacitor">
+
+Some said a capacitor opposes the flow of current. An inductor opposes <em>changes in current</em>; a capacitor stores charge and opposes changes in voltage.
+
+<SectionLink to="ind/intro">Open 3.4 Inductors</SectionLink>
+
+</ContentCard>
+<ContentCard tone="warning" title="Peak from rms">
+
+Many wrote $V_{\text{max}} = \sqrt{2V_{\text{rms}}}$. Correct: $V_{\text{max}} = \sqrt{2} \times V_{\text{rms}}$. For 230 V mains, that's 325 V, not 21 V.
+
+<SectionLink to="ac/rms">Open 4.2 rms &amp; Power</SectionLink>
+
+</ContentCard>
+<ContentCard tone="warning" title="Forgotten internal resistance">
+
+At resonance, $Z = R$ means the <em>total</em> resistance, including the inductor's own. Use total resistance in $\tau$ and in $\mathrm{I}_{\text{max}}$ too.
+
+<SectionLink to="ac/lcr">Open 4.4 LCR Resonance</SectionLink>
+
+</ContentCard>
+<ContentCard tone="warning" title="Charging vs discharging">
+
+Weaker answers mixed up the two. Charging: $V_{C}$ rises to $\varepsilon$ while $\mathrm{I}$ falls. Discharging: $V_{C}$ and $\mathrm{I}$ both fall, and the current reverses direction.
+
+<SectionLink to="cap/rc">Open 2.3 RC Circuit</SectionLink>
+
+</ContentCard>
+<ContentCard tone="warning" title="Basic definitions">
+
+Learn exact meanings: capacitance (charge stored per volt), time constant, emf, reactance, impedance, resonant frequency.
+
+<SectionLink to="map/terms">Open 0.6 Key Terms</SectionLink>
+
+</ContentCard>
+<ContentCard tone="warning" title="Not attempting every part">
+
+Some candidates answered only the first parts of a question. Every part is a chance to show evidence, so write something for each.
+
+</ContentCard>
+</CardGrid>
+
+### Graph sketching checklist
+
+<ul><li>Label both axes with quantity <em>and</em> unit.</li><li>Mark the starting value and draw the final value (asymptote) as a dashed line.</li><li>Mark $\tau$ on the time axis and show the 63% (growth) or 37% (decay) point. Charging and discharging curves are steepest at the start.</li><li>For a discharge <em>current</em> graph, show the reversed direction as negative if the question uses signed current.</li><li>For an $\varepsilon$–$t$ graph drawn from a $\Phi$–$t$ graph: emf is <strong>minus the gradient</strong>.</li></ul>
+
+### Significant figures and units
+
+<ul><li>Convert to SI units first: µF → ×10⁻⁶ F, nF → ×10⁻⁹ F, mH → ×10⁻³ H, kΩ → ×10³ Ω, MΩ → ×10⁶ Ω, ms → ×10⁻³ s.</li><li>Give the final answer to the same number of significant figures as the data (usually 2 or 3), always with a unit. Carry <b>unrounded</b> values through your working and round only at the end.</li><li>In a <b>"show that"</b> question, write the base equation and your unrounded answer, so the marker can see you did not just copy the given value.</li><li>Always show the equation, then the substitution, then the answer with a unit. Minor slips are not penalised if your method is clear.</li><li>Sense-check: terminal voltage &lt; emf when current flows; $V_{C}$ never exceeds $\varepsilon$; mains is 230 V rms, 325 V peak.</li></ul>
+
+### Exam walkthrough videos
+
+<small>Try the paper yourself first (<a href="https://www.nzqa.govt.nz/ncea/assessment/view-detailed.do?standardNumber=91526" target="_blank" rel="noreferrer">NZQA AS91526 past papers</a>), then watch the walkthrough to check your answers and see how marks are earned. External links open in a new tab.</small>
+
+- <a href="https://www.youtube.com/watch?v=n2wwR-4NM0Y" rel="noopener" target="_blank">YouTube · AS91526 exam preparation webinar ↗</a>
+- <a href="https://www.youtube.com/watch?v=aw5dORxR2p0" rel="noopener" target="_blank">YouTube · 2024 Electrical Systems exam paper, worked through ↗</a>
+- <a href="https://www.youtube.com/watch?v=fpMek6BxTLY" rel="noopener" target="_blank">YouTube · 2023 Electrical Systems exam, worked through ↗</a>
+- <a href="https://www.youtube.com/watch?v=2CPbSOtX1mE" rel="noopener" target="_blank">YouTube · 2022 Electrical Systems exam, worked through ↗</a>
+- <a href="https://www.youtube.com/watch?v=sjMDFPJDsi8" rel="noopener" target="_blank">YouTube · 2021 Electrical Systems exam, worked through ↗</a>
+- <a href="https://www.youtube.com/watch?v=r3YrhcagKMw" rel="noopener" target="_blank">YouTube · 2020 Electrical Systems exam, worked through ↗</a>
+- <a href="https://www.youtube.com/watch?v=AsTjwicJN4Q" rel="noopener" target="_blank">YouTube · 2019 Electrical Systems exam, worked through ↗</a>
+
+<small>Source: <a href="https://www.nzqa.govt.nz/nqfdocs/ncea-resource/reports/2025/91526-report-2025.pdf" target="_blank" rel="noreferrer">NZQA assessment report 91526 (2025)</a>.</small>

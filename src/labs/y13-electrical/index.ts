@@ -13,6 +13,14 @@ const lab: LabDefinition = {
   eyebrow: 'AS91526 · Year 13 · External',
   details: ['Electrical Systems', '6 credits'],
   topics: [
+    topic('map', 'Map', 'Map', { dark: '#f2d16b', light: '#7a5c00' }, [
+      view('scope', '0.1 Summary', lazy(() => import('./views/map/scope.mdx'))),
+      view('skills', '0.2 Exam Skills', lazy(() => import('./views/map/skills.mdx'))),
+      view('formulas', '0.3 Formula Sheet', lazy(() => import('./views/map/formulas.mdx'))),
+      view('explain', '0.4 Answer Practice', lazy(() => import('./views/map/explain.mdx'))),
+      view('exam', '0.5 Exam Set', lazy(() => import('./views/map/exam.mdx'))),
+      view('terms', '0.6 Key Terms', lazy(() => import('./views/map/terms.mdx'))),
+    ]),
     topic('dc', 'Resistors in DC circuits', 'Resistors', { dark: '#8fd694', light: '#2d7a37' }, [
       view('intro', '1.1 Introduction', lazy(() => import('./views/dc/intro.mdx'))),
       view('battery', '1.2 Battery Lab', lazy(() => import('./views/dc/battery.mdx'))),
