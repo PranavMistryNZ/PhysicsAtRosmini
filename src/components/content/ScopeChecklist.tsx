@@ -14,6 +14,8 @@ export type ScopeItem = {
   readonly ratingId: string;
   /** Finishes "I can...". May hold $...$ maths. */
   readonly text: string;
+  /** Short line shown under the text. May hold $...$ maths. */
+  readonly note?: string;
   /** 'topic/view' of the section that teaches it. */
   readonly to: string;
 };
@@ -78,6 +80,11 @@ export const ScopeChecklist = ({ storageKey, groups }: ScopeChecklistProps) => {
             <Box key={item.ratingId} sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, py: 1.1, borderTop: 1, borderColor: 'divider' }}>
               <Typography sx={{ flex: '1 1 240px', fontSize: 14 }}>
                 I can… <MathText>{item.text}</MathText>
+                {item.note && (
+                  <Typography component="small" sx={{ display: 'block', fontSize: 12, color: 'text.secondary' }}>
+                    <MathText>{item.note}</MathText>
+                  </Typography>
+                )}
               </Typography>
               <Box role="group" aria-label={`Rate yourself: ${plainText(item.text)}`} sx={{ display: 'flex', gap: 0.4 }}>
                 {RATINGS.map(({ rating, label }) => (
