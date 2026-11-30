@@ -1,0 +1,112 @@
+import { GratingCalculator } from '../../sims/GratingCalculator';
+
+## Calculation clinic · double slits & gratings
+
+The equations are given in the exam. Marks come from choosing the right one, reading what each symbol means, and converting units.
+
+### 1 · Method for any interference question
+
+<CardGrid columns={3}>
+<ContentCard title="1 · Sketch">
+
+Show the slits or speakers, the screen, and any angle, distance or fringe spacing.
+
+</ContentCard>
+<ContentCard title="2 · Choose">
+
+Double slit (fringe positions or spacing) or grating (maxima at angles)? See the table below.
+
+</ContentCard>
+<ContentCard title="3 · Convert">
+
+nm, μm, mm and lines/mm into SI units before you substitute.
+
+</ContentCard>
+<ContentCard title="4 · Explain">
+
+Name the condition: nλ for constructive, (n + ½)λ for destructive.
+
+</ContentCard>
+<ContentCard title="5 · Check">
+
+Units, significant figures, sin θ ≤ 1, and 400–700 nm for visible light.
+
+</ContentCard>
+</CardGrid>
+
+### 2 · Which equation?
+
+|                 | Double slit (two sources)                          | Diffraction grating (many slits)                            |
+| --------------- | -------------------------------------------------- | ----------------------------------------------------------- |
+| Equation        | **nλ = dx/L**                                      | **d sin θ = nλ**                                            |
+| Angles          | Small (screen far away), so sin θ ≈ tan θ = x/L    | Large, so **no** small-angle shortcut                       |
+| Pattern         | Broad, evenly spaced fringes that fade gradually   | Very sharp, bright maxima with near-darkness between        |
+| What you measure | Distances on the screen (ruler)                   | Angles (spectrometer), or x and L then tan θ = x/L          |
+| Good for        | Showing light is a wave                            | Measuring wavelength accurately; separating colours         |
+
+### 3 · What does x mean?
+
+<CardGrid columns={2}>
+<ContentCard title="x from the centre">
+
+**x is always measured from the central maximum** to the bright fringe of order n (centre is n = 0). In nλ = dx/L, **dx means d × x**, not a distance.
+
+**Fringe spacing** (gap between neighbouring bright fringes) is x for the first fringe, so use **n = 1**: fringe spacing = λL/d.
+
+</ContentCard>
+<ContentCard title="Counting gaps">
+
+**Spread of several fringes:** if 6 bright fringes span 15 mm, there are only **5 gaps**, so the spacing is 3.0 mm.
+
+**First dark fringe** is at (0 + ½)λ, so n = 0 in (n + ½)λ. Don't use 1.5λ.
+
+</ContentCard>
+</CardGrid>
+
+<WorkedExample title="Where does nλ = dx/L come from? (derivation)">
+
+For a bright fringe at P, the path difference S₂P − S₁P = nλ. Draw the small triangle at the slits: path difference = d sin θ, so **d sin θ = nλ**.
+
+Draw the large triangle from the slits to the screen: tan θ = x/L.
+
+Because L ≫ d, the rays are nearly parallel and θ is small, so sin θ ≈ tan θ. Then nλ/d = x/L, which gives **nλ = dx/L**.
+
+Alternative route in the notes: (S₂P)² − (S₁P)² = 2dx and S₂P + S₁P ≈ 2L give the same result.
+
+</WorkedExample>
+
+### 4 · Ratio reasoning (fast, and fewer mistakes)
+
+<Note>
+
+Fringe spacing ∝ λL/d. If only one quantity changes, scale the answer: double L → spacing doubles. Double d → spacing halves. Red (650 nm) instead of blue (450 nm) → spacing × 650/450. Source brightness → **no change** to the spacing.
+
+</Note>
+
+### 5 · Grating calculator: test your own answers
+
+<GratingCalculator />
+
+The "small-angle estimate" column shows how wrong x = nλL/d would be. That is why the grating equation must be used with the real angle.
+
+<WorkedExample title="Worked example · from a wall pattern back to λ">
+
+A 250 lines/mm grating is 2.50 m from a wall. The first-order spot is 0.335 m from the centre.
+
+d = 1/(250 000) = 4.00 × 10⁻⁶ m. tan θ = 0.335/2.50 = 0.134, so θ = 7.63°.
+
+λ = d sin θ = 4.00 × 10⁻⁶ × sin 7.63° ≈ 5.31 × 10⁻⁷ m = **531 nm** (green).
+
+</WorkedExample>
+
+### 6 · Grating checklist
+
+- lines/mm × 1000 = lines/m; then d = 1/N in metres.
+- Before you take sin⁻¹, check sin θ ≤ 1. If it is greater than 1, that order does not exist.
+- $n_{\text{max}} = d/\lambda$ **rounded down**. Total spots $= 2n_{\text{max}} + 1$ (includes the centre).
+- If N spots are visible, there are $(N - 1)/2$ orders on each side.
+- Between principal maxima a grating is almost completely dark. Don't use (n + ½)λ for a grating: that dark-fringe condition belongs to two sources.
+
+[Revise further · Two-slit calculations ↗](https://highstandards.co.nz/subjects/physics/3/wave-systems/interference/two-slit-calculations)
+
+[Revise further · Diffraction gratings ↗](https://highstandards.co.nz/subjects/physics/3/wave-systems/interference/diffraction-gratings)

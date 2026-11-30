@@ -1,0 +1,78 @@
+import { Quiz } from '../../../../components/content/Quiz';
+import { SharedWavelength } from '../../sims/WavelengthContext';
+import { PathDifference } from '../../sims/PathDifference';
+import { DoubleSlit } from '../../sims/DoubleSlit';
+
+<SharedWavelength>
+
+## Why bright fringes appear: path difference = $n\lambda$
+
+Drag the point **P** up and down the screen (or use the slider and buttons). Light from S₁ and S₂ travels different distances to reach P. The extra distance travelled by one wave is the **path difference**. When it is a whole number of wavelengths, the two waves arrive **in phase** and add up: a bright fringe.
+
+<PathDifference />
+
+<WorkedExample title="From path difference to the exam formula nλ = dx/L">
+
+1. For a bright fringe the path difference is a whole number of wavelengths: **path difference = $n$λ**.
+2. With the screen far away compared with $d$, the dashed construction line is almost at right angles to both rays, so the path difference = $d$ sin θ. This gives the grating equation **$d$ sin θ = $n$λ**.
+3. For small angles, sin θ ≈ tan θ = $x$/$L$, where $x$ is the distance from the central maximum to the fringe and $L$ is the slit-to-screen distance.
+4. So $n$λ = $d$ sin θ ≈ _dx_/$L$, which is the double-slit formula in the resource booklet: **$n$λ = _dx_/$L$**.
+5. **Careful:** _dx_ means $d$ × $x$, not a distance. $x$ is measured from the central maximum to the fringe of order $n$. The gap between neighbouring bright fringes is $x$ for $n$ = 1.
+
+The white ticks on the highlighted path difference are one wavelength apart, so you can count them. The diagram is drawn with the slits much further apart, and the screen much closer, than in a real experiment, so that the angles and the path difference are big enough to see. The readout uses the exact distances.
+
+</WorkedExample>
+
+## Double-slit interference
+
+Modify wavelength, slit spacing and screen distance. Observe the predicted spacing of bright fringes. The rendered fringe pattern uses the ideal coherent two-slit model and does not include the single-slit diffraction envelope.
+
+<DoubleSlit />
+
+<Formula>
+
+$$n\lambda=\frac{dx}{L}$$
+
+</Formula>
+
+Given in the exam resource. For adjacent bright fringes put $n$ = 1, so the fringe spacing = $\lambda L$/$d$. (In the formula, $dx$ means $d$ × $x$.) Convert λ and d to metres.
+
+Horizontal axis: position across the screen (mm); alternating bands indicate constructive and destructive interference.
+
+</SharedWavelength>
+
+### Predict → test
+
+<Quiz
+  questions={[
+    {
+      id: 'predict-em',
+      prompt: 'If the separation between the slits doubles, what happens to fringe spacing (other variables unchanged)?',
+      options: ['It halves', 'It doubles'],
+      answerIndex: 0,
+      explanation: 'Fringe spacing = λL/d, so doubling d halves the spacing.',
+    },
+  ]}
+/>
+
+### Beyond two slits
+
+<Note>
+
+Many slits give much sharper, brighter maxima at the same angles. <SectionLink to="em/grating">See the grating lab (1.4) →</SectionLink>
+
+</Note>
+
+### Examination equations
+
+<Note>
+
+Bright interference: $n\lambda=\frac{dx}{L}$ (small angle). Grating maxima: $d\sin\theta=n\lambda$ (exact grating condition for normal incidence).
+
+</Note>
+
+### Explore further · oPhysics
+
+- [Double-slit path difference ↗](https://ophysics.com/l4.html)
+- [Diffraction grating lab ↗](https://ophysics.com/l5b.html)
+- [Light simulation collection ↗](https://ophysics.com/l.html)

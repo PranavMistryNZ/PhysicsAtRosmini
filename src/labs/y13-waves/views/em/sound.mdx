@@ -1,0 +1,35 @@
+import { SoundInterference } from '../../sims/SoundInterference';
+
+## Sound interference · two loudspeakers
+
+Two loudspeakers driven by the **same signal generator** are coherent sources. Move the listener and watch the path difference decide whether the sound is loud or quiet.
+
+<SoundInterference />
+
+The waves spread out from both speakers. Where they keep reinforcing, the pattern flickers strongly (**loud**). Along the steady grey lines they always cancel (**quiet**). Tick "Show average loudness" to see the time-averaged map. Click or tap the map to move the listener. Map is 10 m wide.
+
+<CardGrid columns={2}>
+<ContentCard title="Same rules as light">
+
+- Loud: path difference = **nλ** (n = 0, 1, 2…)
+- Quiet: path difference = **(n + ½)λ**
+- Sound waves have λ ≈ 0.3–2 m, so the loud and quiet regions are spread out at **large angles**.
+- Large angles mean you cannot use x/L ≈ sin θ. Use **nλ = d sin θ**.
+
+</ContentCard>
+<ContentCard title="Explain it like an Excellence answer">
+
+"Both speakers are connected to one signal generator, so they are coherent: the same frequency and a constant phase difference. At a quiet point, the path difference is half a wavelength, so a compression from one speaker arrives with a rarefaction from the other. They superpose destructively and the amplitude is small. Moving sideways changes the path difference, so loud and quiet regions alternate."
+
+</ContentCard>
+</CardGrid>
+
+<WorkedExample title="Worked example · find the frequency">
+
+A student walks across the front of two speakers. At the first quiet point, she is 5.60 m from one speaker and 6.05 m from the other. v = 340 m s⁻¹.
+
+Path difference = 0.45 m = λ/2 (first quiet point, n = 0). λ = 0.90 m, so f = 340 / 0.90 ≈ **380 Hz** (3.8 × 10² Hz).
+
+</WorkedExample>
+
+[Revise further · Two-slit interference & path difference ↗](https://highstandards.co.nz/subjects/physics/3/wave-systems/interference/two-slit-interference)
