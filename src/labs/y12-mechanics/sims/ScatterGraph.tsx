@@ -23,9 +23,11 @@ export type ScatterGraphProps = {
   /** Gradient of a best-fit line through the origin. */
   readonly gradient?: number | null;
   readonly curve?: ((x: number) => number) | null;
+  /** Label for a dashed line where y equals x. */
+  readonly reference?: string;
 };
 
-export const ScatterGraph = ({ label, height, points, xLabel, yLabel, xMin, yMin, gradient = null, curve = null }: ScatterGraphProps) => {
+export const ScatterGraph = ({ label, height, points, xLabel, yLabel, xMin, yMin, gradient = null, curve = null, reference }: ScatterGraphProps) => {
   const draw = ({ context, width, height: canvasHeight }: CanvasFrame) => {
     clear(context, width, canvasHeight);
     const xMax = Math.max(xMin, ...points.map(({ x }) => x), 1e-9) * X_HEADROOM;
@@ -35,6 +37,11 @@ export const ScatterGraph = ({ label, height, points, xLabel, yLabel, xMin, yMin
     drawRichText(context, fmt(xMax, 2), area.x + area.width, area.y + area.height + 14, palette.muted, 10, 'right');
     drawRichText(context, '0', area.x, area.y + area.height + 14, palette.muted, 10, 'center');
 
+    if (reference) {
+      const end = Math.min(xMax, yMax);
+      line(context, toX(0), toY(0), toX(end), toY(end), palette.muted, 1.5, [5, 5]);
+      drawRichText(context, reference, toX(end * 0.9), toY(end * 0.9) - 8, palette.muted, 10, 'right');
+    }
     if (gradient !== null) {
       const xEnd = Math.min(xMax, yMax / gradient);
       line(context, toX(0), toY(0), toX(xEnd), toY(gradient * xEnd), palette.orange, 2);

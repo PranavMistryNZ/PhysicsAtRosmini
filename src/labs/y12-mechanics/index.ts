@@ -41,6 +41,10 @@ const ProjLab = lazy(() => import('./views/proj/lab.mdx'));
 const ProjCheck = lazy(() => import('./views/proj/check.mdx'));
 const ProjProblems = lazy(() => import('./views/proj/problems.mdx'));
 const OrbitIntro = lazy(() => import('./views/orbit/intro.mdx'));
+const OrbitLab = lazy(() => import('./views/orbit/lab.mdx'));
+const OrbitDerive = lazy(() => import('./views/orbit/derive.mdx'));
+const OrbitPractical = lazy(() => import('./views/orbit/practical.mdx'));
+const OrbitClinic = lazy(() => import('./views/orbit/clinic.mdx'));
 const OrbitCheck = lazy(() => import('./views/orbit/check.mdx'));
 const OrbitProblems = lazy(() => import('./views/orbit/problems.mdx'));
 const FuelIntro = lazy(() => import('./views/fuel/intro.mdx'));
@@ -144,6 +148,10 @@ const definition: LabDefinition = {
       color: { dark: '#78d9f7', light: '#0b6e8f' },
       views: [
         { id: 'intro', title: 'Foundations', Content: OrbitIntro },
+        { id: 'lab', title: 'Centripetal force', Content: OrbitLab },
+        { id: 'derive', title: 'Derivation', Content: OrbitDerive },
+        { id: 'practical', title: 'Practical', Content: OrbitPractical },
+        { id: 'clinic', title: 'Clinic', Content: OrbitClinic },
         { id: 'check', title: 'Quick check', Content: OrbitCheck },
         { id: 'problems', title: 'Problems', Content: OrbitProblems },
       ],
