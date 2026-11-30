@@ -35,6 +35,8 @@ export const parseCeo: Parse<CeoScores> = (saved) => (isRecord(saved) ? Object.f
 
 export const parseSpot: Parse<number> = (saved) => (isNumber(saved) ? saved : undefined);
 
+export const parseStreak: Parse<number> = (saved) => (isNumber(saved) ? saved : undefined);
+
 export const parseDraw: Parse<readonly string[]> = (saved) => (Array.isArray(saved) ? saved.filter(isString) : undefined);
 
 export const parseLast: Parse<readonly string[]> = (saved) => (Array.isArray(saved) ? saved.filter(isString) : undefined);

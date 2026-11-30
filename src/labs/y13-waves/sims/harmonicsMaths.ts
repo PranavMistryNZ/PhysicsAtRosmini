@@ -1,0 +1,79 @@
+export type Resonator = 'string' | 'open' | 'closed';
+
+export const WAVE_SPEED = 340;
+
+/** Harmonic number n for the slider step: a closed pipe skips the even harmonics. */
+export const harmonicNumber = (kind: Resonator, step: number) => (kind === 'closed' ? 2 * step - 1 : step);
+
+/** Displacement envelope at u = 0 (left end) .. 1 (right end); the closed end of a pipe is on the left. */
+export const envelopeAt = (kind: Resonator, harmonic: number, u: number) => {
+  if (kind === 'closed') return Math.sin((harmonic * Math.PI * u) / 2);
+
+  return kind === 'open' ? Math.cos(harmonic * Math.PI * u) : Math.sin(harmonic * Math.PI * u);
+};
+
+export const wavelengthOf = (kind: Resonator, length: number, harmonic: number) => ((kind === 'closed' ? 4 : 2) * length) / harmonic;
+
+export const frequencyOf = (kind: Resonator, length: number, speed: number, harmonic: number) => (harmonic * speed) / ((kind === 'closed' ? 4 : 2) * length);
+
+const ORDINAL_WORDS = ['Zero', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth'];
+
+const ordinalShort = (n: number) => {
+  const lastTwo = n % 100;
+  if (lastTwo >= 11 && lastTwo <= 13) return `${n}th`;
+
+  return `${n}${{ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th'}`;
+};
+
+export const harmonicName = (kind: Resonator, harmonic: number) => {
+  if (harmonic === 1) return 'Fundamental · 1st harmonic';
+  const overtone = kind === 'closed' ? (harmonic - 1) / 2 : harmonic - 1;
+
+  return `${ORDINAL_WORDS[overtone] ?? `${overtone}th`} overtone · ${ordinalShort(harmonic)} harmonic`;
+};
+
+export type Positions = { readonly nodes: readonly number[]; readonly antinodes: readonly number[] };
+
+const spaced = (count: number, offset: number, divisions: number) => Array.from({ length: count }, (_, j) => (j + offset) / divisions);
+
+/** Fractions of the length at which every node and antinode sits, for the slider step n. */
+export const positionsOf = (kind: Resonator, step: number): Positions => {
+  if (kind === 'string') return { nodes: spaced(step + 1, 0, step), antinodes: spaced(step, 0.5, step) };
+  if (kind === 'open') return { nodes: spaced(step, 0.5, step), antinodes: spaced(step + 1, 0, step) };
+
+  const divisions = 2 * step - 1;
+
+  return { nodes: Array.from({ length: step }, (_, j) => (2 * j) / divisions), antinodes: Array.from({ length: step }, (_, j) => (2 * j + 1) / divisions) };
+};
+
+export const EXPLANATIONS: Readonly<Record<Resonator, string>> = {
+  closed: 'The closed end is a displacement node; the open end is a displacement antinode. Only odd-numbered harmonics occur. Every N and A position is labelled on the diagram.',
+  open: 'Both open ends are displacement antinodes. All integer harmonics are permitted. Every N and A position is labelled on the diagram.',
+  string: 'Both fixed ends are displacement nodes. All integer harmonics are permitted. Every N and A position is labelled on the diagram.',
+};
+
+export const RESONATOR_LABEL: Readonly<Record<Resonator, string>> = { string: 'Fixed ends', open: 'Open ends', closed: 'Closed end' };
+
+export type Puzzle = { readonly kind: Resonator; readonly harmonic: number; readonly length: number; readonly speed: number; readonly frequency: number };
+
+export const PUZZLE_DESCRIPTION: Readonly<Record<Resonator, string>> = {
+  string: 'string fixed at both ends',
+  open: 'pipe open at both ends',
+  closed: 'pipe closed at one end (closed end on the left)',
+};
+
+const RESONATORS: readonly Resonator[] = ['string', 'open', 'closed'];
+const CLOSED_HARMONICS = [1, 3, 5, 7, 9];
+
+export const newPuzzle = (random: () => number): Puzzle => {
+  const kind = RESONATORS[Math.floor(random() * 3)] ?? 'string';
+  const harmonic = kind === 'closed' ? (CLOSED_HARMONICS[Math.floor(random() * 5)] ?? 1) : 1 + Math.floor(random() * 6);
+  const length = (5 + Math.floor(random() * 16)) / 10;
+  const speed = kind === 'string' ? 60 + 10 * Math.floor(random() * 30) : WAVE_SPEED;
+
+  return { kind, harmonic, length, speed, frequency: frequencyOf(kind, length, speed, harmonic) };
+};
+
+export const FREQUENCY_TOLERANCE = 0.02;
+
+export const isFrequencyRight = (puzzle: Puzzle, frequency: number) => Math.abs(frequency - puzzle.frequency) / puzzle.frequency < FREQUENCY_TOLERANCE;

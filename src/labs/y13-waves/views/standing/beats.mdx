@@ -1,0 +1,48 @@
+import { BeatGame } from '../../sims/BeatGame';
+import { BeatsLab } from '../../sims/BeatsLab';
+
+## Beats lab
+
+Two sounds with slightly different frequencies drift in and out of phase, so the loudness rises and falls. Measure the beat frequency, then use beats to tune a string.
+
+### Beats: hear and measure them
+
+Two notes of slightly different frequency and similar amplitude produce a periodic increase and decrease in loudness as the waves move in and out of phase.
+
+<CardGrid columns={2}>
+<ContentCard title="Underlying tone frequency">
+
+$$f_{\text{note}}=\frac{f_{1}+f_{2}}{2}$$
+
+</ContentCard>
+<ContentCard title="Beat frequency">
+
+$$f_{\text{beat}}=\lvert f_{1}-f_{2}\rvert$$
+
+</ContentCard>
+</CardGrid>
+
+<BeatsLab />
+
+**What do you hear?** To humans, beats sound like one underlying tone with frequency $f_{\text{note}}=\frac{f_1+f_2}{2}$, whose loudness becomes louder and quieter at a rate equal to $f_{\text{beat}}$.
+
+For distinct beats to be heard clearly, $\lvert f_1-f_2\rvert$ usually needs to be less than about **10 Hz**. At larger differences, the ear tends to hear roughness or two separate notes rather than clear beats.
+
+#### Game: tune the mystery string
+
+<Note>A 440 Hz reference fork and a guitar string sound together. Count the beat rate, decide whether the string is sharp (too high) or flat (too low), then tighten or loosen it until the beats stop. Fewest moves wins. Use **Listen** to hear it (headphones help).</Note>
+
+<BeatGame />
+
+<ContentCard title="Deciding between two answers">
+
+3 beats/s against 440 Hz means the string is **437 Hz or 443 Hz**. Make a known change and watch the beat rate:
+
+- Tighten (raises f) → beats **slow down**: the string was below, so 437 Hz.
+- Tighten → beats **speed up**: it was above, so 443 Hz.
+
+Same idea with a tuning fork: a blob of putty on a prong _lowers_ its frequency.
+
+</ContentCard>
+
+[Revise further · Beats ↗](https://highstandards.co.nz/subjects/physics/3/wave-systems/standing-waves/beats)

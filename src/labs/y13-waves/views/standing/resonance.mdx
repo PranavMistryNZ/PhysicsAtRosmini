@@ -1,0 +1,94 @@
+import { DrivenOscillator } from '../../sims/DrivenOscillator';
+import { PipeResonance } from '../../sims/PipeResonance';
+import { ResonanceTube } from '../../sims/ResonanceTube';
+
+## Resonance lab
+
+See how a pipe resonates at its harmonics, compare it with a simple driven oscillator, and find the speed of sound with a resonance tube.
+
+### A · Resonance: natural frequency and damping
+
+#### Resonance in a pipe: many natural frequencies
+
+<Note>A loudspeaker at the open end drives the air in a pipe. Sweep the driving frequency (drag the slider, or click and drag along the graph) and watch: the air only responds strongly when the driving frequency matches one of the pipe's **natural frequencies**, its harmonics. Then switch the speaker to **Noise**, which plays every frequency at once, and see which ones the pipe picks out.</Note>
+
+<PipeResonance />
+
+<CardGrid columns={2}>
+<ContentCard title="One natural frequency or many?">
+
+The mass on a spring below has **one** natural frequency, so its resonance curve has one peak. A pipe or a string has a natural frequency for **every harmonic** that fits, so it resonates at many frequencies: f₁, f₃, f₅… for a pipe closed at one end, and f₁, f₂, f₃… for a pipe open at both ends.
+
+</ContentCard>
+<ContentCard title="Why only those frequencies?">
+
+A standing wave only forms if a whole number of the right pattern fits the pipe: a displacement **node at a closed end** and an **antinode at an open end**. At other frequencies the reflected waves do not line up with the incoming ones, so they do not build up and the air barely moves.
+
+</ContentCard>
+</CardGrid>
+
+#### Driven oscillator: see the resonance curve
+
+<DrivenOscillator />
+
+<CardGrid columns={2}>
+<ContentCard title="Resonance in one sentence">
+
+Resonance happens when a system is **driven at one of its natural frequencies**. The driving force then pushes in step with the motion, so energy is **transferred efficiently** every cycle and the **amplitude grows** until energy lost to damping equals energy supplied.
+
+The system still oscillates at the _driving_ frequency. Resonance changes the amplitude, not the frequency.
+
+</ContentCard>
+<ContentCard title="Three conditions">
+
+1. A **periodic driving force** acts on the system.
+2. Its frequency **matches a natural frequency** (for strings and pipes, any harmonic).
+3. The system is only **lightly damped**.
+
+**More damping:** lower peak, broader peak, peak moves very slightly lower in frequency.
+
+</ContentCard>
+</CardGrid>
+
+<CardGrid columns={2}>
+<ContentCard tone="achieved" title="Useful resonance">
+
+- Musical instruments (strings, pipes, sound boxes)
+- Resonance tube to measure the speed of sound
+- Microwave ovens (water molecules), MRI scanners
+- Tuning a radio to one station
+- Ultrasonic cleaning of fine parts
+- Singing in the shower: the small room boosts some notes
+
+</ContentCard>
+<ContentCard tone="warning" title="Problem resonance, and the fixes">
+
+- Bridges and tall buildings swaying (wind, footsteps, earthquakes)
+- Car panels rattling at one engine speed
+- A wine glass shattered by a sung note
+- Concert halls, instruments and loudspeakers boosting some frequencies more than others
+
+**To prevent it:** change the natural frequency (mass, length, stiffness) _or_ add damping (shock absorbers, tuned mass dampers, base isolators). Give both in an exam answer.
+
+</ContentCard>
+</CardGrid>
+
+### B · Resonance tube: measure the speed of sound
+
+<Note>A tuning fork is held over a tube whose bottom is closed by water. Raise or lower the water to change the air-column length. At the right lengths, the sound reflected from the water surface interferes with the incoming sound to form a standing wave, and the air column resonates. Listen for the loud resonances (watch the meter), then **record** the first two lengths.</Note>
+
+<ResonanceTube />
+
+<WorkedExample title="Why subtract the two lengths? (end correction)">
+
+The antinode actually sits a little _above_ the open top of the tube, by a distance $e$ called the end correction. So the true resonances are
+
+$$L_1 + e = \lambda/4 \qquad L_2 + e = 3\lambda/4$$
+
+Subtracting removes $e$: **L₂ − L₁ = λ/2**. Then v = fλ. Using L₁ alone (λ = 4L₁) gives a speed that is too low.
+
+**Example:** a 384 Hz fork gives resonances at 21.6 cm and 66.0 cm. λ/2 = 0.444 m, so λ = 0.888 m and v = 384 × 0.888 ≈ **341 m s⁻¹**. (Using 4 × 0.216 = 0.864 m would give 332 m s⁻¹, too low.)
+
+</WorkedExample>
+
+[Revise further · Resonance ↗](https://highstandards.co.nz/subjects/physics/3/wave-systems/standing-waves/resonance)
