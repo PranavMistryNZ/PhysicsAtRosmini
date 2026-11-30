@@ -1,4 +1,4 @@
-import { LrSim } from '../../sims/LrSim';
+import { LrSim, LrTable } from '../../sims/LrSim';
 import { LrZoomSim } from '../../sims/LrZoomSim';
 
 <SectionIdentity number="3.6" title="LR circuit">Switch the supply on and off and watch current, resistor voltage and inductor voltage.</SectionIdentity>
@@ -11,6 +11,8 @@ A battery, a resistor $R$ and a real inductor ($L$ with internal resistance $r$)
 
 <LrSim />
 
+<small>The time axis spans $6\tau$ and keeps what happened before each switch, scrolling once it fills. The animation takes about 3 seconds; read the real time from the readout. Changing a slider keeps the current that is already flowing.</small>
+
 ### Look for these ideas
 
 <ul><li>At the instant of switching to A, $\mathrm{I} = 0$ and $V_{L} = \varepsilon$: all the supply emf is "used" by the back emf.</li><li>When steady, $V_{L} = \mathrm{I}r$ (not zero) unless you set $r = 0$.</li><li>Switching to B: the current keeps its direction and decays, while $V_{L}$ jumps to a <strong>negative</strong> value. The inductor is now driving the current.</li><li>Change $L$: $\tau$ changes but $\mathrm{I}_{\text{max}}$ does not. Change $R$: both change.</li></ul>
@@ -19,15 +21,7 @@ A battery, a resistor $R$ and a real inductor ($L$ with internal resistance $r$)
 
 These values use the emf, $L$, $R$ and $r$ set in the lab above, and the row nearest the current time lights up. $\mathrm{I}_{\text{max}} = \varepsilon /(R + r)$. Every value is $e^{-t/\tau }$ (or $1 - e^{-t/\tau }$) times its starting value. Switching off here means moving to B after the current has reached $\mathrm{I}_{\text{max}}$.
 
-<table>
-<thead>
-<tr><th>Time $t$</th><th>$e^{-t/\tau }$</th><th colSpan={2}>Switch on (A)</th><th colSpan={2}>Switch off (B)</th></tr>
-<tr><th>$\mathrm{I} = \mathrm{I}_{\text{max}}\left(1 - e^{-t/\tau }\right)$</th><th>back emf $= \varepsilon e^{-t/\tau }$</th><th>$\mathrm{I} = \mathrm{I}_{\text{max}}e^{-t/\tau }$</th><th>induced emf $= \varepsilon e^{-t/\tau }$</th></tr>
-</thead>
-<tbody>
-
-</tbody>
-</table>
+<LrTable />
 
 <small>After $1\tau$ the current has reached 63% of $\mathrm{I}_{\text{max}}$ when switching on, or fallen to 37% when switching off. After about $5\tau$ it is treated as finished (99.3%). When switching off, the induced emf keeps the current flowing the <em>same</em> way while it dies away.</small>
 

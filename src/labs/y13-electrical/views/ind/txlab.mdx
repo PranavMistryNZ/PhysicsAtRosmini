@@ -1,4 +1,4 @@
-import { TxSim } from '../../sims/TxSim';
+import { TxSim, TxPresetButton } from '../../sims/TxSim';
 
 <SectionIdentity number="3.9" title="Transformer lab">Change the turns, the supply and the load; watch both voltages and currents.</SectionIdentity>
 
@@ -26,6 +26,8 @@ Every transformer works the same way; what changes is the <strong>turns ratio</s
 
 <b>Used in:</b> power stations, raising the generator's 11–22 kV to 220 kV for the national grid so less energy is lost in the lines; microwave ovens (about 2 kV for the magnetron); neon signs; X-ray machines.
 
+<TxPresetButton preset="stepUp">Set up a step-up</TxPresetButton>
+
 </ContentCard>
 
 <ContentCard title="Step-down">
@@ -35,6 +37,8 @@ Every transformer works the same way; what changes is the <strong>turns ratio</s
 <strong>$N_{s} < N_{p}$</strong>, so $V_{s} < V_{p}$ and $\mathrm{I}_{s} > \mathrm{I}_{p}$.
 
 <b>Used in:</b> substations and the transformer on the power pole in your street (11 kV down to 230 V); phone and laptop chargers (230 V down to 5–20 V); doorbells and model trains; welders, which need a very large current at a low voltage.
+
+<TxPresetButton preset="stepDown">Set up a phone charger</TxPresetButton>
 
 </ContentCard>
 
@@ -47,6 +51,8 @@ Every transformer works the same way; what changes is the <strong>turns ratio</s
 <b>Why use it?</b> There is <strong>no wire joining the two circuits</strong>: energy crosses only through the changing magnetic flux in the core. The output is not connected to the mains or to earth, so touching one output wire (while standing on the ground) does not complete a circuit through you.
 
 <b>Used in:</b> bathroom shaver sockets, hospital and medical equipment, electricians' test benches, and audio equipment (to stop hum from earth loops).
+
+<TxPresetButton preset="isolating">Set up an isolating transformer</TxPresetButton>
 
 </ContentCard>
 

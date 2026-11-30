@@ -60,6 +60,75 @@ export const arrowHead = (context: Context, x: number, y: number, angle: number,
   context.restore();
 };
 
+const ARCH_STEPS = 90;
+const ARCH_SKEW = 1.7;
+
+/** The circuit symbol of an inductor drawn vertically: a row of arches from y0 to y1 centred on x. */
+export const coilSymbolV = (context: Context, x: number, y0: number, y1: number, arches: number, color: string, width: number, halfWidth = 13) => {
+  const start = -Math.PI / 2;
+  const end = 2 * Math.PI * (arches - 1) + Math.PI / 2;
+  const pitch = (y1 - y0) / (end - start + 2 * ARCH_SKEW);
+
+  context.strokeStyle = color;
+  context.lineWidth = width;
+  context.lineJoin = 'round';
+  context.lineCap = 'round';
+  context.beginPath();
+  for (let k = 0; k <= arches * ARCH_STEPS; k++) {
+    const angle = start + ((end - start) * k) / (arches * ARCH_STEPS);
+    const px = x + halfWidth * Math.cos(angle);
+    const py = y0 + pitch * (angle - start) + pitch * ARCH_SKEW * (Math.sin(angle) + 1);
+    if (k) context.lineTo(px, py);
+    else context.moveTo(px, py);
+  }
+  context.stroke();
+};
+
+const HELIX_STEPS_PER_TURN = 48;
+const LEAD_LENGTH = 18;
+
+/** A coil drawn as a helix: the back halves (behind) or the front halves, with lead wires at both ends on the front. */
+export const helix = (context: Context, x0: number, length: number, cy: number, radius: number, turns: number, color: string, width: number, isFront: boolean) => {
+  const steps = turns * HELIX_STEPS_PER_TURN;
+  const tilt = Math.min(7, length / turns * 0.45);
+  const at = (k: number) => {
+    const angle = (k / steps) * turns * 2 * Math.PI;
+
+    return { x: x0 + (length * k) / steps + tilt * Math.sin(angle), y: cy - radius * Math.cos(angle), depth: Math.sin(angle) };
+  };
+
+  context.strokeStyle = color;
+  context.lineWidth = width;
+  context.lineCap = 'round';
+  context.beginPath();
+  let isDrawing = false;
+  for (let k = 0; k <= steps; k++) {
+    const { x, y, depth } = at(k);
+    const isVisible = isFront ? depth >= 0 : depth < 0;
+    if (!isVisible) {
+      isDrawing = false;
+    } else if (isDrawing) {
+      context.lineTo(x, y);
+    } else {
+      context.moveTo(x, y);
+      isDrawing = true;
+    }
+  }
+  context.stroke();
+  if (!isFront) return;
+
+  const start = at(0);
+  const end = at(steps);
+  context.beginPath();
+  context.moveTo(start.x, start.y);
+  context.lineTo(start.x - LEAD_LENGTH, start.y);
+  context.lineTo(start.x - LEAD_LENGTH, cy + radius + 16);
+  context.moveTo(end.x, end.y);
+  context.lineTo(end.x + LEAD_LENGTH, end.y);
+  context.lineTo(end.x + LEAD_LENGTH, cy + radius + 16);
+  context.stroke();
+};
+
 /** A current marker: a chevron on a wire, outlined in the background colour. */
 export const chevron = (context: Context, x: number, y: number, angle: number, color: string) => {
   context.save();

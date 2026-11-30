@@ -8,6 +8,19 @@ Inductance is the flux linkage per amp: $L = N\Phi /\mathrm{I}$. A coil has a la
 
 <IndCoilSim />
 
+<Note>
+
+<strong>What makes $L$ bigger?</strong> For a long coil, $L \approx \dfrac{\mu _{0}\mu _{r}N^{2}A}{l}$ (you do not need to learn this, but you should know the trends).
+
+1. <strong>More turns:</strong> each turn adds to the field <em>and</em> each turn links that flux, so $L \propto N^{2}$. Double the turns, four times the inductance.
+2. <strong>Bigger area:</strong> more flux passes through each turn, so $L \propto A$.
+3. <strong>Shorter coil</strong> (same turns): the turns are packed closer, so the field is stronger, $L \propto 1/l$.
+4. <strong>An iron core:</strong> the core's tiny magnetic domains line up with the coil's field and add their own field, multiplying the flux by the <strong>relative permeability</strong> $\mu _{r}$. Iron itself has $\mu _{r}$ in the hundreds or thousands, but a straight rod in a coil gives a smaller <em>effective</em> value (about 10 to 30 here), because the field lines still have to return through the air outside. A closed iron loop, as in a transformer, gets much closer to the full value. This is the same idea as a dielectric in a capacitor (2.2), where the relative permittivity $\varepsilon _{r}$ multiplies $C$.
+
+<small>A bigger $L$ means a bigger back emf for the same rate of change of current, a longer time constant $\tau = L/R$ (3.6), and more energy stored for the same current, $\tfrac{1}{2}L\mathrm{I}^{2}$.</small>
+
+</Note>
+
 ### Look for these ideas
 
 <ul><li><strong>Double $N$:</strong> the gradient of the graph goes up four times, because $L \propto N^{2}$.</li><li><strong>Slide the core in:</strong> the field lines get much denser and $L$ rises roughly in proportion to how much of the coil is filled. With the core fully in, $L$ is about $\mu _{r}$ times the air-core value, so the line shoots off the top of the graph.</li><li><strong>The graph's scale never changes</strong>, so a steeper line really is a bigger inductance. Make the coil longer or thinner, or use fewer turns, and the line gets flatter.</li><li><strong>Uses:</strong> transformers and chokes use iron or ferrite cores to get a large inductance from a small coil; a metal detector or traffic-light sensor notices the change in $L$ when metal comes near its coil.</li></ul>
