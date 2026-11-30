@@ -3,6 +3,7 @@ import { readValue, writeValue } from '../../progress/storage';
 import { examTasks } from './examData';
 import { markQuestion } from './examGrade';
 import lab from './index';
+import { buildMixedChallenge } from './quizSets';
 import { scopeGroups } from './scope';
 import { DRAW_TASKS, gradeMarks, placeMark, requiredMarks } from './sims/drawWaveMaths';
 import { SCOPE_KEY, snapshot } from './storage';
@@ -41,6 +42,14 @@ describe('Wave systems saved data', () => {
 describe('Key terms', () => {
   it('keeps all 63 definitions of the old page', () => {
     expect(termGroups.map((group) => group.terms.length)).toEqual([14, 16, 16, 17]);
+  });
+});
+
+describe('Mixed challenge', () => {
+  it('ends every prompt with the topic it comes from', () => {
+    const tags = ['STANDING WAVES', 'INTERFERENCE', 'DOPPLER'].map((tag) => `**${tag}**`);
+
+    for (const question of buildMixedChallenge()) expect(tags.some((tag) => question.prompt.endsWith(tag))).toBe(true);
   });
 });
 

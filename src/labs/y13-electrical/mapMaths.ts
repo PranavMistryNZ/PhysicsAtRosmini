@@ -1,8 +1,6 @@
-import type { Ratings } from '../../progress/ratings';
 import type { Random } from '../../simulation/random';
 import type { CeoQuestion, CeoSentence } from './ceoQuestions';
 import type { ExamSetQuestion, ExamTopic, MarkPoint, PointLevel } from './examQuestions';
-import { scopeGroups } from './scope';
 
 export type Grade = 'Not achieved' | 'Achieved' | 'Merit' | 'Excellence';
 
@@ -48,19 +46,3 @@ export const gradeFor = (points: readonly MarkPoint[], ticks: readonly boolean[]
 
   return E.ticked === E.total ? 'Excellence' : 'Merit';
 };
-
-const WEAKEST = 3;
-
-export type WeakSpot = { readonly ratingId: string; readonly text: string; readonly to: string; readonly color?: string; readonly rating: 0 | 1 };
-
-/** The rated statements below Confident, lowest rating first, as many as the revision list shows. */
-export const weakSpots = (ratings: Ratings): WeakSpot[] =>
-  scopeGroups
-    .flatMap((group) => group.items.map((item) => ({ ...item, color: group.color, rating: ratings[item.ratingId] })))
-    .flatMap((item) => (item.rating === 0 || item.rating === 1 ? [{ ...item, rating: item.rating }] : []))
-    .sort((a, b) => a.rating - b.rating)
-    .slice(0, WEAKEST);
-
-export const isRated = (ratings: Ratings) => scopeGroups.some((group) => group.items.some((item) => ratings[item.ratingId] !== undefined));
-
-export const isAllRated = (ratings: Ratings) => scopeGroups.every((group) => group.items.every((item) => ratings[item.ratingId] !== undefined));

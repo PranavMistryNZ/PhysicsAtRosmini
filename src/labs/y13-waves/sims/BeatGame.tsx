@@ -1,5 +1,5 @@
 import Button from '@mui/material/Button';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ControlBar, Readout } from '../../../simulation/controls';
 import { clear, line } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
@@ -53,38 +53,60 @@ export const BeatGame = () => {
 
   const retune = (change: number) => setGame((old) => ({ ...old, frequency: old.frequency + change, moves: old.moves + 1 }));
 
-  const listen = () => {
+  const openAudio = () => {
     try {
       audio.current ??= { context: new AudioContext(), oscillators: [] };
-      const { context } = audio.current;
-      const now = context.currentTime;
-      void context.resume();
-      for (const oscillator of audio.current.oscillators) oscillator.stop();
-
-      const gain = context.createGain();
-      gain.gain.setValueAtTime(SILENT_GAIN, now);
-      gain.gain.exponentialRampToValueAtTime(LISTEN_GAIN, now + 0.05);
-      gain.gain.setValueAtTime(LISTEN_GAIN, now + LISTEN_SECONDS - 0.4);
-      gain.gain.exponentialRampToValueAtTime(SILENT_GAIN, now + LISTEN_SECONDS);
-      gain.connect(context.destination);
-      audio.current.oscillators = [REFERENCE_FREQUENCY, game.frequency].map((frequency) => {
-        const oscillator = context.createOscillator();
-        oscillator.frequency.value = frequency;
-        oscillator.connect(gain);
-        oscillator.start();
-        oscillator.stop(now + LISTEN_SECONDS);
-
-        return oscillator;
-      });
-      setAudioMessage('');
     } catch {
       setAudioMessage("Audio isn't available in this browser.");
     }
+
+    return audio.current;
+  };
+
+  const listen = () => {
+    const sound = openAudio();
+    if (!sound) return;
+
+    const { context } = sound;
+    const now = context.currentTime;
+    void context.resume();
+    for (const oscillator of sound.oscillators) oscillator.stop();
+
+    const gain = context.createGain();
+    gain.gain.setValueAtTime(SILENT_GAIN, now);
+    gain.gain.exponentialRampToValueAtTime(LISTEN_GAIN, now + 0.05);
+    gain.gain.setValueAtTime(LISTEN_GAIN, now + LISTEN_SECONDS - 0.4);
+    gain.gain.exponentialRampToValueAtTime(SILENT_GAIN, now + LISTEN_SECONDS);
+    gain.connect(context.destination);
+    sound.oscillators = [REFERENCE_FREQUENCY, game.frequency].map((frequency) => {
+      const oscillator = context.createOscillator();
+      oscillator.frequency.value = frequency;
+      oscillator.connect(gain);
+      oscillator.start();
+      oscillator.stop(now + LISTEN_SECONDS);
+
+      return oscillator;
+    });
+    setAudioMessage('');
   };
 
   // The sounding string follows the game: retune a note that is already playing.
-  const second = audio.current?.oscillators[1];
-  if (second) second.frequency.value = game.frequency;
+  useEffect(() => {
+    const second = audio.current?.oscillators[1];
+    if (second) second.frequency.value = game.frequency;
+  }, [game.frequency]);
+
+  useEffect(
+    () => () => {
+      const sound = audio.current;
+      if (!sound) return;
+
+      for (const oscillator of sound.oscillators) oscillator.stop();
+      void sound.context.close();
+      audio.current = undefined;
+    },
+    [],
+  );
 
   return (
     <div>

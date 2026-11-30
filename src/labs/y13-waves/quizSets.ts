@@ -32,8 +32,18 @@ export const buildQuickCheck = (topic: QuizTopic, random: Random = Math.random):
     .slice(0, QUICK_CHECK_SIZE)
     .map((question) => withShuffledOptions(question, random));
 
+const TOPICS = ['standing', 'em', 'doppler'] as const satisfies readonly QuizTopic[];
+
+const TOPIC_TAG: Readonly<Record<QuizTopic, string>> = { standing: 'Standing waves', em: 'Interference', doppler: 'Doppler' };
+
+/** The old page showed the topic after the question text, so the mixed challenge ends each prompt with it. */
+const withTopicTag = (question: QuizQuestion, topic: QuizTopic): QuizQuestion => ({ ...question, prompt: `${question.prompt} **${TOPIC_TAG[topic].toUpperCase()}**` });
+
 /** Draws from the questions of all three topics together, as the old mixed challenge did. */
 export const buildMixedChallenge = (random: Random = Math.random): QuizQuestion[] =>
-  shuffle(Object.values(QUESTION_POOL).flat(), random)
+  shuffle(
+    TOPICS.flatMap((topic) => QUESTION_POOL[topic].map((question) => withTopicTag(question, topic))),
+    random,
+  )
     .slice(0, MIXED_SIZE)
     .map((question) => withShuffledOptions(question, random));

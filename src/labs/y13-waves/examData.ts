@@ -18,7 +18,7 @@ export const examTasks: readonly ExamTask[] = [
     "parts": [
       {
         "question": "Calculate the spacing of the bright fringes on the screen.",
-        "model": "x = λL/d = (6.33 × 10⁻⁷ × 2.4)/(2.5 × 10⁻⁴) = 6.08 × 10⁻³ m = 6.1 mm."
+        "model": "x = λL/d = (6.33 × 10⁻⁷ × 2.4)/(2.5 × 10⁻⁴) = 6.08 × 10⁻³ m = **6.1 mm**."
       },
       {
         "question": "Explain how a dark fringe forms midway between two bright fringes.",
@@ -26,7 +26,7 @@ export const examTasks: readonly ExamTask[] = [
       },
       {
         "question": "The double slit is replaced by a diffraction grating with 300 lines per mm. Explain, with calculations, how the pattern on the screen changes.",
-        "model": "d = 1/300 000 = 3.33 × 10⁻⁶ m. First order: sin θ = λ/d = 0.190, θ = 10.9°, so x = 2.4 × tan 10.9° = 0.46 m from the centre, instead of 6.1 mm. The slits are much closer together, so the maxima are much further apart. With many slits the maxima are also much sharper and brighter. $n_{\\text{max}}$ = d/λ = 5.3, so only orders up to 5 are seen (11 maxima)."
+        "model": "d = 1/300 000 = 3.33 × 10⁻⁶ m. First order: sin θ = λ/d = 0.190, θ = 10.9°, so x = 2.4 × tan 10.9° = **0.46 m** from the centre, instead of 6.1 mm. The slits are much closer together, so the maxima are much further apart. With many slits the maxima are also much sharper and brighter. $n_{\\text{max}}$ = d/λ = 5.3, so only orders up to 5 are seen (11 maxima)."
       }
     ],
     "points": [
@@ -67,15 +67,15 @@ export const examTasks: readonly ExamTask[] = [
     "parts": [
       {
         "question": "Calculate the wavelength of the sound.",
-        "model": "λ = v/f = 340/680 = 0.50 m."
+        "model": "λ = v/f = 340/680 = **0.50 m**."
       },
       {
         "question": "At point P the student is 8.20 m from one speaker and 8.95 m from the other. Determine whether the sound at P is loud or quiet.",
-        "model": "Path difference = 8.95 − 8.20 = 0.75 m = 1.5λ. This is a whole number of wavelengths plus a half, so the waves arrive 180° out of phase and interfere destructively: quiet."
+        "model": "Path difference = 8.95 − 8.20 = 0.75 m = 1.5λ. This is a whole number of wavelengths plus a half, so the waves arrive 180° out of phase and interfere destructively: **quiet**."
       },
       {
         "question": "The frequency is doubled to 1360 Hz. Explain what happens to the spacing of the loud positions along the line, and what the student now hears at P.",
-        "model": "The speed of sound is unchanged, so λ halves to 0.25 m. The spacing of loud positions is proportional to λ, so the loud positions are about half as far apart. At P the path difference is still 0.75 m, which is now 3λ, a whole number of wavelengths. The waves arrive in phase and interfere constructively, so P is now loud."
+        "model": "The speed of sound is unchanged, so λ halves to 0.25 m. The spacing of loud positions is proportional to λ, so the loud positions are about half as far apart. At P the path difference is still 0.75 m, which is now 3λ, a whole number of wavelengths. The waves arrive in phase and interfere constructively, so P is now **loud**."
       }
     ],
     "points": [
@@ -116,7 +116,7 @@ export const examTasks: readonly ExamTask[] = [
     "parts": [
       {
         "question": "Calculate the speed of the waves on the string.",
-        "model": "For the fundamental, λ = 2L = 1.30 m. v = fλ = 196 × 1.30 = 255 m s⁻¹."
+        "model": "For the fundamental, λ = 2L = 1.30 m. v = fλ = 196 × 1.30 = **255 m s⁻¹**."
       },
       {
         "question": "Explain how a standing wave forms on the string.",
@@ -124,7 +124,7 @@ export const examTasks: readonly ExamTask[] = [
       },
       {
         "question": "A finger lightly touches the string one third of the way along while it is plucked. State the frequency now heard and explain your answer.",
-        "model": "The finger stops the string moving at that point, so it forces a node one third of the way along. Only harmonics with a node there can exist; the lowest is the 3rd harmonic (three loops). Its wavelength is 2L/3. The wave speed on the string is unchanged, so f = v/λ = 3f₁ = 588 Hz."
+        "model": "The finger stops the string moving at that point, so it forces a node one third of the way along. Only harmonics with a node there can exist; the lowest is the 3rd harmonic (three loops). Its wavelength is 2L/3. The wave speed on the string is unchanged, so f = v/λ = 3f₁ = **588 Hz**."
       }
     ],
     "points": [
@@ -165,15 +165,15 @@ export const examTasks: readonly ExamTask[] = [
     "parts": [
       {
         "question": "Calculate the fundamental frequency of the pipe.",
-        "model": "λ = 4L = 1.544 m. f₁ = v/λ = 343/1.544 = 222 Hz."
+        "model": "λ = 4L = 1.544 m. f₁ = v/λ = 343/1.544 = **222 Hz**."
       },
       {
         "question": "State the frequency of the next harmonic the pipe can produce and explain why it is not twice the fundamental.",
-        "model": "The closed end must be a displacement node and the open end an antinode. The next pattern that fits has L = 3λ/4, so the next frequency is 3f₁ = 666 Hz. A frequency of 2f₁ would need L = λ/2, which would put a node (or an antinode) at both ends, so it cannot exist in this pipe."
+        "model": "The closed end must be a displacement node and the open end an antinode. The next pattern that fits has L = 3λ/4, so the next frequency is 3f₁ = **666 Hz**. A frequency of 2f₁ would need L = λ/2, which would put a node (or an antinode) at both ends, so it cannot exist in this pipe."
       },
       {
         "question": "The pipe is sounded together with a 220 Hz tuning fork and beats are heard. Calculate the beat frequency, and explain what happens to the beat frequency as the air in the pipe warms up.",
-        "model": "$f_{\\text{beat}}$ = 222 − 220 = 2 Hz. The two waves have slightly different frequencies, so they drift in and out of phase and the loudness rises and falls. As the air warms, the speed of sound increases. The wavelength is fixed by the pipe length (λ = 4L), so the pipe frequency f = v/λ increases. It moves further from 220 Hz, so the beat frequency increases."
+        "model": "$f_{\\text{beat}}$ = 222 − 220 = **2 Hz**. The two waves have slightly different frequencies, so they drift in and out of phase and the loudness rises and falls. As the air warms, the speed of sound increases. The wavelength is fixed by the pipe length (λ = 4L), so the pipe frequency f = v/λ increases. It moves further from 220 Hz, so the beat frequency **increases**."
       }
     ],
     "points": [
@@ -214,7 +214,7 @@ export const examTasks: readonly ExamTask[] = [
     "parts": [
       {
         "question": "Calculate the frequency the person hears as the train approaches.",
-        "model": "f′ = f·$v_{\\text{w}}$/($v_{\\text{w}}$ − $v_{\\text{s}}$) = 420 × 340/(340 − 28) = 458 Hz."
+        "model": "f′ = f·$v_{\\text{w}}$/($v_{\\text{w}}$ − $v_{\\text{s}}$) = 420 × 340/(340 − 28) = **458 Hz**."
       },
       {
         "question": "Explain why this frequency is higher than 420 Hz.",
@@ -222,7 +222,7 @@ export const examTasks: readonly ExamTask[] = [
       },
       {
         "question": "The person says, “The pitch got higher and higher as the train came closer, then dropped.” Discuss this statement, including a calculation of the frequency heard after the train has passed.",
-        "model": "After passing: f′ = 420 × 340/(340 + 28) = 388 Hz. The train’s speed is steady and directly towards the person, so the frequency is a constant 458 Hz during the approach; it does not keep rising. What increases is the loudness, because the train is getting closer. As the train passes, the frequency drops from 458 Hz to a constant 388 Hz, because behind the train the wavelength is longer."
+        "model": "After passing: f′ = 420 × 340/(340 + 28) = **388 Hz**. The train’s speed is steady and directly towards the person, so the frequency is a constant 458 Hz during the approach; it does not keep rising. What increases is the loudness, because the train is getting closer. As the train passes, the frequency drops from 458 Hz to a constant 388 Hz, because behind the train the wavelength is longer."
       }
     ],
     "points": [
@@ -263,11 +263,11 @@ export const examTasks: readonly ExamTask[] = [
     "parts": [
       {
         "question": "Show that the speed of the car is about 31 m s⁻¹.",
-        "model": "545 = f·340/(340 − $v_{\\text{s}}$) and 455 = f·340/(340 + $v_{\\text{s}}$). Dividing: 545/455 = (340 + $v_{\\text{s}}$)/(340 − $v_{\\text{s}}$), so $v_{\\text{s}}$ = 340 × (545 − 455)/(545 + 455) = 30.6 m s⁻¹."
+        "model": "545 = f·340/(340 − $v_{\\text{s}}$) and 455 = f·340/(340 + $v_{\\text{s}}$). Dividing: 545/455 = (340 + $v_{\\text{s}}$)/(340 − $v_{\\text{s}}$), so $v_{\\text{s}}$ = 340 × (545 − 455)/(545 + 455) = **30.6 m s⁻¹**."
       },
       {
         "question": "Calculate the frequency of the horn.",
-        "model": "f = 545 × (340 − 30.6)/340 = 496 Hz."
+        "model": "f = 545 × (340 − 30.6)/340 = **496 Hz**."
       },
       {
         "question": "Explain what the observer hears at the instant the car is level with them, and why the horn frequency is not the average of 545 Hz and 455 Hz.",

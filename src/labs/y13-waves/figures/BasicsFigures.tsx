@@ -12,7 +12,7 @@ const PHASE_MARKS = [
 
 /** A wave with A, D, B and C a quarter, half and whole wavelength along it. */
 export const PhaseAlongWave = () => (
-  <LabFigure caption="Points on one wave: the phase difference is the fraction of a wavelength between them, times 360°.">
+  <LabFigure caption="A wave with points A, D, B and C marked. D is a quarter wavelength from A, B is half a wavelength from A and C is one wavelength from A">
     <svg viewBox="0 0 820 290" role="img" aria-label="A wave with points A, D, B and C marked. D is a quarter wavelength from A, B is half a wavelength from A and C is one wavelength from A">
       <line x1="40" y1="120" x2="780" y2="120" stroke={palette.axis} strokeDasharray="4 5" />
       <polyline points={sinePoints({ ...PHASE_WAVE, right: 780 })} fill="none" stroke={palette.cyan} strokeWidth="2.4" />
@@ -46,7 +46,7 @@ const FRONT_COUNT = 4;
 const WIDE_GAP = 100;
 
 export const DiffractionGap = () => (
-  <LabFigure caption="Plane waves meet a gap. A gap about one wavelength wide spreads them strongly; a wide gap barely does.">
+  <LabFigure caption="Plane waves passing through a narrow gap spread into semicircles, while through a wide gap they stay mostly straight with curved edges">
     <svg viewBox="0 0 820 296" role="img" aria-label="Plane waves passing through a narrow gap spread into semicircles, while through a wide gap they stay mostly straight with curved edges">
       {GAP_PANELS.map(({ x, gap, title, note }) => {
         const centre = x + 180;
