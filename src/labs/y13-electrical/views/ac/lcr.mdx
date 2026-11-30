@@ -1,0 +1,76 @@
+import { LcrSim } from '../../sims/LcrSim';
+import { LcrAddSim } from '../../sims/LcrAddSim';
+
+<SectionIdentity number="4.4" title="LCR resonance">Tune a series LCR circuit and watch the phasor diagram and resonance curve.</SectionIdentity>
+
+## Series LCR resonance
+
+A 10 V rms supply drives a resistor, inductor and capacitor in series. Choose a view. <strong>Resonance curve</strong>: the voltage phasor diagram (current along the horizontal) beside graphs of current and reactance against frequency. <strong>Circuit and phasor diagrams</strong>: the voltage across each component right now, each voltage as a phasor from the origin, and how they combine to give the supply voltage. <strong>3D phasor spiral</strong>: each voltage over time. Press <strong>Tune to resonance</strong>, then change $R$ and watch the peak get sharper or flatter.
+
+One circuit, three views · the sliders below work in all of them
+
+<LcrSim />
+
+### Adding phasors nose to tail
+
+<Note><strong>Remember:</strong> the voltage across the resistor, $V_{R}$, is <strong>always in phase with the current</strong> $\mathrm{I}$. The current is the same everywhere in a series circuit, so it's the reference direction (horizontal) and $V_{R}$ always lies along it.</Note>
+
+Step through how the three voltages add to give the supply voltage. Choose <strong>Impedance diagram</strong> from the drop-down menu to see the impedance diagram, which has exactly the same shape, because every voltage is $\mathrm{I}$ times its resistance or reactance. The values come from the sliders above.
+
+<LcrAddSim />
+
+### Look for these ideas
+
+<ul><li>Below $f_{0}$, $X_{C}$ &gt; $X_{L}$: the circuit is capacitive and the current leads the supply voltage. Above $f_{0}$, it's inductive and the current lags.</li><li>At $f_{0}$ the $V_{L}$ and $V_{C}$ phasors cancel exactly, the supply voltage lies along $V_{R}$, and $Z = R$.</li><li>A smaller $R$ gives a taller, sharper peak. That's how a radio picks one station out of many.</li><li>Near resonance with small $R$, $V_{L}$ and $V_{C}$ can each be several times the supply voltage.</li></ul>
+
+### What does the resonance curve show?
+
+The top graph plots the current $\mathrm{I} = V/Z$ against frequency. The supply voltage is fixed, so the current is large only where the impedance $Z$ is small. The white curve on the lower graph is that impedance: it <strong>dips</strong> at exactly the frequency where the current <strong>peaks</strong>. The two graphs are mirror images of each other, because $\mathrm{I} = V/Z$.
+
+<ul><li><strong>Low frequency:</strong> $X_{C}$ is huge, so $Z$ is large and the current is small.</li><li><strong>High frequency:</strong> $X_{L}$ is huge, so again $Z$ is large and the current is small.</li><li><strong>At the resonant frequency $f_{0}$:</strong> $X_{L} = X_{C}$, so they cancel. $Z$ falls to its minimum, $Z = R$, and the current is a maximum, $\mathrm{I} = V/R$. Setting $2\pi fL = 1/(2\pi fC)$ gives $f_{0} = \dfrac{1}{2\pi \sqrt{LC}}$.</li></ul>
+
+### Explanations exams often ask for
+
+Try to answer each one yourself before opening it.
+
+<WorkedExample title="Why is the current a maximum at resonance?">
+
+At $f_{0}$ the inductive reactance equals the capacitive reactance, $X_{L} = X_{C}$. Their voltages $V_{L}$ and $V_{C}$ are 180° out of phase, so they cancel. The impedance $Z = \sqrt{R^{2} + (X_{L} - X_{C})^{2}}$ is then at its minimum, $Z = R$, so the current $\mathrm{I} = V/Z$ is at its maximum, $V/R$.
+
+</WorkedExample>
+
+<WorkedExample title="Why are the current and the supply voltage in phase at resonance?">
+
+$V_{L}$ (leading the current by 90°) and $V_{C}$ (lagging it by 90°) are equal and opposite, so they cancel. The only voltage left is across the resistor, $V_{R}$, which is in phase with the current. So the supply voltage is in phase with the current: the phase angle is zero and the circuit behaves like a pure resistor.
+
+</WorkedExample>
+
+<WorkedExample title="How can V_L and V_C each be bigger than the supply voltage?">
+
+At resonance the current is large, so $V_{L} = \mathrm{I}X_{L}$ and $V_{C} = \mathrm{I}X_{C}$ can each be large, even several times the supply voltage. They do not add to more than the supply because they are 180° out of phase: at every instant one is positive when the other is negative, so they cancel. You must add the voltages as phasors, not as ordinary numbers.
+
+</WorkedExample>
+
+<WorkedExample title="What happens to the curve if R is increased?">
+
+The peak current $V/R$ is smaller, so the peak is <strong>lower</strong>, and it is <strong>broader</strong> (less sharp). The resonant frequency does not change, because $f_{0} = 1/(2\pi \sqrt{LC})$ does not depend on $R$.
+
+</WorkedExample>
+
+<WorkedExample title="What happens to f_0 if L or C is increased?">
+
+$f_{0} = 1/(2\pi \sqrt{LC})$, so a larger $L$ or a larger $C$ gives a <strong>lower</strong> resonant frequency: the peak moves to the left. (Quadrupling $C$ halves $f_{0}$.)
+
+</WorkedExample>
+
+<WorkedExample title="Below or above resonance, is the circuit capacitive or inductive?">
+
+<strong>Below $f_{0}$:</strong> $X_{C} > X_{L}$, so the circuit is capacitive and the current leads the supply voltage. <strong>Above $f_{0}$:</strong> $X_{L} > X_{C}$, so it is inductive and the current lags. Watch the phasor diagram swing as you move the frequency slider through $f_{0}$.
+
+</WorkedExample>
+
+<WorkedExample title="How does a radio use resonance to pick one station?">
+
+The aerial picks up signals from many stations at different frequencies. The tuning circuit is an LCR circuit: turning the dial changes $C$, which moves $f_{0}$. Only the station whose frequency matches $f_{0}$ produces a large current (and voltage) in the circuit; other stations, away from the peak, produce very little. A small $R$ gives a sharp peak, so neighbouring stations are rejected.
+
+</WorkedExample>

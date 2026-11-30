@@ -1,0 +1,95 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+
+<SectionIdentity number="4.7" title="Applications of AC circuits">Tuning, filtering and the electricity in your walls.</SectionIdentity>
+
+## Where do we use AC circuit ideas?
+
+Because reactance depends on frequency, capacitors and inductors can sort signals by frequency. Resonance picks out one frequency from many.
+
+<CardGrid columns={2}>
+
+<ContentCard title="Radio tuning">
+
+<Note>Resonance</Note>
+
+An aerial picks up signals from every station at once. Turning the tuning dial changes a capacitor in an LC circuit.
+
+<Note>Changing $C$ → changes $f_{0}$ → only the station at $f_{0}$ gives a large current → that station is selected</Note>
+
+<b>Exam angle:</b> a low resistance gives a sharp peak, so neighbouring stations are rejected.
+
+</ContentCard>
+
+<ContentCard title="Speaker crossovers">
+
+<Note>$X_{L}$, $X_{C}$ vs $f$</Note>
+
+A speaker box has a small tweeter for high notes and a large woofer for low notes. A crossover circuit sends each the right frequencies.
+
+<Note>Capacitor in series with tweeter → high $X_{C}$ blocks bass. Inductor in series with woofer → high $X_{L}$ blocks treble.</Note>
+
+<b>Exam angle:</b> $X_{C} = 1/\omega C$ falls with frequency; $X_{L} = \omega L$ rises.
+
+</ContentCard>
+
+<ContentCard title="Mains electricity">
+
+<Note>rms</Note>
+
+New Zealand homes get 230 V rms at 50 Hz. Appliance power ratings and meter readings use rms values.
+
+<Note>230 V rms → peak 325 V → insulation must withstand the peak, but heating depends on rms</Note>
+
+<b>Exam angle:</b> $V_{\text{max}} = \sqrt{2} \times V_{\text{rms}}$, not $\sqrt{2V_{\text{rms}}}$.
+
+</ContentCard>
+
+<ContentCard title="Wireless charging">
+
+<Note>Resonance</Note>
+
+Many charging pads tune the transmitting and receiving coils with capacitors so that both resonate at the same frequency.
+
+<Note>Both LC circuits share the same $f_{0}$ → large currents at that frequency → more energy transferred across the gap</Note>
+
+<b>Exam angle:</b> links transformers (3.13) with resonance.
+
+</ContentCard>
+
+<ContentCard title="Noise filters">
+
+<Note>Reactance</Note>
+
+Computers, chargers and power boards contain filters of inductors and capacitors that stop high-frequency electrical noise travelling along the mains wiring.
+
+<Note>Inductor in series: high $X_{L}$ at high frequency blocks noise. Capacitor across the supply: low $X_{C}$ at high frequency short-circuits noise away.</Note>
+
+<b>Exam angle:</b> at 50 Hz the same components barely affect the mains.
+
+</ContentCard>
+
+<ContentCard title="Metal detectors">
+
+<Note>LC oscillator</Note>
+
+Many hobby metal detectors use a coil that forms part of an LC circuit oscillating at a set frequency.
+
+<Note>Metal under the coil → eddy currents change the coil's effective inductance → $f_{0} = 1/(2\pi \sqrt{LC})$ shifts → the detector beeps</Note>
+
+<b>Exam angle:</b> changing $L$ or $C$ changes the resonant frequency.
+
+</ContentCard>
+
+</CardGrid>
+
+<ExamQuestion title="EXPLAIN IT" subject="Radio tuning · Excellence-style">
+
+Explain how adjusting a variable capacitor in a series LC circuit allows a radio to select one station.
+
+<ModelAnswer title="Show model answer">
+
+The aerial produces small emfs at many frequencies, one for each station. The LC circuit has impedance $Z = \sqrt{R^{2} + (X_{L} - X_{C})^{2}}$. At its resonant frequency $f_{0} = 1/(2\pi \sqrt{LC})$, $X_{L} = X_{C}$ and they cancel, so $Z = R$, its minimum value, and the current at that frequency is a maximum. At other frequencies $X_{L}$ ≠ $X_{C}$, so $Z$ is larger and the current is much smaller. Adjusting the capacitor changes $C$ and so moves $f_{0}$; when $f_{0}$ equals a station's frequency, that station's signal gives the largest current and is the one heard. A small resistance makes the peak sharp, so nearby stations are rejected.
+
+</ModelAnswer>
+
+</ExamQuestion>

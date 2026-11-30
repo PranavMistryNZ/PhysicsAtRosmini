@@ -1,0 +1,71 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+
+## AC circuits · exam-style problems
+
+Original practice questions in the style of AS91526. These are not NZQA questions.
+
+<ExamQuestion title="QUESTION ONE" subject="Mains heater · rms and peak">
+
+A heater is labelled <strong>230 V, 2000 W</strong> and runs on 50 Hz mains.
+
+<strong>(a)</strong> Calculate the peak voltage of the supply. <Level>Achievement</Level>
+
+<strong>(b)</strong> Calculate the rms current, the peak current and the resistance of the heater. <Level>Merit</Level>
+
+<strong>(c)</strong> Explain why the heater gives the same average power as it would on a 230 V DC supply, even though the AC voltage reaches 325 V. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question One">
+
+<strong>(a)</strong> $V_{\text{max}} = \sqrt{2} \times 230 = 325 \,\mathrm{V}$
+
+<strong>(b)</strong> $\mathrm{I}_{\text{rms}} = P/V_{\text{rms}} = 2000/230 = 8.7 \,\mathrm{A}$; $\mathrm{I}_{\text{max}} = \sqrt{2} \times 8.70 = 12.3 \,\mathrm{A}$; $R = 230/8.70 = 26.5 \,\mathrm{\Omega}$
+
+<strong>(c)</strong> The AC voltage spends only an instant at its peak and passes through zero twice each cycle, so the power $P = V^{2}/R$ varies between 0 and 2 × 2000 W. Because $\sin^{2}$ averages to $\tfrac{1}{2}$ over a cycle, the average power is half the peak power. 230 V is the rms value, defined as the DC voltage giving the same average heating, so the average power equals the 2000 W a 230 V DC supply would give.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION TWO" subject="Reactance and frequency">
+
+A <strong>4.7 µF</strong> capacitor and, separately, a <strong>0.15 H</strong> inductor (negligible resistance) are each connected to a 12 V rms supply.
+
+<strong>(a)</strong> Calculate the reactance of each at 50 Hz. <Level>Achievement</Level>
+
+<strong>(b)</strong> Calculate the rms current in the capacitor at 50 Hz and at 500 Hz. <Level>Merit</Level>
+
+<strong>(c)</strong> Explain why the current in the capacitor increases with frequency but the current in the inductor decreases. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Two">
+
+<strong>(a)</strong> $\omega = 2\pi \times 50 = 314 \,\mathrm{rad} \,\mathrm{s}^{-1}$. $X_{C} = 1/(314 \times 4.7 \times 10^{-6}) = 677 \,\mathrm{\Omega}$; $X_{L} = 314 \times 0.15 = 47 \,\mathrm{\Omega}$
+
+<strong>(b)</strong> At 50 Hz: $\mathrm{I} = 12/677 = 0.018 \,\mathrm{A}$. At 500 Hz, $X_{C}$ is ten times smaller (67.7 Ω), so $\mathrm{I} = 0.18 \,\mathrm{A}$.
+
+<strong>(c)</strong> At a higher frequency the capacitor is charged and discharged more times per second, so more charge flows each second for the same voltage: a larger current and smaller reactance $(X_{C} = 1/\omega C)$. In the inductor, a higher frequency means the current changes more rapidly, so the back emf $(\varepsilon = -L\Delta \mathrm{I}/\Delta t)$ is larger and opposes the current more strongly: a larger reactance $(X_{L} = \omega L)$ and a smaller current.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION THREE" subject="LCR resonance">
+
+A series circuit contains a <strong>12 Ω</strong> resistor, a <strong>50 mH</strong> inductor and a <strong>20 µF</strong> capacitor, connected to a 6.0 V rms variable-frequency supply.
+
+<strong>(a)</strong> Calculate the resonant frequency. <Level>Merit</Level>
+
+<strong>(b)</strong> Calculate the current at resonance and the voltage across the inductor at resonance. <Level>Merit</Level>
+
+<strong>(c)</strong> Explain why the voltage across the inductor can be larger than the supply voltage, and why the current is a maximum at resonance. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Three">
+
+<strong>(a)</strong> $f_{0} = 1/(2\pi \sqrt{0.050 \times 20 \times 10^{-6}}) = 1/(2\pi \times 1.0 \times 10^{-3}) = 159 \,\mathrm{Hz}$
+
+<strong>(b)</strong> At resonance $Z = R$, so $\mathrm{I} = 6.0/12 = 0.50 \,\mathrm{A}$. $X_{L} = 2\pi \times 159 \times 0.050 = 50 \,\mathrm{\Omega}$, so $V_{L} = 0.50 \times 50 = 25 \,\mathrm{V}$.
+
+<strong>(c)</strong> $V_{L}$ and $V_{C}$ are 180° out of phase ($V_{L}$ leads the current by 90°, $V_{C}$ lags by 90°). At resonance $X_{L} = X_{C}$, so $V_{L} = V_{C}$ and they cancel in the phasor sum. The supply only has to provide $V_{R}$, so each of $V_{L}$ and $V_{C}$ can be much larger than the supply. Because the reactances cancel, the impedance $Z = \sqrt{R^{2} + (X_{L} - X_{C})^{2}}$ is at its minimum value, $R$, so the current $\mathrm{I} = V/Z$ is a maximum.
+
+</ModelAnswer>
+
+</ExamQuestion>

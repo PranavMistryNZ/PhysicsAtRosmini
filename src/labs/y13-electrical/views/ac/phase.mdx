@@ -1,0 +1,41 @@
+import { PhSim } from '../../sims/PhSim';
+
+<SectionIdentity number="4.3" title="Phase and reactance">See $V$ and $\mathrm{I}$ as rotating phasors and waveforms, and how $R$, $C$ and $L$ respond to frequency.</SectionIdentity>
+
+## Phase and reactance explorer
+
+Choose a single component connected to an AC supply of 10 V rms. The phasors (left) rotate at the supply frequency (slowed down); their vertical projections draw the waveforms (centre). The graph at the bottom shows how the opposition to current changes with frequency.
+
+<PhSim />
+
+### Why does the current lead or lag the voltage?
+
+Try to answer each question yourself before reading the answer. The key idea: for a capacitor the <em>voltage</em> depends on how much charge has flowed; for an inductor the <em>voltage</em> depends on how fast the current is changing.
+
+<WorkedExample title="Capacitor: why does the current lead the voltage by 90° (a quarter cycle)?">
+
+A capacitor's voltage is set by the charge on its plates, $V_{C} = Q/C$. The charge only builds up <em>because</em> current flows onto the plates, so the current has to come first and the voltage follows.
+
+<ul><li>When the plates are empty ($V_{C} = 0$) and the supply starts to push, charge flows on most easily: the current is at its <strong>maximum</strong> while the voltage is zero.</li><li>As charge piles up, $V_{C}$ rises and opposes the supply, so the current falls. When the voltage reaches its <strong>peak</strong>, the plates have stopped filling: the current is <strong>zero</strong>.</li><li>Then charge flows back off (the current reverses) while $V_{C}$ falls, and so on.</li></ul>
+
+So each current peak comes a quarter of a cycle <strong>before</strong> the voltage peak: the current leads the voltage by 90°. (In maths: $\mathrm{I} = \Delta Q/\Delta t = C\,\Delta V/\Delta t$, so the current is largest where the voltage graph is steepest, which is where $V$ crosses zero.)
+
+</WorkedExample>
+
+<WorkedExample title="Inductor: why does the current lag the voltage by 90°?">
+
+An inductor's voltage is set by how fast its current is <em>changing</em>, $V_{L} = L\,\Delta \mathrm{I}/\Delta t$ (the back emf opposes the change). The current cannot change suddenly, so it trails behind the voltage that is driving it.
+
+<ul><li>The voltage is largest when the current is changing fastest, which is when the current is passing through <strong>zero</strong>.</li><li>When the current reaches its <strong>peak</strong>, it is momentarily not changing, so the voltage is <strong>zero</strong>.</li></ul>
+
+So each current peak comes a quarter of a cycle <strong>after</strong> the voltage peak: the current lags the voltage by 90° (the voltage leads).
+
+</WorkedExample>
+
+<WorkedExample title="And a resistor?">
+
+A resistor has no store of charge and no magnetic field to build up, so $\mathrm{I} = V/R$ at every instant: the current and voltage peak together. They are <strong>in phase</strong>.
+
+</WorkedExample>
+
+<small><strong>Memory aid:</strong> "CIVIL". In a <strong>C</strong>apacitor, <strong>I</strong> leads <strong>V</strong>; <strong>V</strong> leads <strong>I</strong> in an inductor (<strong>L</strong>). Watch the phasors above: for C the current phasor is 90° ahead of the voltage phasor, for L it is 90° behind.</small>
