@@ -6,9 +6,15 @@ import { migrateRatings, snapshot } from './storage';
 
 const searchSources = import.meta.glob<string>('./views/**/*.mdx', { query: '?search', import: 'default' });
 
+const MapSummary = lazy(() => import('./views/map/summary.mdx'));
 const MapSkills = lazy(() => import('./views/map/skills.mdx'));
 const MapFormulas = lazy(() => import('./views/map/formulas.mdx'));
+const MapTerms = lazy(() => import('./views/map/terms.mdx'));
+const MapRearrange = lazy(() => import('./views/map/rearrange.mdx'));
+const MapNumbers = lazy(() => import('./views/map/numbers.mdx'));
 const MapChallenge = lazy(() => import('./views/map/challenge.mdx'));
+const MapExplain = lazy(() => import('./views/map/explain.mdx'));
+const MapExam = lazy(() => import('./views/map/exam.mdx'));
 const LaunchIntro = lazy(() => import('./views/launch/intro.mdx'));
 const LaunchGraphs = lazy(() => import('./views/launch/graphs.mdx'));
 const LaunchVertical = lazy(() => import('./views/launch/vertical.mdx'));
@@ -69,9 +75,15 @@ const definition: LabDefinition = {
       railLabel: 'Summary & course map',
       color: { dark: '#ff4d58', light: '#1d4ed8' },
       views: [
+        { id: 'summary', title: 'Summary', Content: MapSummary },
         { id: 'skills', title: 'Exam skills', Content: MapSkills },
         { id: 'formulas', title: 'Formula sheet', Content: MapFormulas },
+        { id: 'terms', title: 'Key terms', Content: MapTerms },
+        { id: 'rearrange', title: 'Rearranging formulae', Content: MapRearrange },
+        { id: 'numbers', title: 'Numbers & units', Content: MapNumbers },
         { id: 'challenge', title: 'Mixed challenge', Content: MapChallenge },
+        { id: 'explain', title: 'Answer practice', Content: MapExplain },
+        { id: 'exam', title: 'Exam set', Content: MapExam },
       ],
     },
     {

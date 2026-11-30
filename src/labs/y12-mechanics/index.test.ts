@@ -6,7 +6,7 @@ describe('Y12 Mechanics lab definition', () => {
     const ids = definition.topics.map((topic) => [topic.id, topic.views.map((view) => view.id)]);
 
     expect(ids).toEqual([
-      ['map', ['skills', 'formulas', 'challenge']],
+      ['map', ['summary', 'skills', 'formulas', 'terms', 'rearrange', 'numbers', 'challenge', 'explain', 'exam']],
       ['launch', ['intro', 'graphs', 'vertical', 'stopping', 'clinic', 'check', 'problems']],
       ['vec', ['intro', 'lab', 'relvel', 'check']],
       ['thrust', ['intro', 'newton', 'vectors', 'ramp', 'lift', 'torque', 'bridges', 'springs', 'practicals', 'check', 'problems']],

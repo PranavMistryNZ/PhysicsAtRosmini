@@ -84,6 +84,19 @@ const QUIZZES: readonly QuizEntry[] = [
 
 const isExamRecord = (value: unknown): value is ExamRecord => isRecord(value) && typeof value['d'] === 'string' && Array.isArray(value['q']) && Array.isArray(value['g']);
 
+/** The best sentence count of each CEO answer, by question position. */
+export const parseCeoScores: Parse<Readonly<Record<string, number>>> = (saved) => {
+  if (!isRecord(saved)) return undefined;
+
+  return Object.fromEntries(Object.entries(saved).filter((entry): entry is [string, number] => typeof entry[1] === 'number'));
+};
+
+export const parseSpotScore: Parse<number> = (saved) => (typeof saved === 'number' ? saved : undefined);
+
+export const parseExamLast: Parse<readonly string[]> = (saved) => (Array.isArray(saved) && saved.every((line) => typeof line === 'string') ? saved : undefined);
+
+export const parseExamHistory: Parse<readonly ExamRecord[]> = (saved) => (Array.isArray(saved) ? saved.filter(isExamRecord) : undefined);
+
 /** The answers built so far: the best sentence count of each CEO answer. */
 const ceoScores = (): number[] => {
   const saved = readValue(CEO_KEY);
