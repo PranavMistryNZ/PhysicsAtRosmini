@@ -1,17 +1,22 @@
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import { useRef, useState } from 'react';
+import { useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
 import { arrow, clear, line, plotFrame } from '../../../simulation/drawing';
 import { fmt } from '../../../simulation/format';
+import { drawGrip } from '../../../simulation/grip';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { lapseOf, liftFigures, liftHud, liftNote, type LiftSettings } from './powerMaths';
-import { GRAVITY } from './signed';
+import { clamp, GRAVITY } from './signed';
 
 const NARROW_CANVAS = 640;
+const HANDLE_RADIUS = 24;
+const DRAG_THRESHOLD = 4;
+const MIN_HEIGHT = 1;
+const MAX_HEIGHT = 10;
 const BAR_ROWS = 3;
 
 export const PowerLab = () => {
@@ -24,6 +29,8 @@ export const PowerLab = () => {
   latest.current = settings;
   const clock = useRef({ elapsed: 0, isRunning: false });
   const [, tick] = useState(0);
+  const geometry = useRef<{ handleX: number; handleY: number; ground: number; perMetre: number; loadX: number; loadY: number; loadWidth: number } | null>(null);
+  const drag = useRef<{ kind: 'handle' | 'load'; startX: number; startY: number; moved: boolean } | null>(null);
 
   const stop = () => {
     clock.current = { elapsed: 0, isRunning: false };
@@ -73,6 +80,9 @@ export const PowerLab = () => {
     drawRichText(context, `h = ${p.height} m`, craneX + 106, ground - 30, palette.pink, 10);
     arrow(context, craneX + 60, loadY - 6, craneX + 60, loadY - 50, palette.cyan, 3, 10);
     drawRichText(context, `F = ${fmt(p.mass * GRAVITY, 3)} N`, craneX + 52, loadY - 30, palette.cyan, 10, 'right');
+    geometry.current = { handleX: craneX + 100, handleY: ground - 24 - p.height * perMetre, ground, perMetre, loadX: craneX + 60, loadY, loadWidth };
+    drawGrip(context, geometry.current.handleX, geometry.current.handleY);
+    drawRichText(context, 'drag ● to set the height · click the load to lift', 12, ground + 14, palette.muted, 9);
 
     const barsLeft = isNarrow ? 16 : width * 0.34;
     const barsTop = isNarrow ? ground + 40 : 34;
@@ -114,6 +124,39 @@ export const PowerLab = () => {
     set(next);
     stop();
   };
+  const lift = () => {
+    clock.current = { elapsed: 0, isRunning: true };
+    tick((count) => count + 1);
+  };
+  const pointerPoint = (event: PointerEvent<HTMLCanvasElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+
+    return { x: event.clientX - box.left, y: event.clientY - box.top };
+  };
+  const onPointerDown = (event: PointerEvent<HTMLCanvasElement>) => {
+    const geo = geometry.current;
+    if (!geo) return;
+    const point = pointerPoint(event);
+    if (Math.hypot(point.x - geo.handleX, point.y - geo.handleY) < HANDLE_RADIUS) drag.current = { kind: 'handle', startX: point.x, startY: point.y, moved: false };
+    else if (Math.abs(point.x - geo.loadX) < geo.loadWidth / 2 + 8 && point.y > geo.loadY - 8 && point.y < geo.loadY + 32) drag.current = { kind: 'load', startX: point.x, startY: point.y, moved: false };
+    else return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const onPointerMove = (event: PointerEvent<HTMLCanvasElement>) => {
+    const geo = geometry.current;
+    const state = drag.current;
+    if (!geo || !state) return;
+    const point = pointerPoint(event);
+    if (Math.hypot(point.x - state.startX, point.y - state.startY) > DRAG_THRESHOLD) state.moved = true;
+    if (state.moved && state.kind === 'handle') change(setHeight)(clamp(Math.round((geo.ground - 24 - point.y) / geo.perMetre), MIN_HEIGHT, MAX_HEIGHT));
+  };
+  const onPointerUp = () => {
+    const state = drag.current;
+    drag.current = null;
+    if (state?.kind !== 'load' || state.moved) return;
+    if (clock.current.isRunning || clock.current.elapsed > 0) stop();
+    else lift();
+  };
   const figures = liftFigures(settings);
 
   return (
@@ -125,6 +168,10 @@ export const PowerLab = () => {
         onDraw={draw}
         onAdvance={advance}
         onReadout={() => tick((count) => count + 1)}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={() => (drag.current = null)}
       />
       <ControlBar>
         <SliderControl label="Mass of the load" value={mass} text={`${mass} kg`} min={10} max={200} step={10} onChange={change(setMass)} />
@@ -132,15 +179,7 @@ export const PowerLab = () => {
         <SliderControl label="Power supplied to the motor" value={power} text={`${power} W`} min={100} max={2000} step={50} onChange={change(setPower)} />
         <SliderControl label="Efficiency of the motor" value={efficiency} text={`${efficiency} %`} min={20} max={100} step={5} onChange={change(setEfficiency)} />
         <div style={{ gridColumn: '1 / -1', display: 'flex', gap: 8 }}>
-          <Button
-            variant="contained"
-            onClick={() => {
-              clock.current = { elapsed: 0, isRunning: true };
-              tick((count) => count + 1);
-            }}
-          >
-            LIFT
-          </Button>
+          <Button variant="contained" onClick={lift}>LIFT</Button>
           <Button variant="outlined" onClick={stop}>Reset</Button>
         </div>
         <Readout>

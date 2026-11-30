@@ -398,6 +398,7 @@ export const ProjectileLab = () => {
             {verdict.text}
           </Typography>
         )}
+        <Typography sx={{ gridColumn: '1 / -1', fontSize: 12, fontWeight: 700 }}>Display &amp; playback</Typography>
         <ToggleButtonGroup size="small" value={displays} aria-label="Projectile display and playback options" onChange={(_event, next: Display[]) => setDisplays(next)} sx={{ gridColumn: '1 / -1', flexWrap: 'wrap' }}>
           {DISPLAYS.map(([display, text]) => (
             <ToggleButton key={display} value={display}>{text}</ToggleButton>

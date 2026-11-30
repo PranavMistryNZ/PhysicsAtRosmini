@@ -20,8 +20,12 @@ describe('vertical motion equations', () => {
   });
 
   it('shows the air resistance term as adding upwards force while falling', () => {
-    expect(airAccelerationTeX(0.5, 9.8, -5, -9.3)).toContain('-mg + F_{\\text{air}}');
-    expect(airAccelerationTeX(0.5, 9.8, 5, -10.3)).toContain('-mg - F_{\\text{air}}');
+    const falling = airAccelerationTeX(0.5, 9.8, -5, -9.3);
+    const rising = airAccelerationTeX(0.5, 9.8, 5, -10.3);
+    expect(falling).toContain('-mg + F_{\\text{air}}');
+    expect(falling).toContain('-9.8 + \\dfrac');
+    expect(rising).toContain('-mg - F_{\\text{air}}');
+    expect(rising).toContain('-9.8 - \\dfrac');
   });
 
   it('accepts a challenge answer within five percent', () => {

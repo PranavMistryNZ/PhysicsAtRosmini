@@ -1,6 +1,6 @@
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import { useRef, useState } from 'react';
+import { useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
 import { clear, line, path, plotFrame } from '../../../simulation/drawing';
@@ -16,6 +16,9 @@ type Surface = 'smooth' | 'rough';
 const SURFACES: [Surface, string][] = [['smooth', 'Smooth (no friction)'], ['rough', 'Rough (friction)']];
 const NARROW_CANVAS = 640;
 const COILS = 12;
+const DRAG_THRESHOLD = 4;
+const MIN_COMPRESSION = 0.05;
+const MAX_COMPRESSION = 0.25;
 
 export const LauncherLab = () => {
   const [k, setK] = useState(120);
@@ -28,10 +31,48 @@ export const LauncherLab = () => {
   latest.current = settings;
   const [, tick] = useState(0);
   const current = launch.current;
+  const geometry = useRef<{ originX: number; scale: number; ballX: number; ballY: number; radius: number } | null>(null);
+  const drag = useRef<{ startX: number; startY: number; moved: boolean } | null>(null);
 
   const reset = (nextX: number) => {
     launch.current = newLaunch(nextX);
     tick((count) => count + 1);
+  };
+
+  const fire = () => {
+    launch.current = newLaunch(x);
+    launch.current.isRunning = true;
+    tick((count) => count + 1);
+  };
+  const pointerPoint = (event: PointerEvent<HTMLCanvasElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+
+    return { x: event.clientX - box.left, y: event.clientY - box.top };
+  };
+  const onPointerDown = (event: PointerEvent<HTMLCanvasElement>) => {
+    const geo = geometry.current;
+    if (!geo) return;
+    const point = pointerPoint(event);
+    if (Math.hypot(point.x - geo.ballX, point.y - geo.ballY) >= geo.radius + 16) return;
+    drag.current = { startX: point.x, startY: point.y, moved: false };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const onPointerMove = (event: PointerEvent<HTMLCanvasElement>) => {
+    const geo = geometry.current;
+    const state = drag.current;
+    if (!geo || !state) return;
+    const point = pointerPoint(event);
+    if (Math.hypot(point.x - state.startX, point.y - state.startY) > DRAG_THRESHOLD) state.moved = true;
+    if (!state.moved) return;
+    const next = clamp(Math.round(((geo.originX - point.x) / geo.scale) * 100) / 100, MIN_COMPRESSION, MAX_COMPRESSION);
+    setX(next);
+    reset(next);
+  };
+  const onPointerUp = () => {
+    if (!drag.current) return;
+    drag.current = null;
+    if (launch.current.isRunning) reset(x);
+    else fire();
   };
 
   const draw = ({ context, width, height }: CanvasFrame) => {
@@ -93,7 +134,8 @@ export const LauncherLab = () => {
     context.arc(bx + nx * radius, by + ny * radius, radius, 0, Math.PI * 2);
     context.fill();
     context.stroke();
-    if (!state.isRunning && state.t === 0) drawRichText(context, 'set the compression, then press FIRE', wx(-0.3), floor - 52, palette.muted, 9);
+    geometry.current = { originX: wx(0), scale, ballX: bx + nx * radius, ballY: by + ny * radius, radius };
+    if (!state.isRunning && state.t === 0) drawRichText(context, 'drag the ball back to compress the spring, then let go', wx(-0.3), floor - 52, palette.muted, 9);
 
     const highest = floor - state.maxHeight * scale;
     line(context, wx(FLAT_LENGTH), highest, width - 10, highest, palette.pink, 1, [4, 4]);
@@ -150,22 +192,17 @@ export const LauncherLab = () => {
         onDraw={draw}
         onAdvance={(dt) => advanceLaunch(launch.current, latest.current, dt)}
         onReadout={() => tick((count) => count + 1)}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={() => (drag.current = null)}
       />
       <ControlBar>
         {control('Spring constant, k', k, `${k} N m⁻¹`, 40, 200, 10, setK)}
         {control('Compression, x', x, `${x.toFixed(2)} m`, 0.05, 0.25, 0.01, setX, true)}
         {control('Mass of the ball', m, `${m.toFixed(2)} kg`, 0.2, 1, 0.05, setM)}
         <div style={{ gridColumn: '1 / -1', display: 'flex', gap: 8 }}>
-          <Button
-            variant="contained"
-            onClick={() => {
-              launch.current = newLaunch(x);
-              launch.current.isRunning = true;
-              tick((count) => count + 1);
-            }}
-          >
-            FIRE
-          </Button>
+          <Button variant="contained" onClick={fire}>FIRE</Button>
           <Button variant="outlined" onClick={() => reset(x)}>Reset</Button>
         </div>
         <Readout>
