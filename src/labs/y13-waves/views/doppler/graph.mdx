@@ -1,0 +1,53 @@
+import { NearFarObservers } from '../../figures/DopplerFigures';
+import { DopplerGraph } from '../../sims/DopplerGraph';
+
+## Doppler graphs · frequency heard as a source passes
+
+Exam questions often show a graph of observed frequency and ask what it tells you. The source drives past the observer again and again, and the graph draws itself each time.
+
+<DopplerGraph />
+
+<ContentCard title="Reading the graph">
+
+- **Flat high section:** approaching at constant speed. The pitch is steady, not rising.
+- **Flat low section:** receding at constant speed.
+- **Passes through f** when the source is level with the observer: at that moment no part of its velocity is towards or away from the observer.
+- **Close observer:** a sudden, steep drop. **Far observer:** the same two flat levels, but a gentle S-shaped change. The reason is explained below.
+- **Sloping ends:** the speed is changing (accelerating or slowing).
+
+</ContentCard>
+
+### Why a far observer hears a gradual change
+
+<Note>The pitch depends on how fast the source moves **along the line of sight**, the line from the source to the observer. Only that part of its motion squashes or stretches the wavelength. If the source's velocity makes an angle α with the line of sight, the part directed towards the observer is **$v_s\cos\alpha$**, so $f' = f\,v_w/(v_w - v_s\cos\alpha)$. Both observers hear the same source at the same speed. The difference is **how quickly α swings from 0° to 180°** as the source goes past.</Note>
+
+<NearFarObservers />
+
+<CardGrid columns={2}>
+<ContentCard title="Step by step">
+
+1. **Far away on either side**, the line of sight lies almost along the road for _every_ observer (α ≈ 0° approaching, α ≈ 180° receding). So near and far observers hear the **same two plateau frequencies**.
+2. **Level with the observer**, α = 90° for both. The source is moving neither towards nor away, so both hear exactly f.
+3. **In between**, α changes noticeably only while the source is within about one observer-distance D of the closest point. From D before it to D after it, α goes from 45° to 135°: the component changes from $0.71\,v_s$ towards to $0.71\,v_s$ away.
+4. So most of the drop happens over about **2D of road**, which takes a time of about **$2D/v_s$**. A bigger D spreads the same drop over more road and more time.
+
+</ContentCard>
+<ContentCard title="Numbers: source at 30 m s⁻¹">
+
+| Observer       | Road for most of the drop | Time   | Heard as             |
+| -------------- | ------------------------- | ------ | -------------------- |
+| Near, D = 5 m  | ≈ 10 m                    | ≈ 0.3 s | a sudden drop        |
+| Far, D = 100 m | ≈ 200 m                   | ≈ 7 s  | a slow, steady glide |
+
+Press **Compare near & far** in the lab above to draw both curves on the same axes. They share the same plateaus and both cross f at 0 m; only the steepness of the middle section differs.
+
+</ContentCard>
+</CardGrid>
+
+<ModelAnswer title="Model answer · near and far observers (like 2025 Q1(c))">
+
+When the source is a long way off, it is moving almost directly towards both observers, so the whole of $v_s$ shortens the wavelength reaching each of them. Both hear the same high frequency. As it gets closer, the angle between its velocity and the line of sight to the far observer grows much sooner than for the near observer. The component of velocity towards the far observer therefore falls gradually, the wavelength reaching them gets gradually longer, and since the speed of sound is constant, the frequency they hear decreases gradually. When the source is level with them, there is no component towards or away from either observer, so both hear the emitted frequency. Afterwards the source is moving away; the near observer's line of sight swings round almost at once, giving a sudden drop to the low frequency, while the far observer's frequency keeps decreasing gradually until it reaches the same low value.
+
+</ModelAnswer>
+
+[Revise further · The Doppler effect ↗](https://highstandards.co.nz/subjects/physics/3/wave-systems/doppler-effect/the-doppler-effect)

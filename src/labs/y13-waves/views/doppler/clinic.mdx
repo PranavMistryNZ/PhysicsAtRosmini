@@ -1,0 +1,92 @@
+import { PairSolver } from '../../sims/PairSolver';
+
+## Calculation clinic · Doppler effect
+
+One formula, used carefully. Predict first, calculate second, check third.
+
+<CardGrid columns={2}>
+<ContentCard title="Changes">
+
+- Wavelength reaching the observer (shorter ahead, longer behind)
+- Observed frequency f′
+
+</ContentCard>
+<ContentCard title="Does NOT change">
+
+- Speed of sound (set by the air)
+- Frequency the source emits
+- Amplitude. Getting louder is because it's closer, not the Doppler effect.
+
+</ContentCard>
+</CardGrid>
+
+### The method
+
+<CardGrid columns={4}>
+<ContentCard title="1 · Predict">
+
+Approaching → wavelength shorter, f′ > f. Receding → wavelength longer, f′ < f.
+
+</ContentCard>
+<ContentCard title="2 · Convert">
+
+km h⁻¹ ÷ 3.6 → m s⁻¹. (90 km h⁻¹ = 25 m s⁻¹)
+
+</ContentCard>
+<ContentCard title="3 · Substitute">
+
+$f' = f\,v_w/(v_w \pm v_s)$: − approaching, + receding. $v_w$ is always on top.
+
+</ContentCard>
+<ContentCard title="4 · Check">
+
+Does the answer go the way you predicted? If not, you used the wrong sign.
+
+</ContentCard>
+</CardGrid>
+
+<Note>**Observed wavelength:** ahead $\lambda' = (v_w - v_s)/f$, behind $\lambda' = (v_w + v_s)/f$. **Unknown speed:** substitute the numbers and rearrange. Don't try to memorise a rearranged formula.</Note>
+
+### Approach–recede pair solver
+
+<Note>You hear a siren approach then recede, but you don't know $f$ or $v_s$. Divide the two equations: $f'_{\text{app}}/f'_{\text{rec}} = (v + v_s)/(v - v_s)$. Try it, then check against the solver.</Note>
+
+<PairSolver />
+
+Notice that the true f is **not** the average of the two values. The rise on approach is bigger than the drop when receding.
+
+<WorkedExample title="Worked example · find the speed of a car">
+
+A car horn emits 400 Hz. A stationary listener hears 432 Hz as it approaches. v = 340 m s⁻¹.
+
+$432 = 400 \times 340/(340 - v_s) \to 340 - v_s = 400 \times 340/432 = 314.8 \to v_s \approx$ **25 m s⁻¹** (≈ 91 km h⁻¹).
+
+</WorkedExample>
+
+<WorkedExample title="Worked example · wavelength behind a train">
+
+A train whistle (750 Hz) moves away at 34 m s⁻¹. v = 340 m s⁻¹. Behind the train: $\lambda' = (340 + 34)/750 =$ **0.499 m**, so $f' = 340/0.499 \approx$ **682 Hz**. Check: $f\,v/(v + v_s) = 750 \times 340/374 = 682\,\mathrm{Hz}$ ✓.
+
+</WorkedExample>
+
+### Where the Doppler effect is used
+
+<CardGrid columns={3}>
+<ContentCard title="Speed guns & radar">
+
+Reflected microwaves come back shifted. The size of the shift gives the vehicle's speed.
+
+</ContentCard>
+<ContentCard title="Medical ultrasound">
+
+Ultrasound reflected from moving blood cells shows the speed and direction of blood flow.
+
+</ContentCard>
+<ContentCard title="Weather & astronomy">
+
+Weather radar tracks rain and wind. Light from receding galaxies is red-shifted (beyond this course).
+
+</ContentCard>
+</CardGrid>
+
+[Revise further · Doppler calculations ↗](https://highstandards.co.nz/subjects/physics/3/wave-systems/doppler-effect/doppler-calculations)

@@ -1,0 +1,185 @@
+import { CircularSource, MachPanels, SpectrumShift } from '../../figures/DopplerFigures';
+import { MovingWavefronts, StationaryWavefronts } from '../../sims/DopplerIntro';
+
+## Doppler effect foundations
+
+These ideas explain why a passing siren changes pitch. Open each panel for the detail you need.
+
+<IntroStep title="3.1.1 · What is the Doppler effect?">
+
+The **Doppler effect** is the apparent change in the observed frequency of a wave caused by relative motion between the source and the observer. For example, an ambulance siren seems to drop in pitch as it passes.
+
+**The model used in this standard:** the observer is stationary relative to the air and the source moves. The speed of sound is set by the medium, so a moving source changes the _wavelength_ reaching the observer, not the sound speed.
+
+</IntroStep>
+
+<IntroStep title="3.1.2 · Stationary source">
+
+<StationaryWavefronts />
+
+Wavefronts are evenly spaced in every direction.
+
+A stationary source emits frequency $f$. Its wavefronts are a distance $\lambda$ apart and travel at wave speed $v$, so $v=f\lambda$. Observers on both sides (green) hear the **same pitch**.
+
+</IntroStep>
+
+<IntroStep title="3.1.3 · Moving source">
+
+<MovingWavefronts />
+
+The source moves right, so the wavefronts bunch up in front and spread out behind.
+
+As the source moves forward at speed $v_{s}$, each wavefront is emitted from a new position further forward. Wavefronts are **closer together in front** and **further apart behind**.
+
+The wave speed is unchanged, so by $f=\frac{v}{\lambda}$ an observer in front hears a **higher pitch** and one behind hears a **lower pitch**.
+
+</IntroStep>
+
+<IntroStep title="3.1.4 · Observed frequency">
+
+For a stationary observer and a moving source:
+
+<Formula>{String.raw`f'=f\frac{v_{w}}{v_{w}\pm v_{s}}`}</Formula>
+
+Use **−** for an approaching source (shorter λ, higher f′) and **+** for a receding source (longer λ, lower f′). Check that your answer goes the way you predicted.
+
+<SectionLink to="doppler/clinic">Calculation method (3.4) →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="3.1.5 · Doppler-shift graph">
+
+For a source moving at steady speed, the observed frequency stays **above** the emitted frequency while the source approaches. It drops through the emitted frequency as the source passes, then stays **below** it while the source recedes.
+
+The source speed does not change the wave speed in the stationary air.
+
+<SectionLink to="doppler/graph">Doppler graphs (3.3) →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="3.1.6 · Apparent wavelength">
+
+The **source (true) wavelength** is the wavelength the source would produce at rest, $\lambda=\frac{v_w}{f}$. The **apparent wavelength** λ′ is the spacing of the wavefronts that actually reach the observer.
+
+During one period the source moves a distance $\frac{v_s}{f}$. Each new wavefront is emitted that much closer to the one in front and that much further from the one behind:
+
+<Formula>{String.raw`\lambda'_{\text{ahead}}=\lambda-\frac{v_s}{f}=\frac{v_w-v_s}{f}\qquad \lambda'_{\text{behind}}=\lambda+\frac{v_s}{f}=\frac{v_w+v_s}{f}`}</Formula>
+
+The wave speed is the same for both the true and the apparent wave, so
+
+<Formula>{String.raw`v_w=f\lambda=f'\lambda'`}</Formula>
+
+Wavefronts ahead of the source are **compressed** (shorter λ′, higher f′). Wavefronts behind are **stretched** (longer λ′, lower f′).
+
+<WorkedExample title="Worked example · both apparent wavelengths">
+
+A 440 Hz horn moves at 20 m s⁻¹; v = 340 m s⁻¹. True wavelength $\lambda = 340/440 = 0.773\ \text{m}$. The shift is $v_s/f = 20/440 = 0.045\ \text{m}$.
+
+Ahead: $\lambda' = 0.727\ \text{m}$, so $f' = 340/0.727 =$ **468 Hz**. Behind: $\lambda' = 0.818\ \text{m}$, so $f' = 340/0.818 =$ **416 Hz**.
+
+</WorkedExample>
+
+**Averages:** the wavelength is shortened ahead and lengthened behind by the same amount, so the true wavelength _is_ the average of the two apparent wavelengths. The true frequency is _not_ the average of the two apparent frequencies (here the average is 442 Hz, not 440 Hz). Always calculate it.
+
+</IntroStep>
+
+<IntroStep title="3.1.7 · Observer to the side of the path">
+
+Only the part of the source’s velocity that points **along the line joining the source and the observer** changes the wavelength the observer receives.
+
+- **Directly ahead of the source** (the source moves straight at the observer): the full speed counts. The wavelength is compressed by the greatest amount and f′ is highest.
+- **At an angle to the path:** only a component of the velocity counts, so the wavelength is compressed, but by less.
+- **At right angles to the path** (the source is level with the observer and moving across the line of sight): no component points towards the observer, so λ′ = λ and the true frequency is heard, just for that instant.
+- **Behind the source:** the wavelength is stretched and f′ is lower, by the greatest amount directly behind.
+
+So an observer standing back from the road hears the pitch slide smoothly from high to low as a car passes, while an observer almost on the line of travel hears it drop suddenly. When the source is very far away the angle is tiny, so the observer is effectively in line and the usual equation applies.
+
+<SectionLink to="doppler/graph">Near and far observers on the graph (3.3) →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="3.1.8 · Source moving in a circle">
+
+A source on a circular path (a buzzer whirled on a string, a siren on a roundabout) keeps changing direction. For an observer outside the circle it is alternately moving towards them, across their line of sight, and away from them.
+
+<CircularSource />
+
+- The pitch **rises and falls once per revolution**, sweeping smoothly between a highest and a lowest value.
+- Highest: $f'=f\frac{v_w}{v_w-v_s}$ when moving straight towards the observer. Lowest: $f'=f\frac{v_w}{v_w+v_s}$ when moving straight away.
+- The true frequency is heard at the nearest and furthest points, where the source moves across the line of sight.
+- The source speed comes from the circular motion: $v_s=\frac{2\pi r}{T}$.
+- An observer at the **centre** of the circle hears no change: the source never moves towards or away from them.
+
+<WorkedExample title="Worked example · whirled buzzer">
+
+A 500 Hz buzzer is whirled in a circle of radius 0.80 m at 2.0 revolutions per second; v = 340 m s⁻¹.
+
+$v_s = 2\pi r/T = 2\pi\times0.80/0.50 = 10.1\ \text{m s}^{-1}$.
+
+Highest: $500\times340/(340-10.1) =$ **515 Hz**. Lowest: $500\times340/(340+10.1) =$ **486 Hz**. The pitch wobbles between these twice every second.
+
+</WorkedExample>
+
+</IntroStep>
+
+<IntroStep title="3.1.9 · Doppler effect and beats together">
+
+Beats are heard when two sounds of slightly different frequency arrive together: $f_{\text{beat}}=\lvert f_1-f_2\rvert$. A moving source changes the frequency that _arrives_, so two sources that would otherwise match can produce beats when one of them moves.
+
+**Method:** find the frequency the observer receives from each source first (using the Doppler equation for any source that is moving), then subtract.
+
+<WorkedExample title="Worked example · one whistle carried away">
+
+Two identical whistles sound at 800 Hz. One stays beside the listener; the other is carried directly away at 5.0 m s⁻¹. v = 340 m s⁻¹.
+
+Moving whistle: $f' = 800\times340/(340+5.0) = 788.4\ \text{Hz}$. Stationary whistle: 800 Hz.
+
+$f_{\text{beat}} = 800 - 788.4 =$ **11.6 Hz**. The loudness rises and falls about 12 times each second.
+
+</WorkedExample>
+
+- If the moving source speeds up, its apparent frequency moves further from the stationary one, so the beat frequency **increases**.
+- Working backwards, a measured beat frequency gives two possible apparent frequencies (f ± f<sub>beat</sub>). Decide which is right from the direction of motion: approaching must be higher, receding must be lower.
+
+<SectionLink to="standing/beats">Beats lab (2.4) →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="3.1.10 · Faster sources: the sound barrier and sonic boom (extension)">
+
+The faster the source, the more the wavefronts ahead of it are squeezed together.
+
+<MachPanels />
+
+- **Slower than sound (subsonic):** the usual Doppler effect. Wavefronts are compressed ahead and the pitch is raised.
+- **At the speed of sound (Mach 1):** the source keeps up with its own wavefronts. They pile up on top of each other at the front of the source, building a region of very high pressure: the **sound barrier**.
+- **Faster than sound (supersonic):** the source outruns its wavefronts. They overlap along a cone trailing behind it, forming a **shock wave**.
+
+When the shock wave sweeps past an observer, all that piled-up sound arrives at once as a **sonic boom**. Nothing is heard before it, because the source arrives ahead of its own sound. Afterwards the observer hears the ordinary sound of the source moving away, at a lowered pitch.
+
+**Examples:** the crack of a whip is a small sonic boom made when the tip moves faster than sound. A supersonic bullet makes two sounds: the crack of its own shock wave and the bang of the gun, which arrives later.
+
+The equation $f' = f\,v_w/(v_w - v_s)$ only works for sources slower than sound. At $v_s = v_w$ it would divide by zero. Sonic booms are not listed in AS91523, but they are a good test of whether you understand how wavefronts bunch up.
+
+</IntroStep>
+
+<IntroStep title="3.1.11 · Red shift and blue shift (extension)">
+
+Light is also Doppler shifted when its source moves towards or away from us. Astronomers measure the shift using the dark lines in a spectrum, which sit at known wavelengths when the source is at rest.
+
+<SpectrumShift />
+
+- **Red shift:** the source is moving away, so the waves reaching us are stretched. Every spectral line appears at a longer wavelength, towards the red end.
+- **Blue shift:** the source is approaching, so the waves are compressed. Every line appears at a shorter wavelength, towards the blue end. The Andromeda galaxy is a well-known example.
+- Almost all galaxies are red shifted, and the more distant the galaxy, the larger its red shift. This is key evidence that the universe is expanding.
+- A star in orbit around another object is alternately red shifted and blue shifted as it moves away from us and then towards us, in the same way as a sound source moving in a circle.
+
+AS91523 assesses the Doppler effect for mechanical waves (such as sound) with a stationary observer. Red shift is a useful application to know about, but the equation in the resource booklet is not used to calculate it for light.
+
+</IntroStep>
+
+**Formulas:** every equation for this standard is on one page, with what is supplied in the exam.
+
+<SectionLink to="map/formulas">Open formula sheet →</SectionLink>
+
+<SectionLink to="doppler/simulation">Explore Doppler waves →</SectionLink>
