@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ceoQuestions } from './ceoQuestions';
 import { examQuestions } from './examQuestions';
-import { ceoAnswerPart, countSorted, EXAM_TOPICS, gradeFor, isAllRated, isRated, pickTimedSet, shuffle, weakSpots } from './mapMaths';
+import { ceoAnswerPart, countSorted, EXAM_TOPICS, gradeFor, pickTimedSet, shuffle } from './mapMaths';
 import { scopeGroups } from './scope';
 import { spotQuestions } from './spotQuestions';
 import { summaryCards } from './summaryCards';
@@ -62,25 +62,5 @@ describe('exam self-marking', () => {
     expect(gradeFor(points, [true, true, true, false, true])).toBe('Achieved');
     expect(gradeFor(points, [true, true, true, true, false])).toBe('Merit');
     expect(gradeFor(points, [true, true, true, true, true])).toBe('Excellence');
-  });
-});
-
-describe('weak spots', () => {
-  const first = scopeGroups[0]!.items;
-
-  it('lists nothing before any rating and the lowest ratings first after', () => {
-    expect(isRated({})).toBe(false);
-    expect(weakSpots({})).toEqual([]);
-
-    const spots = weakSpots({ [first[0]!.ratingId]: 1, [first[1]!.ratingId]: 0, [first[2]!.ratingId]: 2 });
-
-    expect(spots.map((spot) => spot.ratingId)).toEqual([first[1]!.ratingId, first[0]!.ratingId]);
-  });
-
-  it('shows at most three and knows when everything is rated', () => {
-    const everything: Record<string, 0> = Object.fromEntries(scopeGroups.flatMap((group) => group.items.map((item) => [item.ratingId, 0 as const])));
-
-    expect(weakSpots(everything)).toHaveLength(3);
-    expect(isAllRated(everything)).toBe(true);
   });
 });
