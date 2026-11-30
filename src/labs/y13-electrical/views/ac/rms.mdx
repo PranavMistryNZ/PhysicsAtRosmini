@@ -1,0 +1,13 @@
+import { RmsSim } from '../../sims/RmsSim';
+
+<SectionIdentity number="4.2" title="rms and heating">Why 230 V AC heats a resistor like 230 V DC, even though it peaks at 325 V.</SectionIdentity>
+
+## Peak, rms and power
+
+Top: the AC voltage, with dashed lines at ±$V_{\text{rms}}$. Bottom: the power in the resistor, which goes up and down twice per cycle, with its average shown. The two lamps compare AC with a DC supply equal to $V_{\text{rms}}$: their average brightness matches. The AC lamp flickers at twice the supply frequency (slowed down here).
+
+<RmsSim />
+
+### Why √2?
+
+<Note>Power is proportional to $V^{2}$. Over a cycle, $\sin^{2}$ averages to exactly $\tfrac{1}{2}$, so the average power is $\tfrac{1}{2} \times V_{\text{max}}^{2}/R$. The DC voltage giving that power satisfies $V_{\text{DC}}^{2} = \tfrac{1}{2}V_{\text{max}}^{2}$, so $V_{\text{DC}} = V_{\text{max}}/\sqrt{2}$. That DC value is what we call $V_{\text{rms}}$: the square <strong>R</strong>oot of the <strong>M</strong>ean of the <strong>S</strong>quare.</Note>

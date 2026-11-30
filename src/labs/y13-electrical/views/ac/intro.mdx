@@ -1,0 +1,143 @@
+<SectionIdentity number="04" title="AC circuits">rms values, phase, reactance, impedance and resonance.</SectionIdentity>
+
+## Alternating current circuits
+
+Seven ideas. Watch for one point the 2025 examiners raised: peak voltage is $\sqrt{2} \times V_{\text{rms}}$, not $\sqrt{2V_{\text{rms}}}$.
+
+<IntroStep title="4.1.1 · Describing AC">
+
+An alternating voltage varies sinusoidally: $V = V_{\text{max}} \sin \omega t$, and similarly for current.
+
+<ul><li><strong>Frequency $f$</strong>: cycles per second (Hz). NZ mains is 50 Hz.</li><li><strong>Angular frequency $\omega = 2\pi f$</strong> (rad s⁻¹), as in circular motion and SHM. One cycle is $2\pi$ rad.</li><li><strong>Peak value</strong> $V_{\text{max}}$ or $\mathrm{I}_{\text{max}}$: the amplitude of the waveform.</li></ul>
+
+</IntroStep>
+
+<IntroStep title="4.1.2 · rms values: the heating effect">
+
+The power in a resistor, $P = \mathrm{I}^{2}R$, is always positive but varies between 0 and its peak value twice each cycle. The <strong>average</strong> power is half the peak power.
+
+The <strong>rms (root mean square)</strong> current is the steady DC current that would produce the same heating in the same resistor:
+
+<Formula>
+
+$$
+\mathrm{I}_{\text{rms}}=\dfrac{\mathrm{I}_{\text{max}}}{\sqrt{2}}\quad V_{\text{rms}}=\dfrac{V_{\text{max}}}{\sqrt{2}}
+$$
+
+</Formula>
+
+NZ mains is <strong>230 V rms</strong>, so the peak is √2 × 230 = <strong>325 V</strong>. Meter readings and appliance labels are rms values unless stated otherwise, so $P = V_{\text{rms}}\mathrm{I}_{\text{rms}}$ gives the average power.
+
+</IntroStep>
+
+<IntroStep title="4.1.3 · Resistors: in phase">
+
+For a resistor, $V = \mathrm{I}R$ at every instant, so voltage and current peak at the same time: they are <strong>in phase</strong>. Resistance does not depend on frequency.
+
+</IntroStep>
+
+<IntroStep title="4.1.4 · Capacitors: current leads voltage">
+
+Current flows onto a capacitor fastest when its voltage is changing fastest (as it passes zero), and the current is zero when the voltage is at its peak and momentarily not changing. So <strong>the current leads the voltage by ¼ cycle (90°)</strong>.
+
+<Formula>
+
+$$
+X_C=\dfrac{1}{\omega C}
+$$
+
+</Formula>
+
+<strong>Capacitive reactance $X_{C}$</strong> (Ω) is the capacitor's opposition to AC. At high frequency the capacitor charges and discharges many times a second, so a large current flows: $X_{C}$ is small. For DC ($f$ = 0), $X_{C}$ is infinite and no steady current flows.
+
+</IntroStep>
+
+<IntroStep title="4.1.5 · Inductors: voltage leads current">
+
+An inductor's back emf is greatest when the current is changing fastest (as it passes zero). So <strong>the voltage leads the current by ¼ cycle (90°)</strong>.
+
+<Formula>
+
+$$
+X_L=\omega L
+$$
+
+</Formula>
+
+<strong>Inductive reactance $X_{L}$</strong> rises with frequency: faster changes in current mean a bigger back emf. For DC, $X_{L} = 0$ and only the coil's resistance remains.
+
+<strong>Memory aid, "CIVIL":</strong> in a <strong>C</strong>apacitor, <strong>I</strong> (the current, $\mathrm{I}$) leads <strong>V</strong>; <strong>V</strong> leads <strong>I</strong> in an inductor (<strong>L</strong>). Reactances don't dissipate energy on average: the energy stored each quarter cycle is returned in the next.
+
+</IntroStep>
+
+<IntroStep title="4.1.6 · Phasors and impedance">
+
+A <strong>phasor</strong> is a rotating arrow whose length is a peak (or rms) value and whose angle shows its phase. In a <strong>series</strong> circuit the current is the same everywhere, so draw the current along the reference axis. Then:
+
+<ul><li>$V_{R}$ points along the current (in phase).</li><li>$V_{L}$ points 90° ahead (up).</li><li>$V_{C}$ points 90° behind (down).</li></ul>
+
+The supply voltage is the <strong>vector sum</strong>, not the ordinary sum. Dividing each voltage by $\mathrm{I}$ gives the impedance triangle:
+
+<Formula>
+
+$$
+Z=\sqrt{R^2+{(X_L-X_C)}^2}\quad V=\mathrm{I}Z\quad \tan \varphi=\dfrac{X_L-X_C}{R}
+$$
+
+</Formula>
+
+<strong>Impedance $Z$</strong> (Ω) is the total opposition to AC. $\varphi$ is the phase angle between the supply voltage and the current.
+
+</IntroStep>
+
+<IntroStep title="4.1.7 · Resonance in LCR circuits">
+
+As frequency increases, $X_{L}$ rises and $X_{C}$ falls. At one frequency they are equal and cancel:
+
+<Formula>
+
+$$
+\omega L=\dfrac{1}{\omega C}\quad \Rightarrow\quad f_0=\dfrac{1}{2\pi \sqrt{LC}}
+$$
+
+</Formula>
+
+At the <strong>resonant frequency</strong>: $Z = R$ (its minimum), so the current is a <strong>maximum</strong>; the supply voltage and current are <strong>in phase</strong>; and $V_{L}$ and $V_{C}$ are equal and opposite. Each can be much larger than the supply voltage.
+
+</IntroStep>
+
+<IntroStep title="4.1.8 · Instantaneous values: using V = V_max sin ω t">
+
+The <strong>instantaneous</strong> voltage or current is its value at one particular moment. For AC that starts at zero and rises:
+
+<Formula>
+
+$$
+V=V_{\text{max}}\sin \omega t\qquad \mathrm{I}=\mathrm{I}_{\text{max}}\sin \omega t\qquad \omega=2\pi f=\dfrac{2\pi}{T}
+$$
+
+</Formula>
+
+<ul><li>$\omega t$ is an angle in <strong>radians</strong>. Set your calculator to RAD before using these equations.</li><li>The value swings between $+V_{\text{max}}$ and $-V_{\text{max}}$. A negative answer means the voltage (or current) is in the reverse direction at that moment.</li><li>In a resistor the voltage and current are in phase, so both equations use the same $\omega t$.</li></ul>
+
+<WorkedExample title="Worked example · voltage at a given time">
+
+A 50 Hz supply has a peak voltage of 17 V. Find the voltage 3.0 ms after it passes through zero going positive.
+
+$\omega = 2\pi f = 2\pi\times50 = 314\ \text{rad s}^{-1}$, so $\omega t = 314\times0.0030 = 0.942\ \text{rad}$.
+
+$V = 17\sin(0.942) =$ <b>13.8 V</b>. (In degree mode the calculator would give 0.28 V, which is wrong.)
+
+</WorkedExample>
+
+<WorkedExample title="Worked example · time to reach a given value">
+
+For the same supply, when does the voltage first reach 8.5 V?
+
+$\sin\omega t = 8.5/17 = 0.50$, so $\omega t = \sin^{-1}(0.50) = 0.524\ \text{rad}$ and $t = 0.524/314 =$ <b>1.7 ms</b>.
+
+Check: the period is 20 ms, and a sine wave reaches half its peak one-twelfth of the way through a cycle: 20/12 = 1.7 ms ✓.
+
+</WorkedExample>
+
+</IntroStep>

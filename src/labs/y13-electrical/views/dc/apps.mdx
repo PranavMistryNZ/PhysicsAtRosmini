@@ -1,0 +1,95 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+
+<SectionIdentity number="1.6" title="Applications of DC circuits">Internal resistance and Kirchhoff's laws in everyday technology.</SectionIdentity>
+
+## Where do we use these ideas?
+
+Internal resistance explains why batteries sag, heat up and wear out. Kirchhoff's rules underlie every circuit, from house wiring to battery packs.
+
+<CardGrid columns={2}>
+
+<ContentCard title="Starting a car">
+
+<Note>Lost volts</Note>
+
+The starter motor draws a very large current, over 100 A, from the 12 V battery. If the headlights are on, they dim while the engine cranks.
+
+<Note>Huge current → large lost volts $\mathrm{I}r$ → terminal voltage drops → lights get less voltage</Note>
+
+<b>Exam angle:</b> car batteries are built with a very small $r$ so they can deliver big currents. On a cold morning $r$ rises, which is why flat batteries show up in winter.
+
+</ContentCard>
+
+<ContentCard title="Battery health testers">
+
+<Note>$V\text{–}\mathrm{I}$ graph</Note>
+
+A battery tester puts a known load on the battery and measures how far the terminal voltage drops. An old battery can still read its full emf with no load.
+
+<Note>Battery ages → internal resistance increases → bigger voltage drop under load → tester shows "replace"</Note>
+
+<b>Exam angle:</b> an open-circuit voltmeter reading shows $\varepsilon$, not $r$. You need a current flowing to reveal $r$.
+
+</ContentCard>
+
+<ContentCard title="Fast charging and heat">
+
+<Note>$\mathrm{I}^{2}r$</Note>
+
+Phones and power banks warm up during fast charging and heavy use.
+
+<Note>Large current through internal resistance → power wasted as heat $P = \mathrm{I}^{2}r$ → battery temperature rises</Note>
+
+<b>Exam angle:</b> doubling the current makes four times the heat. Chargers slow down near full charge partly to limit this.
+
+</ContentCard>
+
+<ContentCard title="Battery packs">
+
+<Note>Series &amp; parallel</Note>
+
+Power tools, e-bikes and electric cars use packs of many small cells. Cells in series add their emfs for a higher voltage; parallel groups share the current.
+
+<Note>Series: emfs add, and so do internal resistances. Parallel: same emf, but the current is shared so each cell's lost volts are smaller.</Note>
+
+<b>Exam angle:</b> Kirchhoff's loop rule explains why mismatched cells in parallel push current into each other.
+
+</ContentCard>
+
+<ContentCard title="Jump-starting">
+
+<Note>Kirchhoff</Note>
+
+Jumper leads connect a good battery in parallel with a flat one: positive to positive, negative to negative.
+
+<Note>Good battery's emf is larger → net current flows into the flat battery → it charges, and helps power the starter</Note>
+
+<b>Exam angle:</b> exactly the two-cell circuit in 1.3. Connecting the leads the wrong way puts the emfs in series around a near-zero resistance loop, giving a huge, dangerous current.
+
+</ContentCard>
+
+<ContentCard title="House wiring">
+
+<Note>Junction rule</Note>
+
+Appliances in a house are wired in parallel, so each gets the full mains voltage and can be switched on independently.
+
+<Note>Each appliance switched on → another parallel branch → total current from the switchboard rises → a circuit breaker trips if the total gets too high</Note>
+
+<b>Exam angle:</b> the current in the supply cable is the sum of all the branch currents (junction rule).
+
+</ContentCard>
+
+</CardGrid>
+
+<ExamQuestion title="EXPLAIN IT" subject="Dimming headlights · Merit / Excellence-style">
+
+A car's headlights dim noticeably while the starter motor is turning the engine. Explain why, using the idea of internal resistance.
+
+<ModelAnswer title="Show model answer">
+
+The headlights and starter motor are connected in parallel across the battery. When the starter motor runs, it adds a very low-resistance branch, so the total external resistance drops and the current drawn from the battery becomes very large. The battery has internal resistance $r$, so the lost volts $\mathrm{I}r$ become large. Since the terminal voltage is $V = \varepsilon - \mathrm{I}r$, the terminal voltage falls, and the headlights, connected across the terminals, receive less voltage. Their power $(V^{2}/R)$ drops, so they dim. When the starter stops, the current falls, $\mathrm{I}r$ falls, and the lights brighten again.
+
+</ModelAnswer>
+
+</ExamQuestion>

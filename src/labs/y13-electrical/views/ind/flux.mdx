@@ -1,0 +1,94 @@
+import { LabFigure } from '../../../../components/content/LabFigure';
+
+<SectionIdentity number="3.1" title="Flux & Faraday">Where induced emfs come from, how big they are, and which way they push.</SectionIdentity>
+
+## Magnetic flux and electromagnetic induction
+
+Six ideas underpin the whole topic. Open each panel for the detail.
+
+<IntroStep title="3.1.1 · Flux density and magnetic flux">
+
+<strong>Magnetic flux density $(B)$</strong> is the strength of a magnetic field at a point. Unit: tesla (T). On a diagram it is shown by how closely the field lines are packed.
+
+<strong>Magnetic flux $(\Phi )$</strong> is the total amount of field passing through an area. Unit: weber (Wb), where $1 \,\mathrm{Wb} = 1 \,\mathrm{T} \,\mathrm{m}^{2}$.
+
+<Formula>
+
+$$
+\Phi=BA
+$$
+
+</Formula>
+
+Here $A$ is the area <strong>perpendicular</strong> to the field. Tilt a loop and fewer field lines pass through it; turn it edge-on and the flux is zero even though $B$ is unchanged.
+
+<LabFigure caption="Same field, same loop: only the area facing the field counts.">
+
+<svg viewBox="0 0 640 200" role="img" aria-label="Three loops in a uniform field: face-on has maximum flux, tilted has less, edge-on has zero">
+<defs><marker id="arrB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#87bbec" /></marker></defs>
+<g stroke="#87bbec" strokeWidth="1.6" markerEnd="url(#arrB)" opacity=".85">
+<line x1="10" y1="40" x2="630" y2="40" /><line x1="10" y1="75" x2="630" y2="75" /><line x1="10" y1="110" x2="630" y2="110" /><line x1="10" y1="145" x2="630" y2="145" /></g>
+<ellipse cx="120" cy="92" rx="16" ry="62" fill="rgba(240,166,106,.18)" stroke="#f0a66a" strokeWidth="4" />
+<ellipse cx="320" cy="92" rx="34" ry="62" transform="rotate(35 320 92)" fill="rgba(240,166,106,.12)" stroke="#f0a66a" strokeWidth="4" />
+<line x1="520" y1="30" x2="520" y2="154" stroke="#f0a66a" strokeWidth="5" transform="rotate(90 520 92)" />
+<g className="mu" fontSize="13" fontFamily="Arial" textAnchor="middle"><text x="120" y="188">face-on: Φ = BA (max)</text><text x="320" y="188">tilted: smaller Φ</text><text x="520" y="188">edge-on: Φ = 0</text></g>
+<text x="600" y="28" fill="#87bbec" fontSize="13" fontFamily="Arial">B</text>
+</svg>
+
+</LabFigure>
+
+</IntroStep>
+
+<IntroStep title="3.1.2 · Ways to change the flux">
+
+An emf is induced only while the flux through a circuit is <strong>changing</strong>. Since $\Phi = BA$, there are three ways to change it:
+
+<ul><li><strong>Change $B$</strong>: move a magnet towards or away from a coil, or change the current in a nearby electromagnet.</li><li><strong>Change A</strong>: slide a rod along rails so the circuit area grows, or pull a loop out of the field.</li><li><strong>Change the angle</strong>: rotate a coil in a field, as in a generator.</li></ul>
+
+For a coil of $N$ turns, the same flux passes through every turn. The <strong>flux linkage</strong> is $N\Phi$, so more turns give a bigger emf for the same change.
+
+</IntroStep>
+
+<IntroStep title="3.1.3 · Faraday's law: emf = rate of change of flux">
+
+The induced emf equals the rate of change of flux linkage:
+
+<Formula>
+
+$$
+\varepsilon=-N\dfrac{\Delta \Phi}{\Delta t}
+$$
+
+</Formula>
+
+So on a $\Phi$–$t$ graph, the emf is <strong>minus the gradient</strong> (times $N$). A large flux that isn't changing gives zero emf; a small flux that changes quickly can give a large one.
+
+A faster magnet, a stronger magnet, or more turns all give a bigger emf. A faster magnet does not change the <em>total</em> $\Delta \Phi$, only how quickly it happens.
+
+</IntroStep>
+
+<IntroStep title="3.1.4 · Lenz's law: the induced current opposes the change">
+
+<strong>Lenz's law:</strong> the induced current flows in the direction that creates a magnetic field <em>opposing the change in flux</em> that produced it. This is the minus sign in Faraday's law.
+
+<ul><li>Push a N pole towards a coil: the near face of the coil becomes a <strong>N pole</strong>, repelling the magnet.</li><li>Pull the N pole away: the near face becomes a <strong>S pole</strong>, attracting the magnet back.</li></ul>
+
+<strong>Why it must be so (conservation of energy):</strong> if the induced current <em>helped</em> the change, the magnet would be pulled in faster, inducing more current, pulling harder… electrical energy would appear from nothing. Because the induced current opposes the motion, you must do work to move the magnet, and that work becomes the electrical energy in the circuit.
+
+</IntroStep>
+
+<IntroStep title="3.1.5 · Induction in the real world">
+
+Generators, regenerative braking, eddy-current brakes, guitar pickups, microphones and induction cooktops all run on these two laws. A magnet dropped down a copper pipe falls slowly for the same reason: eddy currents induced in the pipe oppose its motion.
+
+<SectionLink to="ind/apps">See 3.13 Applications</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="3.1.6 · Eddy currents">
+
+Induction doesn't need a coil. When a block of metal moves through a non-uniform field, or sits in a changing field, emfs are induced inside the metal itself. These drive loops of current called <strong>eddy currents</strong> that circulate within the metal.
+
+<ul><li>By Lenz's law, eddy currents <strong>oppose the motion</strong> that causes them. This is the basis of magnetic brakes, and why a magnet falls slowly down a copper pipe.</li><li>Eddy currents <strong>heat</strong> the metal $(\mathrm{I}^{2}R)$. This is useful in induction cooktops but wasteful in transformer cores, which is why cores are laminated (see 3.8.5).</li><li>Cutting slots in the metal breaks up the current loops and reduces the effect.</li></ul>
+
+</IntroStep>

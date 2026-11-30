@@ -1,0 +1,77 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+
+## DC circuits · exam-style problems
+
+Original practice questions in the style of AS91526. These are not NZQA questions.
+
+<ExamQuestion title="QUESTION ONE" subject="Torch battery · terminal voltage">
+
+A battery of emf <strong>9.0 V</strong> and internal resistance <strong>1.5 Ω</strong> is connected to a <strong>6.0 Ω</strong> lamp.
+
+<strong>(a)</strong> Calculate the current and the terminal voltage. <Level>Achievement</Level>
+
+<strong>(b)</strong> Calculate the power wasted inside the battery. <Level>Merit</Level>
+
+<strong>(c)</strong> A second identical lamp is connected in parallel with the first. Explain, with calculations, why each lamp is now dimmer than the single lamp was. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question One">
+
+<strong>(a)</strong> $\mathrm{I} = \varepsilon /(R + r) = 9.0/7.5 = 1.2 \,\mathrm{A};\qquad V = \mathrm{I}R = 1.2 \times 6.0 = 7.2 \,\mathrm{V}$
+
+<strong>(b)</strong> $P = \mathrm{I}^{2}r = 1.2^{2} \times 1.5 = 2.2 \,\mathrm{W}$
+
+<strong>(c)</strong> Two 6.0 Ω lamps in parallel have a total resistance of 3.0 Ω, so the total resistance falls to 4.5 Ω and the current rises to $9.0/4.5 = 2.0 \,\mathrm{A}$. The lost volts rise to $2.0 \times 1.5 = 3.0 \,\mathrm{V}$, so the terminal voltage falls to $6.0 \,\mathrm{V}$. Each lamp now has 6.0 V across it instead of 7.2 V, so its power $V^{2}/R$ drops from 8.6 W to 6.0 W and it is dimmer. With an ideal battery ($r$ = 0) the lamps would not dim.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION TWO" subject="Measuring ε and r">
+
+A student varies the load on a battery. With a current of <strong>0.40 A</strong> the terminal voltage is <strong>5.6 V</strong>; with <strong>1.20 A</strong> it is <strong>4.4 V</strong>.
+
+<strong>(a)</strong> Calculate the internal resistance of the battery. <Level>Merit</Level>
+
+<strong>(b)</strong> Calculate the emf. <Level>Merit</Level>
+
+<strong>(c)</strong> Calculate the short-circuit current and explain why short-circuiting a battery is dangerous. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Two">
+
+<strong>(a)</strong> The gradient of $V$ against $\mathrm{I}$ is −$r$: $r = (5.6 - 4.4)/(1.20 - 0.40) = 1.5 \,\mathrm{\Omega}$
+
+<strong>(b)</strong> $\varepsilon = V + \mathrm{I}r = 5.6 + 0.40 \times 1.5 = 6.2 \,\mathrm{V}$
+
+<strong>(c)</strong> $\mathrm{I} = \varepsilon /r = 6.2/1.5 = 4.1 \,\mathrm{A}$. With no external resistance, all the energy supplied is converted to heat in the internal resistance ($P = \mathrm{I}^{2}r \approx 26 \,\mathrm{W}$ in a small battery). The battery heats rapidly and can leak, swell or catch fire.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION THREE" subject="Kirchhoff · two cells">
+
+Two cells and three resistors form three branches between junctions X and Y, as in lab 1.3. Branch 1: a <strong>12 V</strong> cell in series with <strong>4.0 Ω</strong>. Branch 2: a <strong>6.0 V</strong> cell in series with <strong>2.0 Ω</strong>. Branch 3: a <strong>6.0 Ω</strong> resistor. Both cells have their positive terminal towards X. Ignore internal resistance.
+
+<strong>(a)</strong> Write the junction equation and two loop equations. <Level>Merit</Level>
+
+<strong>(b)</strong> Calculate the current in each branch. <Level>Excellence</Level>
+
+<strong>(c)</strong> Explain what is happening to the 6.0 V cell. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Three">
+
+<strong>(a)</strong> Take $\mathrm{I}_{1}$ upwards through the 12 V cell (into X), and $\mathrm{I}_{2}$ and $\mathrm{I}_{3}$ downwards through the 2.0 Ω and 6.0 Ω branches (out of X). Each resistor is + where its current enters.
+
+Junction X, $\Sigma \mathrm{I} = 0$ (in +, out −): $\mathrm{I}_{1} - \mathrm{I}_{2} - \mathrm{I}_{3} = 0$
+
+Left loop, $\Sigma V = 0$ (up through the 12 V cell, − to +, then through 4.0 Ω and 6.0 Ω, + to −): $12 - 4.0\,\mathrm{I}_{1} - 6.0\,\mathrm{I}_{3} = 0$
+
+Right loop, $\Sigma V = 0$, also walked clockwise (up through the 6.0 Ω against $\mathrm{I}_3$: a rise; down through the 2.0 Ω with $\mathrm{I}_2$: a fall; then down through the 6.0 V cell from + to −: a fall): $6.0\,\mathrm{I}_{3} - 2.0\,\mathrm{I}_{2} - 6.0 = 0$
+
+<strong>(b)</strong> Let $V$ be the potential of X above Y. Then $\mathrm{I}_{1} = (12 - V)/4.0$, $\mathrm{I}_{2} = (V - 6.0)/2.0$ and $\mathrm{I}_{3} = V/6.0$. Substituting into the junction rule: $(12 - V)/4 - (V - 6)/2 - V/6 = 0$, which gives $V = 6.55 \,\mathrm{V}$. So <strong>$\mathrm{I}_{1} = 1.36$ A</strong>, <strong>$\mathrm{I}_{2} = 0.27$ A</strong>, <strong>$\mathrm{I}_{3} = 1.09$ A</strong>, all positive, so every arrow was the right way round. Check $\Sigma \mathrm{I} = 0$ at X: $1.36 - 0.27 - 1.09 = 0$ ✓.
+
+<strong>(c)</strong> $\mathrm{I}_{2}$ flows downwards, so 0.27 A flows <em>into</em> the positive terminal of the 6.0 V cell, against its emf. The 12 V cell is forcing current backwards through it, so the 6.0 V cell is <strong>being charged</strong>: electrical energy is converted into chemical energy in it (if it is rechargeable).
+
+</ModelAnswer>
+
+</ExamQuestion>

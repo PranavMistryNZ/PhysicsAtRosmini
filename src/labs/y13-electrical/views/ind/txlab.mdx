@@ -1,0 +1,74 @@
+import { TxSim, TxPresetButton } from '../../sims/TxSim';
+
+<SectionIdentity number="3.9" title="Transformer lab">Change the turns, the supply and the load; watch both voltages and currents.</SectionIdentity>
+
+## Transformer lab
+
+Voltages and currents are rms values. The traces show the primary voltage (orange) and the secondary voltage (cyan) on the same scale, plus the flux in the core (violet, not to scale).
+
+<TxSim />
+
+### Try this
+
+<ul><li>Make a phone charger: 230 V in, about 5 V out. What turns ratio do you need?</li><li>Halve the load resistance. The secondary current doubles, and so does the primary current. The load sets the current.</li><li>Switch to DC and press <strong>Switch DC on</strong>. The secondary shows a brief pulse only while the flux is growing.</li><li>Lower the efficiency: the output power drops, but the primary still draws current to supply the losses.</li></ul>
+
+### Types of transformer
+
+Every transformer works the same way; what changes is the <strong>turns ratio</strong> $N_{s}/N_{p}$, which sets what it does to the voltage and current. Press a button to set the lab above up as that type.
+
+<CardGrid columns={2}>
+
+<ContentCard title="Step-up">
+
+### Step-up
+
+<strong>$N_{s} > N_{p}$</strong>, so $V_{s} > V_{p}$ and $\mathrm{I}_{s} < \mathrm{I}_{p}$ (power in = power out).
+
+<b>Used in:</b> power stations, raising the generator's 11–22 kV to 220 kV for the national grid so less energy is lost in the lines; microwave ovens (about 2 kV for the magnetron); neon signs; X-ray machines.
+
+<TxPresetButton preset="stepUp">Set up a step-up</TxPresetButton>
+
+</ContentCard>
+
+<ContentCard title="Step-down">
+
+### Step-down
+
+<strong>$N_{s} < N_{p}$</strong>, so $V_{s} < V_{p}$ and $\mathrm{I}_{s} > \mathrm{I}_{p}$.
+
+<b>Used in:</b> substations and the transformer on the power pole in your street (11 kV down to 230 V); phone and laptop chargers (230 V down to 5–20 V); doorbells and model trains; welders, which need a very large current at a low voltage.
+
+<TxPresetButton preset="stepDown">Set up a phone charger</TxPresetButton>
+
+</ContentCard>
+
+<ContentCard title="Isolating (1 : 1)">
+
+### Isolating (1 : 1)
+
+<strong>$N_{s} = N_{p}$</strong>, so $V_{s} = V_{p}$ and $\mathrm{I}_{s} = \mathrm{I}_{p}$. It does not change the voltage at all.
+
+<b>Why use it?</b> There is <strong>no wire joining the two circuits</strong>: energy crosses only through the changing magnetic flux in the core. The output is not connected to the mains or to earth, so touching one output wire (while standing on the ground) does not complete a circuit through you.
+
+<b>Used in:</b> bathroom shaver sockets, hospital and medical equipment, electricians' test benches, and audio equipment (to stop hum from earth loops).
+
+<TxPresetButton preset="isolating">Set up an isolating transformer</TxPresetButton>
+
+</ContentCard>
+
+</CardGrid>
+
+<table>
+<thead>
+<tr><th></th><th>Step-up</th><th>Step-down</th><th>Isolating</th></tr>
+</thead>
+<tbody>
+<tr><td><b>Turns</b></td><td>$N_{s} > N_{p}$</td><td>$N_{s} < N_{p}$</td><td>$N_{s} = N_{p}$</td></tr>
+<tr><td><b>Voltage</b></td><td>increased</td><td>decreased</td><td>unchanged</td></tr>
+<tr><td><b>Current</b></td><td>decreased</td><td>increased</td><td>unchanged</td></tr>
+<tr><td><b>Main job</b></td><td>high voltage, small current: less $\mathrm{I}^{2}R$ loss in transmission lines</td><td>safe, useful voltages for homes and devices</td><td>safety: separates the device from the mains</td></tr>
+<tr><td><b>Example</b></td><td>power station → 220 kV grid</td><td>street transformer 11 kV → 230 V</td><td>bathroom shaver socket</td></tr>
+</tbody>
+</table>
+
+<small><strong>Exam tip:</strong> "step-up" and "step-down" describe the <em>voltage</em>. The current changes the opposite way, because an ideal transformer cannot create energy: $V_{p}\mathrm{I}_{p} = V_{s}\mathrm{I}_{s}$. For an isolating transformer, explain that energy is transferred only by the changing magnetic flux, so there is no conducting path between the primary and secondary circuits.</small>

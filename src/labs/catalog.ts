@@ -99,6 +99,7 @@ export const labs: readonly LabMeta[] = [
     credits: 6,
     type: 'ext',
     ownsKey: matching(/^emag-(scope|exam-last|exam-hist|ceo|spot)$/),
+    load: () => import('./y13-electrical'),
   },
   {
     id: 'y12waves',

@@ -1,0 +1,105 @@
+import { LabFigure } from '../../../../components/content/LabFigure';
+
+<SectionIdentity number="3.4" title="Inductors">A coil that induces an emf in itself, and the delays, energy and sparks that follow.</SectionIdentity>
+
+## Inductors in DC circuits
+
+Six ideas. The comparison with capacitors (3.4.6) is worth learning carefully: the 2025 examiners reported many candidates mixing the two up.
+
+<IntroStep title="3.4.1 · Self-inductance and back emf">
+
+An <strong>inductor</strong> is a coil of wire, often wound on an iron core. When the current in it changes, its own magnetic flux changes, and by Faraday's law an emf is induced in the coil itself. By Lenz's law this <strong>back emf</strong> opposes the change in current.
+
+<Formula>
+
+$$
+\varepsilon=-L\dfrac{\Delta \mathrm{I}}{\Delta t}
+$$
+
+</Formula>
+
+$L$ is the <strong>self-inductance</strong>, in henry (H). A 1 H inductor produces 1 V of back emf when its current changes at 1 A s⁻¹. More turns, a larger area and an <strong>iron core</strong> all increase $L$, because each gives more flux for the same current.
+
+An inductor opposes <strong>changes</strong> in current, not current itself. With a steady current, an ideal inductor has no voltage across it.
+
+</IntroStep>
+
+<IntroStep title="3.4.2 · Switching on: the current grows gradually">
+
+<Chain>Switch closed<i>→</i>current starts to rise<i>→</i>flux in coil increases<i>→</i>back emf induced<i>→</i>opposes the rise, so current grows slowly</Chain>
+
+At the instant of switching on, $\mathrm{I} = 0$ but it is changing fastest, so the back emf equals the supply emf and the voltage across the resistor is zero. As the current rises, it changes more slowly, so the back emf shrinks and more voltage appears across the resistor. Eventually the current is steady at $\mathrm{I}_{\text{max}} = \varepsilon / R_{\text{total}}$.
+
+<LabFigure caption="Switching on: current grows (left) while the voltage across an ideal inductor decays (right).">
+
+<svg viewBox="0 0 640 210" role="img" aria-label="Current rising exponentially to a maximum, while the voltage across the inductor falls exponentially from the supply voltage to zero">
+<g stroke="#56657f" strokeWidth="1.3"><line x1="50" y1="20" x2="50" y2="180" /><line x1="50" y1="180" x2="300" y2="180" /><line x1="350" y1="20" x2="350" y2="180" /><line x1="350" y1="180" x2="600" y2="180" /></g>
+<g stroke="#6f7f9a" strokeDasharray="5 5" strokeWidth="1.2"><line x1="50" y1="40" x2="300" y2="40" /><line x1="90" y1="180" x2="90" y2="91" /><line x1="390" y1="180" x2="390" y2="129" /></g>
+<path d="M50,180 C80,98 120,60 170,48 S260,41 300,40" fill="none" stroke="#78d9f7" strokeWidth="3" />
+<path d="M350,40 C380,122 420,160 470,172 S560,179 600,180" fill="none" stroke="#d99ac6" strokeWidth="3" />
+<g className="mu" fontFamily="Arial" fontSize="13"><text x="20" y="44">I<tspan fontSize="9" dy="3">max</tspan></text><text x="56" y="16">current, I</text><text x="270" y="198">time</text><text x="84" y="198">τ</text><text x="95" y="86">63%</text>
+<text x="322" y="44">ε</text><text x="356" y="16">inductor voltage, V<tspan fontSize="9" dy="3">L</tspan></text><text x="570" y="198">time</text><text x="384" y="198">τ</text><text x="396" y="124">37%</text></g>
+</svg>
+
+</LabFigure>
+
+</IntroStep>
+
+<IntroStep title="3.4.3 · The time constant τ = L/R">
+
+<Formula>
+
+$$
+\tau=\dfrac{L}{R_{\text{total}}}
+$$
+
+</Formula>
+
+In one time constant the current rises to <strong>63%</strong> of its maximum (or falls to <strong>37%</strong> when decaying). After about <strong>$5\tau$</strong> it is effectively steady.
+
+<ul><li><strong>Bigger $L$ → longer $\tau$:</strong> a larger back emf for the same $\Delta \mathrm{I}/\Delta t$, so the current changes more slowly.</li><li><strong>Bigger $R$ → shorter $\tau$:</strong> the final current is smaller, so it is reached sooner. $R$ includes the inductor's internal resistance.</li></ul>
+
+Note the contrast with capacitors, where $\tau = RC$ and a bigger $R$ makes the circuit <em>slower</em>.
+
+</IntroStep>
+
+<IntroStep title="3.4.4 · Energy stored and real inductors">
+
+<Formula>
+
+$$
+E=\dfrac{1}{2}L\mathrm{I}^2
+$$
+
+</Formula>
+
+While the current builds up, the supply does work against the back emf. That energy is stored in the inductor's <strong>magnetic field</strong>, and it is released when the current falls.
+
+A <strong>real inductor</strong> is long, thin wire, so it has internal resistance $r$. It is drawn as an ideal inductor in series with $r$. Its terminal voltage is the back emf plus $\mathrm{I}r$, so once the current is steady the voltage across it is $\mathrm{I}r$, not zero.
+
+</IntroStep>
+
+<IntroStep title="3.4.5 · Switching off: large back emfs and sparks">
+
+If the switch is simply opened, the current tries to fall to zero almost instantly. $\Delta \mathrm{I}/\Delta t$ is enormous, so the back emf is enormous, often hundreds or thousands of volts. It can make a spark jump the switch gap or light a neon lamp connected across the coil. The spark is where the stored energy $\tfrac{1}{2}L\mathrm{I}^{2}$ goes.
+
+If there is a closed path (for example a two-way switch that removes the battery but keeps the coil connected to a resistor), the current decays exponentially, $\mathrm{I} = \mathrm{I}_{0}e^{-t/\tau}$. The inductor's voltage <strong>reverses polarity</strong>: it now acts like a source, trying to keep the current flowing in its original direction.
+
+</IntroStep>
+
+<IntroStep title="3.4.6 · Inductor vs capacitor">
+
+<table>
+<thead>
+<tr><th></th><th>Inductor</th><th>Capacitor</th></tr>
+</thead>
+<tbody>
+<tr><td>Opposes</td><td>Changes in <strong>current</strong></td><td>Changes in <strong>voltage</strong> (stores charge)</td></tr>
+<tr><td>Energy stored in</td><td>Magnetic field: $\tfrac{1}{2}L\mathrm{I}^{2}$</td><td>Electric field: $\tfrac{1}{2}QV$</td></tr>
+<tr><td>At switch-on</td><td>$\mathrm{I} = 0$, voltage across it = supply emf</td><td>$\mathrm{I}$ is maximum, voltage across it = 0</td></tr>
+<tr><td>Long after switch-on (DC)</td><td>Acts like a wire (only $r$)</td><td>Acts like a break $(\mathrm{I} = 0)$</td></tr>
+<tr><td>Time constant</td><td>$\tau = L/R$ (bigger $R$ → faster)</td><td>$\tau = RC$ (bigger $R$ → slower)</td></tr>
+</tbody>
+</table>
+
+</IntroStep>

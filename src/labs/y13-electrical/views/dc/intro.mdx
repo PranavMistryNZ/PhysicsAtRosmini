@@ -1,0 +1,150 @@
+import { LabFigure } from '../../../../components/content/LabFigure';
+
+<SectionIdentity number="01" title="Resistors in DC circuits">emf, internal resistance and Kirchhoff's laws: the energy and charge bookkeeping of any circuit.</SectionIdentity>
+
+## emf, internal resistance and Kirchhoff's laws
+
+Six ideas. The 2025 examiners reported many candidates couldn't separate emf from terminal voltage, so read 1.1.1 and 1.1.2 carefully.
+
+<IntroStep title="1.1.1 · emf and potential difference">
+
+A battery does work on charges, moving them to its higher-potential terminal. The <strong>electromotive force (emf, $\varepsilon$)</strong> is the energy given to each coulomb of charge by the source:
+
+<Formula>
+
+$$
+\varepsilon=\dfrac{\Delta E}{Q}
+$$
+
+</Formula>
+
+The <strong>potential difference ($V$)</strong> across a component is the energy each coulomb <em>loses</em> as it passes through it. Both are measured in volts (J C⁻¹), but they describe opposite energy changes:
+
+<ul><li><strong>emf:</strong> chemical (or other) energy → electrical energy, in the source.</li><li><strong>pd:</strong> electrical energy → heat, light or other energy, in the load.</li></ul>
+
+</IntroStep>
+
+<IntroStep title="1.1.2 · Internal resistance and terminal voltage">
+
+The chemicals inside a real battery resist the current. This <strong>internal resistance, $r$</strong>, is drawn as a resistor in series with an ideal emf, inside a dashed box. Some of the emf is "used up" pushing current through $r$:
+
+<Formula>
+
+$$
+\varepsilon=V+\mathrm{I}r\quad \Rightarrow\quad V=\varepsilon-\mathrm{I}r
+$$
+
+</Formula>
+
+$V$ is the <strong>terminal voltage</strong>, the pd across the battery's terminals and so across the external circuit. $\mathrm{I}r$ is often called the <strong>"lost volts"</strong>: energy per coulomb turned into heat inside the battery.
+
+<ul><li><strong>No current</strong> (open circuit): $V = \varepsilon$. A high-resistance voltmeter alone reads the emf.</li><li><strong>More current</strong> (smaller load resistance): more lost volts, so lower terminal voltage.</li><li><strong>Short circuit</strong> $(R \approx 0)$: $\mathrm{I} = \varepsilon /r$, the maximum possible current, and all the energy heats the battery.</li></ul>
+
+</IntroStep>
+
+<IntroStep title="1.1.3 · The V–I graph for a battery">
+
+Rearranging gives $V = -r\mathrm{I} + \varepsilon$, a straight line, like $y = mx + c$.
+
+<LabFigure caption="Vary the load, record V and I, and fit a straight line: the intercept gives ε and the gradient gives −r. Try it in 1.2.">
+
+<svg viewBox="0 0 640 220" role="img" aria-label="Terminal voltage against current: a straight line falling from emf on the voltage axis to the short-circuit current on the current axis">
+<g stroke="#56657f" strokeWidth="1.4"><line x1="70" y1="20" x2="70" y2="190" /><line x1="70" y1="190" x2="600" y2="190" /></g>
+<line x1="70" y1="40" x2="540" y2="190" stroke="#8fd694" strokeWidth="3.5" />
+<g stroke="#6f7f9a" strokeDasharray="5 5"><line x1="230" y1="91" x2="380" y2="91" /><line x1="380" y1="91" x2="380" y2="139" /></g>
+<g className="mu" fontFamily="Arial" fontSize="13"><text x="20" y="45">ε</text><text x="76" y="20">terminal voltage V</text><text x="520" y="210">current I</text><text x="500" y="178">I = ε/r</text><text x="388" y="120">gradient = −r</text><text x="96" y="58">y-intercept = emf</text></g>
+</svg>
+
+</LabFigure>
+
+</IntroStep>
+
+<IntroStep title="1.1.4 · Kirchhoff's junction rule (charge is conserved)">
+
+At any junction, the total current flowing in equals the total current flowing out. Charge cannot build up at a point in a wire, so every coulomb that arrives must leave.
+
+<strong>Use signs, like one-dimensional vectors.</strong> Current isn't a true vector, but giving each current a sign based on its direction works the same way. Count currents flowing <em>into</em> the junction as positive and currents flowing <em>out</em> as negative. Then the rule becomes one tidy equation:
+
+<Formula>
+
+$$
+\Sigma \mathrm{I} = 0
+$$
+
+</Formula>
+
+For example, if $\mathrm{I}_1$ flows into a junction and $\mathrm{I}_2$ and $\mathrm{I}_3$ flow out: $\mathrm{I}_1 - \mathrm{I}_2 - \mathrm{I}_3 = 0$.
+
+If you guess a current's direction wrongly, the answer simply comes out negative. That still tells you the right size and the true direction.
+
+</IntroStep>
+
+<IntroStep title="1.1.5 · Kirchhoff's loop rule (energy is conserved)">
+
+A charge that goes all the way round a closed loop ends up back where it started, at the same potential. So the potential changes around any loop must add to zero:
+
+<Formula>
+
+$$
+\Sigma V = 0
+$$
+
+</Formula>
+
+<strong>Mark the + and − ends first.</strong> A cell's long plate is +. A resistor's + end is where the current goes <em>in</em> and its − end is where the current comes <em>out</em>, because current flows from higher to lower potential through a resistor. Then pick a direction to walk round the loop and add up each change:
+
+<ul><li>Arrive at the <strong>− end</strong> and leave from the <strong>+ end</strong>: the potential <strong>rises</strong>, so write it as positive (+ε or +IR).</li><li>Arrive at the <strong>+ end</strong> and leave from the <strong>− end</strong>: the potential <strong>falls</strong>, so write it as negative (−ε or −IR).</li></ul>
+
+For example, a loop containing a cell and two resistors, walked in the direction of the current: $\varepsilon - \mathrm{I}_1R_1 - \mathrm{I}_3R_3 = 0$.
+
+<strong>Which way should you walk?</strong> It doesn't matter. Walking the other way round the loop flips the sign of every term, which just multiplies the whole equation by −1. Since −0 = 0, you get the same answer. The same is true of $\Sigma \mathrm{I} = 0$: counting currents <em>out</em> as positive instead of <em>in</em> flips every sign but changes nothing. Pick a direction for each loop (clockwise is a good habit) and stay consistent.
+
+Use $\Sigma \mathrm{I} = 0$ at the junctions to cut down the number of unknown currents, then write one $\Sigma V = 0$ loop equation for each unknown left.
+
+</IntroStep>
+
+<IntroStep title="1.1.6 · How current really divides">
+
+Current does <strong>not</strong> "take the path of least resistance". Parallel branches share the same pd, so each branch carries $\mathrm{I} = V/R$. A low-resistance branch carries <em>more</em> current, but every branch carries some.
+
+<ul><li><strong>Series:</strong> $R_{T} = R_{1} + R_{2}$. Same current through each; the pds add.</li><li><strong>Parallel:</strong> $1/R_{T} = 1/R_{1} + 1/R_{2}$. Same pd across each; the currents add.</li><li>Adding a branch in parallel <em>lowers</em> the total resistance, so the battery supplies more current, the lost volts rise and the terminal voltage falls.</li></ul>
+
+</IntroStep>
+
+<IntroStep title="1.1.7 · Series, parallel and combination circuits (Level 2 recap)">
+
+Most Level 3 circuit questions start by simplifying part of the circuit, so these Level 2 ideas need to be automatic.
+
+<table>
+<thead>
+<tr><th></th><th>Series circuit</th><th>Parallel circuit</th></tr>
+</thead>
+<tbody>
+<tr><td>Paths</td><td>One path only. The same current passes through every component.</td><td>The current divides at a <strong>junction</strong> into two or more branches, then recombines.</td></tr>
+<tr><td>Current</td><td>Same everywhere</td><td>Branch currents add to give the total</td></tr>
+<tr><td>Voltage</td><td>The pds across the components add to give the supply voltage</td><td>Same pd across every branch</td></tr>
+<tr><td>Equivalent resistance</td><td>$R_T = R_1 + R_2 + \dots$ (larger than the largest)</td><td>$\dfrac{1}{R_T} = \dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots$ (smaller than the smallest)</td></tr>
+</tbody>
+</table>
+
+The <strong>equivalent resistance</strong> is the single resistance that could replace a group of resistors and draw the same current from the same supply.
+
+A <strong>combination circuit</strong> has some components in series and some in parallel. Simplify it in stages:
+
+<ol><li>Replace each parallel group with its equivalent resistance.</li><li>Add the series resistances, including the internal resistance of the battery.</li><li>Find the total current from $\mathrm{I} = \varepsilon / R_T$.</li><li>Work back out: use $V = \mathrm{I}R$ for each series part, then share the current between the branches.</li></ol>
+
+<WorkedExample title="Worked example · a combination circuit">
+
+A 12 V battery of internal resistance 1.0 Ω is connected to a 3.0 Ω resistor in series with a parallel pair of 6.0 Ω and 12 Ω.
+
+Parallel pair: $1/R = 1/6.0 + 1/12$, so $R = 4.0\ \Omega$. Total: $R_T = 1.0 + 3.0 + 4.0 = 8.0\ \Omega$. Current: $\mathrm{I} = 12/8.0 =$ <b>1.5 A</b>.
+
+Pd across the parallel pair: $V = 1.5\times4.0 = 6.0\ \text{V}$, so the branch currents are $6.0/6.0 =$ <b>1.0 A</b> and $6.0/12 =$ <b>0.50 A</b> (they add to 1.5 A ✓).
+
+Terminal voltage: $V = \varepsilon - \mathrm{I}r = 12 - 1.5\times1.0 =$ <b>10.5 V</b>.
+
+</WorkedExample>
+
+If a circuit has <strong>more than one source in different branches</strong>, it cannot be simplified this way. Use Kirchhoff's laws instead.
+
+</IntroStep>

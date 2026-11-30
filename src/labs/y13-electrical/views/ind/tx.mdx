@@ -1,0 +1,110 @@
+import { LabFigure } from '../../../../components/content/LabFigure';
+
+<SectionIdentity number="3.8" title="Transformers">Two coils, one changing flux: how voltages are stepped up and down.</SectionIdentity>
+
+## How a transformer works
+
+Five ideas, from the induction chain to why the national grid runs at hundreds of kilovolts.
+
+<IntroStep title="3.8.1 · The induction chain">
+
+<Chain>AC in primary coil<i>→</i>changing magnetic field<i>→</i>changing flux in the iron core<i>→</i>same changing flux passes through secondary<i>→</i>alternating emf induced in secondary (Faraday)</Chain>
+
+<LabFigure caption="The two coils are not connected electrically. Energy is carried from one to the other by the changing magnetic flux in the core.">
+
+<svg viewBox="0 0 640 220" role="img" aria-label="Transformer: primary coil and secondary coil wound on opposite sides of a square iron core, with flux circulating in the core">
+<defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c5a2ff" /></marker></defs>
+<rect x="200" y="30" width="240" height="160" rx="6" fill="none" stroke="#8a93a8" strokeWidth="30" />
+<rect x="215" y="45" width="210" height="130" fill="none" stroke="#c5a2ff" strokeWidth="2" strokeDasharray="8 6" markerEnd="url(#arrF)" />
+<g stroke="#f0a66a" strokeWidth="4" fill="none"><path d="M178,60 h44 M178,80 h44 M178,100 h44 M178,120 h44 M178,140 h44 M178,160 h44" /></g>
+<g stroke="#78d9f7" strokeWidth="4" fill="none"><path d="M418,70 h44 M418,85 h44 M418,100 h44 M418,115 h44 M418,130 h44 M418,145 h44 M418,160 h44 M418,175 h44" /></g>
+<path d="M178,60 H110 M178,160 H110" stroke="#f0a66a" strokeWidth="2.5" /><circle cx="105" cy="110" r="24" fill="none" stroke="#f0a66a" strokeWidth="2.5" /><path d="M93,110 q6,-12 12,0 t12,0" stroke="#f0a66a" strokeWidth="2.5" fill="none" /><path d="M110,60 v26 M110,160 v-26" stroke="#f0a66a" strokeWidth="2.5" />
+<path d="M462,70 H540 V95 M462,175 H540 V150" stroke="#78d9f7" strokeWidth="2.5" fill="none" /><rect x="530" y="95" width="20" height="55" fill="none" stroke="#78d9f7" strokeWidth="2.5" />
+<g className="mu" fontFamily="Arial" fontSize="13"><text x="40" y="200">AC supply, V<tspan fontSize="9" dy="3">p</tspan></text><text x="170" y="22">primary, N<tspan fontSize="9" dy="3">p</tspan></text><text x="410" y="22">secondary, N<tspan fontSize="9" dy="3">s</tspan></text><text x="510" y="200">load, V<tspan fontSize="9" dy="3">s</tspan></text><text x="268" y="115" fill="#c5a2ff">changing flux</text><text x="282" y="132" fill="#c5a2ff">in iron core</text></g>
+</svg>
+
+</LabFigure>
+
+</IntroStep>
+
+<IntroStep title="3.8.2 · The turns ratio">
+
+<Formula>
+
+$$
+\dfrac{V_s}{V_p}=\dfrac{N_s}{N_p}
+$$
+
+</Formula>
+
+The same changing flux passes through every turn of both coils, so each turn has the same emf induced in it. A coil with more turns therefore has a larger total emf.
+
+<ul><li><strong>Step-up:</strong> $N_{s}$ &gt; $N_{p}$, so $V_{s}$ &gt; $V_{p}$ (power stations to the grid).</li><li><strong>Step-down:</strong> $N_{s}$ &lt; $N_{p}$, so $V_{s}$ &lt; $V_{p}$ (substations, phone chargers).</li></ul>
+
+</IntroStep>
+
+<IntroStep title="3.8.3 · Ideal transformers: power in = power out">
+
+An <strong>ideal</strong> transformer wastes no energy, so
+
+<Formula>
+
+$$
+V_p\mathrm{I}_p=V_s\mathrm{I}_s\quad \Rightarrow\quad \dfrac{\mathrm{I}_s}{\mathrm{I}_p}=\dfrac{N_p}{N_s}
+$$
+
+</Formula>
+
+Stepping the voltage <em>up</em> steps the current <em>down</em> by the same factor. A transformer cannot create energy. The load on the secondary sets the secondary current, and that sets how much current the primary draws.
+
+</IntroStep>
+
+<IntroStep title="3.8.4 · Why transformers need AC">
+
+With a steady DC supply, the primary current is constant, so the flux in the core is constant. With no change in flux, no emf is induced in the secondary. There is only a brief pulse when the DC is switched on or off, while the current (and flux) is changing.
+
+AC changes direction continuously, so the flux changes continuously and the secondary has an alternating emf at the <strong>same frequency</strong> as the supply.
+
+</IntroStep>
+
+<IntroStep title="3.8.5 · Energy losses and design">
+
+<table>
+<thead>
+<tr><th>Loss</th><th>Cause</th><th>Design fix</th></tr>
+</thead>
+<tbody>
+<tr><td>Resistance of windings</td><td>$\mathrm{I}^{2}R$ heating in the copper wire</td><td>Thick copper wire, especially on the high-current side</td></tr>
+<tr><td>Eddy currents</td><td>The changing flux induces circulating currents in the iron core itself, which heat it</td><td><strong>Laminated core</strong>: thin insulated sheets break up the eddy current paths</td></tr>
+<tr><td>Flux leakage</td><td>Not all the primary's flux passes through the secondary</td><td>Closed iron core; coils wound close together or one on top of the other</td></tr>
+<tr><td>Magnetising the core</td><td>Energy is used to magnetise and demagnetise the core every cycle (hysteresis)</td><td><strong>Soft iron</strong>, which magnetises and demagnetises easily</td></tr>
+</tbody>
+</table>
+
+Well-designed large transformers are more than 99% efficient.
+
+</IntroStep>
+
+<IntroStep title="3.8.6 · Mutual inductance: one coil inducing an emf in another">
+
+<strong>Mutual inductance</strong> is the effect where a changing current in one coil induces an emf in a second, separate coil nearby. It is the principle behind every transformer.
+
+The current in the first coil produces a magnetic field, and some of that field passes through the second coil. What happens next depends on whether the current is changing:
+
+<table>
+<thead>
+<tr><th>Current in coil 1</th><th>Flux through coil 2</th><th>emf induced in coil 2</th></tr>
+</thead>
+<tbody>
+<tr><td>Steady (DC, switch left closed)</td><td>Constant</td><td><strong>Zero</strong>. There is flux, but it is not changing.</td></tr>
+<tr><td>Increasing (switch just closed)</td><td>Increasing</td><td>An emf appears. Its current makes a field that <em>opposes</em> the growing field (Lenz).</td></tr>
+<tr><td>Decreasing (switch just opened)</td><td>Decreasing</td><td>An emf appears in the opposite direction. Its current makes a field that tries to <em>keep the field going</em>.</td></tr>
+<tr><td>Alternating (AC)</td><td>Always changing</td><td>A continuous alternating emf at the same frequency</td></tr>
+</tbody>
+</table>
+
+<ul><li>The size of the induced emf follows Faraday's law: the faster the flux through coil 2 changes, and the more turns coil 2 has, the bigger the emf.</li><li>The effect is stronger when the coils are close together, lined up, or share an iron core, because more of coil 1's flux passes through coil 2.</li><li>Compare with <strong>self-induction</strong> (3.4.1), where a coil's changing current induces an emf in the <em>same</em> coil.</li></ul>
+
+<strong>Say it like this:</strong> “The changing current in the first coil produces a changing magnetic field. This gives a changing flux through the second coil, so by Faraday's law an emf is induced in it. By Lenz's law the induced current opposes the change in flux.”
+
+</IntroStep>

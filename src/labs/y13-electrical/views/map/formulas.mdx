@@ -1,0 +1,491 @@
+## Formula sheet · electrical systems
+
+<strong>Given</strong>: listed in the AS91526 supplied formulae. <strong>Check booklet</strong>: often supplied, but confirm in your exam's resource booklet. <strong>Not given</strong>: you need to know or derive it. Use the buttons to jump to where each is taught.
+
+### DC circuits
+
+<ContentCard title="emf and internal resistance">
+
+Check booklet
+
+
+
+$$
+\varepsilon=V+\mathrm{I}r
+$$
+
+
+
+Terminal voltage $V = \varepsilon - \mathrm{I}r$. On a $V\text{–}\mathrm{I}$ graph, the gradient is −$r$ and the y-intercept is $\varepsilon$.
+
+<SectionLink to="dc/intro">1.1</SectionLink> <SectionLink to="dc/battery">1.2</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="Ohm's law and power">
+
+Check booklet
+
+
+
+$$
+V=\mathrm{I}R
+$$
+
+
+
+$$
+P=V\mathrm{I}
+$$
+
+
+
+Also $P = \mathrm{I}^{2}R = V^{2}/R$.
+
+<SectionLink to="dc/battery">1.2</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="Kirchhoff's rules">
+
+Not given
+
+
+
+$$
+\Sigma \mathrm{I} = 0
+$$
+
+
+
+$$
+\Sigma V = 0
+$$
+
+
+
+Junction: currents in are +, currents out are −. Loop: potential rises (− to +) are +, drops (+ to −) are −. Charge and energy are conserved.
+
+<SectionLink to="dc/intro">1.1</SectionLink> <SectionLink to="dc/kirchhoff">1.3</SectionLink>
+
+</ContentCard>
+
+### Capacitors
+
+<ContentCard title="Capacitance">
+
+Given
+
+
+
+$$
+Q=CV
+$$
+
+
+
+$C$ in farads (F). 1 F stores 1 C per volt.
+
+<SectionLink to="cap/intro">2.1</SectionLink> <SectionLink to="cap/plates">2.2</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="Parallel plates">
+
+Given
+
+
+
+$$
+C=\dfrac{{\varepsilon}_0{\varepsilon}_rA}{d}
+$$
+
+
+
+$\varepsilon _{0} = 8.85 \times 10^{-12} \,\mathrm{F} \,\mathrm{m}^{-1}$; $\varepsilon _{r}$ is the relative permittivity, or dielectric constant (1 for a vacuum, about 1 for air).
+
+<SectionLink to="cap/plates">2.2</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="Energy stored">
+
+Given
+
+
+
+$$
+E=\dfrac{1}{2}QV
+$$
+
+
+
+Area under the $V\text{–}Q$ graph. Also $\tfrac{1}{2}CV^{2}$ and $Q^{2}/2C$.
+
+<SectionLink to="cap/plates">2.2</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="Time constant">
+
+Given
+
+
+
+$$
+\tau=RC
+$$
+
+
+
+63% charged after $\tau$; 37% left after $\tau$ when discharging; about $5\tau$ to finish.
+
+<SectionLink to="cap/rc">2.3</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="Combining capacitors">
+
+Check booklet
+
+
+
+$$
+C_{\text{par}}=C_1+C_2
+$$
+
+
+
+$$
+\dfrac{1}{C_{\text{ser}}}=\dfrac{1}{C_1}+\dfrac{1}{C_2}
+$$
+
+
+
+The opposite way round to resistors.
+
+<SectionLink to="cap/combine">2.4</SectionLink>
+
+</ContentCard>
+
+### Flux &amp; Faraday
+
+<ContentCard title="Magnetic flux">
+
+Given
+
+
+
+$$
+\Phi=BA
+$$
+
+
+
+$\Phi$ in Wb, $B$ in T, A in m² (area perpendicular to the field).
+
+<SectionLink to="ind/flux">3.1</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="Faraday's law">
+
+Given
+
+
+
+$$
+\varepsilon=-\dfrac{\Delta \Phi}{\Delta t}
+$$
+
+
+
+For $N$ turns use $\varepsilon = -N\Delta \Phi /\Delta t$. The minus sign is Lenz's law.
+
+<SectionLink to="ind/magnet">3.2</SectionLink> <SectionLink to="ind/graphs">3.3</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="Moving conductor">
+
+Not given
+
+
+
+$$
+\varepsilon=BvL
+$$
+
+
+
+A rod of length $L$ moving at $v$ across a field $B$. It follows from Faraday: the area swept per second is $vL$.
+
+<SectionLink to="ind/graphs">3.3</SectionLink>
+
+</ContentCard>
+
+### Inductors
+
+<ContentCard title="Inductance of a coil">
+
+Not given
+
+
+
+$$
+L=\dfrac{N\Phi}{\mathrm{I}}\approx\dfrac{\mu_0\mu_rN^2A}{l}
+$$
+
+
+
+Know the trends: more turns ($L \propto N^{2}$), bigger area, shorter coil, or an iron core (relative permeability $\mu _{r}$) all increase $L$.
+
+<SectionLink to="ind/coil">3.5</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="Back emf">
+
+Given
+
+
+
+$$
+\varepsilon=-L\dfrac{\Delta \mathrm{I}}{\Delta t}
+$$
+
+
+
+$L$ in henry (H): 1 V of back emf when current changes at 1 A s⁻¹.
+
+<SectionLink to="ind/intro">3.4</SectionLink> <SectionLink to="ind/off">3.7</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="Time constant">
+
+Given
+
+
+
+$$
+\tau=\dfrac{L}{R}
+$$
+
+
+
+$R$ is the <strong>total</strong> resistance, including the inductor's own.
+
+<SectionLink to="ind/lr">3.6</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="Energy stored">
+
+Given
+
+
+
+$$
+E=\dfrac{1}{2}L\mathrm{I}^2
+$$
+
+
+
+Stored in the magnetic field.
+
+<SectionLink to="ind/lr">3.6</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="Exponential growth & decay">
+
+Not given
+
+
+
+$$
+x=x_{\text{max}}(1-e^{-t/\tau})
+$$
+
+
+
+$$
+x=x_0e^{-t/\tau}
+$$
+
+
+
+Same maths for capacitors and inductors. Most answers can be read from 63% / 37%.
+
+<SectionLink to="cap/rc">2.3</SectionLink> <SectionLink to="ind/lr">3.6</SectionLink>
+
+</ContentCard>
+
+### Transformers &amp; transmission
+
+<ContentCard title="Turns ratio">
+
+Given
+
+
+
+$$
+\dfrac{V_s}{V_p}=\dfrac{N_s}{N_p}
+$$
+
+
+
+The same changing flux links every turn of both coils.
+
+<SectionLink to="ind/tx">3.8</SectionLink> <SectionLink to="ind/txlab">3.9</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="Ideal transformer power">
+
+Not given
+
+
+
+$$
+V_p\mathrm{I}_p=V_s\mathrm{I}_s
+$$
+
+
+
+Efficiency = $P_{\text{out}}/P_{\text{in}}$ for a real transformer.
+
+<SectionLink to="ind/txlab">3.9</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="Power loss in a line">
+
+Not given
+
+
+
+$$
+P_{\text{loss}}=\mathrm{I}^2R
+$$
+
+
+
+Higher transmission voltage → lower current → much lower loss.
+
+<SectionLink to="ind/grid">3.10</SectionLink>
+
+</ContentCard>
+
+### AC circuits
+
+<ContentCard title="Sinusoidal AC">
+
+Given
+
+
+
+$$
+V=V_{\text{max}}\sin \omega t
+$$
+
+
+
+$$
+\omega=2\pi f
+$$
+
+
+
+Same form for current: $\mathrm{I} = \mathrm{I}_{\text{max}}$ sin $\omega t$.
+
+<SectionLink to="ac/intro">4.1</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="rms values">
+
+Given
+
+
+
+$$
+V_{\text{rms}}=\dfrac{V_{\text{max}}}{\sqrt{2}}
+$$
+
+
+
+$$
+\mathrm{I}_{\text{rms}}=\dfrac{\mathrm{I}_{\text{max}}}{\sqrt{2}}
+$$
+
+
+
+rms = the DC value with the same heating effect. $V_{\text{max}} = \sqrt{2} \times V_{\text{rms}}$.
+
+<SectionLink to="ac/rms">4.2</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="Reactance">
+
+Given
+
+
+
+$$
+X_L=\omega L
+$$
+
+
+
+$$
+X_C=\dfrac{1}{\omega C}
+$$
+
+
+
+$X_{L}$ rises with frequency; $X_{C}$ falls. Both in ohms.
+
+<SectionLink to="ac/phase">4.3</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="Impedance">
+
+Given
+
+
+
+$$
+V=\mathrm{I}Z
+$$
+
+
+
+Series LCR (from the phasor diagram, not given): $Z = \sqrt{R^{2} + (X_{L} - X_{C})^{2}}$.
+
+<SectionLink to="ac/lcr">4.4</SectionLink>
+
+</ContentCard>
+
+<ContentCard title="Resonant frequency">
+
+Not given
+
+
+
+$$
+f_0=\dfrac{1}{2\pi \sqrt{LC}}
+$$
+
+
+
+Derive it by setting $X_{L} = X_{C}$. At resonance, $Z = R$ and the current is a maximum.
+
+<SectionLink to="ac/lcr">4.4</SectionLink>
+
+</ContentCard>
+
+<small>Source: <a href="https://www.nzqa.govt.nz/ncea/assessment/view-detailed.do?standardNumber=91526" target="_blank" rel="noreferrer">NZQA AS91526 standard</a> (explanatory notes and supplied formulae). Always check against the resource booklet for your exam year.</small>

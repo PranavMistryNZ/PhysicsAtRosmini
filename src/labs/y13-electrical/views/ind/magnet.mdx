@@ -1,0 +1,48 @@
+import { CoilSim } from '../../sims/CoilSim';
+import { PipeSim } from '../../sims/PipeSim';
+import { PipeFigure } from '../../sims/PipeFigure';
+
+<SectionIdentity number="3.2" title="Magnet and coil">Move a magnet near a coil and watch the flux, the emf and the induced poles.</SectionIdentity>
+
+## Magnet and coil
+
+The coil is connected to a centre-zero <strong>voltmeter</strong>: its needle swings right for a positive emf and left for a negative one. The graph plots the flux through one turn $(\Phi )$ and the induced emf $(\varepsilon )$ against time. Watch for: emf only while $\Phi$ changes; the emf sign flips when the flux starts decreasing; and the coil's induced pole always opposes the magnet's motion. <strong>Grab the magnet and drag it through the coil</strong>, slowly and then quickly: the faster the flux changes, the bigger the emf.
+
+<CoilSim />
+
+<Note>
+
+<strong>What happens as the magnet passes through the coil</strong>
+
+1. <strong>Approaching:</strong> more of the magnet's field passes through the coil, so the flux $\Phi$ <em>increases</em>. A changing flux induces an emf, so the needle swings one way. The induced current makes the coil's nearer face the <em>same</em> pole as the approaching pole, so it repels the magnet and opposes it coming in (Lenz's law).
+2. <strong>In the middle:</strong> the flux is at its largest but, for an instant, it is not changing, so the emf is zero and the needle passes through 0.
+3. <strong>Leaving:</strong> the flux $\Phi$ <em>decreases</em>, so the emf reverses and the needle swings the other way. Now the coil's nearer face is the <em>opposite</em> pole to the trailing pole, so it attracts the magnet and opposes it leaving.
+4. <strong>Speed matters:</strong> the same change in flux happens in less time when the magnet moves faster, so $\varepsilon = -N\Delta \Phi /\Delta t$ is bigger and the pulse is narrower. A falling magnet speeds up, so its second pulse is taller and shorter than the first.
+
+<small>Watch the N and S labels beside the coil: they show the induced poles while the emf is large enough to notice.</small>
+
+</Note>
+
+### Look for these ideas
+
+<Note><strong>Drop through:</strong> the second pulse is opposite in sign, <em>taller and narrower</em> than the first, because the magnet is moving faster as it leaves. Both pulses have the same area, because the area under an $\varepsilon$–$t$ graph is $N\Delta \Phi$, and the flux change is the same going in as coming out. <strong>Constant speed:</strong> both pulses are the same size. <strong>Flip the magnet:</strong> every sign reverses.</Note>
+
+<Note><strong>Mid-coil:</strong> as the magnet's centre passes through the coil, the flux is at its maximum and momentarily not changing, so $\varepsilon = 0$ there.</Note>
+
+### Classic demonstration: a magnet falling through a copper pipe
+
+Drop two identical strong magnets at the same moment: one down a plastic pipe, one down a copper pipe of the same length. The plastic pipe does nothing and the magnet falls freely. The copper magnet drifts down slowly, because the falling magnet <strong>induces eddy currents</strong> in the pipe wall, and by Lenz's law those currents oppose its motion.
+
+<PipeSim />
+
+<strong>Why does the magnet fall so slowly?</strong>
+
+<PipeFigure />
+
+1. <strong>Changing flux:</strong> as the magnet falls, the flux through each ring of the pipe <em>below</em> it increases and the flux through each ring <em>above</em> it decreases.
+2. <strong>Eddy currents:</strong> the changing flux induces an emf around each ring, and because copper is a very good conductor, large circulating currents (eddy currents) flow in the wall.
+3. <strong>Lenz's law:</strong> the current below the magnet makes a pole that <em>repels</em> it; the current above makes a pole that <em>attracts</em> it. Both forces act upwards, opposing the fall.
+4. <strong>Terminal speed:</strong> the faster the magnet falls, the faster the flux changes, so the bigger the currents and the upward force. The magnet speeds up until the magnetic force equals its weight, then falls at a steady, slow speed.
+5. <strong>Energy:</strong> at terminal speed the magnet's kinetic energy stops increasing. Its lost gravitational potential energy becomes heat in the pipe ($P = \mathrm{I}^{2}R$ in the wall), not kinetic energy.
+
+<small>Try aluminium (a poorer conductor than copper: smaller currents, faster fall) and a pipe with a slit cut along it (the eddy currents can no longer flow round the pipe, so the magnet falls much faster).</small>
