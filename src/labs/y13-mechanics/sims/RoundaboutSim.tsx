@@ -138,9 +138,8 @@ export const RoundaboutSim = () => {
           min={0.2}
           max={START_RADIUS}
           step={0.05}
+          isDisabled={run.current.phase !== 'on'}
           onChange={(wantedRadius) => {
-            if (run.current.phase !== 'on') return;
-
             run.current.wantedRadius = wantedRadius;
             refresh();
           }}

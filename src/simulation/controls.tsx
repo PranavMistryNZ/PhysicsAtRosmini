@@ -44,10 +44,11 @@ export type SliderControlProps = {
   readonly min: number;
   readonly max: number;
   readonly step: number;
+  readonly isDisabled?: boolean;
   readonly onChange: (value: number) => void;
 };
 
-export const SliderControl = ({ label, value, text, min, max, step, onChange }: SliderControlProps) => {
+export const SliderControl = ({ label, value, text, min, max, step, isDisabled = false, onChange }: SliderControlProps) => {
   const labelId = useId();
 
   return (
@@ -64,6 +65,7 @@ export const SliderControl = ({ label, value, text, min, max, step, onChange }: 
         min={min}
         max={max}
         step={step}
+        disabled={isDisabled}
         sx={{ color: 'var(--topic)' }}
         onChange={(_event, next) => onChange(Array.isArray(next) ? (next[0] ?? value) : next)}
       />
