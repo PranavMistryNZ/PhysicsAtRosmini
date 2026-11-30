@@ -1,0 +1,201 @@
+import { LightProperties, PhaseSuperposition } from '../../sims/LightSims';
+import { WavefrontKinds, FabricSpots } from '../../figures/LightFigures';
+
+## Electromagnetic wave foundations
+
+Review the knowledge needed for Level 3 light interference. Open each section to revise the idea, then use the formula sheet when you calculate.
+
+<IntroStep title="1.2.1 · Electromagnetic waves and their properties">
+
+**Electromagnetic waves are transverse waves:** oscillating electric and magnetic fields are perpendicular to the direction of travel. Unlike sound, they can move through a vacuum.
+
+**Wavelength** ($\lambda$) is the distance between points in phase; **frequency** ($f$) is the number of cycles per second; **period** ($T$) is the time for one cycle. These quantities are related through wave speed.
+
+In a vacuum, all electromagnetic waves travel at approximately $3.00\times10^{8}\,\mathrm{m\,s^{-1}}$. When light changes medium, its speed and wavelength may change; frequency remains the same at the boundary.
+
+**Unit conversions:** $1\,\mathrm{nm} = 10^{-9}\,\mathrm{m}$ and $1\,\mathrm{mm} = 10^{-3}\,\mathrm{m}$. Convert all lengths to the same unit before substituting.
+
+**Visible light examples:** red light has a relatively long wavelength (about $650\,\mathrm{nm}$), while blue light has a shorter wavelength (about $450\,\mathrm{nm}$). In a vacuum, shorter wavelengths mean higher frequencies. For this diagram, visible light is shown approximately from 380 to 700 nm; wavelengths beyond 700 nm are labelled infrared. The exact visible boundary varies between sources and observers.
+
+- **Intensity** describes the power transferred per unit area (W/m²). Greater intensity generally means brighter light; for the same wavelength, it does _not_ mean a higher frequency.
+- **Wavelength** ($\lambda$, measured in m or nm) is the distance between successive crests of the electric field.
+- **Frequency** ($f$, measured in Hz) is the number of oscillations per second; light in a vacuum obeys $c=f\lambda$.
+
+### Examples of visible-light wavelengths and frequencies
+
+| Colour | Approximate wavelength | Approximate frequency |
+| --- | --- | --- |
+| Blue | 450 nm | 666 THz |
+| Green | 550 nm | 545 THz |
+| Orange | 600 nm | 500 THz |
+| Red | 650 nm | 461 THz |
+
+Frequencies are calculated using $f=\frac{c}{\lambda}$ in a vacuum and rounded to the nearest THz. The colours represent approximate ranges, not single exact wavelengths.
+
+### Explore the visible spectrum
+
+380 nm · violet to 700 nm · red, then infrared beyond about 700 nm (750 nm · infrared).
+
+<LightProperties />
+
+Move the wavelength slider through the visible colours and slightly into infrared. Change intensity separately to observe how amplitude changes without changing the wavelength or frequency.
+
+Schematic: the field oscillations are slowed down and the wavelength is scaled for visibility. The displayed intensity changes the field amplitude, not the real light frequency.
+
+**THz** means **terahertz**. One terahertz is $10^{12}$ hertz (one trillion oscillations per second). Visible-light frequencies are commonly expressed in THz; for example, light with a wavelength of 600 nm has a frequency of approximately 500 THz.
+
+</IntroStep>
+
+<IntroStep title="1.2.2 · Phase and Superposition">
+
+**Superposition** means that overlapping waves produce a resultant displacement equal to the sum of their individual displacements. For light, the electric fields add, and the observed brightness depends on the resulting intensity.
+
+- **Constructive interference:** waves arrive in phase, strengthening the resultant and producing a bright fringe.
+- **Destructive interference:** waves arrive in opposite phase (180° apart), cancelling when their amplitudes are equal and producing a dark fringe.
+- **Path difference:** the difference between distances travelled from each source to a point on the screen determines the phase difference.
+
+Orange / copper wave, lavender wave, and white resultant wave:
+
+<PhaseSuperposition />
+
+This schematic shows how two same-frequency waves superpose. The white wave is the point-by-point sum of the copper and lavender waves. Changing the relative phase changes the amplitude of the resultant.
+
+</IntroStep>
+
+<IntroStep title="1.2.3 · Coherent Waves and Interference">
+
+A clear, stable interference pattern requires **coherent waves** with a constant phase relationship and the same frequency. Monochromatic laser light is useful because it has a narrow wavelength range and can illuminate both slits coherently.
+
+Each narrow slit diffracts the incoming light, allowing the two spreading wavefronts to overlap on a distant screen. Bright and dark bands form wherever their path difference causes constructive or destructive interference.
+
+- Increasing wavelength makes adjacent fringes farther apart.
+- Increasing the distance to the screen makes fringes farther apart.
+- Increasing separation between the slits moves adjacent fringes closer together.
+
+The familiar fringe-spacing relationship assumes **small angles** and a screen much farther away than the slit separation. Use the Interference tab to test these trends.
+
+</IntroStep>
+
+<IntroStep title="1.2.4 · Wavefronts in Physics">
+
+A **wavefront** is a line joining points on a wave that are at the **same phase**. For example, every point on one crest can be represented by a single wavefront.
+
+- **Direction of travel:** the wave travels at right angles to the wavefront.
+- **Wavelength:** the perpendicular distance between neighbouring wavefronts is one wavelength, $\lambda$.
+- **Plane wavefronts:** far from a source, wavefronts can be treated as straight, parallel lines.
+- **Circular wavefronts:** a point source in two dimensions produces expanding circular wavefronts.
+- **Important idea:** when we sketch wavefronts for a transverse wave, we usually draw the lines through the **crests only**. Each line marks points that are in the same phase.
+
+<WavefrontKinds />
+
+Wavefront diagrams are useful because they let us describe **reflection, refraction, diffraction and interference** without drawing every individual oscillation of the wave.
+
+</IntroStep>
+
+<IntroStep title="1.2.5 · Diffraction gratings and multiple slits">
+
+A **diffraction grating** contains many closely spaced parallel slits or lines. Constructive interference from many slits produces narrow, sharply defined principal maxima.
+
+The bright centre is the **zero-order maximum**. The first and second principal maxima occur at increasing angles on either side of the centre. Their positions depend on wavelength and slit spacing.
+
+If there are $N$ lines per metre, the distance between adjacent lines is $d=\frac{1}{N}$ in metres. If the grating is specified in lines per millimetre, convert that figure to lines per metre first.
+
+As the number of illuminated slits increases, principal maxima become more sharply concentrated. This is why gratings can separate different wavelengths of light.
+
+For an ideal multiple-slit arrangement, increasing the number of slits makes the principal bright maxima narrower and more intense. With $N$ equally spaced slits there are $N$ − 2 much weaker subsidiary maxima between neighbouring principal maxima (the 2025 exam compared the 2-slit and 3-slit patterns).
+
+</IntroStep>
+
+<IntroStep title="1.2.6 · What changes the pattern: wavelength, slit separation, slit width">
+
+The positions of the bright fringes come from $d\sin\theta=n\lambda$, or $x=\frac{n\lambda L}{d}$ when the angles are small. Use these to predict what each change does.
+
+| Change | Effect on the pattern | Reason |
+| --- | --- | --- |
+| Longer wavelength (for example red instead of blue) | Fringes further apart | A larger λ needs a larger angle to give the same path difference of nλ. |
+| Larger slit separation d | Fringes closer together | The same path difference is reached at a smaller angle, since sin θ = nλ/d. |
+| Screen further away (larger L) | Fringes further apart on the screen | The angles are unchanged, but the light spreads further before it reaches the screen. |
+| Narrower slits (smaller slit width), same d | Fringes stay in the same places; more of them are visible, but all are dimmer | Each slit diffracts the light through a wider angle, so the outer fringes are lit as well. Less light gets through each slit. |
+| More slits with the same d | Fringes stay in the same places, but are brighter and sharper | More light passes through, and light from many slits cancels everywhere except very close to each maximum. |
+
+**Slit separation and slit width are different things.** Slit separation d is measured from the centre of one slit to the centre of the next and sets _where_ the fringes are. Slit width is the size of each opening and sets how far the light spreads, so _how many_ fringes are bright enough to see.
+
+**Evenly spaced or not?** When the angles are small (below about 10°), x is proportional to n, so the fringes are evenly spaced. At larger angles sin θ no longer grows in step with θ and the fringes get further apart as n increases. Then $x=\frac{n\lambda L}{d}$ cannot be used.
+
+**Why a grating spreads the fringes so much:** a grating has a far smaller d than a double slit (around 10⁻⁶ m instead of 10⁻⁴ m), so sin θ = nλ/d is large even for n = 1. Always use $d\sin\theta=n\lambda$ for gratings.
+
+</IntroStep>
+
+<IntroStep title="1.2.7 · Highest order, counting fringes and overlapping spectra">
+
+**Highest order.** Light cannot be diffracted through more than 90°, and sin 90° = 1. So the largest order that exists is the whole number just below d/λ:
+
+<Formula>
+
+$$n_{\text{max}}\le\frac{d}{\lambda}\qquad\text{total number of maxima}=2n_{\text{max}}+1$$
+
+</Formula>
+
+The "+1" is the central maximum; the "2" counts both sides. A grating with more lines per metre has a smaller d, so it gives fewer orders, spread further apart.
+
+<WorkedExample title="Worked example · how many bright fringes?">
+
+A red laser (λ = 635 nm) shines through a grating with 775 lines per mm onto a semicircular screen.
+
+$d = 1/775\,000 = 1.29\times10^{-6}\ \text{m}$, so $d/\lambda = 1.29\times10^{-6}/6.35\times10^{-7} = 2.03$.
+
+The highest order is n = 2, giving 2 × 2 + 1 = **5 bright fringes**. A third order would need sin θ = 1.48, which is impossible.
+
+</WorkedExample>
+
+**White light: how many complete spectra?** Red is diffracted through the largest angle, so a spectrum is complete only if its red end fits inside 90°. Use the red wavelength to find the highest complete order.
+
+<WorkedExample title="Worked example · complete spectra from a grating">
+
+White light (390 nm violet to 700 nm red) shines through a grating with 725 lines per mm.
+
+$d = 1/725\,000 = 1.38\times10^{-6}\ \text{m}$. For red, $d/\lambda = 1.38\times10^{-6}/7.00\times10^{-7} = 1.97$.
+
+Only n = 1 is complete, so there is **one full spectrum on each side** of the white centre. The second-order spectrum starts (violet fits, since 2 × 390 nm is less than d) but its red end would need sin θ greater than 1, so it is cut off.
+
+</WorkedExample>
+
+**Overlapping orders.** Two colours land at the same angle when they have the same path difference: $n_1\lambda_1=n_2\lambda_2$. The slit spacing cancels, so this is true for every grating.
+
+- First and second orders do not overlap: second-order violet (2 × 390 = 780 nm of path difference) lies just beyond first-order red (700 nm).
+- Second and third orders **do** overlap: third-order violet (3 × 390 = 1170 nm) lies inside the second-order spectrum, which runs out to 2 × 700 = 1400 nm.
+- The third-order colour at exactly the same place as second-order red has λ = 2 × 700 / 3 = **467 nm** (blue).
+
+<SectionLink to="em/multi">White light through slits and gratings (1.5) →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="1.2.8 · Square gaps and woven fabric: a pattern in two directions">
+
+A slit diffracts light at right angles to its edges. A **square gap** has horizontal and vertical edges, so it spreads light both across and up the screen.
+
+Finely woven fabric (or a wire mesh) is a regular grid of tiny square gaps. It behaves like **two diffraction gratings at right angles**. A laser shone through it gives a rectangular grid of bright spots instead of a single row.
+
+<FabricSpots />
+
+- The spacing of the spots **across** the screen is set by the spacing of the vertical threads; the spacing **up** the screen is set by the spacing of the horizontal threads.
+- Each direction follows the usual rule. For small angles the spot spacing is $x=\frac{\lambda L}{d}$, where d is the thread spacing in that direction.
+- **Stretch the fabric sideways:** the vertical threads move further apart, so d increases and the spots move _closer together_ across the screen. The spacing up the screen is unchanged.
+
+<WorkedExample title="Worked example · thread spacing from the spot pattern">
+
+A laser (λ = 650 nm) shines through fine fabric onto a screen 2.00 m away. The bright spots are 6.5 mm apart.
+
+$d = \lambda L/x = (6.50\times10^{-7}\times 2.00)/(6.5\times10^{-3}) = 2.0\times10^{-4}\ \text{m}$, so the threads are **0.20 mm** apart.
+
+The fabric is stretched sideways so the thread spacing increases by 25% to 0.25 mm. New spacing $x = (6.50\times10^{-7}\times 2.00)/(2.5\times10^{-4}) =$ **5.2 mm**: closer together, because x is inversely proportional to d.
+
+</WorkedExample>
+
+The standard lists double slits, multiple slits and gratings. A two-dimensional pattern uses exactly the same physics, applied once in each direction.
+
+</IntroStep>
+
+**Formulas:** every equation for this standard is on one page, with what is supplied in the exam. <SectionLink to="map/formulas">Open formula sheet →</SectionLink>
+
+<SectionLink to="em/interference">Explore double-slit interference →</SectionLink>

@@ -1,0 +1,181 @@
+import { TransverseWave, LongitudinalWave } from '../../sims/IntroWaves';
+import { DistanceGraph, TimeGraph, PhaseFigure } from '../../figures/WaveFigures';
+import { PhaseAlongWave, DiffractionGap, TwoSourceLines } from '../../figures/BasicsFigures';
+
+## Wave foundations
+
+Use these ideas as the foundation for the rest of the topic. Open each panel for the detail you need.
+
+<IntroStep title="1.1.1 · Waves transfer energy">
+
+A progressive or travelling wave transfers energy from one point to another without transferring matter between the points.
+
+**Mechanical waves** are produced by a disturbance in a material medium. Particles of the medium oscillate about fixed positions while energy is transmitted through the medium.
+
+**Electromagnetic waves** are disturbances of varying electric and magnetic fields. No material medium is required, so they can travel through a vacuum.
+
+</IntroStep>
+
+<IntroStep title="1.1.2 · Transverse waves">
+
+**Transverse waves:** displacement is at right angles to the direction of travel.
+
+<TransverseWave />
+
+The particles oscillate **perpendicular** to the direction the wave travels.
+
+**Examples:** water waves, electromagnetic waves, vibrating strings, secondary seismic waves and surface waves.
+
+</IntroStep>
+
+<IntroStep title="1.1.3 · Longitudinal waves">
+
+**Longitudinal waves:** displacement is parallel to the direction of travel.
+
+<LongitudinalWave />
+
+The particles oscillate **parallel** to the direction the wave travels. Regions where particles bunch together are compressions; spread-out regions are rarefactions.
+
+**Compression:** a region in a longitudinal wave where the particles of the medium are closer together than normal.
+
+**Rarefaction:** a region in a longitudinal wave where the particles of the medium are further apart than normal.
+
+In Physics, we often represent a longitudinal wave using a **transverse-style graph** because it is easier to see the pattern. In this representation, a crest shows a **compression** and a trough shows a **rarefaction**. The particles are **not** actually moving up and down: the graph is only a way of representing the longitudinal wave.
+
+**Examples:** sound waves, helical springs and primary seismic waves.
+
+</IntroStep>
+
+<IntroStep title="1.1.4 · Describe the wave">
+
+Six quantities help describe and compare waves. The graphs below use the same colours, axes and measurement style.
+
+- **Wavelength ($\lambda$)**: distance between two consecutive points in phase, such as crest to crest. Unit: **m**.
+- **Amplitude ($A$)**: maximum displacement from equilibrium. Unit: **m**.
+- **Period ($T$)**: time for one complete oscillation. Unit: **s**.
+- **Frequency ($f$)**: number of complete oscillations per second. Unit: **Hz**.
+- **Wave speed ($v$)**: distance travelled by the wave per second. Unit: **m/s**.
+- **Phase ($\varphi$)**: position within a cycle; phase difference describes how far one oscillation leads or lags another. Unit: **degrees (°) or radians (rad)**.
+
+<CardGrid columns={2}>
+<div>
+<DistanceGraph />
+
+**λ** is one full cycle along the medium. **A** is measured from the equilibrium line to a crest, not from crest to trough.
+
+</div>
+<div>
+<TimeGraph />
+
+**T** is the time for one cycle. Two cycles in 2 s means **$f$ = 1 Hz**; frequency counts cycles per second.
+
+</div>
+</CardGrid>
+
+<Formula>
+
+$$f=\frac{1}{T} \quad\text{and}\quad v=f\lambda \quad (v \text{ in } \mathrm{m\,s^{-1}})$$
+
+</Formula>
+
+<PhaseFigure />
+
+**Phase** describes where a wave is in its cycle. **0°:** the waves match exactly. **45°:** Wave 2 is shifted slightly relative to Wave 1. **180°:** a crest of Wave 1 lines up with a trough of Wave 2. The vertical separation is for clarity only.
+
+| Symbol | Name | Unit |
+| --- | --- | --- |
+| λ | Wavelength | metres · m |
+| A | Amplitude | metres · m |
+| T | Period | seconds · s |
+| f | Frequency | hertz · Hz |
+| v | Wave speed | metres/second · m/s |
+| φ | Phase | degrees · ° / radians · rad |
+
+**Reading the graphs:** a displacement–distance graph shows different positions at one instant; a displacement–time graph shows one position over time. A whole cycle corresponds to 360° or 2π rad.
+
+</IntroStep>
+
+<IntroStep title="1.1.5 · Combine waves">
+
+When waves overlap, the resultant displacement is the sum of the individual displacements.
+
+**Constructive interference:** the waves combine to give a larger resultant displacement.
+
+**Destructive interference:** the waves combine to give a smaller resultant displacement.
+
+**Diffraction:** when waves pass through a gap, they spread into the region beyond the gap. The amount of spreading increases as the gap narrows and becomes pronounced when the gap width is similar to the wavelength.
+
+</IntroStep>
+
+<IntroStep title="1.1.6 · Phase along a wave, in degrees">
+
+One complete wavelength is one complete cycle, which is **360°** of phase. So the phase difference between two points on the same wave depends on what fraction of a wavelength separates them:
+
+<Formula>
+
+$$\text{phase difference}=\frac{\text{separation}}{\lambda}\times 360^\circ$$
+
+</Formula>
+
+<PhaseAlongWave />
+
+| Separation | Phase difference | Description |
+| --- | --- | --- |
+| 0, 1λ, 2λ … | 0° (or 360°, 720° …) | **In phase**: the points move together, reaching their crests at the same instant. |
+| ¼λ | 90° | A quarter of a cycle apart. |
+| ½λ, 1½λ … | 180° | **Exactly out of phase**: when one point is at a crest the other is at a trough. |
+
+**Two separate waves** are in phase when they have the same wavelength and their crests line up. Their amplitudes do not have to be equal. If the crests of one line up with the troughs of the other, the waves are exactly out of phase (180°).
+
+**Why it matters:** when two waves meet in the same medium, in phase gives constructive interference and 180° out of phase gives destructive interference. The cancellation is complete only if the amplitudes are equal.
+
+</IntroStep>
+
+<IntroStep title="1.1.7 · Diffraction: gap size and wavelength">
+
+**Diffraction** is the spreading of a wave as it passes through a gap or around the edge of an obstacle. Every kind of wave does it: water waves, sound, light, radio waves and X-rays.
+
+<DiffractionGap />
+
+- **Gap about one wavelength wide:** the wave spreads strongly, and the wavefronts beyond the gap are close to semicircles, as if the gap were a point source.
+- **Gap much wider than the wavelength:** most of the wave carries straight on. Only the ends of each wavefront curve into the shadow region.
+- **Longer wavelength, same gap:** more spreading. Long wavelengths can bend through large angles around an obstacle; short wavelengths barely bend.
+
+**What does not change:** the wavelength, frequency and wave speed are the same on both sides of the gap. The amplitude is smaller beyond the gap because the energy is spread over a wider region.
+
+**Everyday example:** you can hear a truck that is hidden around a corner or below a cliff edge, but you cannot see it. Sound has wavelengths of around a metre, similar in size to doorways and corners, so it diffracts around them. Light has a wavelength of about 500 nm, far smaller than the obstacle, so it hardly diffracts and travels in straight lines.
+
+**Link to interference:** in a double-slit experiment each slit must be narrow enough for the light to spread out. Without diffraction, the light from the two slits would never overlap and there would be no fringes.
+
+</IntroStep>
+
+<IntroStep title="1.1.8 · Two point sources: nodal and antinodal lines">
+
+Two point sources that are **in phase** and have the **same wavelength** send out circular wavefronts that overlap. The result is a steady pattern of lines fanning out from between the sources.
+
+<TwoSourceLines />
+
+- **Antinodal lines** join the points of constructive interference. Crest meets crest (and trough meets trough) because the path difference is a whole number of wavelengths: $\text{path difference}=n\lambda$, with n = 0, 1, 2 …
+- **Nodal lines** join the points of destructive interference. Crest meets trough because the path difference is a half-number of wavelengths: $\text{path difference}=(n+\tfrac{1}{2})\lambda$, which is ½λ, 1½λ, 2½λ …
+- The **order number** n counts the lines outwards from the centre. The **central antinodal line** (n = 0) runs straight up the middle, where every point is the same distance from both sources.
+- Path difference is always taken as a positive number: the longer distance minus the shorter one.
+
+| Type of wave | On an antinodal line | On a nodal line |
+| --- | --- | --- |
+| Water | Large-amplitude waves (rough water) | Calm, undisturbed water |
+| Sound | Loud | Quiet |
+| Light | Bright fringe (maximum) | Dark fringe (minimum) |
+
+**Reading a wavefront diagram:** the drawn lines are crests and the troughs lie halfway between them. Where two drawn lines cross, crest meets crest (constructive). Where a line from one source falls halfway between two lines from the other source, crest meets trough (destructive). To find a path difference, count the wavelengths from each source to the point and subtract.
+
+If the two sources have different wavelengths, the pattern is not steady and no fixed nodal and antinodal lines appear.
+
+<SectionLink to="em/interference">Path difference and the double slit (1.3) →</SectionLink>
+
+</IntroStep>
+
+**Key terms:** every definition for this standard is collected in one place. <SectionLink to="map/terms">Open key terms →</SectionLink>
+
+**Formulas:** every equation for this standard is on one page, with what is supplied in the exam. <SectionLink to="map/formulas">Open formula sheet →</SectionLink>
+
+<SectionLink to="em/intro">Next: light, coherence & interference →</SectionLink>

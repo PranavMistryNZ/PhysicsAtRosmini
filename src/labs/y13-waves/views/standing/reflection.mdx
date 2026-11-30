@@ -1,0 +1,21 @@
+import { Reflection } from '../../sims/Reflection';
+
+## Reflection from a fixed end
+
+Both ends of this string are rigidly fixed. A pulse travelling to the right reflects at the right-hand end: the string cannot move there, so the pulse reverses direction and is inverted. It then reflects at the left-hand end, is inverted again, and the cycle repeats. Then examine two continuous waves travelling in opposite directions.
+
+<Reflection />
+
+### Look for these ideas
+
+**Boundary condition:** the actual string displacement at the fixed end is always zero. For the continuous-wave decomposition, the incident and reflected travelling-wave components are generally _not_ individually zero at that point; they are equal and opposite, so **$y_{\text{incident}} + y_{\text{reflected}} = 0$**. The graph places a small zero-displacement marker at the fixed point to show the physical boundary, but the orange and blue curves immediately before the boundary are still the travelling-wave components. **Phase inversion:** the reflected wave is inverted relative to the incident wave. **Superposition:** their sum gives the actual string displacement, which has a permanent node at the boundary.
+
+### Predict before switching to continuous waves
+
+Why must the incident and reflected displacements cancel at the fixed end?
+
+<ModelAnswer title="Reveal explanation">
+
+The fixed end cannot be displaced. Therefore the incident and reflected wave displacements must have equal magnitude and opposite sign there: $y_{\text{incident}} + y_{\text{reflected}} = 0$. This is the fixed-end boundary condition.
+
+</ModelAnswer>

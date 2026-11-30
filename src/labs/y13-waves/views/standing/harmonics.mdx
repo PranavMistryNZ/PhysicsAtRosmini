@@ -1,0 +1,275 @@
+import { Harmonics } from '../../sims/Harmonics';
+import { HarmonicsTrainer } from '../../sims/HarmonicsTrainer';
+
+## Standing waves, harmonics & patterns
+
+Compare permitted vibration modes in strings, open pipes and closed pipes. The curves show displacement envelopes; pipe modes describe air displacement, not pressure.
+
+### Why do nodes and antinodes form?
+
+Waves travelling along a string or through air in a pipe reflect at the ends. The incoming and reflected waves overlap (superpose). At resonant frequencies, this creates a standing-wave pattern with **displacement nodes** (points that remain still) and **displacement antinodes** (points with maximum oscillation).
+
+- **Fixed end of a string:** The string cannot move at the fixed point, so a **displacement node** forms there.
+- **Closed end of a pipe:** Air cannot move through the rigid wall, so a **displacement node** forms there.
+- **Open end of a pipe:** Air can move freely, creating approximately a **displacement antinode**. The pressure remains close to atmospheric pressure, making it a **pressure node** (minimal pressure variation).
+
+<Harmonics />
+
+### Reading the pattern: geometry & counting
+
+The colours in the simulation show the phase. Loops in the same colour move **in phase**, and neighbouring loops move in **antiphase** (one goes up while the other goes down). The green bracket is λ/2 (node to node) and the yellow bracket is λ/4 (node to antinode).
+
+### Standing wave vs travelling wave
+
+|           | Travelling (progressive) wave   | Standing (stationary) wave                                                                 |
+| --------- | ------------------------------- | ------------------------------------------------------------------------------------------ |
+| Pattern   | Moves along the medium at speed v | Stays in place; nodes and antinodes don't move                                           |
+| Amplitude | Same at every point             | Zero at nodes, maximum at antinodes, varies between                                        |
+| Phase     | Changes steadily along the wave | All points in one loop in phase; neighbouring loops in antiphase                           |
+| Energy    | Transferred along the medium    | **Not** transferred. Each loop swaps kinetic ↔ potential energy                            |
+| Frequency | The standing wave has the same frequency as the two travelling waves that formed it | The standing wave has the same frequency as the two travelling waves that formed it |
+
+<CardGrid columns={2}>
+<ContentCard title="Distances to remember">
+
+- Node → next node = **λ/2**
+- Antinode → next antinode = **λ/2**
+- Node → nearest antinode = **λ/4**
+- One loop = **λ/2**
+
+</ContentCard>
+<ContentCard title="Why a node forms: the phase explanation">
+
+At a node the incident and reflected waves **always arrive in antiphase**, so their displacements are equal and opposite and cancel at every instant. At an antinode they **always arrive in phase**, so they reinforce to give maximum amplitude.
+
+</ContentCard>
+</CardGrid>
+
+<WorkedExample title="Worked example A · loops to wave speed">
+
+A rope 2.4 m long is fixed at both ends and shows **4 loops** when driven at 25 Hz. Find the wave speed.
+
+4 loops = 4 × λ/2 = 2.4 m, so λ = 1.2 m. Then v = fλ = 25 × 1.2 = **30 m s⁻¹**.
+
+Trap: there are 5 nodes here. If you counted nodes you would get the wrong λ.
+
+</WorkedExample>
+
+<WorkedExample title="Worked example B · node spacing to frequency">
+
+Two neighbouring nodes on a wire are 0.15 m apart and the wave speed is 96 m s⁻¹. Find the frequency and the node-to-antinode distance.
+
+λ = 2 × 0.15 = 0.30 m. f = v/λ = 96 / 0.30 = **320 Hz**. Node → antinode = λ/4 = **0.075 m**.
+
+</WorkedExample>
+
+### Count it right · pattern trainer
+
+A random string or pipe pattern appears. Work out the harmonic number and the frequency. Build a streak!
+
+<HarmonicsTrainer />
+
+### Timbre · why a guitar and a flute sound different
+
+**Pitch** is set by the fundamental frequency. **Timbre** (tone quality) comes from which higher harmonics are present and how strong they are. Plucking a string exactly at its midpoint makes that point an antinode. That suits the odd harmonics, but every even harmonic has a _node_ at the midpoint, so the even harmonics are weak. Closed pipes give only odd harmonics, which is why they sound "thinner" or hollow.
+
+[Revise further · How standing waves form ↗](https://highstandards.co.nz/subjects/physics/3/wave-systems/standing-waves/how-standing-waves-form)
+
+[Revise further · Strings and harmonics ↗](https://highstandards.co.nz/subjects/physics/3/wave-systems/standing-waves/standing-waves-on-strings)
+
+[Revise further · Standing waves in pipes ↗](https://highstandards.co.nz/subjects/physics/3/wave-systems/standing-waves/standing-waves-in-pipes)
+
+### Standing-wave theory reference
+
+**Moved to their own tabs:** resonance is in **2.3**, beats are in **2.4**, and sound interference from two loudspeakers is in **1.6**.
+
+<SectionLink to="standing/resonance">Resonance lab (2.3) →</SectionLink>
+
+<SectionLink to="em/sound">Sound interference lab (1.6) →</SectionLink>
+
+<IntroStep title="Fundamental, harmonics & overtones">
+
+**Fundamental** = the lowest resonant frequency = the **1st harmonic** (n = 1).
+
+**Harmonic n** has frequency n × f₁ (2nd harmonic = 2f₁, 3rd = 3f₁ …).
+
+**Overtones** count only the resonances that can actually occur above the fundamental, so the numbering differs for a closed pipe:
+
+| Resonator             | Fundamental          | First overtone | Second overtone | Third overtone |
+| --------------------- | -------------------- | -------------- | --------------- | -------------- |
+| Fixed string          | $n$ = 1 (1st harmonic) | $n$ = 2 (2nd)  | $n$ = 3 (3rd)   | $n$ = 4 (4th)  |
+| Open pipe (both ends) | $n$ = 1 (1st harmonic) | $n$ = 2 (2nd)  | $n$ = 3 (3rd)   | $n$ = 4 (4th)  |
+| Closed pipe (one end) | $n$ = 1 (1st harmonic) | $n$ = 3 (3rd)  | $n$ = 5 (5th)   | $n$ = 7 (7th)  |
+
+For an ideal pipe open at both ends, all harmonics are allowed; for an ideal pipe closed at one end, only odd harmonics are allowed. Harmonic number is $n$. On the animations, **N** marks a displacement _node_ and **A** an antinode.
+
+</IntroStep>
+
+<IntroStep title="Strings">
+
+Both ends of a fixed string are nodes. Strings can produce odd and even harmonics. A harmonic can be accentuated by exciting the string at the corresponding antinode.
+
+The string may vibrate in several modes at once; the overtones superpose with the fundamental to give the observed standing wave.
+
+<Formula>
+
+$$n\lambda = 2L$$
+
+$$f_n = \frac{nv}{2L}$$
+
+</Formula>
+
+$n$ = 1, 2, 3, 4, 5 …
+
+For a transverse wave on a string:
+
+<Formula>
+
+$$v = \sqrt{\frac{\tau}{\mu}}$$
+
+</Formula>
+
+**$v$** = speed of the transverse wave travelling **along the string**, measured in metres per second (m/s). It is **not** the speed of sound travelling through the surrounding air. The vibrating string makes the air vibrate at the same frequency, but the wave speeds in these two media are generally different.
+
+$\tau$ (tau) = tension in the string, measured in newtons (N); $\mu$ = mass per unit length of string, measured in kg m⁻¹. Here $\tau$ is used for tension to distinguish it from $T$, the **wave period** measured in seconds (s). A mechanical system can vibrate only if it has mass and elasticity.
+
+**Guitar example:** Tightening a guitar string increases its tension ($\tau$). If the string length and mass per unit length stay the same, waves travel faster along it, so its fundamental frequency increases and the note you hear becomes higher in pitch. Loosening the string lowers the frequency and pitch.
+
+</IntroStep>
+
+<IntroStep title="Open pipes">
+
+An open pipe has a displacement antinode at both ends. It can produce both odd and even harmonics. Several modes can occur at the same time and superpose.
+
+<Formula>
+
+$$n\lambda = 2L$$
+
+$$f_n = \frac{nv}{2L}$$
+
+</Formula>
+
+$n$ = 1, 2, 3, 4, 5 …
+
+</IntroStep>
+
+<IntroStep title="Closed pipes">
+
+A pipe closed at one end has a displacement node at the closed end and an antinode at the open end.
+
+<Formula>
+
+$$n\lambda = 4L$$
+
+$$f_n = \frac{nv}{4L}$$
+
+</Formula>
+
+$n$ = 1, 3, 5, 7 …
+
+Only odd-numbered harmonics are produced. Because closed pipes have fewer overtones, the notes describe them as tending to sound thinner.
+
+</IntroStep>
+
+<IntroStep title="What sets the wave speed? Tension, linear density and the medium">
+
+Wave speed is set by the **medium**, not by how the wave was started. For a standing wave the wavelength of each harmonic is fixed by the length (for example λ₁ = 2L on a string). So whenever the wave speed changes, $f=\frac{v}{\lambda}$ says the frequency must change with it.
+
+#### Strings
+
+| Change                                                                                  | Wave speed | Wavelength of the harmonic | Frequency and pitch |
+| --------------------------------------------------------------------------------------- | ---------- | -------------------------- | ------------------- |
+| Increase the **tension** (tighten the tuning peg)                                       | Increases  | Unchanged (set by L)       | Higher              |
+| Increase the **linear density** μ, the mass per metre (a thicker or heavier string)     | Decreases  | Unchanged (set by L)       | Lower               |
+| Shorten the vibrating length (press on a fret)                                          | Unchanged  | Shorter                    | Higher              |
+
+This is why a guitar has strings of different thickness: the heavy, wound strings carry slow waves and give the low notes, while the light strings carry fast waves and give the high notes, all with the same length.
+
+#### Pipes
+
+In a pipe the wave is a sound wave in the gas (or liquid) inside it, so v is the speed of sound in that material.
+
+| Medium         | Approximate speed of sound |
+| -------------- | -------------------------- |
+| Air at −18 °C  | 320 m s⁻¹                  |
+| Air at 20 °C   | 343 m s⁻¹                  |
+| Helium         | about 1000 m s⁻¹           |
+| Water          | about 1480 m s⁻¹           |
+| Steel          | about 5900 m s⁻¹           |
+
+- **Warmer air** carries sound faster. The pipe length (and so each wavelength) is fixed, so every resonant frequency rises: wind instruments go sharp as they warm up.
+- **A different gas or liquid** in the pipe changes v, so every resonant frequency changes in proportion: $f_n\propto v$.
+- Sound generally travels fastest in solids, slower in liquids and slowest in gases.
+
+**Crossing between media:** when a wave passes from one medium to another, the _frequency_ stays the same and the wavelength changes with the speed. For the same frequency, a faster medium means a longer wavelength.
+
+</IntroStep>
+
+<IntroStep title="Why a standing wave disappears when the tension or medium changes">
+
+A string or pipe driven at one fixed frequency shows a standing wave only when that frequency equals one of its resonant frequencies, $f_n=\frac{nv}{2L}$ (or $\frac{nv}{4L}$ for a closed pipe).
+
+Change the tension, or the gas in the pipe, and the wave speed changes. Every resonant frequency shifts, so the driving frequency no longer matches any of them. The reflected waves no longer line up with the incoming waves in the same way on each trip, so no steady nodes and antinodes form and the large amplitude disappears.
+
+The standing wave comes back when the speed has changed enough for a _different_ harmonic to match the same driving frequency.
+
+<WorkedExample title="Worked example · same frequency, different gas">
+
+A closed pipe of length 0.60 m is filled with air (v = 340 m s⁻¹) and driven at its 3rd harmonic: $f = 3v/4L = 3\times340/(4\times0.60) =$ **425 Hz**.
+
+The air is replaced with another gas and, at the same 425 Hz, the 5th harmonic is seen. Now $\lambda_5 = 4L/5 = 0.48\ \text{m}$, so $v = f\lambda = 425\times0.48 =$ **204 m s⁻¹**.
+
+Check: more loops fit into the same pipe at the same frequency, so the wavelength is shorter and the wave must be slower. ✓
+
+</WorkedExample>
+
+</IntroStep>
+
+<IntroStep title="Is this frequency a harmonic? Finding the fundamental">
+
+**Test a frequency:** divide it by the fundamental frequency.
+
+- String or open pipe: a **whole number** means it is a harmonic and a standing wave forms.
+- Closed pipe: it must be an **odd** whole number.
+
+<WorkedExample title="Worked example · which frequencies resonate?">
+
+A pipe 0.85 m long is open at both ends (v = 340 m s⁻¹): $f_1 = v/2L = 200\ \text{Hz}$. Then 800 Hz ÷ 200 Hz = 4 ✓ (4th harmonic), but 700 Hz ÷ 200 Hz = 3.5 ✗ (no standing wave).
+
+Close one end: $f_1 = v/4L = 100\ \text{Hz}$. Now 700 Hz ÷ 100 Hz = 7 ✓ (odd, so the 7th harmonic), but 800 Hz ÷ 100 Hz = 8 ✗ (even, so no standing wave).
+
+</WorkedExample>
+
+**Find the fundamental from neighbouring resonances:** on a string or open pipe, consecutive resonant frequencies differ by f₁. In a closed pipe only odd harmonics exist, so consecutive resonances differ by 2f₁.
+
+<WorkedExample title="Worked example · two neighbouring resonances">
+
+A tube resonates at 300 Hz and next at 500 Hz. The ratio 300 : 500 = 3 : 5, two consecutive _odd_ numbers, so the tube is closed at one end and these are its 3rd and 5th harmonics.
+
+The difference is 2f₁ = 200 Hz, so **f₁ = 100 Hz**. With v = 340 m s⁻¹, $L = v/4f_1 =$ **0.85 m**.
+
+</WorkedExample>
+
+</IntroStep>
+
+<IntroStep title="Explore further · Videos & simulations">
+
+Optional resources for reviewing standing waves, harmonics, resonance and beats. External links open in a new tab.
+
+#### NCEA Level 3 Physics videos
+
+[Mr Whibley · NCEA 3.3 Wave Systems (includes strings, pipes, resonance and beats) ↗](https://www.youtube.com/watch?v=g0kyDd34Rww)
+
+[Doctor Harves · Level 3 NCEA Physics: Standing Waves and Sound ↗](https://www.youtube.com/watch?v=OfFxswu5QX4)
+
+[NCEA worked problem · Standing waves and resonance (2020 exam) ↗](https://youtu.be/UtLSnDfKK64)
+
+#### Interactive simulations
+
+[PhET · Wave on a String (reflection, tension and standing waves) ↗](https://phet.colorado.edu/en/simulations/wave-on-a-string)
+
+[PhET · Sound Waves (frequency and wave behaviour) ↗](https://phet.colorado.edu/en/simulations/sound-waves)
+
+[oPhysics · Standing waves on strings and in pipes ↗](https://ophysics.com/w7.html)
+
+</IntroStep>

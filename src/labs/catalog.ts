@@ -64,6 +64,7 @@ export const labs: readonly LabMeta[] = [
     credits: 4,
     type: 'ext',
     ownsKey: matching(/^nx-(scope|exam-last|exam-hist|ceo|spot|draw|best-(mixed|standing|em|doppler))$/),
+    load: () => import('./y13-waves'),
   },
   {
     id: 'y13mech',
