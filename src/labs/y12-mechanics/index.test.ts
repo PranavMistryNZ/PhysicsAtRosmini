@@ -9,7 +9,7 @@ describe('Y12 Mechanics lab definition', () => {
       ['map', ['skills', 'formulas', 'challenge']],
       ['launch', ['intro', 'graphs', 'vertical', 'stopping', 'clinic', 'check', 'problems']],
       ['vec', ['intro', 'lab', 'relvel', 'check']],
-      ['thrust', ['intro', 'check', 'problems']],
+      ['thrust', ['intro', 'newton', 'vectors', 'ramp', 'lift', 'torque', 'bridges', 'springs', 'practicals', 'check', 'problems']],
       ['dock', ['intro', 'collide', 'impulse', 'check', 'problems']],
       ['proj', ['intro', 'lab', 'check', 'problems']],
       ['orbit', ['intro', 'check', 'problems']],

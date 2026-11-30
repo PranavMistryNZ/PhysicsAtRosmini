@@ -21,6 +21,14 @@ const VecLab = lazy(() => import('./views/vec/lab.mdx'));
 const VecRelvel = lazy(() => import('./views/vec/relvel.mdx'));
 const VecCheck = lazy(() => import('./views/vec/check.mdx'));
 const ThrustIntro = lazy(() => import('./views/thrust/intro.mdx'));
+const ThrustNewton = lazy(() => import('./views/thrust/newton.mdx'));
+const ThrustVectors = lazy(() => import('./views/thrust/vectors.mdx'));
+const ThrustRamp = lazy(() => import('./views/thrust/ramp.mdx'));
+const ThrustLift = lazy(() => import('./views/thrust/lift.mdx'));
+const ThrustTorque = lazy(() => import('./views/thrust/torque.mdx'));
+const ThrustBridges = lazy(() => import('./views/thrust/bridges.mdx'));
+const ThrustSprings = lazy(() => import('./views/thrust/springs.mdx'));
+const ThrustPracticals = lazy(() => import('./views/thrust/practicals.mdx'));
 const ThrustCheck = lazy(() => import('./views/thrust/check.mdx'));
 const ThrustProblems = lazy(() => import('./views/thrust/problems.mdx'));
 const DockIntro = lazy(() => import('./views/dock/intro.mdx'));
@@ -92,6 +100,14 @@ const definition: LabDefinition = {
       color: { dark: '#c4a5ff', light: '#6d28d9' },
       views: [
         { id: 'intro', title: 'Foundations', Content: ThrustIntro },
+        { id: 'newton', title: 'Newton\'s 2nd law', Content: ThrustNewton },
+        { id: 'vectors', title: 'Vectors', Content: ThrustVectors },
+        { id: 'ramp', title: 'Ramp', Content: ThrustRamp },
+        { id: 'lift', title: 'Lift', Content: ThrustLift },
+        { id: 'torque', title: 'Torque', Content: ThrustTorque },
+        { id: 'bridges', title: 'Bridges & seesaws', Content: ThrustBridges },
+        { id: 'springs', title: 'Springs', Content: ThrustSprings },
+        { id: 'practicals', title: 'Practicals', Content: ThrustPracticals },
         { id: 'check', title: 'Quick check', Content: ThrustCheck },
         { id: 'problems', title: 'Problems', Content: ThrustProblems },
       ],
