@@ -13,6 +13,15 @@ const lab: LabDefinition = {
   eyebrow: 'AS91523 · Year 13 · External',
   details: ['Wave Systems', '4 credits', 'external exam'],
   topics: [
+    topic('map', 'SUMMARY & COURSE MAP', '00 MAP', { dark: '#f2d16b', light: '#7a5c00' }, [
+      view('scope', '0.1 Summary', lazy(() => import('./views/map/scope.mdx'))),
+      view('skills', '0.2 Exam Skills', lazy(() => import('./views/map/skills.mdx'))),
+      view('challenge', '0.3 Mixed Challenge', lazy(() => import('./views/map/challenge.mdx'))),
+      view('formulas', '0.4 Formula Sheet', lazy(() => import('./views/map/formulas.mdx'))),
+      view('explain', '0.5 Answer Practice', lazy(() => import('./views/map/explain.mdx'))),
+      view('exam', '0.6 Exam Set', lazy(() => import('./views/map/exam.mdx'))),
+      view('terms', '0.7 Key Terms', lazy(() => import('./views/map/terms.mdx'))),
+    ]),
     topic('em', 'WAVE SYSTEMS & INTERFERENCE', 'Waves & interference', { dark: '#78d9f7', light: '#006987' }, [
       view('basics', '1.1 Wave Foundations', lazy(() => import('./views/em/basics.mdx'))),
       view('intro', '1.2 Light & Coherence', lazy(() => import('./views/em/intro.mdx'))),

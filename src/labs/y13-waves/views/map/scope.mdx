@@ -1,0 +1,287 @@
+import { WavesScope } from '../../WavesScope';
+
+## Summary · all of AS91523 on one page
+
+Revise from this page first. Each card gives the key ideas, the equations, a sentence you can use in an explanation and the most common mistake. Press a button on a card to open the part of the lab that teaches it.
+
+<FactGrid>
+<Fact label="Standard">AS91523 · Physics 3.3</Fact>
+<Fact label="Credits">4 · external exam</Fact>
+<Fact label="Formulae">5 given in resource booklet</Fact>
+<Fact label="Contexts">Real-life, info supplied</Fact>
+</FactGrid>
+
+<CardGrid columns={2}>
+<ContentCard title="01 · Wave foundations">
+
+<em>Tab 1.1</em>
+
+- A wave transfers <strong>energy</strong> without transferring matter. Transverse: the vibration is at right angles to the direction of travel. Longitudinal (sound): the vibration is along it.
+- The <strong>source</strong> sets the frequency. The <strong>medium</strong> sets the wave speed. The wavelength follows from $v = f\lambda$.
+- <strong>Superposition:</strong> when waves overlap, their displacements add.
+- <strong>In phase</strong> (crest meets crest) gives constructive interference and a large amplitude. <strong>180° out of phase</strong> (crest meets trough) gives destructive interference.
+
+<Formula>
+
+$$
+v = f\lambda\;\text{(in booklet)}
+$$
+
+</Formula>
+
+<Formula>
+
+$$
+f = \dfrac{1}{T}\;\text{(in booklet)}
+$$
+
+</Formula>
+
+<strong>Say it like this:</strong> “The two waves arrive in phase, so they superpose constructively and the amplitude is a maximum.”
+
+<strong>Watch out:</strong> explain with <strong>phase</strong>, not just “peaks and troughs”. Frequency does not change when a wave enters a new medium.
+
+<p><SectionLink to="em/basics">1.1 Foundations →</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="02 · Double-slit interference">
+
+<em>Tabs 1.2, 1.3, 1.6</em>
+
+- Light <strong>diffracts</strong> (spreads out) at each slit, so the waves from the two slits overlap. The slits act as <strong>coherent</strong> sources: same frequency and a constant phase relationship.
+- <strong>Path difference</strong> = $n\lambda$: the waves arrive in phase, giving a bright fringe (antinodal line).
+- Path difference = $(n + \tfrac{1}{2})\lambda$: the waves arrive 180° out of phase, giving a dark fringe (nodal line).
+- x is measured from the central maximum to the nth bright fringe. Fringe spacing is $\lambda L/d$: a longer wavelength, a more distant screen or closer slits spread the fringes out.
+- Two speakers playing the same note do the same thing with sound: loud and quiet positions.
+
+<Formula>
+
+$$
+n\lambda = \dfrac{dx}{L}\;\text{(in booklet)}
+$$
+
+</Formula>
+
+<Formula>
+
+$$
+d\sin\theta = n\lambda\;\text{(in booklet)}
+$$
+
+</Formula>
+
+<strong>Say it like this:</strong> “At this point the path difference is a whole number of wavelengths, so the waves arrive in phase and interfere constructively: a bright fringe.”
+
+<strong>Watch out:</strong> <strong>diffraction</strong> (spreading at each slit) is not <strong>interference</strong> (superposition of the overlapping waves). Fringe spacing uses n = 1; the distance to the 3rd fringe uses n = 3.
+
+<p><SectionLink to="em/intro">1.2 Light & coherence →</SectionLink> <SectionLink to="em/interference">1.3 Double slit →</SectionLink> <SectionLink to="em/sound">1.6 Sound →</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="03 · Gratings, multi-slit & white light">
+
+<em>Tabs 1.4, 1.5</em>
+
+- A grating has thousands of slits. Slit spacing $d = 1/N$, with N in lines <strong>per metre</strong>.
+- More slits make the maxima <strong>brighter, sharper and further apart</strong>, so angles are large and can be measured accurately.
+- Angles are not small: find $\theta$ from $\tan\theta = x/L$, then use $d\sin\theta = n\lambda$.
+- Highest order: $\sin\theta$ cannot be more than 1, so $n_{\text{max}} = d/\lambda$, <strong>rounded down</strong>. Total number of maxima = $2n_{\text{max}} + 1$.
+- <strong>White light:</strong> the central maximum is white (path difference is zero for every colour). Each other order is a spectrum with violet nearest the centre and red furthest out, because $\sin\theta \propto \lambda$.
+
+<Formula>
+
+$$
+d\sin\theta = n\lambda\;\text{(in booklet)}
+$$
+
+</Formula>
+
+<Formula>
+
+$$
+d = \dfrac{1}{N}
+$$
+
+</Formula>
+
+<Formula>
+
+$$
+n_{\text{max}} \le \dfrac{d}{\lambda}
+$$
+
+</Formula>
+
+<strong>Say it like this:</strong> “Red light has a longer wavelength than violet, so for the same order $\sin\theta = n\lambda/d$ is larger and red is diffracted through a larger angle.”
+
+<strong>Watch out:</strong> convert lines per mm to lines per metre before finding d. Do not use $n\lambda = dx/L$ for a grating: the angles are too large.
+
+<p><SectionLink to="em/grating">1.4 Grating →</SectionLink> <SectionLink to="em/multi">1.5 Multi-slit →</SectionLink> <SectionLink to="em/clinic">1.7 Calc clinic →</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="04 · Standing waves & harmonics">
+
+<em>Tabs 2.1, 2.2</em>
+
+- A wave reflects and superposes with the incoming wave. Two waves of the <strong>same frequency and amplitude travelling in opposite directions</strong> form a standing wave.
+- <strong>Nodes:</strong> the two waves are always 180° out of phase, so the amplitude is zero. <strong>Antinodes:</strong> maximum amplitude. Node to node is $\lambda/2$; node to antinode is $\lambda/4$.
+- <strong>String</strong> (node at each end) and <strong>open pipe</strong> (antinode at each end): $L = n\lambda/2$, so all harmonics are possible: $f_n = nf_1$.
+- <strong>Pipe closed at one end</strong> (node at the closed end, antinode at the open end): $L = \lambda/4,\ 3\lambda/4,\ 5\lambda/4$, so only <strong>odd</strong> harmonics: $f_1, 3f_1, 5f_1$.
+- String: a higher tension gives a higher wave speed, so a higher frequency. Pipe: the wave speed is the speed of sound in air.
+
+<Formula>
+
+$$
+v = f\lambda\;\text{(in booklet)}
+$$
+
+</Formula>
+
+<Formula>
+
+$$
+f_1 = \dfrac{v}{2L}
+$$
+
+</Formula>
+
+<Formula>
+
+$$
+f_1 = \dfrac{v}{4L}\ \text{(closed)}
+$$
+
+</Formula>
+
+<Formula>
+
+$$
+v = \sqrt{\dfrac{\tau}{\mu}}
+$$
+
+</Formula>
+
+<strong>Say it like this:</strong> “The closed end must be a displacement node and the open end an antinode, so only an odd number of quarter wavelengths fits in the pipe.”
+
+<strong>Watch out:</strong> count loops, not nodes. The 1st overtone of a closed pipe is the <strong>3rd</strong> harmonic. Use the right wave speed: along the string, or sound in air.
+
+<p><SectionLink to="standing/reflection">2.1 Reflection →</SectionLink> <SectionLink to="standing/harmonics">2.2 Harmonics →</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="05 · Resonance & beats">
+
+<em>Tabs 2.3, 2.4</em>
+
+- Every string or air column has <strong>natural frequencies</strong> (its harmonics).
+- <strong>Resonance:</strong> when the driving frequency equals a natural frequency, energy is transferred most efficiently and the <strong>amplitude</strong> becomes a maximum. The frequency does not change.
+- <strong>Beats:</strong> two notes of slightly different frequency drift in and out of phase, so the loudness rises and falls regularly <strong>in time</strong>.
+- Beat frequency $f_{\text{beat}} = |f_1 - f_2|$. A beat frequency gives two possible answers, $f \pm f_{\text{beat}}$; use the extra information to choose.
+- Tuning: as the two frequencies get closer the beats slow down, and they disappear when the frequencies are equal.
+
+<Formula>
+
+$$
+f_{\text{beat}} = |f_1 - f_2|
+$$
+
+</Formula>
+
+<strong>Say it like this:</strong> “The two waves have slightly different frequencies, so their phase difference keeps changing: in phase gives a loud sound, 180° out of phase gives a quiet sound.”
+
+<strong>Watch out:</strong> never explain beats with path difference. Resonance raises the amplitude, not the frequency.
+
+<p><SectionLink to="standing/resonance">2.3 Resonance →</SectionLink> <SectionLink to="standing/beats">2.4 Beats →</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="06 · Doppler effect">
+
+<em>Tabs 3.1 to 3.4</em>
+
+- A moving source emits each wavefront from a new position. Ahead of the source the wavefronts are closer together, so the <strong>wavelength is shorter</strong>; behind it the wavelength is longer.
+- The <strong>wave speed stays constant</strong> (it is set by the air), so from $f = v/\lambda$ the observed frequency is higher in front and lower behind.
+- Approaching: use the <strong>minus</strong> sign, so $f' > f$. Receding: use the <strong>plus</strong> sign, so $f' < f$.
+- At a steady speed straight towards you, the pitch is <strong>constant</strong> and high, then drops as the source passes. It does not rise as the source gets closer; only the loudness does.
+- Standing to the side of the path, only the <strong>component of velocity</strong> towards you counts, so the frequency falls gradually. Level with you the component is zero and $f' = f$.
+
+<Formula>
+
+$$
+f' = f\,\dfrac{v_w}{v_w \pm v_s}\;\text{(in booklet)}
+$$
+
+</Formula>
+
+<Formula>
+
+$$
+v = f\lambda\;\text{(in booklet)}
+$$
+
+</Formula>
+
+<strong>Say it like this:</strong> “The wavelength in front of the source decreases. The speed of sound is constant, so since $f = v/\lambda$ the observed frequency increases.”
+
+<strong>Watch out:</strong> the sound does not speed up, and louder is not higher. Always give all three ideas: wavelength, constant speed, frequency.
+
+<p><SectionLink to="doppler/intro">3.1 Introduction →</SectionLink> <SectionLink to="doppler/simulation">3.2 Simulation →</SectionLink> <SectionLink to="doppler/graph">3.3 Graphs →</SectionLink> <SectionLink to="doppler/clinic">3.4 Calc clinic →</SectionLink></p>
+
+</ContentCard>
+</CardGrid>
+
+Equations marked "in booklet" are printed in the NZQA resource booklet. The others you need to know or derive. $v = \sqrt{\tau/\mu}$ is given in the question when it is needed.
+
+<p>Next: <SectionLink to="map/skills">0.2 How to write explain answers (CEO) →</SectionLink> <SectionLink to="map/explain">0.5 Answer practice →</SectionLink> <SectionLink to="map/exam">0.6 Timed exam set →</SectionLink> <SectionLink to="map/challenge">0.3 Mixed challenge →</SectionLink> <SectionLink to="map/formulas">0.4 Formula sheet →</SectionLink></p>
+
+### The big idea that links everything: superposition
+
+<Note>Every part of this standard is the same rule applied in a different situation: <strong>when waves overlap, their displacements add</strong>. What changes is <em>where</em> or <em>when</em> the waves are in step.</Note>
+
+<CardGrid columns={2}>
+<ContentCard title="Standing waves">
+
+A wave + its reflection, same f, opposite directions → fixed nodes & antinodes
+
+<p><SectionLink to="standing/reflection">Open →</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Beats">
+
+Two waves, slightly different f → loudness rises and falls in <em>time</em>
+
+<p><SectionLink to="standing/beats">Open →</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Interference">
+
+Two coherent sources → path difference sets bright/dark in <em>space</em>
+
+<p><SectionLink to="em/interference">Open →</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Gratings">
+
+Many slits → very sharp maxima at d sin θ = nλ
+
+<p><SectionLink to="em/grating">Open →</SectionLink></p>
+
+</ContentCard>
+<ContentCard title="Doppler">
+
+Moving source squashes / stretches λ; v is fixed so f′ changes
+
+<p><SectionLink to="doppler/intro">Open →</SectionLink></p>
+
+</ContentCard>
+</CardGrid>
+
+### Course map · rate yourself on what AS91523 covers
+
+<Note>Rate yourself on each "I can…" statement, then use <strong>Go</strong> to jump straight to the place in this lab that teaches it. Your ratings are saved on this device.</Note>
+
+<WavesScope />
+
+### Suggested route through the lab
+
+1. <strong>01 Wave systems & interference</strong> (ESA chapter 4) · foundations 1.1 (wave words, v = fλ, superposition), then 1.2 → 1.3 → 1.4 → 1.5 → 1.6, the calculation clinic in 1.7 and check yourself in 1.8
+2. <strong>02 Standing waves & music</strong> (ESA chapter 5) · 2.1 → 2.2 (reflection, then harmonics and node geometry), 2.3 resonance, 2.4 beats, then check yourself in 2.5
+3. <strong>03 Doppler effect</strong> (ESA chapter 6) · 3.1 → 3.2 → 3.3 → 3.4, then 3.5
+4. <strong>Exam practice</strong> · 0.2 exam skills (CEO answers), 0.5 answer practice, 0.3 mixed challenge, the Problems tab in each topic, then a timed set in 0.6. Save or share your results with <strong>My progress</strong> at the top of the page. Keep 0.4 Formula Sheet open beside you.
