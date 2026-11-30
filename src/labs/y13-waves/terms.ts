@@ -8,7 +8,7 @@ export const termGroups: readonly TermGroup[] = [
     "terms": [
       {
         "name": "Wave types",
-        "meaning": "In a transverse wave the particles oscillate at right angles to the direction the wave travels (a string, light). In a longitudinal wave they oscillate parallel to it, forming compressions and rarefactions (sound)."
+        "meaning": "In a **transverse** wave the particles oscillate at right angles to the direction the wave travels (a string, light). In a **longitudinal** wave they oscillate parallel to it, forming compressions and rarefactions (sound)."
       },
       {
         "name": "Amplitude",
@@ -44,7 +44,7 @@ export const termGroups: readonly TermGroup[] = [
       },
       {
         "name": "Out of phase",
-        "meaning": "Not at the same point in the cycle. Exactly out of phase means half a cycle apart (180°, or half a wavelength), so crests line up with troughs."
+        "meaning": "Not at the same point in the cycle. **Exactly** out of phase means half a cycle apart (180°, or half a wavelength), so crests line up with troughs."
       },
       {
         "name": "Phase difference",

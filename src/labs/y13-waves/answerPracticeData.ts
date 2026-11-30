@@ -180,7 +180,7 @@ export const spotTasks: readonly SpotTask[] = [
       "The loudness rises and falls 4 times each second."
     ],
     "badIndex": 1,
-    "fix": "Beats are not caused by path difference. The phase difference between the two waves changes with time because their frequencies differ: in phase gives loud, 180° out of phase gives quiet."
+    "fix": "Beats are not caused by path difference. The phase difference between the two waves changes with **time** because their frequencies differ: in phase gives loud, 180° out of phase gives quiet."
   },
   {
     "question": "A police car with its siren on drives at a steady speed straight towards a person. Describe and explain what the person hears.",
@@ -190,7 +190,7 @@ export const spotTasks: readonly SpotTask[] = [
       "As the car gets closer, the pitch rises higher and higher."
     ],
     "badIndex": 2,
-    "fix": "At a steady speed straight towards the person the frequency is constant (and high). It is the loudness that increases as the car gets closer."
+    "fix": "At a steady speed straight towards the person the frequency is **constant** (and high). It is the loudness that increases as the car gets closer."
   },
   {
     "question": "Explain why the frequency heard in front of a moving source is higher.",
@@ -200,7 +200,7 @@ export const spotTasks: readonly SpotTask[] = [
       "The observer therefore hears a higher frequency."
     ],
     "badIndex": 1,
-    "fix": "The wave speed is set by the air and does not change. The wavelength in front is shorter, and since f = v/λ with v constant, the frequency increases."
+    "fix": "The wave speed is set by the air and does **not** change. The wavelength in front is shorter, and since f = v/λ with v constant, the frequency increases."
   },
   {
     "question": "A pipe closed at one end has a fundamental frequency of 150 Hz. State the next two resonant frequencies.",
@@ -210,7 +210,7 @@ export const spotTasks: readonly SpotTask[] = [
       "So the next two frequencies are 300 Hz and 450 Hz."
     ],
     "badIndex": 2,
-    "fix": "A closed pipe has only odd harmonics, so the next two are 3f₁ = 450 Hz and 5f₁ = 750 Hz."
+    "fix": "A closed pipe has only **odd** harmonics, so the next two are 3f₁ = 450 Hz and 5f₁ = 750 Hz."
   },
   {
     "question": "Explain how a dark fringe forms in a double-slit pattern.",
@@ -220,7 +220,7 @@ export const spotTasks: readonly SpotTask[] = [
       "The waves arrive 180° out of phase and interfere destructively."
     ],
     "badIndex": 1,
-    "fix": "A whole number of wavelengths gives a bright fringe. For a dark fringe the path difference is a whole number of wavelengths plus a half: (n + ½)λ."
+    "fix": "A whole number of wavelengths gives a **bright** fringe. For a dark fringe the path difference is a whole number of wavelengths plus a half: (n + ½)λ."
   },
   {
     "question": "A speaker makes a wine glass vibrate strongly when it plays one particular note. Explain.",
@@ -230,7 +230,7 @@ export const spotTasks: readonly SpotTask[] = [
       "Energy is transferred efficiently on every cycle."
     ],
     "badIndex": 1,
-    "fix": "At resonance the amplitude increases, not the frequency. The glass vibrates at the driving frequency, which equals its natural frequency."
+    "fix": "At resonance the **amplitude** increases, not the frequency. The glass vibrates at the driving frequency, which equals its natural frequency."
   },
   {
     "question": "A grating has 500 lines per mm. Calculate the slit spacing d.",
@@ -240,7 +240,7 @@ export const spotTasks: readonly SpotTask[] = [
       "d = 2.0 × 10⁻³ m"
     ],
     "badIndex": 1,
-    "fix": "Convert first: 500 lines per mm = 500 000 lines per metre, so d = 1/500 000 = 2.0 × 10⁻⁶ m."
+    "fix": "Convert first: 500 lines per mm = 500 000 lines per metre, so d = 1/500 000 = **2.0 × 10⁻⁶ m**."
   },
   {
     "question": "A standing wave on a string has adjacent nodes 0.30 m apart. Find the wavelength.",
@@ -249,7 +249,7 @@ export const spotTasks: readonly SpotTask[] = [
       "So the wavelength is 0.30 m."
     ],
     "badIndex": 0,
-    "fix": "Adjacent nodes are half a wavelength apart, so λ = 2 × 0.30 = 0.60 m."
+    "fix": "Adjacent nodes are **half** a wavelength apart, so λ = 2 × 0.30 = 0.60 m."
   },
   {
     "question": "Explain why the fringes on a screen are formed when laser light passes through a double slit.",
@@ -259,6 +259,6 @@ export const spotTasks: readonly SpotTask[] = [
       "Bright fringes are where the waves arrive in phase."
     ],
     "badIndex": 1,
-    "fix": "Diffraction spreads the light out at each slit so the waves overlap. The fringes are caused by interference (superposition) of the overlapping waves."
+    "fix": "**Diffraction** spreads the light out at each slit so the waves overlap. The fringes are caused by **interference** (superposition) of the overlapping waves."
   }
 ];

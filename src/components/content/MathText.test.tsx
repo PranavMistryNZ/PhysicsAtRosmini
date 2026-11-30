@@ -11,6 +11,13 @@ describe('MathText', () => {
     expect(container).toHaveTextContent('here');
   });
 
+  it('makes **bold** text strong, with maths inside it', () => {
+    const { container } = render(<p><MathText>{'a **bold $x$ word** b'}</MathText></p>);
+
+    expect(container.querySelector('strong')).toHaveTextContent(/bold.*word/);
+    expect(container.querySelector('strong .katex')).not.toBeNull();
+  });
+
   it('never turns text into HTML', () => {
     const { container } = render(<p><MathText>{'<img src=x onerror=alert(1)> and <b>bold</b>'}</MathText></p>);
 
