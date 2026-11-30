@@ -1,0 +1,157 @@
+import { VerticalLab } from '../../sims/VerticalLab';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 1.4 · Vertical motion: things that fall
+
+Drop it, throw it up or throw it down. Once it is let go, the only force on it (if air resistance is negligible) is its weight, so it accelerates downwards at $g$, whatever its mass and whichever way it is moving.
+
+<ContentCard title="Live substitution · acceleration under gravity">
+
+<Note>
+
+The numerical working updates with the simulation. For constant acceleration without air resistance, the velocity and displacement equations are supplied in the NCEA resource sheet. The air-resistance model and terminal-speed result are extensions, not supplied formulas.
+
+</Note>
+
+</ContentCard>
+
+### Four constant-acceleration equations
+
+<Note>
+
+All four equations below are supplied in the NCEA Level 2 Physics resource sheet. Use vertical displacement $d$ and vertical velocities with a consistent positive direction. When upwards is positive, $a = -g$.
+
+</Note>
+
+<CardGrid columns={2}>
+
+<ContentCard title="Without displacement">
+
+PROVIDED
+
+$$v_f=v_i+at$$
+
+</ContentCard>
+
+<ContentCard title="Without final velocity">
+
+PROVIDED
+
+$$d=v_it+\frac{1}{2}at^2$$
+
+</ContentCard>
+
+<ContentCard title="Without acceleration">
+
+PROVIDED
+
+$$d=\frac{v_i+v_f}{2}t$$
+
+</ContentCard>
+
+<ContentCard title="Without time">
+
+PROVIDED
+
+$$v_f^2=v_i^2+2ad$$
+
+</ContentCard>
+
+</CardGrid>
+
+<Note>
+
+Drag the egg or the height ruler to set the starting height. Click the egg to release it; click its starting position again to reset (or use RELEASE below).
+
+</Note>
+
+<VerticalLab />
+
+<ContentCard title="Energy at impact · no air resistance">
+
+A falling egg loses gravitational potential energy and gains kinetic energy. For an egg dropped from rest, the loss of gravitational potential energy equals its gain in kinetic energy:
+
+$E_{p} = mgh$ $E_{k} = \tfrac{1}{2}mv_{f}^{2}$ $mgh = \tfrac{1}{2}mv_{f}^{2}$ $v_{f} = \sqrt{2gh}$
+
+The mass cancels: a heavier egg does not fall faster when air resistance is negligible.
+
+With air resistance, some mechanical energy is transferred to the surroundings:
+
+$\tfrac{1}{2}mv_{f}^{2} < mgh$
+
+If the egg is thrown upwards or downwards, include its initial kinetic energy:
+
+$\tfrac{1}{2}mv_{i}^{2} + mgh = \tfrac{1}{2}mv_{f}^{2}$
+
+<Note>
+
+Here $h$ is the vertical drop from release to impact; $v_{i}$ and $v_{f}$ are initial and final velocities (use their squared magnitudes in the energy equation).
+
+</Note>
+
+</ContentCard>
+
+### Key ideas
+
+<IntroStep title="Free fall">
+
+When air resistance is negligible, every object near Earth's surface accelerates downwards at $g = 9.8 \,\mathrm{m\,s^{-2}}$, whatever its mass. A heavier object has a bigger weight, but it also needs more force to accelerate: $a=\frac{F}{m}=\frac{mg}{m}=g$. The mass cancels.
+
+An object thrown straight up slows by 9.8 m s⁻¹ every second, stops for an instant at the top, then speeds up on the way down. At the top **$v = 0$ but $a$ is still 9.8 m s⁻² down**. Without air resistance the up and down journeys take equal times, and it comes back down past the start at the same speed it was thrown.
+
+</IntroStep>
+
+<IntroStep title="Choosing a positive direction">
+
+Pick one direction as positive and stick to it for every quantity in the question.
+
+<CardGrid columns={2}>
+
+<ContentCard title="Up is positive">
+
+$a = -9.8\,\mathrm{m\,s^{-2}}$. A ball thrown up at 12 m s⁻¹ has $v_{i} = +12\,\mathrm{m\,s^{-1}}$. Landing 20 m below the start means $d = -20\,\mathrm{m}$.
+
+<Note>
+
+Best when something is thrown upwards.
+
+</Note>
+
+</ContentCard>
+
+<ContentCard title="Down is positive">
+
+$a = +9.8\,\mathrm{m\,s^{-2}}$. A dropped stone has $v_{i} = 0$ and falls $d = +20\,\mathrm{m}$.
+
+<Note>
+
+Easiest when something is only falling.
+
+</Note>
+
+</ContentCard>
+
+</CardGrid>
+
+</IntroStep>
+
+<IntroStep title="Useful results">
+
+| Situation | Result | From |
+| --- | --- | --- |
+| Dropped from rest, falls h | $t = \sqrt{\frac{2h}{g}}$, $v_{f} = \sqrt{2gh}$ | $d = \tfrac{1}{2}at^{2}$, $v_{f}^{2} = 2ad$ |
+| Thrown up at $v_{i}$, time to the top | $t=\frac{v_i}{g}$ | $v_{f} = v_{i} + at$ with $v_{f} = 0$ |
+| Thrown up at $v_{i}$, maximum height | $h=\frac{v_i^2}{2g}$ | $v_{f}^{2}$ = $v_{i}^{2}$ + 2ad with $v_{f}$ = 0 |
+| Thrown up and caught at the same height | $\text{total time}=\frac{2v_i}{g}$ | symmetry |
+
+</IntroStep>
+
+<IntroStep title="Air resistance and terminal velocity">
+
+Air resistance grows as the object speeds up. The net force, and so the acceleration, gets smaller and smaller: $a=\frac{mg-F_{\text{air}}}{m}$. When air resistance equals the weight, the net force is zero and the object falls at a steady **terminal velocity**.
+
+A light object reaches its terminal velocity sooner and at a lower speed, because a smaller air resistance is enough to balance its smaller weight. That is why a feather falls slowly on Earth, but falls as fast as a hammer on the Moon, where there is no air.
+
+</IntroStep>
+
+<TopicFooter topic="launch" view="vertical" />

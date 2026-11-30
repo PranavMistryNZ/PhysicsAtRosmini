@@ -1,0 +1,96 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 2.6 · Exam-style problems: forces, torque & springs
+
+Four original practice questions in the style of NCEA Level 2 AS91171 papers. Attempt every part before opening the worked answer. Take $g = 9.8\,\mathrm{m\,s^{-2}}$.
+
+<ExamQuestion title="QUESTION ONE" subject="Transport vehicle · net force">
+
+A **1200 kg** transport vehicle on a flat road has a driving force of **3600 N**. Friction and air resistance total **1200 N**.
+
+**(a)** Calculate the weight of the vehicle. <Level>A</Level>
+
+**(b)** Calculate the vehicle's acceleration. <Level>A</Level>
+
+**(c)** As the vehicle speeds up, air resistance increases until the resistive forces total 3600 N. Explain what happens to the vehicle's motion. <Level>M</Level>
+
+<ModelAnswer title="Show worked answer · Question One">
+
+**(a)** $F_{g} = mg = 1200 \times 9.8 = 1.18 \times 10^{4} \,\mathrm{N}$
+
+**(b)** Net force = 3600 − 1200 = 2400 N forwards. $a = F \div m = 2400 \div 1200 = 2.0 \,\mathrm{m\,s^{-2}}$
+
+**(c)** The forward and backward forces are now equal, so the net force is zero. By Newton's first law the acceleration is zero: the vehicle keeps moving at a constant (maximum) speed. It doesn't stop. Zero net force means no change in velocity.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION TWO" subject="Cargo crate · components">
+
+A **40 kg** cargo crate is pulled across a floor by a rope at **30°** above the horizontal with a tension of **150 N**. Friction on the crate is **90 N**.
+
+**(a)** Calculate the horizontal and vertical components of the rope's pull. <Level>A</Level>
+
+**(b)** Calculate the crate's acceleration. <Level>M</Level>
+
+**(c)** Explain why the support force from the floor is less than the crate's weight, and calculate it. <Level>E</Level>
+
+<ModelAnswer title="Show worked answer · Question Two">
+
+**(a)** $F_{x} = 150 \cos 30^\circ = 130 \,\mathrm{N}$, $F_{y} = 150 \sin 30^\circ = 75 \,\mathrm{N}$ upwards.
+
+**(b)** Net horizontal force = 129.9 − 90 = 39.9 N. $a = 39.9 \div 40 = 1.0 \,\mathrm{m\,s^{-2}}$
+
+**(c)** The crate does not accelerate vertically, so the vertical forces balance: support + 75 N = weight. The rope is already holding up part of the weight, so the floor needs to push up less. $F_{\text{support}} = 40 \times 9.8 - 75 = 392 - 75 = 317\,\mathrm{N}$.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION THREE" subject="Painter's plank · torque">
+
+A uniform plank **4.0 m** long with a mass of **20 kg** rests on supports at each end, A and B. A **60 kg** technician stands **1.0 m** from A.
+
+**(a)** State the two conditions for the plank to be in equilibrium. <Level>A</Level>
+
+**(b)** Calculate the support forces at A and B. <Level>M</Level>
+
+**(c)** Support B is moved to **3.0 m** from A. The technician walks towards the overhanging end. Calculate how far from A the technician can stand before the plank starts to tip, and explain your reasoning. <Level>E</Level>
+
+<ModelAnswer title="Show worked answer · Question Three">
+
+**(a)** The net force on the plank is zero, and the net torque about any point is zero.
+
+**(b)** Take torques about A so the unknown force at A has no torque. Clockwise: $20 \times 9.8 \times 2.0 + 60 \times 9.8 \times 1.0 = 392 + 588 = 980 \,\mathrm{N\,m}$. Anticlockwise: $F_{B} \times 4.0$. So $F_{B} = 245 \,\mathrm{N}$. Forces balance: $F_{A} = 80 \times 9.8 - 245 = 539 \,\mathrm{N}$.
+
+**(c)** Just before the plank tips, it lifts off support A, so $F_{A}$ = 0 and B is the pivot. Torques about B: the plank's weight acts at 2.0 m, which is 1.0 m on the A side of B: $196 \times 1.0 = 196 \,\mathrm{N\,m}$. The technician, a distance y beyond B: $588 \times y$. Balance: $y = 0.33 \,\mathrm{m}$. So the technician can stand up to **3.3 m from A**. Any further and the technician's torque about B is bigger than the plank's, and the plank rotates about B.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION FOUR" subject="Suspension spring · Hooke's law">
+
+A spring has spring constant **250 N m⁻¹**. A **2.0 kg** instrument hangs from it at rest.
+
+**(a)** Calculate the spring's extension. <Level>A</Level>
+
+**(b)** Calculate the elastic potential energy stored. <Level>M</Level>
+
+**(c)** Explain why the energy stored is $\tfrac{1}{2}Fx$ and not $Fx$, and what happens to the energy stored if the mass is doubled. <Level>E</Level>
+
+<ModelAnswer title="Show worked answer · Question Four">
+
+**(a)** At rest, $kx = mg$: $x = (2.0 \times 9.8) \div 250 = 0.078 \,\mathrm{m}$ (7.8 cm).
+
+**(b)** $E_{p} = \tfrac{1}{2}kx^{2} = \tfrac{1}{2} \times 250 \times 0.0784^{2} = 0.77 \,\mathrm{J}$
+
+**(c)** The energy stored equals the work done stretching the spring, which is the area under the F–x graph. The force doesn't stay at its final value. It rises steadily from zero, so the average force is half the final force and the area is a triangle: $\tfrac{1}{2}Fx = \tfrac{1}{2}kx^{2}$. Doubling the mass doubles the force and so doubles $x$. Energy depends on $x^{2}$, so it increases four times, to 3.1 J.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<TopicFooter topic="thrust" view="problems" />

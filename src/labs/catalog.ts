@@ -124,6 +124,7 @@ export const labs: readonly LabMeta[] = [
     credits: 6,
     type: 'ext',
     ownsKey: prefixed(Y12_MECH, Y12_MECH_KEYS),
+    load: () => import('./y12-mechanics'),
   },
   {
     id: 'y12nuc',

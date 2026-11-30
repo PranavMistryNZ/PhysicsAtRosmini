@@ -1,0 +1,108 @@
+import { PowersOfTen } from '../../sims/PowersOfTen';
+
+import { UnitConverter } from '../../sims/UnitConverter';
+
+import { NumberPractice } from '../../sims/NumberPractice';
+
+## Phase 1.2 · Big numbers, small numbers & units
+
+Physics deals with sizes from atoms to planets. Powers of ten and unit prefixes let you write any of them without a long string of zeros, and calculate with them confidently.
+
+### 1 · Powers of ten explorer
+
+Slide through the powers of ten. Each step is ten times bigger or smaller than the one before.
+
+<PowersOfTen />
+
+### 2 · Prefixes you need
+
+| Prefix | Symbol | Multiply by | In words | Example |
+| --- | --- | --- | --- | --- |
+| giga | G | $10^{9}$ | billion | The Sun is 1.39 Gm across. |
+| mega | M | $10^{6}$ | million | A large wind turbine produces about 3 MW. |
+| kilo | k | $10^{3}$ | thousand | A 1.2 km walk to school. |
+| (none) |  | $10^{0} = 1$ | one | 1 m, 1 kg, 1 s |
+| centi | c | $10^{-2}$ | hundredth | A 30 cm ruler. |
+| milli | m | $10^{-3}$ | thousandth | A 50 ms stopping time in a collision. |
+| micro | µ | $10^{-6}$ | millionth | A human hair is about 80 µm wide. |
+| nano | n | $10^{-9}$ | billionth | Green light has a wavelength of 530 nm. |
+
+<Note>
+
+Careful: the kilogram (kg) is the SI unit of mass, not the gram. Convert grams to kilograms before using $F = ma$, $p = mv$ or $E_{k} = \tfrac{1}{2}mv^{2}$.
+
+</Note>
+
+### 3 · Converting units
+
+Swap the prefix for its power of ten, then tidy up. For example, $450 \,\mathrm{nm} = 450 \times 10^{-9} \,\mathrm{m} = 4.5 \times 10^{-7} \,\mathrm{m}$.
+
+<UnitConverter />
+
+<ContentCard title="Watch out for squared and cubed units">
+
+1 m = 100 cm, but 1 m² = 100 × 100 = **10 000 cm²**, and 1 m³ = **1 000 000 cm³**. Convert each length first, then square or cube.
+
+</ContentCard>
+
+### 4 · Multiplying and dividing
+
+<CardGrid columns={2}>
+
+<ContentCard title="Multiply: multiply the numbers, add the powers">
+
+$(3.0 \times 10^{4}) \times (2.0 \times 10^{3}) = 6.0 \times 10^{7}$
+
+$(5.0 \times 10^{-3}) \times (4.0 \times 10^{6}) = 20 \times 10^{3} = 2.0 \times 10^{4}$
+
+<Note>
+
+Tidy the answer so the first number is between 1 and 10: 20 × 10³ becomes 2.0 × 10⁴.
+
+</Note>
+
+</ContentCard>
+
+<ContentCard title="Divide: divide the numbers, subtract the powers">
+
+$(8.0 \times 10^{6}) \div (2.0 \times 10^{2}) = 4.0 \times 10^{4}$
+
+$(1.5 \times 10^{-2}) \div (5.0 \times 10^{-6}) = 0.30 \times 10^{4} = 3.0 \times 10^{3}$
+
+<Note>
+
+Subtracting a negative power adds: −2 − (−6) = +4.
+
+</Note>
+
+</ContentCard>
+
+</CardGrid>
+
+### 5 · Adding and subtracting
+
+**You can only add or subtract numbers with the same power of ten (or the same unit).** Rewrite one of them first, then add the front numbers and keep the power.
+
+$3.0 \times 10^{4} + 2.0 \times 10^{3} = 3.0 \times 10^{4} + 0.20 \times 10^{4} = 3.2 \times 10^{4}$
+
+$2.5 \,\mathrm{km} + 350 \,\mathrm{m} = 2500 \,\mathrm{m} + 350 \,\mathrm{m} = 2850 \,\mathrm{m}$
+
+$6.0 \times 10^{-3} \,\mathrm{s} - 4.0 \times 10^{-4} \,\mathrm{s} = 6.0 \times 10^{-3} - 0.40 \times 10^{-3} = 5.6 \times 10^{-3} \,\mathrm{s}$
+
+<Note>
+
+A common mistake: 3 × 10⁴ + 2 × 10³ is **not** 5 × 10⁷. You never add the powers when adding numbers.
+
+</Note>
+
+<ContentCard title="On your calculator">
+
+Use the **EXP** or **×10ˣ** key, not "× 10 ^". To enter 4.5 × 10⁻⁷, type 4.5 EXP −7. Typing "4.5 × 10 ^ −7" can go wrong inside longer calculations, especially when dividing.
+
+</ContentCard>
+
+### 6 · Practise
+
+Give your answer as $\text{number} \times 10^{\text{power}}$. Any correct form is accepted; you'll get a reminder if it isn't in standard form.
+
+<NumberPractice />

@@ -1,0 +1,913 @@
+import { ProjectileLab } from '../../sims/ProjectileLab';
+import { DragLab } from '../../sims/DragLab';
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 1.5 · Projectile motion
+
+Launch a water balloon from ground level or an elevated height. Adjust its initial height, speed and angle, then predict the range before you fire. After release, the water balloon follows a gravity-only trajectory (ignoring air resistance).
+
+<ProjectileLab />
+
+<Note>
+
+**● Angle** — drag the orange handle at the launcher tip. **● Height** — drag the blue handle on the left ruler to set $d_0$. Click or tap elsewhere to launch. The sliders and Launch button also work.
+
+</Note>
+
+### Four constant-acceleration equations
+
+<Note>
+
+All four equations below are supplied in the NCEA Level 2 Physics resource sheet. Use vertical displacement $d$ and vertical velocities with a consistent positive direction. When upwards is positive, $a = -g$.
+
+</Note>
+
+<CardGrid columns={2}>
+
+<ContentCard title="Without displacement">
+
+PROVIDED
+
+$$v_f=v_i+at$$
+
+</ContentCard>
+
+<ContentCard title="Without final velocity">
+
+PROVIDED
+
+$$d=v_it+\frac{1}{2}at^2$$
+
+</ContentCard>
+
+<ContentCard title="Without acceleration">
+
+PROVIDED
+
+$$d=\frac{v_i+v_f}{2}t$$
+
+</ContentCard>
+
+<ContentCard title="Without time">
+
+PROVIDED
+
+$$v_f^2=v_i^2+2ad$$
+
+</ContentCard>
+
+</CardGrid>
+
+<ContentCard title="Useful when launching from an initial height, d₀">
+
+DERIVED · NOT SEPARATELY PROVIDED IN NCEA RESOURCE SHEET
+
+Taking upwards as positive and ground level as zero, derive this by substituting $d=d_y-d_0$ and $a=-g$ into the provided displacement equation:
+
+$$d_y(t)=d_0+v_{iy}t-\frac{1}{2}gt^2$$
+
+At landing, set $d_y=0$ and solve the resulting quadratic. The positive solution gives the flight time:
+
+$$t_{\text{land}}=\frac{v_{iy}+\sqrt{v_{iy}^2+2gd_0}}{g}$$
+
+<Note>
+
+Here $v_{iy}=v_i\sin\theta$ and $g=9.8\,\mathrm{m\,s^{-2}}$. For a horizontal launch, $v_{iy}=0$, so $t=\sqrt{\frac{2d_0}{g}}$. Ignore air resistance.
+
+</Note>
+
+</ContentCard>
+
+<IntroStep title="How to solve projectile motion problems">
+
+<ContentCard title="Worked example · a ball hit by a bat">
+
+A ball is hit by a bat with an initial speed of **20 m s⁻¹** at **30° above the horizontal**. Assume the ball lands at the same height from which it was hit. Ignore air resistance.
+
+**Your challenge:** How far does the ball travel horizontally (its **range**)? What is its **maximum height** above the launch point? Sketch the path first, then calculate these values step by step.
+
+We will solve this problem step by step. Begin by splitting the launch velocity into its horizontal and vertical components. This is called **vector decomposition**.
+
+</ContentCard>
+
+<CardGrid columns={2}>
+
+<ContentCard title="Initial velocity · vector decomposition">
+
+<Figure caption="Vector triangle: launch velocity 20 metres per second at 30 degrees, horizontal component to the right, vertical component upwards">
+<svg viewBox="0 0 360 225" role="img" aria-label="Vector triangle: launch velocity 20 metres per second at 30 degrees, horizontal component to the right, vertical component upwards" style={{"width": "100%", "height": "auto", "maxHeight": "245px"}} xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="pjExampleArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#1575be"></path></marker><marker id="pjExampleXArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#047a86"></path></marker><marker id="pjExampleYArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#c16b14"></path></marker></defs>
+              <path d="M38 185 H332" stroke="currentColor" opacity=".35" strokeWidth="1.5"></path>
+              <path d="M48 185 L270 185" stroke="#047a86" strokeWidth="3" markerEnd="url(#pjExampleXArrow)"></path>
+              <path d="M277 181 L277 65" stroke="#c16b14" strokeWidth="3" markerEnd="url(#pjExampleYArrow)"></path>
+              <path d="M48 185 L277 53" stroke="#1575be" strokeWidth="3.5" markerEnd="url(#pjExampleArrow)"></path>
+              <path d="M261 185 L261 169 L277 169" fill="none" stroke="currentColor" opacity=".55" strokeWidth="1.3"></path>
+              <path d="M88 185 A40 40 0 0 0 82.6 165" fill="none" stroke="#1575be" strokeWidth="1.6"></path>
+              <circle cx="48" cy="185" r="4" fill="currentColor"></circle>
+              <text x="91" y="172" fill="currentColor" fontSize="14">30°</text>
+              <text x="111" y="101" fill="#1575be" fontWeight="700" fontSize="15">vᵢ = 20 m s⁻¹</text>
+              <text x="131" y="207" fill="#047a86" fontWeight="700" fontSize="14" textAnchor="middle">vᵢₓ = vᵢ cos θ</text>
+              <text x="284" y="118" fill="#c16b14" fontWeight="700" fontSize="13">vᵢᵧ</text>
+              <text x="284" y="135" fill="#c16b14" fontSize="12">= vᵢ sin θ</text>
+            </svg>
+</Figure>
+
+<Note>
+
+The initial velocity is one diagonal vector. Decompose it into two perpendicular components before using the motion equations.
+
+</Note>
+
+</ContentCard>
+
+<ContentCard title="Predicted path · draw before calculating">
+
+<Figure caption="Projectile follows a curved trajectory, with unknown maximum height and unknown horizontal range marked as question marks">
+<svg viewBox="0 0 360 225" role="img" aria-label="Projectile follows a curved trajectory, with unknown maximum height and unknown horizontal range marked as question marks" style={{"width": "100%", "height": "auto", "maxHeight": "245px"}} xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="pjExampleLaunchArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#1575be"></path></marker></defs>
+              <path d="M22 183 H338" stroke="currentColor" strokeWidth="1.8" opacity=".55"></path>
+              <path d="M39 183 Q174 -29 310 183" fill="none" stroke="#1575be" strokeWidth="3" strokeDasharray="7 5"></path>
+              <circle cx="39" cy="183" r="5" fill="#1575be"></circle>
+              <circle cx="310" cy="183" r="4" fill="currentColor" opacity=".8"></circle>
+              <path d="M39 183 L89 154" fill="none" stroke="#1575be" strokeWidth="2.7" markerEnd="url(#pjExampleLaunchArrow)"></path>
+              <path d="M65 183 A26 26 0 0 0 61.5 170" fill="none" stroke="#1575be" strokeWidth="1.5"></path>
+              <text x="72" y="175" fontSize="12" fill="currentColor">30°</text>
+              <text x="89" y="146" fill="#1575be" fontSize="13">20 m s⁻¹</text>
+              <path d="M174.5 77 V183" fill="none" stroke="#c16b14" strokeWidth="1.8" strokeDasharray="4 4"></path>
+              <path d="M168 77 H181 M168 183 H181" stroke="#c16b14" strokeWidth="1.5"></path>
+              <text x="191" y="117" fill="#c16b14" fontSize="13" fontWeight="700">Max height</text>
+              <text x="191" y="135" fill="#c16b14" fontSize="16" fontWeight="700">?</text>
+              <path d="M39 203 H310 M39 198 V208 M310 198 V208" stroke="#047a86" strokeWidth="1.7"></path>
+              <text x="175" y="218" textAnchor="middle" fill="#047a86" fontSize="13" fontWeight="700">Range = ?</text>
+            </svg>
+</Figure>
+
+<Note>
+
+The path is a sketch, not to scale. Maximum height and range are intentionally left blank for you to calculate.
+
+</Note>
+
+</ContentCard>
+
+</CardGrid>
+
+#### Step 1 · Draw a table and decompose the initial velocity
+
+Make a two-column table headed **Horizontal (x)** and **Vertical (y)**. Write the formula for each component before substituting the values.
+
+| Horizontal (x) | Vertical (y) |
+| --- | --- |
+| Formula$$v_{ix}=v_i\cos\theta$$ | Formula$$v_{iy}=v_i\sin\theta$$ |
+| Substitution$$v_{ix}=20\cos30^\circ$$ | Substitution$$v_{iy}=20\sin30^\circ$$ |
+| Result$$v_{ix}=17.3\,\mathrm{m\,s^{-1}}$$ | Result$$v_{iy}=10.0\,\mathrm{m\,s^{-1}}$$ |
+
+**Why cosine and sine?** The launch angle is measured from the horizontal. The horizontal component is _adjacent_ to the angle (cosine); the vertical component is _opposite_ the angle (sine).
+
+**What if the angle is measured from the vertical?** The horizontal component is now _opposite_ the stated angle, and the vertical component is _adjacent_. Swap sine and cosine:
+
+<CardGrid columns={2}>
+
+<ContentCard title="Horizontal (x)">
+
+$$v_{ix}=v_i\sin\theta$$
+
+</ContentCard>
+
+<ContentCard title="Vertical (y)">
+
+$$v_{iy}=v_i\cos\theta$$
+
+</ContentCard>
+
+</CardGrid>
+
+<Note>
+
+For example, a launch at 20 m s⁻¹ and 30° _from the upward vertical_ gives $v_{ix}=20\sin30^\circ=10.0\,\mathrm{m\,s^{-1}}$ and $v_{iy}=20\cos30^\circ=17.3\,\mathrm{m\,s^{-1}}$. This assumes the ball is launched upwards and to the right.
+
+</Note>
+
+<Note>
+
+Always identify which axis the angle is measured from before resolving a vector.
+
+</Note>
+
+<Note>
+
+Check: the two components combine to give the original 20 m s⁻¹ speed.
+
+</Note>
+
+#### Step 2 · Fill in what stays the same
+
+<Note>
+
+Keep using your two-column table. **Ignore air resistance** and take **up as positive**.
+
+</Note>
+
+| Horizontal (x) | Vertical (y) |
+| --- | --- |
+| Acceleration$$a_x=0$$ | Acceleration$$a_y=-9.8\,\mathrm{m\,s^{-2}}$$ |
+| Velocity$$v_{fx}=v_{ix}$$Unchanged throughout flight | Velocity$$v_y\ \text{changes}$$At the highest point: $v_y=0$ |
+| Use for horizontal range$$v_x=\frac{d_x}{t}\;\Rightarrow\;d_x=v_xt$$ | Use a constant-acceleration equation$$d_y=v_{iy}t+\frac{1}{2}a_yt^2$$ |
+
+<Note>
+
+**Why is gravity negative?** Gravity points _downwards_, opposite to our chosen _positive upwards_ direction. Its acceleration stays $-9.8\,\mathrm{m\,s^{-2}}$ even after the ball starts descending. If down were positive, it would be $+9.8\,\mathrm{m\,s^{-2}}$.
+
+</Note>
+
+<Note>
+
+**Key idea · Time connects the two columns.** The horizontal and vertical motions happen _at the same time_. Find time using the vertical equations, then use that same time for horizontal distance.
+
+</Note>
+
+#### Step 3 · Time to the top and maximum height
+
+<Note>
+
+Use the **vertical** column. At the highest point, the vertical velocity is zero. We know three quantities:
+
+</Note>
+
+| Initial velocity | Final velocity at the top | Acceleration |
+| --- | --- | --- |
+| $$v_{iy}=+10.0\,\mathrm{m\,s^{-1}}$$ | $$v_{fy}=0$$ | $$a_y=-9.8\,\mathrm{m\,s^{-2}}$$ |
+
+<Note>
+
+**Select the equation that leaves out what you do not need.** Use the three known quantities to find each missing variable:
+
+</Note>
+
+<CardGrid columns={2}>
+
+<ContentCard title="Time to maximum height · leave out displacement">
+
+$$v_f=v_i+at$$
+
+$$t_{\text{top}}=\frac{v_{fy}-v_{iy}}{a_y}$$
+
+$$t_{\text{top}}=\frac{0-10.0}{-9.8}=1.02\,\mathrm{s}$$
+
+</ContentCard>
+
+<ContentCard title="Maximum height · leave out time">
+
+$$v_f^2=v_i^2+2ad$$
+
+$$h=\frac{v_{fy}^2-v_{iy}^2}{2a_y}$$
+
+$$h=\frac{0^2-10.0^2}{2(-9.8)}=5.10\,\mathrm{m}$$
+
+</ContentCard>
+
+</CardGrid>
+
+#### Step 4 · Find the total time in the air
+
+<Note>
+
+The ball lands at its **launch height**, so its upward and downward journeys take equal time (ignoring air resistance).
+
+</Note>
+
+<ContentCard title="Total flight time = 2 × time to apex">
+
+$$t_{\text{flight}}=2t_{\text{top}}=2\left(\frac{10.0}{9.8}\right)=2.04\,\mathrm{s}$$
+
+<Note>
+
+This is the **same time** to use with the constant horizontal velocity when calculating range. **Do not double** the time if the landing height differs from the launch height.
+
+</Note>
+
+</ContentCard>
+
+#### Completed motion table · Launch to apex
+
+<Note>
+
+Copy these values for the journey **from launch to the apex**. The elapsed time is identical in both directions.
+
+</Note>
+
+| Horizontal (x) | Vertical (y) |
+| --- | --- |
+| Initial velocity$$v_{ix}=17.3\,\mathrm{m\,s^{-1}}$$ | Initial velocity$$v_{iy}=+10.0\,\mathrm{m\,s^{-1}}$$ |
+| Final velocity (at apex)$$v_{fx}=17.3\,\mathrm{m\,s^{-1}}$$ | Final velocity (at apex)$$v_{fy}=0\,\mathrm{m\,s^{-1}}$$ |
+| Acceleration$$a_x=0$$ | Acceleration$$a_y=-9.8\,\mathrm{m\,s^{-2}}$$ |
+| Time to apex$$t=1.02\,\mathrm{s}$$ | Time to apex$$t=1.02\,\mathrm{s}$$ |
+| Horizontal displacement to apex$$d_x=v_{ix}t=17.7\,\mathrm{m}$$ | Maximum height above launch$$d_y=h=5.10\,\mathrm{m}$$ |
+
+**Maximum height**
+
+$$h=5.10\,\mathrm{m}$$
+
+**Range**
+
+$$d_x=35.3\,\mathrm{m}$$
+
+<Note>
+
+The completed table shows the motion to the apex (17.7 m horizontally in 1.02 s). **Range** is the total horizontal displacement over the full 2.04 s flight.
+
+</Note>
+
+</IntroStep>
+
+<IntroStep title="Projectile motion · Different launch and landing heights">
+
+<Note>
+
+**Same method, one important change:** keep the horizontal and vertical columns, but use the **actual change in height**. You cannot simply double the time to the apex.
+
+</Note>
+
+| Horizontal (x) | Vertical (y) |
+| --- | --- |
+| Still constant$$v_x=v_{ix},\quad a_x=0$$ | Still constant$$a_y=-9.8\,\mathrm{m\,s^{-2}}$$ |
+| Time links the columns$$d_x=v_{ix}t$$ | Displacement from start to finish$$d_y=d_{\text{final}}-d_0$$ |
+| Find time from horizontal motion if distance is known$$t=\frac{d_x}{v_{ix}}$$ | Or find time from vertical motion$$d_y=v_{iy}t+\frac{1}{2}a_yt^2$$ |
+
+<Note>
+
+**Sign check:** up is positive. A landing point above launch gives positive $d_y$; below launch gives negative $d_y$. The formulas above come from the provided equations; their rearrangements are **derived**.
+
+</Note>
+
+#### Example A · Will the basketball reach the hoop?
+
+A player releases a basketball **2.00 m** above the ground at **7.00 m s⁻¹**, **50° above horizontal**. The hoop is **4.50 m** away and **3.05 m** high. Will the ball reach the hoop at the right height? Ignore air resistance.
+
+<Figure caption="Basketball thrown from two metres high to a hoop 4.5 metres away at 3.05 metres high, with several possible curved trajectories">
+<svg viewBox="0 0 560 200" role="img" aria-label="Basketball thrown from two metres high to a hoop 4.5 metres away at 3.05 metres high, with several possible curved trajectories" style={{"width": "100%", "height": "auto"}} xmlns="http://www.w3.org/2000/svg">
+            <path d="M34 169 H525" stroke="currentColor" strokeWidth="1.5" opacity=".5"></path>
+            <path d="M78 123 Q205 45 431 111" fill="none" stroke="#94a3b8" strokeWidth="2" strokeDasharray="6 6" opacity=".9"></path>
+            <path d="M78 123 Q218 18 431 86" fill="none" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="6 6" opacity=".95"></path>
+            <path d="M78 123 Q228 -5 431 62" fill="none" stroke="#94a3b8" strokeWidth="2" strokeDasharray="6 6" opacity=".9"></path>
+            <path d="M78 123 Q205 45 431 111" fill="none" stroke="#1575be" strokeWidth="3.2" strokeDasharray="7 6"></path>
+            <circle cx="78" cy="123" r="8" fill="#e78b35" stroke="#9c5417" strokeWidth="1.5"></circle>
+            <path d="M78 123 L117 90" stroke="#047a86" strokeWidth="2.5"></path>
+            <text x="122" y="88" fill="#047a86" fontSize="12">7.00 m s⁻¹, 50°</text>
+            <text x="194" y="24" fill="#64748b" fontSize="11">other possible paths</text>
+            <text x="228" y="42" fill="#1575be" fontSize="11">calculated path</text>
+            <path d="M78 123 V169" stroke="#64748b" strokeDasharray="4 4"></path>
+            <text x="45" y="147" fill="currentColor" fontSize="12">2.00 m</text>
+            <path d="M430 87 V169" stroke="#64748b" strokeDasharray="4 4"></path>
+            <path d="M412 93 H447" stroke="#e77e23" strokeWidth="4" strokeLinecap="round"></path>
+            <path d="M412 93 L418 108 H441 L447 93" fill="none" stroke="#a0a7b4" strokeWidth="1.5"></path>
+            <path d="M447 83 V169" stroke="#64748b" strokeWidth="4"></path>
+            <text x="455" y="83" fill="currentColor" fontSize="12">Hoop 3.05 m</text>
+            <path d="M78 185 H430 M78 181 V189 M430 181 V189" stroke="#047a86" strokeWidth="1.5"></path>
+            <text x="255" y="198" textAnchor="middle" fill="#047a86" fontSize="12">4.50 m</text>
+            <text x="25" y="18" fill="currentColor" fontSize="11" opacity=".7">Several possible trajectories are shown. We calculate the blue one.</text>
+          </svg>
+</Figure>
+
+<CardGrid columns={2}>
+
+<ContentCard title="1 · Decompose velocity">
+
+$$v_{ix}=7.00\cos50^\circ=4.50\,\mathrm{m\,s^{-1}}$$
+
+$$v_{iy}=7.00\sin50^\circ=5.36\,\mathrm{m\,s^{-1}}$$
+
+</ContentCard>
+
+<ContentCard title="2 · Time from horizontal distance">
+
+$$t=\frac{d_x}{v_{ix}}=\frac{4.50}{4.50}=1.00\,\mathrm{s}$$
+
+<Note>
+
+This is when the ball reaches the hoop's horizontal position.
+
+</Note>
+
+</ContentCard>
+
+</CardGrid>
+
+<ContentCard title="3 · Use the same time vertically">
+
+$$d_y=v_{iy}t+\frac{1}{2}a_yt^2$$
+
+$$d_y=5.36(1.00)-4.9(1.00)^2=0.46\,\mathrm{m}$$
+
+$$d_{\text{ball}}=d_0+d_y=2.00+0.46=2.46\,\mathrm{m}$$
+
+**At the hoop:** the ball's centre is about **2.46 m high**. The hoop is **3.05 m** high, so the ball **misses** and is about **0.59 m too low**.
+
+</ContentCard>
+
+#### Example B · Discus throw from a release height
+
+An athlete releases a discus at **20.0 m s⁻¹**, **35° above the horizontal**, from a height of **1.80 m**. Calculate its **range** when it lands on level ground. Ignore air resistance and lift.
+
+<Figure caption="Athletic woman in a dynamic discus-throwing pose with ponytail, sportswear and discus, at a release height of 1.80 m; curved flight path and range to calculate">
+<svg viewBox="0 0 620 226" role="img" aria-label="Athletic woman in a dynamic discus-throwing pose with ponytail, sportswear and discus, at a release height of 1.80 m; curved flight path and range to calculate" style={{"width": "100%", "height": "auto"}} xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="discusAthleteTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0c8998"></stop><stop offset="1" stopColor="#124b72"></stop></linearGradient>
+              <linearGradient id="discusAthleteShorts" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f28d43"></stop><stop offset="1" stopColor="#cf5c34"></stop></linearGradient>
+            </defs>
+            <path d="M20 183 H600" stroke="currentColor" strokeWidth="1.5" opacity=".45"></path>
+            <path d="M35 179 Q100 162 162 182" fill="none" stroke="#94a3b8" strokeWidth="1.3" opacity=".6"></path>
+            <text x="19" y="18" fill="currentColor" opacity=".7" fontSize="11">Discus throw · schematic (not to scale)</text>
+            
+            <g strokeLinejoin="round" strokeLinecap="round">
+              
+              <ellipse cx="109" cy="179" rx="92" ry="8" fill="#6ba991" fillOpacity=".16" stroke="#729a9b" strokeWidth="1.5"></ellipse>
+              
+              <path d="M94 132 Q78 140 63 153 L54 169" fill="none" stroke="#a76548" strokeWidth="19"></path>
+              <path d="M94 132 Q78 140 63 153 L54 169" fill="none" stroke="#e7aa7f" strokeWidth="15"></path>
+              <path d="M53 162 L44 174 Q37 177 28 176 L25 182 Q38 188 54 183 L62 172Z" fill="#243d4a" stroke="#0d2d3b" strokeWidth="1.5"></path>
+              <path d="M31 180 Q44 182 55 177" fill="none" stroke="#e6f2f3" strokeWidth="2"></path>
+              
+              <path d="M113 133 Q136 141 149 156 L179 169" fill="none" stroke="#aa6b4b" strokeWidth="18"></path>
+              <path d="M113 133 Q136 141 149 156 L179 169" fill="none" stroke="#e7ac82" strokeWidth="14"></path>
+              <path d="M173 161 L192 167 L208 172 L210 180 Q190 185 176 177 L168 170Z" fill="#273f4e" stroke="#102a38" strokeWidth="1.5"></path>
+              <path d="M179 175 Q193 181 206 177" stroke="#e7f3f4" strokeWidth="2" fill="none"></path>
+              
+              <path d="M79 120 Q91 116 115 120 L139 144 L124 156 L110 142 L91 145 L76 137Z" fill="#273643" stroke="#102f41" strokeWidth="2"></path>
+              <path d="M81 133 L103 135 M114 142 L127 147" stroke="#668392" strokeWidth="2" fill="none"></path>
+              
+              <path d="M87 102 Q67 91 51 83 L31 75" fill="none" stroke="#a96549" strokeWidth="14"></path>
+              <path d="M87 102 Q67 91 51 83 L31 75" fill="none" stroke="#edb28a" strokeWidth="10"></path>
+              
+              <circle cx="24" cy="69" r="18" fill="#0d779a" stroke="#184757" strokeWidth="2"></circle>
+              <circle cx="24" cy="69" r="14" fill="#219fcc" stroke="#b7f3f2" strokeWidth="1.5"></circle>
+              <circle cx="24" cy="69" r="6" fill="#0d6588" stroke="#72dae7" strokeWidth="1.4"></circle>
+              <path d="M13 61 Q21 53 29 58" stroke="#e5fcff" strokeWidth="2" fill="none"></path>
+              
+              <path d="M88 94 Q101 90 117 97 Q127 111 128 136 Q102 142 78 132 Q78 111 88 94Z" fill="#087f96" stroke="#164e61" strokeWidth="2.3"></path>
+              <path d="M89 98 Q102 114 111 135" stroke="#83e2df" strokeWidth="3" fill="none"></path>
+              <path d="M117 99 L123 119" stroke="#38adbb" strokeWidth="3" fill="none"></path>
+              <path d="M90 98 L101 111 L115 97" fill="none" stroke="#b9f4e8" strokeWidth="2"></path>
+              
+              <path d="M115 103 Q133 94 147 81 L167 67" stroke="#a76549" strokeWidth="14" fill="none"></path>
+              <path d="M115 103 Q133 94 147 81 L167 67" stroke="#ecb38a" strokeWidth="10" fill="none"></path>
+              <path d="M147 81 L157 86" stroke="#116b7c" strokeWidth="6" fill="none"></path>
+              <path d="M163 68 L174 63 L167 72" fill="#edb58f" stroke="#af6c4a" strokeWidth="1"></path>
+              
+              <path d="M98 97 L101 84" stroke="#d28e69" strokeWidth="10"></path>
+              <path d="M94 65 Q101 56 113 62 Q124 70 121 83 Q119 94 108 96 Q95 93 92 81Z" fill="#eab087" stroke="#995b43" strokeWidth="1.5"></path>
+              
+              <path d="M92 80 Q85 66 96 58 Q105 49 120 59 L127 67 Q117 64 111 66 Q102 64 98 74Z" fill="#3c2a28"></path>
+              <path d="M96 59 Q106 53 119 59" stroke="#80523a" strokeWidth="3" fill="none"></path>
+              <path d="M117 75 L122 76 L118 80" fill="#cf8b6d"></path>
+              <circle cx="115" cy="73" r="1.4" fill="#26303c"></circle>
+              <path d="M113 85 Q117 87 120 83" stroke="#995a51" strokeWidth="1.2" fill="none"></path>
+            </g>
+            
+            <circle cx="167" cy="65" r="3.2" fill="#047a86"></circle>
+            <circle cx="174" cy="63" r="4" fill="#e19b43" stroke="#98571d" strokeWidth="1.4"></circle>
+            <path d="M181 62 L229 29" stroke="#047a86" strokeWidth="2.5"></path>
+            <path d="M229 29 L218 32 L223 40 Z" fill="#047a86"></path>
+            <text x="235" y="33" fill="#047a86" fontSize="12">20.0 m s⁻¹ · 35°</text>
+            <path d="M174 63 Q304 -42 505 183" stroke="#1575be" strokeWidth="3" fill="none" strokeDasharray="7 5"></path>
+            
+            <path d="M183 65 H205 M183 183 H205" stroke="#047a86" strokeWidth="1.2"></path>
+            <path d="M202 66 V182 M198 73 L202 66 L206 73 M198 175 L202 182 L206 175" fill="none" stroke="#047a86" strokeWidth="1.5"></path>
+            <text x="209" y="133" fill="#047a86" fontSize="12">1.80 m</text>
+            
+            <path d="M174 199 H505 M174 195 V203 M505 195 V203" stroke="#047a86" strokeWidth="1.5"></path>
+            <text x="345" y="217" textAnchor="middle" fill="#047a86" fontSize="12">Range = ?</text>
+          </svg>
+</Figure>
+
+#### Primary method · Solve in two stages
+
+<Note>
+
+**Start with the method you know:** calculate the flight back to the **1.80 m release height** (point X), then find the additional time and distance to the ground.
+
+</Note>
+
+<Figure caption="Discus launched from a release height 1.80 metres above ground, shows launch velocity at 35 degrees and point X at the same height on descent; distance segments d x1 and d x2, total range unknown">
+<svg viewBox="0 0 570 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Discus launched from a release height 1.80 metres above ground, shows launch velocity at 35 degrees and point X at the same height on descent; distance segments d x1 and d x2, total range unknown" style={{"width": "100%", "height": "auto", "display": "block"}}>
+                <path d="M16 182 H554" stroke="currentColor" opacity=".4" strokeWidth="1.8"></path>
+                <path d="M55 128 H532" stroke="#64748b" strokeWidth="1.3" strokeDasharray="5 5"></path>
+                <text x="18" y="121" fontSize="11" fill="currentColor">Release height</text>
+                <path d="M84 128 Q230 -62 395 128 Q420 148 447 182" stroke="#1a77b3" strokeWidth="3" fill="none"></path>
+                <circle cx="84" cy="128" r="5" fill="#e69b3f"></circle>
+                
+                <path d="M84 128 H148" stroke="#64748b" strokeDasharray="3 4" strokeWidth="1.3"></path>
+                <path d="M84 128 L141 88" stroke="#047a86" strokeWidth="2.8" strokeLinecap="round"></path>
+                <path d="M141 88 L128 92 L134 100 Z" fill="#047a86"></path>
+                <path d="M113 128 A29 29 0 0 0 108 111" fill="none" stroke="#047a86" strokeWidth="1.4"></path>
+                <text x="119" y="119" fontSize="11" fill="#047a86">35°</text>
+                <text x="145" y="86" fontSize="11" fill="#047a86">vᵢ = 20.0 m s⁻¹</text>
+                <circle cx="395" cy="128" r="6" fill="#e69b3f" stroke="#784421" strokeWidth="1"></circle>
+                <text x="386" y="109" textAnchor="middle" fill="currentColor" fontSize="13" fontWeight="bold">X</text>
+                <circle cx="447" cy="182" r="4" fill="#1a77b3"></circle>
+                <path d="M395 128 L438 154" stroke="#cc528b" strokeWidth="2.5"></path>
+                <path d="M438 154 l-11 -1 5 -9 z" fill="#cc528b"></path>
+                
+                <text x="465" y="77" fill="#cc528b" fontSize="11">Velocity at X</text>
+                <text x="465" y="91" fill="#cc528b" fontSize="10">See Stage 2 ↓</text>
+                <path d="M462 96 L444 113 L419 127" fill="none" stroke="#cc528b" strokeWidth="1.1" strokeDasharray="3 3"></path>
+                <path d="M44 128 V182 M40 128 H48 M40 182 H48" stroke="#64748b" strokeWidth="1.5"></path>
+                <text x="19" y="158" fill="currentColor" fontSize="11">1.80 m</text>
+                <path d="M84 202 H395 M84 198 V206 M395 198 V206" stroke="#047a86" strokeWidth="1.5"></path>
+                <path d="M395 202 H447 M395 198 V206 M447 198 V206" stroke="#cc528b" strokeWidth="1.5"></path>
+                <path d="M84 232 H447 M84 227 V237 M447 227 V237" stroke="#1a77b3" strokeWidth="1.8"></path>
+                <text x="21" y="20" fill="currentColor" fontSize="11" opacity=".75">Two-stage method · schematic, not to scale</text>
+              </svg>
+</Figure>
+
+$d_{x1}=\,?$
+
+$d_{x2}=\,?$
+
+$\text{Range}=\,?$
+
+<CardGrid columns={2}>
+
+<ContentCard title="Stage 1 · Back to release height">
+
+<Note>
+
+At the apex, vertical velocity is zero. The time down to X is the same as the time up. The first flight is symmetrical.
+
+</Note>
+
+$$v_{ix}=+16.38,\quad v_{iy}=+11.47$$
+
+$$t_1=2\left(\frac{v_{iy}}{g}\right)=2.341\,\mathrm{s}$$
+
+$$d_{x1}=v_{ix}t_1=38.35\,\mathrm{m}$$
+
+</ContentCard>
+
+<ContentCard title="Stage 2 · From X down to ground">
+
+<Note>
+
+At X, the discus moves at **35° below the horizontal** instead of 35° above it. The angle has the **same magnitude**, but is directed downwards. Its vertical velocity is therefore negative; horizontal velocity stays positive and unchanged.
+
+</Note>
+
+$$v_{ix}=+16.38,\quad v_{iy}=-11.47$$
+
+$$d_y=v_{iy}t_2+\frac{1}{2}a_yt_2^2$$
+
+$$-1.80=-11.47t_2-4.90t_2^2$$
+
+$$t_2=0.1476\,\mathrm{s}$$
+
+$$d_{x2}=16.38(0.1476)=2.42\,\mathrm{m}$$
+
+</ContentCard>
+
+</CardGrid>
+
+<ContentCard title="Add the two horizontal distances">
+
+$$\text{Range}=d_{x1}+d_{x2}$$
+
+$$=38.35+2.42=40.8\,\mathrm{m}$$
+
+<Note>
+
+**Why it works:** point X is at the same height as release, so the equal-height shortcut works _up to X_. Only the extra 1.80 m drop needs a new calculation. We have split one flight into two parts, not launched the discus again at X.
+
+</Note>
+
+</ContentCard>
+
+<IntroStep title="Extension · Solve using one vertical equation">
+
+<Note>
+
+Alternative method: use the whole vertical displacement of $-1.80\,\mathrm{m}$ to calculate the complete flight time in one step.
+
+</Note>
+
+<CardGrid columns={2}>
+
+<ContentCard title="1 · Decompose velocity and find displacement">
+
+$$v_{ix}=20.0\cos35^\circ=16.4\,\mathrm{m\,s^{-1}}$$
+
+$$v_{iy}=20.0\sin35^\circ=11.5\,\mathrm{m\,s^{-1}}$$
+
+$$d_y=0-1.80=-1.80\,\mathrm{m}$$
+
+</ContentCard>
+
+<ContentCard title="2 · Find flight time vertically">
+
+$$d_y=v_{iy}t+\frac{1}{2}a_yt^2$$
+
+$$-1.80=(20.0\sin35^\circ)t-4.90t^2$$
+
+$$t=\frac{v_{iy}+\sqrt{v_{iy}^2+2g(1.80)}}{g}$$
+
+$$t=2.49\,\mathrm{s}$$
+
+<Note>
+
+Use the positive root. We cannot double the time to the apex because landing is below release height.
+
+</Note>
+
+</ContentCard>
+
+</CardGrid>
+
+<ContentCard title="3 · Use the same time horizontally">
+
+$$d_x=v_{ix}t=(20.0\cos35^\circ)(2.489\ldots)$$
+
+$$\text{Range}=40.8\,\mathrm{m}$$
+
+<Note>
+
+Keep full calculator precision until the final answer. **Time connects the two columns**, even when the release and landing heights differ.
+
+</Note>
+
+</ContentCard>
+
+</IntroStep>
+
+</IntroStep>
+
+<IntroStep title="Projectile motion · Explaining the effect of air resistance">
+
+<Note>
+
+In NCEA Level 2 exams, air resistance questions are **explain** questions, not calculations. Marks come from linking the force to its effect on each component of the motion.
+
+</Note>
+
+<ContentCard title="The key physics to use in every answer">
+
+- Air resistance (air friction) always acts **opposite to the velocity**, along the path.
+- So it has a **horizontal component** (backwards) and a **vertical component** (down while rising, up while falling).
+- The net force is no longer just _mg_, so the acceleration is no longer 9.8 m s⁻² straight down. Friction also grows with speed.
+- Mechanical energy is transformed into heat and sound by work done against air resistance.
+
+</ContentCard>
+
+<ContentCard title="How to structure the answer">
+
+<Note>
+
+**Name** the force and its direction → **Apply** it to the horizontal or vertical motion → **Link** with "so" / "because" ($F = ma$ or energy) → **Conclude**: higher, lower, longer, shorter.
+
+</Note>
+
+</ContentCard>
+
+<ExamQuestion title="EXAMPLE 1" subject="Maximum height">
+
+Explain how the maximum height of the ball would change if air resistance is **not** ignored. <Level>M</Level>
+
+<ModelAnswer title="Show model answer">
+
+On the way up, both the ball's weight and the vertical component of air resistance act **downwards**. The net downward force is larger than $mg$, so the downward acceleration is greater than 9.8 m s⁻² ($F = ma$). The vertical velocity therefore reaches zero **sooner**, so the ball rises for less time and reaches a **lower maximum height**.
+
+<Note>
+
+Energy version: some kinetic energy is transformed into heat by work against air resistance, so less is available to become gravitational potential energy, so mgh is smaller.
+
+</Note>
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="EXAMPLE 2" subject="Range">
+
+Explain why the horizontal range is shorter when air resistance acts. <Level>M</Level>
+
+<ModelAnswer title="Show model answer">
+
+Without air resistance there is no horizontal force, so $v_{x}$ is constant. With air resistance there is a horizontal component acting **backwards**, so the ball decelerates horizontally and $v_{x}$ decreases during the flight. The ball also spends less time in the air (lower maximum height). A smaller average horizontal velocity for a shorter time means a **shorter range** ($d_{x} = v_{x}t$).
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="EXAMPLE 3" subject="Time up vs time down">
+
+With air resistance, compare the time taken to rise to the top with the time taken to fall back to the launch height. <Level>E</Level>
+
+<ModelAnswer title="Show model answer">
+
+Rising: weight and friction both act down, so the downward acceleration is **greater than g**. Falling: friction acts **up**, against the weight, so the downward acceleration is **less than g**. The ball covers the same vertical distance both ways, but with a larger acceleration on the way up and a smaller one on the way down, so the **descent takes longer** than the ascent. Without air resistance the two times would be equal.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="EXAMPLE 4" subject="Shape of the path">
+
+Describe and explain how the shape of the trajectory changes when air resistance is included. <Level>E</Level>
+
+<ModelAnswer title="Show model answer">
+
+The path is no longer a symmetrical parabola. The peak is lower and closer to the landing point than the midpoint, because $v_{x}$ keeps decreasing (less horizontal distance is covered on the way down). The ball comes down **more steeply** than it went up, because by then $v_{x}$ is smaller while $v_{y}$ has grown.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="EXAMPLE 5" subject="Landing speed">
+
+The ball lands at the same height it was launched from. Explain why its landing speed is less than its launch speed when air resistance acts. <Level>M</Level>
+
+<ModelAnswer title="Show model answer">
+
+Without air resistance, $E_{k}$ at landing equals $E_{k}$ at launch because no energy is transformed (the gravitational $E_{p}$ gained is all regained). With air resistance, work is done against friction throughout the flight, transforming kinetic energy into heat and sound. The ball returns to the same height, so it has the same $E_{p}$, but **less $E_{k}$**, so $\tfrac{1}{2}mv^{2}$ is smaller and the landing speed is lower.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="EXAMPLE 6" subject="Acceleration at the top">
+
+Explain what the acceleration of the ball is at the top of its flight when air resistance acts. <Level>E</Level>
+
+<ModelAnswer title="Show model answer">
+
+At the top $v_{y} = 0$, but the ball is still moving horizontally, so air resistance acts **horizontally backwards**. The forces on the ball are its weight (down) and friction (backwards). Their resultant points down and backwards, so the acceleration is directed down and backwards and is slightly **greater than 9.8 m s⁻²** in size. Without air resistance it would be exactly 9.8 m s⁻² straight down.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="EXAMPLE 7" subject="Best launch angle">
+
+Without air resistance, 45° gives the maximum range on level ground. Explain why a shot-putter or kicker gets the greatest range with a slightly **lower** angle when air resistance acts. <Level>E</Level>
+
+<ModelAnswer title="Show model answer">
+
+Air resistance acts for the whole time the object is in the air, continually reducing $v_{x}$. A high launch angle gives a long flight time, so friction has longer to slow the horizontal motion. A lower angle gives a larger initial $v_{x}$ and less time for friction to act, so more horizontal distance is kept. The best compromise is therefore below 45°. (A release height above the ground also lowers the best angle.)
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ContentCard title="Words that lose marks">
+
+<Note>
+
+Avoid "air resistance slows it down" on its own: say _which component_ and _why_. Avoid "energy is lost": say it is _transformed into heat and sound_. Never say gravity changes: $g$ stays 9.8 m s⁻²; it is the _net_ force and acceleration that change.
+
+</Note>
+
+</ContentCard>
+
+</IntroStep>
+
+<IntroStep title="Beyond NCEA · Simulating air resistance (for the curious)">
+
+**Not assessed in NCEA Level 2.** This section is for general interest. You will not be asked to calculate projectile motion with air resistance in AS91171. In the exam, air resistance questions are explain questions only (see the section above).
+
+<Note>
+
+The same ball as the worked example: hit at **20 m s⁻¹**, **30°** above the horizontal, landing at launch height. The dashed line is the ideal path with no air resistance; the solid line includes friction. Friction is modelled as $F_{\text{air}}=kv^2$, acting opposite to the velocity, so the acceleration is $\vec a=\vec g-\frac{k}{m}v\,\vec v$. There is no simple formula for this path, so the computer solves it in tiny time steps.
+
+</Note>
+
+<DragLab />
+
+#### The differential equations behind the simulation
+
+<Note>
+
+Newton's second law with weight and air friction $F=kv^2$ (opposite to the velocity), divided by the mass. Up is positive, $v=\sqrt{v_x^2+v_y^2}$, and the simulation's slider is $k/m$:
+
+</Note>
+
+$$\frac{dv_x}{dt}=-\frac{k}{m}\,v\,v_x$$
+
+$$\frac{dv_y}{dt}=-g-\frac{k}{m}\,v\,v_y$$
+
+$$\frac{dx}{dt}=v_x$$
+
+$$\frac{dy}{dt}=v_y$$
+
+<Note>
+
+Starting values: $x=y=0$, $v_x=v_i\cos\theta$, $v_y=v_i\sin\theta$. The two directions are now **coupled**: $v$ depends on both components, so the horizontal and vertical motions can no longer be solved separately. With $k=0$ they reduce to $a_x=0$, $a_y=-g$, the NCEA case.
+
+</Note>
+
+#### What is k, and where does it come from?
+
+<Note>
+
+k comes from the standard **drag equation** of fluid dynamics, $F=\tfrac12\rho C_dAv^2$. Writing it as $F=kv^2$ collects everything except speed into one constant:
+
+</Note>
+
+$$k=\tfrac12\,\rho\,C_d\,A$$
+
+- $\rho$: density of air, about $1.2\,\mathrm{kg\,m^{-3}}$ at sea level
+- $C_d$: drag coefficient (no units), set by the shape: about 0.5 for a smooth sphere, 0.3–0.35 for a baseball
+- $A$: cross-sectional area facing the air, $A=\pi r^2$ for a ball, in $\mathrm{m^2}$
+
+<Note>
+
+**Units of k:** $k=F/v^2$, so $\mathrm{N}\div(\mathrm{m\,s^{-1}})^2=\mathrm{N\,s^2\,m^{-2}}=\mathrm{kg\,m^{-1}}$. Check: $\mathrm{kg\,m^{-3}}\times\mathrm{m^2}=\mathrm{kg\,m^{-1}}$.
+
+</Note>
+
+<Note>
+
+**Why the slider uses k/m:** $a=F/m=(k/m)v^2$, so only the ratio affects the motion. Its units are $\mathrm{m^{-1}}$. A heavier ball of the same size has a smaller k/m, so air friction affects it less.
+
+</Note>
+
+<Note>
+
+Examples: baseball (0.145 kg) $k\approx0.00085\,\mathrm{kg\,m^{-1}}$, $k/m\approx0.006\,\mathrm{m^{-1}}$. Table-tennis ball (2.7 g) $k\approx0.0004\,\mathrm{kg\,m^{-1}}$, $k/m\approx0.15\,\mathrm{m^{-1}}$.
+
+</Note>
+
+#### Is there a solution?
+
+<Note>
+
+For a projectile at an angle, this system has **no solution in terms of ordinary functions**, so there is no formula for range or maximum height. The simulation solves it **numerically**: it steps forward in time by $\Delta t=0.002\,\mathrm{s}$, using the current velocity to find the acceleration each step:
+
+</Note>
+
+$$a_x=-\tfrac{k}{m}v\,v_x,\quad a_y=-g-\tfrac{k}{m}v\,v_y$$
+
+$$x\leftarrow x+v_x\Delta t+\tfrac12 a_x\Delta t^2$$
+
+$$y\leftarrow y+v_y\Delta t+\tfrac12 a_y\Delta t^2$$
+
+$$v_x\leftarrow v_x+a_x\Delta t$$
+
+$$v_y\leftarrow v_y+a_y\Delta t$$
+
+<Note>
+
+Each step is just the NCEA constant-acceleration equations applied over a very short time, which is why they still matter.
+
+</Note>
+
+#### Special cases that do have exact solutions
+
+<CardGrid columns={2}>
+
+<ContentCard title="Falling straight down from rest (down positive)">
+
+$$\frac{dv}{dt}=g-\frac{k}{m}v^2$$
+
+<Note>
+
+Separate variables and integrate:
+
+</Note>
+
+$$v(t)=v_T\tanh\!\left(\frac{g\,t}{v_T}\right),\quad v_T=\sqrt{\frac{mg}{k}}$$
+
+$$d(t)=\frac{v_T^2}{g}\ln\cosh\!\left(\frac{g\,t}{v_T}\right)$$
+
+<Note>
+
+As $t\to\infty$, $\tanh\to1$, so $v\to v_T$: terminal velocity, where friction equals weight.
+
+</Note>
+
+</ContentCard>
+
+<ContentCard title="Thrown straight up (up positive), to the top">
+
+$$\frac{dv}{dt}=-g-\frac{k}{m}v^2$$
+
+$$t_{\text{top}}=\frac{v_T}{g}\arctan\!\left(\frac{v_i}{v_T}\right)$$
+
+$$h_{\max}=\frac{v_T^2}{2g}\ln\!\left(1+\frac{v_i^2}{v_T^2}\right)$$
+
+<Note>
+
+For small $v_i/v_T$ these become $v_i/g$ and $v_i^2/2g$: the no-friction results.
+
+</Note>
+
+</ContentCard>
+
+</CardGrid>
+
+<Note>
+
+Physicists sometimes use a simpler model, $F=bv$ (friction proportional to speed, good for very slow or small objects). That version _does_ uncouple and solve exactly: $v_x=v_{ix}e^{-bt/m}$ and $v_y=\left(v_{iy}+\frac{mg}{b}\right)e^{-bt/m}-\frac{mg}{b}$. For a ball through air, $kv^2$ is the more realistic model.
+
+</Note>
+
+</IntroStep>
+
+<TopicFooter topic="proj" view="lab" />

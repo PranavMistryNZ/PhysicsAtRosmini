@@ -1,0 +1,46 @@
+import { RelativeVelocityLab } from '../../sims/RelativeVelocityLab';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 1.5 · Relative velocity: river crossings & crosswinds
+
+A boat on a river is carried along by the current while it moves through the water. Its actual velocity is the vector sum of the two: $v_{\text{boat}} + v_{\text{current}} = v_{\text{resultant}}$. A plane in a crosswind works the same way.
+
+<RelativeVelocityLab />
+
+### Two classic questions
+
+<CardGrid columns={2}>
+
+<ContentCard title="Quickest crossing: point straight across">
+
+Only the part of the velocity across the river gets you to the other side. Pointing straight across puts all of the boat's speed into crossing, so $t = \text{width} \div \text{boat speed}$. The current doesn't change the time, but it carries the boat downstream by $\text{current} \times t$.
+
+<Note>
+
+Example: 60 m wide, boat 4.0 m s⁻¹, current 3.0 m s⁻¹. $t = \frac{60}{4.0} = 15\,\mathrm{s}$; drift $= 3.0 \times 15 = 45\,\mathrm{m}$; resultant $= \sqrt{4.0^{2} + 3.0^{2}} = 5.0\,\mathrm{m\,s^{-1}}$.
+
+</Note>
+
+</ContentCard>
+
+<ContentCard title="Land directly opposite: aim upstream">
+
+Aim upstream so the upstream part of the boat's velocity cancels the current: $\sin \theta = \text{current} \div \text{boat speed}$. The crossing takes longer because only $\text{boat speed} \times \cos \theta$ is left for crossing.
+
+<Note>
+
+Same river: $\sin\theta = \frac{3.0}{4.0}$, so $\theta = 49^\circ$ upstream. Speed across $= \sqrt{4.0^{2} - 3.0^{2}} = 2.6\,\mathrm{m\,s^{-1}}$, so $t = \frac{60}{2.6} = 23\,\mathrm{s}$. If the current is faster than the boat, it can't be done.
+
+</Note>
+
+</ContentCard>
+
+</CardGrid>
+
+<ContentCard title="Relative velocity in general">
+
+The velocity of A relative to B is $v_{A} - v_{B}$. Two cars on a motorway at 100 km h⁻¹ and 90 km h⁻¹ in the same direction have a relative velocity of 10 km h⁻¹. If they drive towards each other, it is 190 km h⁻¹. This is vector subtraction (phase 1.1).
+
+</ContentCard>
+
+<TopicFooter topic="vec" view="relvel" />

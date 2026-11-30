@@ -1,0 +1,68 @@
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 1.8 · Exam-style problems: motion
+
+Two original practice questions in the style of NCEA Level 2 AS91171 papers. They are not NZQA questions. Attempt every part before opening the worked answer. Take $g = 9.8\,\mathrm{m\,s^{-2}}$.
+
+<ExamQuestion title="QUESTION ONE" subject="Rover test run · straight-line motion">
+
+A test rover starts from rest and accelerates uniformly at **2.5 m s⁻²** for **8.0 s**. It then brakes uniformly and stops in a further **50 m**.
+
+**(a)** Calculate the rover's top speed. <Level>A</Level>
+
+**(b)** Calculate the distance covered while accelerating. <Level>A</Level>
+
+**(c)** Calculate the braking acceleration and the time taken to stop. <Level>M</Level>
+
+**(d)** Describe the shape of the v–t graph for the whole run and use it to find the average speed. <Level>E</Level>
+
+<ModelAnswer title="Show worked answer · Question One">
+
+**(a)** $v_{f} = v_{i} + at = 0 + 2.5 \times 8.0 = 20 \,\mathrm{m\,s^{-1}}$
+
+**(b)** $d = v_{i}t + \tfrac{1}{2}at^{2} = 0 + \tfrac{1}{2} \times 2.5 \times 8.0^{2} = 80 \,\mathrm{m}$
+
+**(c)** No time is given, so use $v_{f}^{2} = v_{i}^{2} + 2ad$: $0 = 20^{2} + 2a(50)$, so $a = -4.0 \,\mathrm{m\,s^{-2}}$. The minus sign shows the acceleration is opposite to the motion. Time: $t = \Delta v \div a = (0 - 20) \div (-4.0) = 5.0 \,\mathrm{s}$.
+
+**(d)** A straight line rising from 0 to 20 m s⁻¹ over 8.0 s, then a steeper straight line falling to 0 at 13.0 s. The area under the graph is the total distance: 80 m + 50 m = 130 m. $\text{Average speed} = \frac{130}{13.0} = 10\,\mathrm{m\,s^{-1}}$. This is half the top speed because both stages are uniform changes from or to rest.
+
+<Note>
+
+Marking focus: equation, substitution and unit in each part; the sign of the braking acceleration explained; graph features linked to the calculations.
+
+</Note>
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION TWO" subject="Drone drop · free fall">
+
+A drone hovers **45 m** above flat ground and releases a camera. Ignore air resistance.
+
+**(a)** Calculate how long the camera takes to hit the ground. <Level>A</Level>
+
+**(b)** Calculate the camera's speed just before it hits the ground. <Level>M</Level>
+
+**(c)** The drone repeats the drop, but this time it is rising at **5.0 m s⁻¹** when it releases the camera from 45 m. Explain why the camera first moves upwards, and calculate the new fall time. <Level>E</Level>
+
+<ModelAnswer title="Show worked answer · Question Two">
+
+**(a)** Take down as positive. $d = v_{i}t + \tfrac{1}{2}at^{2}$: $45 = 0 + \tfrac{1}{2} \times 9.8 \times t^{2}$, so $t = \sqrt{90 \div 9.8} = 3.0 \,\mathrm{s}$ (3.03 s).
+
+**(b)** $v_{f}^{2} = 0 + 2 \times 9.8 \times 45 = 882$, so $v_{f} = 29.7 \,\mathrm{m\,s^{-1}}$ (about 30 m s⁻¹).
+
+**(c)** At release the camera has the drone's velocity, 5.0 m s⁻¹ upwards. Nothing pushes it up any more, but it keeps that velocity while gravity slows it down, so it rises briefly before falling. Take up as positive: $-45 = 5.0t - 4.9t^{2}$, so $4.9t^{2} - 5.0t - 45 = 0$. The positive solution is $t = (5.0 + \sqrt{25 + 882}) \div 9.8 = 3.6 \,\mathrm{s}$ (3.58 s). This is longer than before because it first has to go up and stop.
+
+<Note>
+
+Marking focus: a consistent sign convention; the camera keeps the drone's velocity (Newton's first law); the quadratic set up correctly.
+
+</Note>
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<TopicFooter topic="launch" view="problems" />

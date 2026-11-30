@@ -1,0 +1,28 @@
+import { StoppingLab } from '../../sims/StoppingLab';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 0.0 · Stopping distance lab
+
+A driver sees a hazard. During the **reaction time** the car carries on at constant speed; only then do the brakes slow it down. Stopping distance = thinking distance + braking distance. Both are areas under the velocity–time graph.
+
+<StoppingLab />
+
+<ContentCard title="The physics">
+
+**Thinking distance**: constant velocity, so $d = vt$. It is proportional to the speed.
+
+**Braking distance**: constant deceleration to rest. From $v_{f}^{2} = v_{i}^{2} + 2ad$ with $v_{f} = 0$: $d = \frac{v_{i}^{2}}{2a}$ (using the size of the deceleration). It is proportional to the speed **squared**.
+
+- Convert km/h to m s⁻¹ first: divide by 3.6.
+- A wet or icy road gives a smaller deceleration, so a longer braking distance. The thinking distance does not change.
+- Tiredness, alcohol or a phone lengthen the reaction time, so a longer thinking distance. The braking distance does not change.
+
+<Note>
+
+Decelerations used: dry 8.0, wet 5.0, icy 2.0 m s⁻².
+
+</Note>
+
+</ContentCard>
+
+<TopicFooter topic="launch" view="stopping" />

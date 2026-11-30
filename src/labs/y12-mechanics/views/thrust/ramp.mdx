@@ -1,0 +1,23 @@
+import { RampLab } from '../../sims/RampLab';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 0.0 · Ramp lab: force components on a slope
+
+On a slope, the weight still acts straight down, but it helps to split it into two **components**: one along the slope (which makes the block slide) and one into the slope (which the surface pushes back against).
+
+<RampLab />
+
+<ContentCard title="The physics">
+
+Resolve the weight into two perpendicular components:
+
+$F_{\parallel} = mg\sin\theta \qquad F_{\perp} = mg\cos\theta$
+
+- Perpendicular to the slope nothing accelerates, so the support (normal) force equals $mg\cos\theta$. It is **less** than the weight.
+- Along the slope, the net force is $mg\sin\theta$ minus friction.
+- A steeper slope makes $\sin\theta$ bigger and $\cos\theta$ smaller: more force down the slope and less support force.
+- With no friction, $a = g\sin\theta$. The mass cancels, so every block slides with the same acceleration.
+
+</ContentCard>
+
+<TopicFooter topic="thrust" view="ramp" />

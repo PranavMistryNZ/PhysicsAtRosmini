@@ -1,0 +1,27 @@
+import { OrbitCalculator } from '../../sims/OrbitCalculator';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 3.3 · Calculation clinic: circular motion
+
+Most circular motion questions need two steps: get the speed (often from the period), then use it in $a=\frac{v^2}{r}$ or $F=\frac{mv^2}{r}$.
+
+1. **Identify** Which real force points to the centre?
+2. **Speed** If you are given T or rpm, use $v = \frac{2\pi r}{T}$. Convert rpm: $T = \frac{60}{\text{rpm}}$.
+3. **Radius** r is from the centre of the circle, not the diameter. Convert to metres.
+4. **Calculate** $a_{c} = \frac{v^{2}}{r}$, then $F_{c} = ma_{c}$.
+5. **Direction** Say "towards the centre of the circle".
+
+### Orbit calculator: test your own answers
+
+<OrbitCalculator />
+
+### Ratio reasoning
+
+| Change (others fixed) | Effect on $F_{c}$ needed | Why |
+| --- | --- | --- |
+| Speed doubles | $\times 4$ | $F \propto v^{2}$ |
+| Radius doubles (same speed) | $\times \tfrac{1}{2}$ | $F \propto \frac{1}{r}$ |
+| Mass doubles | $\times 2$ | $F \propto m$ |
+| Radius doubles (same period) | $\times 2$ | $v$ doubles too, so $\frac{v^{2}}{r}$ doubles |
+
+<TopicFooter topic="orbit" view="clinic" />

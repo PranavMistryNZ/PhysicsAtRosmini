@@ -1,0 +1,37 @@
+import { EquationChooser } from '../../sims/EquationChooser';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 1.6 · Calculation clinic: constant acceleration
+
+Four equations, five quantities. Each equation leaves one quantity out. Pick the one that leaves out the quantity you don't know and don't need.
+
+### 1 · Method for any motion question
+
+1. **Sketch** Draw the motion and mark which direction is positive.
+2. **List** Write d, $v_{i}$, $v_{f}$, a, t. Fill in what you know, with signs.
+3. **Choose** Find the equation without the quantity you don't need.
+4. **Solve** Rearrange, substitute with units, calculate.
+5. **Check** Sign, unit, significant figures, and does it make sense?
+
+### 2 · Which equation? Try the chooser
+
+Which quantity is **not** given and **not** asked for?
+
+<EquationChooser />
+
+### 3 · Hidden information
+
+| The question says… | It means… |
+| --- | --- |
+| "starts from rest", "is dropped" | $v_{i}$ = 0 |
+| "comes to a stop", "at its highest point" (thrown straight up) | $v_{f}$ = 0 (vertical velocity) |
+| "free fall", "thrown", "projectile" | $a = 9.8\,\mathrm{m\,s^{-2}}$ downwards |
+| "constant speed / steady velocity" | $a = 0$ and the net force is zero |
+| "horizontally" (launch direction) | $v_{y}$ starts at 0 |
+| "lands at the same height" | vertical displacement $d_{y}$ = 0, and the flight is symmetric |
+
+### 4 · Significant figures
+
+Give the answer to the same number of significant figures as the least precise data, usually 2 or 3. Keep full values in your calculator between steps and round only at the end.
+
+<TopicFooter topic="launch" view="clinic" />

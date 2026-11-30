@@ -1,0 +1,136 @@
+import { ScalarVectorSorter } from '../../sims/ScalarVectorSorter';
+import { VectorAdditionLab } from '../../sims/VectorAdditionLab';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 1.2 · Scalars & vectors lab
+
+Every quantity in physics is either a scalar or a vector. Before you can describe motion or forces, you need to know which is which and how to add vectors together.
+
+### 1 · What is the difference?
+
+<CardGrid columns={2}>
+
+<ContentCard title="Scalar">
+
+Has **size only** (a number and a unit).
+
+$\text{mass} = 65 \,\mathrm{kg}$
+
+<Note>
+
+Scalars add like ordinary numbers: 2 kg + 3 kg = 5 kg, always.
+
+</Note>
+
+</ContentCard>
+
+<ContentCard title="Vector">
+
+Has **size and direction**. Drawn as an arrow: its length shows the size, and it points in the direction.
+
+$\text{velocity} = 12 \,\mathrm{m\,s^{-1}}\ \text{north}$
+
+<Note>
+
+Vectors add by direction too: 3 N east + 4 N north is 5 N, not 7 N.
+
+</Note>
+
+</ContentCard>
+
+</CardGrid>
+
+| Scalar | Matching vector | Example |
+| --- | --- | --- |
+| distance (m) | displacement (m) | A runner does one 400 m lap: distance 400 m, displacement 0 m, because they finish where they started. |
+| speed (m s⁻¹) | velocity (m s⁻¹) | A car rounding a bend at a steady 50 km h⁻¹ has constant speed but a changing velocity. |
+| mass (kg) | weight (N) | A 2.0 kg bag has a weight of 19.6 N, directed downwards. |
+| time, energy, power, work, temperature | acceleration, force, momentum, impulse | Energy has no direction. A force always pushes or pulls a particular way. |
+
+### 2 · Sort these quantities
+
+Decide whether each quantity is a scalar or a vector. You get feedback straight away.
+
+<ScalarVectorSorter />
+
+### 3 · Vectors in a straight line
+
+In one dimension there are only two directions, so we use a sign. Choose one direction as positive, and the other is negative. Then vectors add like signed numbers.
+
+<Figure caption="Number line: an arrow of +5 metres followed by an arrow of minus 3 metres gives a resultant of +2 metres">
+<svg viewBox="0 0 640 150" role="img" aria-label="Number line: an arrow of +5 metres followed by an arrow of minus 3 metres gives a resultant of +2 metres" style={{"width": "100%", "maxWidth": "640px", "height": "auto"}}>
+    <path d="M40 110h560" style={{"stroke": "currentColor"}} strokeWidth="2"></path>
+    <g style={{"fill": "currentColor"}} fontFamily="JetBrains Mono" fontSize="11" textAnchor="middle">
+      <text x="80" y="128">−1</text><text x="140" y="128">0</text><text x="200" y="128">1</text><text x="260" y="128">2</text><text x="320" y="128">3</text><text x="380" y="128">4</text><text x="440" y="128">5</text><text x="500" y="128">6 m</text>
+    </g>
+    <g style={{"stroke": "currentColor"}}><path d="M80 105v10M140 105v10M200 105v10M260 105v10M320 105v10M380 105v10M440 105v10M500 105v10"></path></g>
+    <g strokeWidth="3" strokeLinecap="round" fill="none">
+      <path d="M140 40h292" style={{"stroke": "var(--topic)"}}></path><path d="M430 33l10 7-10 7" style={{"stroke": "var(--topic)"}}></path>
+      <path d="M440 64H268" style={{"stroke": "#f0a66a"}}></path><path d="M270 57l-10 7 10 7" style={{"stroke": "#f0a66a"}}></path>
+      <path d="M140 90h120" style={{"stroke": "var(--topic)"}}></path><path d="M194 83l10 7-10 7M203 83l10 7-10 7" style={{"stroke": "var(--topic)"}} strokeLinejoin="round"></path>
+    </g>
+    <g fontFamily="JetBrains Mono" fontSize="12"><text x="290" y="30" style={{"fill": "var(--topic)"}}>A = +5 m</text><text x="452" y="68" style={{"fill": "#f0a66a"}}>B = −3 m</text><text x="270" y="94" style={{"fill": "var(--topic)"}}>A + B = +2 m</text></g>
+  </svg>
+</Figure>
+
+<CardGrid columns={3}>
+
+<ContentCard title="Same direction">
+
+Add the sizes: 5 m right + 3 m right = **8 m right**.
+
+</ContentCard>
+
+<ContentCard title="Opposite directions">
+
+Subtract: 5 m right + 3 m left = **2 m right**, the way the bigger one points.
+
+</ContentCard>
+
+<ContentCard title="Using signs">
+
+Right is +: (+5) + (−3) = **+2 m**. The sign tells you the direction.
+
+</ContentCard>
+
+</CardGrid>
+
+### 4 · Adding vectors at an angle: nose to tail
+
+To add vectors in two dimensions, draw them **nose to tail**: start the second arrow at the nose of the first. The **resultant** runs from the tail of the first arrow to the nose of the last, and is drawn with a **double arrowhead in the middle** so it isn't mistaken for one of the vectors being added. Its size comes from Pythagoras when the vectors are at right angles, and its direction from trigonometry.
+
+<VectorAdditionLab />
+
+### 5 · Working it out on paper
+
+<CardGrid columns={2}>
+
+<ContentCard title="Right angles: Pythagoras and tan">
+
+A drone flies 3.0 m east then 4.0 m north.
+
+$R = \sqrt{3.0^{2} + 4.0^{2}} = 5.0 \,\mathrm{m}$
+
+$\tan \theta = 4.0 \div 3.0,\ \text{so}\ \theta = 53^\circ$
+
+Resultant: **5.0 m at 53° north of east**. Always give a direction with a vector answer.
+
+</ContentCard>
+
+<ContentCard title="Subtracting: flip it, then add">
+
+$A - B = A + (-B)$. Flip B round so it points the other way, label it **−B**, then add it nose to tail after A. The resultant runs from the tail of A to the nose of −B.
+
+You need this for a **change** in a vector, such as $\Delta v = v_{f} + (-v_{i})$. A ball moving at 4 m s⁻¹ east that ends up moving 3 m s⁻¹ north has $\Delta v = 5\,\mathrm{m\,s^{-1}}$ towards the north-west, even though its speed only dropped by 1 m s⁻¹.
+
+</ContentCard>
+
+</CardGrid>
+
+<ContentCard title="Splitting a vector into components">
+
+Any vector can be split into two perpendicular parts that add back to it: $\text{horizontal} = V \cos \theta$ and $\text{vertical} = V \sin \theta$, with θ measured from the horizontal. You'll use this for projectiles (phase 1.5) and for forces (phase 2.2).
+
+</ContentCard>
+
+<TopicFooter topic="vec" view="lab" />
