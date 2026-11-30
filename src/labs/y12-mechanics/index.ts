@@ -48,6 +48,10 @@ const OrbitClinic = lazy(() => import('./views/orbit/clinic.mdx'));
 const OrbitCheck = lazy(() => import('./views/orbit/check.mdx'));
 const OrbitProblems = lazy(() => import('./views/orbit/problems.mdx'));
 const FuelIntro = lazy(() => import('./views/fuel/intro.mdx'));
+const FuelLab = lazy(() => import('./views/fuel/lab.mdx'));
+const FuelLauncher = lazy(() => import('./views/fuel/launcher.mdx'));
+const FuelPower = lazy(() => import('./views/fuel/power.mdx'));
+const FuelClinic = lazy(() => import('./views/fuel/clinic.mdx'));
 const FuelCheck = lazy(() => import('./views/fuel/check.mdx'));
 const FuelProblems = lazy(() => import('./views/fuel/problems.mdx'));
 
@@ -163,6 +167,10 @@ const definition: LabDefinition = {
       color: { dark: '#f2d16b', light: '#8a6a00' },
       views: [
         { id: 'intro', title: 'Foundations', Content: FuelIntro },
+        { id: 'lab', title: 'Energy track', Content: FuelLab },
+        { id: 'launcher', title: 'Spring launcher', Content: FuelLauncher },
+        { id: 'power', title: 'Work & power', Content: FuelPower },
+        { id: 'clinic', title: 'Clinic', Content: FuelClinic },
         { id: 'check', title: 'Quick check', Content: FuelCheck },
         { id: 'problems', title: 'Problems', Content: FuelProblems },
       ],
