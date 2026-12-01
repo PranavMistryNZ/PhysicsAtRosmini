@@ -46,7 +46,7 @@ test.describe('theme', () => {
     await page.goto('./');
     await expect(page.locator('html')).not.toHaveClass(/dark/);
 
-    await page.getByRole('switch', { name: 'Use light mode' }).click();
+    await page.getByRole('switch', { name: 'Use dark mode' }).click();
     await expect(page.locator('html')).toHaveClass(/dark/);
 
     await page.reload();
