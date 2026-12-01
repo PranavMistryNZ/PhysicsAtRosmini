@@ -1,28 +1,31 @@
 import Box from '@mui/material/Box';
 import { Link as RouterLink } from 'react-router';
-import type { LabView } from '../../labs/LabDefinition';
+import type { LabTopic } from '../../labs/LabDefinition';
+import { viewNumber } from '../../labs/viewNumber';
+import { RAIL_GAP, tabTextSx } from './railStyles';
 
 export type LabTabsProps = {
   readonly topicPath: string;
   readonly label: string;
-  readonly views: readonly LabView[];
+  readonly topics: readonly LabTopic[];
+  readonly topic: LabTopic;
   readonly activeViewId: string;
 };
 
 /** The views of the open topic. Each is a link, so a new tab, copy link and Back all work. */
-export const LabTabs = ({ topicPath, label, views, activeViewId }: LabTabsProps) => (
+export const LabTabs = ({ topicPath, label, topics, topic, activeViewId }: LabTabsProps) => (
   <Box
     component="nav"
     aria-label={label}
     sx={(theme) => ({
-      display: 'flex',
-      flexWrap: 'wrap',
-      gap: 0.9,
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+      gap: RAIL_GAP,
       mb: 1.9,
-      [theme.breakpoints.down('md')]: { gridColumn: 2, gridRow: 1, flexWrap: 'nowrap', overflowX: 'auto', pb: 0.75, mb: 0 },
+      [theme.breakpoints.down('md')]: { gridColumn: 2, gridRow: 2, display: 'flex', overflowX: 'auto', pb: 0.75, mb: 0 },
     })}
   >
-    {views.map((view) => {
+    {topic.views.map((view) => {
       const isActive = view.id === activeViewId;
 
       return (
@@ -32,16 +35,12 @@ export const LabTabs = ({ topicPath, label, views, activeViewId }: LabTabsProps)
           to={`${topicPath}/${view.id}`}
           aria-current={isActive ? 'page' : undefined}
           sx={(theme) => ({
-            flex: 1,
-            minWidth: 120,
+            ...tabTextSx,
             p: '13px 18px',
             textAlign: 'center',
             textDecoration: 'none',
-            textTransform: 'uppercase',
-            fontSize: 13,
-            fontWeight: 700,
             fontVariantNumeric: 'tabular-nums',
-            borderRadius: '16px 16px 0 0',
+            borderRadius: '20px 20px 0 0',
             bgcolor: isActive ? 'var(--topic)' : 'surface.tab',
             color: isActive ? 'var(--topic-contrast)' : 'surface.tabText',
             transition: 'transform .15s, filter .15s',
@@ -49,7 +48,7 @@ export const LabTabs = ({ topicPath, label, views, activeViewId }: LabTabsProps)
             [theme.breakpoints.down('md')]: { flex: '0 0 auto', minWidth: 0, fontSize: 11, p: '12px 10px', whiteSpace: 'nowrap' },
           })}
         >
-          {view.title}
+          {`${viewNumber(topics, topic, view)} ${view.title}`}
         </Box>
       );
     })}

@@ -47,7 +47,7 @@ There is no lint script: typescript-eslint does not support the installed TypeSc
 
 ## Add a view
 
-Write `<view>.mdx` and add a `LabView` to its topic. Lesson text uses the components provided by `MdxProvider` (see `src/components/content/MdxProvider.tsx`), so no imports are needed in MDX. Quiz and checklist data stay in TypeScript beside the view. Strings in that data may hold `$...$` maths. Markdown tables work (GFM) and scroll sideways on narrow screens. A link starting with one `/` opens an app page through the router, so write it without the base path.
+Write `<view>.mdx` and add a `LabView` to its topic. Leave the number out of its title: tabs and search add it from the tab order (`src/labs/viewNumber.ts`). Year 12 headings start with `Phase <number> ·`, and a test checks them, so update them when the order changes. Lesson text uses the components provided by `MdxProvider` (see `src/components/content/MdxProvider.tsx`), so no imports are needed in MDX. Quiz and checklist data stay in TypeScript beside the view. Strings in that data may hold `$...$` maths. Markdown tables work (GFM) and scroll sideways on narrow screens. A link starting with one `/` opens an app page through the router, so write it without the base path.
 
 ## Add a simulation
 

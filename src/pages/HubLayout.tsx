@@ -3,7 +3,10 @@ import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import type { ReactNode } from 'react';
 import { Link as RouterLink, useLocation } from 'react-router';
+import { HomeCorner } from '../components/layout/HomeCorner';
+import { SchoolCrest } from '../components/layout/SchoolCrest';
 import { ThemeSwitch } from '../components/layout/ThemeSwitch';
+import { FRAME_COLUMN_GAP, RAIL_GAP, RAIL_WIDTH, TOP_BAR_HEIGHT, railCodeSx, railEndSx, railLinkSx, railTopSx } from '../components/layout/railStyles';
 import { TOPIC_CONTRAST } from '../theme/theme';
 import { hubColor, type HubColor } from './hubColors';
 import { saveYear, useHubYear, type HubYear } from './hubYear';
@@ -42,28 +45,11 @@ const RailLink = ({ entry, isActive }: { readonly entry: RailEntry; readonly isA
     sx={(theme) => ({
       bgcolor: hubColor(theme, entry.color),
       color: 'var(--hub-contrast)',
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'flex-end',
-      alignItems: 'flex-end',
-      textDecoration: 'none',
-      textAlign: 'right',
-      fontWeight: 700,
-      fontSize: 13,
-      letterSpacing: '.06em',
-      minHeight: 76,
-      p: '12px 14px',
-      borderRadius: '0 20px 20px 0',
-      filter: isActive ? 'none' : 'saturate(.75) brightness(.9)',
-      outline: isActive ? '3px solid' : 'none',
-      outlineColor: 'text.primary',
-      outlineOffset: -6,
-      transition: 'transform .15s, filter .15s',
-      '&:hover, &:focus-visible': { filter: 'none', transform: 'translateX(3px)' },
+      ...railLinkSx(isActive),
       [theme.breakpoints.down('md')]: { minHeight: 52, minWidth: 72, flex: 1, borderRadius: '14px', alignItems: 'center', justifyContent: 'center', textAlign: 'center', p: 1 },
     })}
   >
-    <Box component="span" sx={{ fontSize: 22, letterSpacing: '.02em', lineHeight: 1 }}>
+    <Box component="span" sx={railCodeSx}>
       {entry.code}
     </Box>
     <span>{entry.label}</span>
@@ -84,42 +70,47 @@ export const HubLayout = ({ title, eyebrow, accent, children }: HubLayoutProps) 
         '--hub-contrast': TOPIC_CONTRAST.dark,
         ...theme.applyStyles('light', { '--hub-contrast': TOPIC_CONTRAST.light }),
         display: 'grid',
-        gridTemplateColumns: '150px minmax(0, 1fr)',
-        columnGap: 1.5,
+        gridTemplateColumns: `${RAIL_WIDTH} minmax(0, 1fr)`,
+        columnGap: FRAME_COLUMN_GAP,
         p: 2,
         '@media print': { display: 'block' },
         [theme.breakpoints.down('md')]: { gridTemplateColumns: '1fr', p: '12px 16px' },
       })}
     >
+      <HomeCorner color="var(--hub)" contrast="var(--hub-contrast)" isHiddenOnPhone />
       <Box
         component="nav"
         aria-label="Year level"
-        sx={(theme) => ({
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 1,
-          displayPrint: 'none',
-          [theme.breakpoints.down('md')]: { flexDirection: 'row', gap: 0.75, overflowX: 'auto' },
-        })}
+        sx={[
+          railTopSx,
+          (theme) => ({
+            gridColumn: 1,
+            gridRow: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: RAIL_GAP,
+            displayPrint: 'none',
+            [theme.breakpoints.down('md')]: { flexDirection: 'row', gap: 0.75, overflowX: 'auto' },
+          }),
+        ]}
       >
-        <Box aria-hidden="true" sx={(theme) => ({ height: 96, bgcolor: 'var(--hub)', borderRadius: '46px 0 0 0', [theme.breakpoints.down('md')]: { display: 'none' } })} />
         {RAIL.map((entry) => (
           <RailLink key={entry.to} entry={entry} isActive={isActive(entry)} />
         ))}
-        <Box
-          aria-hidden="true"
-          sx={(theme) => ({ flex: 1, minHeight: 40, bgcolor: 'secondary.main', borderRadius: '0 0 0 46px', opacity: 0.85, [theme.breakpoints.down('md')]: { display: 'none' } })}
-        />
+        <Box aria-hidden="true" sx={[railEndSx, { bgcolor: 'var(--hub)' }]} />
       </Box>
 
       <Box component="main" sx={(theme) => ({ display: 'flex', flexDirection: 'column', gap: 1.5, minWidth: 0, [theme.breakpoints.down('md')]: { mt: 1.25 } })}>
-        <Box aria-hidden="true" sx={{ height: 18, bgcolor: 'var(--hub)', borderRadius: '0 9px 9px 0' }} />
+        <Box aria-hidden="true" sx={{ height: TOP_BAR_HEIGHT, bgcolor: 'var(--hub)', borderRadius: '0 9px 9px 0' }} />
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 2, flexWrap: 'wrap', px: 0.5 }}>
-          <Box>
-            <Typography sx={{ fontSize: 12, letterSpacing: '.2em', textTransform: 'uppercase', color: 'info.main' }}>{eyebrow}</Typography>
-            <Typography component="h1" sx={{ mt: 0.5, fontSize: 'clamp(28px, 4vw, 44px)', letterSpacing: '.08em', textTransform: 'uppercase', fontWeight: 400 }}>
-              {title}
-            </Typography>
+          <Box sx={(theme) => ({ display: 'flex', alignItems: 'center', gap: 2, minWidth: 0, [theme.breakpoints.down('md')]: { flexDirection: 'column', alignItems: 'flex-start', gap: 0.75 } })}>
+            <SchoolCrest />
+            <Box sx={{ minWidth: 0 }}>
+              <Typography sx={{ fontSize: 12, letterSpacing: '.2em', textTransform: 'uppercase', color: 'info.main' }}>{eyebrow}</Typography>
+              <Typography component="h1" sx={{ mt: 0.5, fontSize: 'clamp(28px, 4vw, 44px)', letterSpacing: '.08em', textTransform: 'uppercase', fontWeight: 400 }}>
+                {title}
+              </Typography>
+            </Box>
           </Box>
           <Box sx={{ displayPrint: 'none' }}>
             <ThemeSwitch />
@@ -130,7 +121,7 @@ export const HubLayout = ({ title, eyebrow, accent, children }: HubLayoutProps) 
 
         <Box
           component="footer"
-          sx={{ borderTop: '9px solid', borderColor: 'secondary.main', mt: 2, p: 1.5, textAlign: 'right', color: 'text.secondary', fontSize: 11, letterSpacing: '.12em', displayPrint: 'none' }}
+          sx={{ borderTop: '9px solid', borderColor: 'var(--hub)', mt: 2, p: 1.5, textAlign: 'right', color: 'text.secondary', fontSize: 11, letterSpacing: '.12em', displayPrint: 'none' }}
         >
           PHYSICS · ROSMINI COLLEGE | LCARS-INSPIRED CLASSROOM PROTOTYPE
           <br />

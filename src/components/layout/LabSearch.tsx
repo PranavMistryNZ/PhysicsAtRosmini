@@ -3,6 +3,7 @@ import TextField from '@mui/material/TextField';
 import { useRef, useState } from 'react';
 import { Link as RouterLink } from 'react-router';
 import type { LabDefinition } from '../../labs/LabDefinition';
+import { viewNumber } from '../../labs/viewNumber';
 
 export type LabSearchProps = {
   readonly labPath: string;
@@ -18,7 +19,7 @@ const titleOf = (definition: LabDefinition, path: string) => {
   const topic = definition.topics.find((candidate) => candidate.id === topicId);
   const view = topic?.views.find((candidate) => candidate.id === viewId);
 
-  return topic && view ? `${topic.title}: ${view.title}` : undefined;
+  return topic && view ? `${topic.title}: ${viewNumber(definition.topics, topic, view)} ${view.title}` : undefined;
 };
 
 const search = (definition: LabDefinition, sources: SearchSources, query: string): SearchResult[] => {

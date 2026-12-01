@@ -5,11 +5,13 @@ import type { LabDefinition, LabTopic, LabView } from '../../labs/LabDefinition'
 import { labPath, type LabMeta } from '../../labs/catalog';
 import { usePublishSummary } from '../../progress/usePublishSummary';
 import { MdxProvider } from '../content/MdxProvider';
+import { HomeCorner } from './HomeCorner';
 import { LabHeader } from './LabHeader';
 import { LabPathContext } from './LabPath';
 import { LabRail } from './LabRail';
 import { LabSearch } from './LabSearch';
 import { LabTabs } from './LabTabs';
+import { FRAME_COLUMN_GAP, RAIL_WIDTH } from './railStyles';
 import { topicVars } from './topicVars';
 
 export type LabLayoutProps = {
@@ -31,18 +33,20 @@ export const LabLayout = ({ lab, definition, topic, view }: LabLayoutProps) => {
     <LabPathContext value={path}>
       <title>{`${view.title} - ${lab.title} - Physics@Rosmini`}</title>
       <Box sx={(theme) => ({ ...topicVars(theme, topic.color), p: '16px', [theme.breakpoints.down('md')]: { p: '10px' } })}>
-        <LabHeader eyebrow={definition.eyebrow} title={lab.title} details={[lab.standard, ...definition.details]} />
         <Box
           sx={(theme) => ({
             display: 'grid',
-            gridTemplateColumns: '145px 1fr',
-            columnGap: 2,
-            [theme.breakpoints.down('md')]: { gridTemplateColumns: '92px 1fr', columnGap: 1 },
+            gridTemplateColumns: `${RAIL_WIDTH} minmax(0, 1fr)`,
+            gridTemplateRows: 'auto 1fr',
+            columnGap: FRAME_COLUMN_GAP,
+            [theme.breakpoints.down('md')]: { gridTemplateColumns: '92px minmax(0, 1fr)', gridTemplateRows: 'none', columnGap: 1 },
           })}
         >
+          <HomeCorner color="var(--topic)" contrast="var(--topic-contrast)" />
+          <LabHeader eyebrow={definition.eyebrow} title={lab.title} details={[lab.standard, ...definition.details]} />
           <LabRail labPath={path} label={`${lab.title} topics`} topics={definition.topics} activeTopicId={topic.id} />
-          <Box sx={(theme) => ({ minWidth: 0, [theme.breakpoints.down('md')]: { display: 'contents' } })}>
-            <LabTabs topicPath={`${path}/${topic.id}`} label={`${topic.title} views`} views={topic.views} activeViewId={view.id} />
+          <Box sx={(theme) => ({ gridColumn: 2, gridRow: 2, minWidth: 0, [theme.breakpoints.down('md')]: { display: 'contents' } })}>
+            <LabTabs topicPath={`${path}/${topic.id}`} label={`${topic.title} views`} topics={definition.topics} topic={topic} activeViewId={view.id} />
             <LabSearch labPath={path} definition={definition} />
             <Box
               component="main"

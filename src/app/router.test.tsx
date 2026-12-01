@@ -65,7 +65,7 @@ describe('lab address', () => {
     const router = visit('/y13/modern/first/intro');
     await screen.findByText('Content of Intro');
 
-    await userEvent.click(screen.getByRole('link', { name: 'Model' }));
+    await userEvent.click(screen.getByRole('link', { name: '0.2 Model' }));
     expect(await screen.findByText('Content of Model')).toBeInTheDocument();
 
     await act(() => router.navigate(-1));
@@ -77,9 +77,9 @@ describe('lab address', () => {
     visit('/y13/modern/first/model');
     await screen.findByText('Content of Model');
 
-    expect(screen.getByRole('link', { name: 'Model' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('link', { name: 'First' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('link', { name: 'Second' })).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('link', { name: '0.2 Model' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: '0 First' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: '1 Second' })).not.toHaveAttribute('aria-current');
   });
 });
 
@@ -90,12 +90,12 @@ describe('opening a view that is still downloading', () => {
     visit('/y13/modern/first/intro');
     await screen.findByText('Content of Intro');
 
-    await userEvent.click(screen.getByRole('link', { name: 'Slow view' }));
+    await userEvent.click(screen.getByRole('link', { name: '0.3 Slow view' }));
 
     expect(await screen.findByRole('progressbar', { name: 'Loading' })).toBeInTheDocument();
     expect(screen.queryByText('Content of Intro')).toBeNull();
     expect(screen.getByRole('navigation', { name: 'Modern Physics topics' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Slow view' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: '0.3 Slow view' })).toHaveAttribute('aria-current', 'page');
 
     await act(async () => slow.finish());
 
@@ -118,12 +118,12 @@ describe('moving to another lab', () => {
     Object.assign(otherLab, { load: async () => ({ default: labWith('beta lesson') }) });
     const router = visit('/y13/modern/first/intro');
     await userEvent.type(await screen.findByRole('searchbox', { name: 'Search this lab' }), 'lesson');
-    await screen.findByRole('link', { name: 'First topic: Intro' });
+    await screen.findByRole('link', { name: 'First topic: 0.1 Intro' });
 
     await act(() => router.navigate('/y13/mechanics/first/intro'));
     await userEvent.type(await screen.findByRole('searchbox', { name: 'Search this lab' }), 'beta');
 
-    expect(await screen.findByRole('link', { name: 'First topic: Intro' })).toHaveAttribute('href', '/y13/mechanics/first/intro');
+    expect(await screen.findByRole('link', { name: 'First topic: 0.1 Intro' })).toHaveAttribute('href', '/y13/mechanics/first/intro');
   });
 
   it('still publishes the summary of the lab left behind', async () => {
@@ -148,7 +148,7 @@ describe('scroll position', () => {
     await screen.findByText('Content of Intro');
 
     Object.defineProperty(window, 'scrollY', { value: 400, configurable: true });
-    await userEvent.click(screen.getByRole('link', { name: 'Model' }));
+    await userEvent.click(screen.getByRole('link', { name: '0.2 Model' }));
     await screen.findByText('Content of Model');
     expect(scrollTo).toHaveBeenLastCalledWith(0, 0);
 
@@ -167,7 +167,7 @@ describe('a view that fails to download', () => {
     visit('/y13/modern/first/intro');
     await screen.findByText('Content of Intro');
 
-    await userEvent.click(screen.getByRole('link', { name: 'Broken view' }));
+    await userEvent.click(screen.getByRole('link', { name: '0.3 Broken view' }));
     await screen.findByRole('progressbar', { name: 'Loading' });
     await act(async () => broken.fail(new Error('view chunk missing')));
 

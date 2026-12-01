@@ -24,8 +24,8 @@ describe('lab search', () => {
 
     await userEvent.type(searchBox(), 'standing nodes');
 
-    expect(await screen.findByRole('link', { name: 'Second topic: Only view' })).toHaveAttribute('href', '/y13/modern/second/only');
-    expect(screen.queryByRole('link', { name: 'First topic: Intro' })).toBeNull();
+    expect(await screen.findByRole('link', { name: 'Second topic: 1.1 Only view' })).toHaveAttribute('href', '/y13/modern/second/only');
+    expect(screen.queryByRole('link', { name: 'First topic: 0.1 Intro' })).toBeNull();
   });
 
   it('shares one download between quick keystrokes', async () => {
@@ -58,9 +58,9 @@ describe('lab search', () => {
     renderSearch(async () => SOURCES);
     await userEvent.type(searchBox(), 'standing');
 
-    await userEvent.click(await screen.findByRole('link', { name: 'Second topic: Only view' }));
+    await userEvent.click(await screen.findByRole('link', { name: 'Second topic: 1.1 Only view' }));
 
     expect(searchBox()).toHaveValue('');
-    expect(screen.queryByRole('link', { name: 'Second topic: Only view' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Second topic: 1.1 Only view' })).toBeNull();
   });
 });

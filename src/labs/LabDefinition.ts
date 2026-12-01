@@ -4,7 +4,7 @@ import type { LabSnapshot } from '../progress/summary';
 export type LabView = {
   /** Existing view id. */
   readonly id: string;
-  /** For example '1.2 Classical Model'. */
+  /** For example 'Classical model'. The layout adds the number from the tab order (see viewNumber). */
   readonly title: string;
   /** Created with lazy() at module level so the view downloads only when opened. */
   readonly Content: LazyExoticComponent<ComponentType>;
