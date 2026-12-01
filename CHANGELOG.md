@@ -5,6 +5,18 @@ branch (`version-1.0`, `version-1.1`, …) that never changes afterwards.
 To see or restore an older version, ask Claude, or pick the branch from the
 branch menu on GitHub.
 
+## v2.0 · 2 December 2026 (Major revision: the whole website rebuilt)
+- The whole website is rebuilt as one app with React, TypeScript, MUI and MDX. All nine Year 12 and Year 13 labs, the home page, My progress and the Teacher page have moved to it, with one shared design.
+- Saved work on a student's device is kept, and progress codes made by the old website still load.
+- **Page addresses have changed.** Old `.html` bookmarks and links, including those in emails already sent, show a "Page not found" page with a link to Home.
+- Lesson tabs are numbered to match their topic (such as 2.1), and so are search results. Year 12 phase headings match their tabs.
+- The left menus, lesson tabs and their text have matching sizes and spacing. The top and bottom bars on the home page are the same colour.
+- A Home button with a house icon is in the top left corner on computers, and in every lab on phones. The Rosmini College logo is at the top of the pages.
+- The sun and moon switch is redrawn and changes with light and dark mode.
+- Lesson text is now in separate files that are easier to edit. A formula that cannot be read stops the build, so it cannot reach students.
+- Every update must pass the automatic tests on GitHub before it goes live.
+- Still to come: Cover and recall and Print for the Year 13 Waves summary.
+
 ## v1.29 · 26 November 2026 (Home page topic order)
 - Year 12 topics now follow the same order as Year 13: Waves, Mechanics, Atomic & Nuclear Physics, Electricity & Electromagnetism, then Practical Investigation. My progress uses the same order.
 - Removed the Year 13 Practical Investigation (AS91521) card, as it is not taught.
