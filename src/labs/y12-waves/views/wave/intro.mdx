@@ -1,3 +1,4 @@
+import { ElectromagneticWave } from '../../../../simulation/ElectromagneticWave';
 import { TopicFooter } from '../../TopicFooter';
 import { LongitudinalWave, TransverseWave } from '../../sims/IntroWaves';
 import { DistanceGraph, PhaseFigure, TimeGraph, WavefrontRefractionFigure } from '../../figures/WaveFigures';
@@ -6,17 +7,25 @@ import { DistanceGraph, PhaseFigure, TimeGraph, WavefrontRefractionFigure } from
 
 A wave is a moving disturbance that carries energy. The material it moves through only vibrates about where it started. Work through each step, then try the labs.
 
-<IntroStep title="Transverse and longitudinal waves">
+<IntroStep title="Transverse waves">
 
 A wave carries **energy** from one place to another without carrying the material with it. Each particle of the medium only vibrates about its own rest position. In each animation, watch the highlighted particle.
 
-<CardGrid columns={2}>
-<ContentCard title="Transverse">The particles vibrate **at right angles** to the direction the wave travels, making crests and troughs. Examples: a rope or slinky shaken sideways, ripples on water, all electromagnetic waves, S-waves in an earthquake.</ContentCard>
-<ContentCard title="Longitudinal">The particles vibrate **parallel** to the direction the wave travels, making compressions and rarefactions. Examples: sound, a slinky pushed and pulled along its length, P-waves in an earthquake.</ContentCard>
-</CardGrid>
-
 <TransverseWave />
+
+The particles vibrate **at right angles** to the direction the wave travels, making crests and troughs.
+
+**Examples:** a rope or slinky shaken sideways, ripples on water, all electromagnetic waves, S-waves in an earthquake.
+
+</IntroStep>
+
+<IntroStep title="Longitudinal waves">
+
 <LongitudinalWave />
+
+The particles vibrate **parallel** to the direction the wave travels, making compressions and rarefactions.
+
+**Examples:** sound, a slinky pushed and pulled along its length, P-waves in an earthquake.
 
 <CardGrid columns={2}>
 <ContentCard title="Compression">A region where the particles are **closer together** than normal (higher pressure).</ContentCard>
@@ -24,6 +33,16 @@ A wave carries **energy** from one place to another without carrying the materia
 </CardGrid>
 
 <ContentCard title="Drawing a longitudinal wave as a graph">Compressions are hard to draw, so we often show a longitudinal wave as a transverse-style graph, like the lower half of the animation. A **crest stands for a compression** and a **trough stands for a rarefaction**. The particles are not really moving up and down: the graph only shows how squashed together they are.</ContentCard>
+
+</IntroStep>
+
+<IntroStep title="Electromagnetic waves">
+
+<ElectromagneticWave />
+
+An electromagnetic (EM) wave has no particles to vibrate. Instead, an **electric field** and a **magnetic field** oscillate. The two fields are **at right angles to each other** and both are **at right angles to the direction of travel**, so an EM wave is always **transverse**. The fields rise and fall in step, and each one keeps creating the other as the wave travels, which is why EM waves can cross a vacuum.
+
+The animation shows a **linearly polarised** EM wave: the electric field always vibrates in the same plane (up and down here). Polarisation is not part of NCEA Level 2, so you do not need to learn it.
 
 </IntroStep>
 

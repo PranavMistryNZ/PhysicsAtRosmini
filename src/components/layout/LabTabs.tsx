@@ -39,7 +39,7 @@ export const LabTabs = ({ topicPath, label, topics, topic, activeViewId }: LabTa
             p: '13px 18px',
             textAlign: 'center',
             textDecoration: 'none',
-            fontVariantNumeric: 'tabular-nums',
+            fontVariantNumeric: 'lining-nums tabular-nums',
             borderRadius: '20px 20px 0 0',
             bgcolor: isActive ? 'var(--topic)' : 'surface.tab',
             color: isActive ? 'var(--topic-contrast)' : 'surface.tabText',

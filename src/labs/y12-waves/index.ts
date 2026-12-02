@@ -37,7 +37,7 @@ const RefrProblems = lazy(() => import('./views/refr/problems.mdx'));
 
 const definition: LabDefinition = {
   eyebrow: 'Physics Level 2',
-  details: ['Waves', 'AS91170', '4 credits', 'external exam'],
+  details: ['Waves', '4 credits', 'external exam'],
   topics: [
     {
       id: 'map',

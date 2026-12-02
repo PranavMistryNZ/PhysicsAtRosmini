@@ -50,6 +50,7 @@ const drawTransverse = ({ context, width, height }: CanvasFrame, seconds: number
 const ROWS = [48, 64, 80, 96, 112];
 const GRAPH_MID = 200;
 const GRAPH_AMPLITUDE = 34;
+const CREST_LABEL_GAP = 20;
 
 const drawLongitudinal = ({ context, width, height }: CanvasFrame, seconds: number) => {
   clear(context, width, height);
@@ -76,7 +77,7 @@ const drawLongitudinal = ({ context, width, height }: CanvasFrame, seconds: numb
   drawRichText(context, 'particle moves back and forth', Math.min(markedX - shiftMax, width - 210), 145, palette.orange, 11, 'left');
   drawTravel(context, right, width);
 
-  // Guides and labels at each compression (C) and rarefaction (R).
+  // A guide from each compression down to its crest, and from each rarefaction to its trough, labelled on the graph so the label travels with it.
   for (let m = -3; m <= 6; m++) {
     for (const isCompression of [true, false]) {
       const u = bandPosition(m, cycles, seconds, isCompression);
@@ -84,11 +85,13 @@ const drawLongitudinal = ({ context, width, height }: CanvasFrame, seconds: numb
 
       const x = left + u * span;
       const color = isCompression ? palette.yellow : palette.green;
-      const endY = isCompression ? GRAPH_MID - GRAPH_AMPLITUDE : GRAPH_MID + GRAPH_AMPLITUDE;
+      const peakY = isCompression ? GRAPH_MID - GRAPH_AMPLITUDE : GRAPH_MID + GRAPH_AMPLITUDE;
+      const guideEndY = isCompression ? peakY - CREST_LABEL_GAP : peakY;
+      const labelY = isCompression ? peakY - 6 : peakY + 16;
       context.globalAlpha = 0.45;
-      line(context, x, 40, x, endY, color, 1, [3, 4]);
+      line(context, x, 40, x, guideEndY, color, 1, [3, 4]);
       context.globalAlpha = 1;
-      drawRichText(context, isCompression ? 'C' : 'R', x, 38, color, 12, 'center');
+      drawRichText(context, isCompression ? 'Crest' : 'Trough', x, labelY, color, 12, 'center');
     }
   }
 
@@ -107,7 +110,8 @@ const drawLongitudinal = ({ context, width, height }: CanvasFrame, seconds: numb
 
   drawRichText(
     context,
-    isNarrow ? 'graph: crest = C, trough = R' : 'the same wave drawn as a graph: crest = compression (C), trough = rarefaction (R)',
+    // The zero-width space draws the key as plain words, so "a" is not set as a maths symbol.
+    isNarrow ? '​graph: crest at compression' : '​the same wave drawn as a graph: each crest lines up with a compression, each trough with a rarefaction',
     left,
     height - 12,
     palette.muted,

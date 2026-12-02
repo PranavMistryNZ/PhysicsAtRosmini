@@ -38,7 +38,7 @@ const HwPole = lazy(() => import('./views/hw/pole.mdx'));
 
 const definition: LabDefinition = {
   eyebrow: 'Physics Level 2',
-  details: ['Practical investigation · AS91168', '4 credits', 'internal'],
+  details: ['Practical investigation', '4 credits', 'internal'],
   topics: [
     {
       id: 'map',

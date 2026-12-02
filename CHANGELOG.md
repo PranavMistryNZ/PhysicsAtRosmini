@@ -5,11 +5,16 @@ branch (`version-1.0`, `version-1.1`, …) that never changes afterwards.
 To see or restore an older version, ask Claude, or pick the branch from the
 branch menu on GitHub.
 
-## v2.2 · 2 December 2026 (Phone menus and Georgia font)
+## v2.21 · 2 December 2026 (Phone menus, Georgia font and an animated EM wave)
 - On phones and narrow windows, lesson tabs sit in a column beside the topic menu, so nothing scrolls sideways.
 - Home, My progress and Teacher use the same phone layout as the labs: the Home corner at the top left, the menu in a column below it and the bar to the bottom of the page.
 - The Home corner on phones is as wide as the menu below it.
-- The whole website uses the Georgia font, to sit with the Rosmini College logo.
+- The whole website uses the Georgia font, to sit with the Rosmini College logo. Numbers line up with capital letters.
+- The Rosmini College logo is a vector drawing, so its edges stay sharp at any size.
+- The longitudinal wave animation labels each crest and trough, and the labels travel with the wave.
+- Year 12 Waves 1.1 splits transverse and longitudinal waves into their own steps, like Year 13.
+- Year 12 and Year 13 Waves have a new step with an animated, linearly polarised electromagnetic wave.
+- Year 12 Waves and Practical no longer repeat the standard number in their details.
 
 ## v2.1 · 2 December 2026 (No My progress button in the lab header)
 - Removed the My progress button from the top of every lab. Labs still save as before. My progress opens from Home, under MY in the left menu.
