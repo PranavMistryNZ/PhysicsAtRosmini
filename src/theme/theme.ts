@@ -37,7 +37,7 @@ export const TOPIC_CONTRAST = { dark: '#1a1505', light: '#ffffff' };
 
 export const PHONE_BREAKPOINT = 700;
 
-const FONT_FAMILY = 'Arial, Helvetica, sans-serif';
+const FONT_FAMILY = "Georgia, 'Times New Roman', serif";
 const FOCUS_OUTLINE_WIDTH = 3;
 
 export const theme = createTheme({

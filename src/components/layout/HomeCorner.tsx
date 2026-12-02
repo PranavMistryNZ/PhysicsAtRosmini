@@ -14,12 +14,10 @@ const HomeIcon = () => (
 export type HomeCornerProps = {
   readonly color: string;
   readonly contrast: string;
-  /** Home's own phone menu already links to the main page. */
-  readonly isHiddenOnPhone?: boolean;
 };
 
 /** The top left corner of every page, which links Home. Its grid cell is the first row of the rail. */
-export const HomeCorner = ({ color, contrast, isHiddenOnPhone = false }: HomeCornerProps) => {
+export const HomeCorner = ({ color, contrast }: HomeCornerProps) => {
   const { pathname } = useLocation();
 
   return (
@@ -52,10 +50,10 @@ export const HomeCorner = ({ color, contrast, isHiddenOnPhone = false }: HomeCor
           '&:hover': { filter: 'brightness(1.12)' },
           '&:focus-visible': { outline: '3px solid', outlineColor: 'text.primary', outlineOffset: -6 },
           [theme.breakpoints.down('md')]: {
-            display: isHiddenOnPhone ? 'none' : 'flex',
             alignSelf: 'stretch',
             width: PHONE_CORNER_WIDTH,
             height: 'auto',
+            minHeight: RAIL_CORNER_HEIGHT,
             mb: 1.5,
             p: 1,
             alignItems: 'center',

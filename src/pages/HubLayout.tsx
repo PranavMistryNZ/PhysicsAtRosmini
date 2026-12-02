@@ -6,7 +6,7 @@ import { Link as RouterLink, useLocation } from 'react-router';
 import { HomeCorner } from '../components/layout/HomeCorner';
 import { SchoolCrest } from '../components/layout/SchoolCrest';
 import { ThemeSwitch } from '../components/layout/ThemeSwitch';
-import { FRAME_COLUMN_GAP, RAIL_GAP, RAIL_WIDTH, TOP_BAR_HEIGHT, railCodeSx, railEndSx, railLinkSx, railTopSx } from '../components/layout/railStyles';
+import { FRAME_COLUMN_GAP, PHONE_CORNER_WIDTH, RAIL_GAP, RAIL_WIDTH, TOP_BAR_HEIGHT, railCodeSx, railEndSx, railLinkSx, railTopSx } from '../components/layout/railStyles';
 import { TOPIC_CONTRAST } from '../theme/theme';
 import { hubColor, type HubColor } from './hubColors';
 import { saveYear, useHubYear, type HubYear } from './hubYear';
@@ -46,7 +46,7 @@ const RailLink = ({ entry, isActive }: { readonly entry: RailEntry; readonly isA
       bgcolor: hubColor(theme, entry.color),
       color: 'var(--hub-contrast)',
       ...railLinkSx(isActive),
-      [theme.breakpoints.down('md')]: { minHeight: 52, minWidth: 72, flex: 1, borderRadius: '14px', alignItems: 'center', justifyContent: 'center', textAlign: 'center', p: 1 },
+      [theme.breakpoints.down('md')]: { minHeight: 60, p: '8px 4px', fontSize: 10, borderRadius: '6px', alignItems: 'center', justifyContent: 'center', textAlign: 'center' },
     })}
   >
     <Box component="span" sx={railCodeSx}>
@@ -74,10 +74,10 @@ export const HubLayout = ({ title, eyebrow, accent, children }: HubLayoutProps) 
         columnGap: FRAME_COLUMN_GAP,
         p: 2,
         '@media print': { display: 'block' },
-        [theme.breakpoints.down('md')]: { gridTemplateColumns: '1fr', p: '12px 16px' },
+        [theme.breakpoints.down('md')]: { gridTemplateColumns: `${PHONE_CORNER_WIDTH}px minmax(0, 1fr)`, gridTemplateRows: 'auto 1fr', columnGap: 1, p: '10px' },
       })}
     >
-      <HomeCorner color="var(--hub)" contrast="var(--hub-contrast)" isHiddenOnPhone />
+      <HomeCorner color="var(--hub)" contrast="var(--hub-contrast)" />
       <Box
         component="nav"
         aria-label="Year level"
@@ -90,7 +90,7 @@ export const HubLayout = ({ title, eyebrow, accent, children }: HubLayoutProps) 
             flexDirection: 'column',
             gap: RAIL_GAP,
             displayPrint: 'none',
-            [theme.breakpoints.down('md')]: { flexDirection: 'row', gap: 0.75, overflowX: 'auto' },
+            [theme.breakpoints.down('md')]: { gridRow: 2, gap: 0.75 },
           }),
         ]}
       >
@@ -100,7 +100,7 @@ export const HubLayout = ({ title, eyebrow, accent, children }: HubLayoutProps) 
         <Box aria-hidden="true" sx={[railEndSx, { bgcolor: 'var(--hub)' }]} />
       </Box>
 
-      <Box component="main" sx={(theme) => ({ display: 'flex', flexDirection: 'column', gap: 1.5, minWidth: 0, [theme.breakpoints.down('md')]: { mt: 1.25 } })}>
+      <Box component="main" sx={(theme) => ({ display: 'flex', flexDirection: 'column', gap: 1.5, minWidth: 0, [theme.breakpoints.down('md')]: { gridColumn: 2, gridRow: '1 / span 2' } })}>
         <Box aria-hidden="true" sx={{ height: TOP_BAR_HEIGHT, bgcolor: 'var(--hub)', borderRadius: '0 9px 9px 0' }} />
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 2, flexWrap: 'wrap', px: 0.5 }}>
           <Box sx={(theme) => ({ display: 'flex', alignItems: 'center', gap: 2, minWidth: 0, [theme.breakpoints.down('md')]: { flexDirection: 'column', alignItems: 'flex-start', gap: 0.75 } })}>

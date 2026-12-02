@@ -5,6 +5,12 @@ branch (`version-1.0`, `version-1.1`, …) that never changes afterwards.
 To see or restore an older version, ask Claude, or pick the branch from the
 branch menu on GitHub.
 
+## v2.2 · 2 December 2026 (Phone menus and Georgia font)
+- On phones and narrow windows, lesson tabs sit in a column beside the topic menu, so nothing scrolls sideways.
+- Home, My progress and Teacher use the same phone layout as the labs: the Home corner at the top left, the menu in a column below it and the bar to the bottom of the page.
+- The Home corner on phones is as wide as the menu below it.
+- The whole website uses the Georgia font, to sit with the Rosmini College logo.
+
 ## v2.1 · 2 December 2026 (No My progress button in the lab header)
 - Removed the My progress button from the top of every lab. Labs still save as before. My progress opens from Home, under MY in the left menu.
 

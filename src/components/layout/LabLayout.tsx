@@ -11,7 +11,7 @@ import { LabPathContext } from './LabPath';
 import { LabRail } from './LabRail';
 import { LabSearch } from './LabSearch';
 import { LabTabs } from './LabTabs';
-import { FRAME_COLUMN_GAP, RAIL_WIDTH } from './railStyles';
+import { FRAME_COLUMN_GAP, PHONE_CORNER_WIDTH, RAIL_WIDTH } from './railStyles';
 import { topicVars } from './topicVars';
 
 export type LabLayoutProps = {
@@ -39,7 +39,7 @@ export const LabLayout = ({ lab, definition, topic, view }: LabLayoutProps) => {
             gridTemplateColumns: `${RAIL_WIDTH} minmax(0, 1fr)`,
             gridTemplateRows: 'auto 1fr',
             columnGap: FRAME_COLUMN_GAP,
-            [theme.breakpoints.down('md')]: { gridTemplateColumns: '92px minmax(0, 1fr)', gridTemplateRows: 'none', columnGap: 1 },
+            [theme.breakpoints.down('md')]: { gridTemplateColumns: `${PHONE_CORNER_WIDTH}px minmax(0, 1fr)`, gridTemplateRows: 'none', columnGap: 1 },
           })}
         >
           <HomeCorner color="var(--topic)" contrast="var(--topic-contrast)" />

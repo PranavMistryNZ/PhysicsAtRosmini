@@ -11,12 +11,13 @@ export const tabTextSx = { fontSize: 13, fontWeight: 700, letterSpacing: '.06em'
 export const railCodeSx = { fontSize: 22, letterSpacing: '.02em', lineHeight: 1 };
 
 export const RAIL_CORNER_HEIGHT = 96;
-export const PHONE_CORNER_WIDTH = 56;
+/** On phones the Home corner and the menu below it share this width. */
+export const PHONE_CORNER_WIDTH = 92;
 
 /** Starts the menu one gap below the Home corner, which sits outside the menu. */
 export const railTopSx = (theme: Theme) => ({ mt: `calc(${RAIL_CORNER_HEIGHT}px + ${theme.spacing(RAIL_GAP)})`, [theme.breakpoints.down('md')]: { mt: 0 } });
 
-export const railEndSx = (theme: Theme) => ({ flex: 1, minHeight: 40, borderRadius: '0 0 0 46px', [theme.breakpoints.down('md')]: { display: 'none' } });
+export const railEndSx = (theme: Theme) => ({ flex: 1, minHeight: 40, borderRadius: '0 0 0 46px', [theme.breakpoints.down('md')]: { borderRadius: '0 0 0 20px' } });
 
 export const railLinkSx = (isActive: boolean) => ({
   ...tabTextSx,

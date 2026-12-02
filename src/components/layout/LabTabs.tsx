@@ -22,7 +22,7 @@ export const LabTabs = ({ topicPath, label, topics, topic, activeViewId }: LabTa
       gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
       gap: RAIL_GAP,
       mb: 1.9,
-      [theme.breakpoints.down('md')]: { gridColumn: 2, gridRow: 2, display: 'flex', overflowX: 'auto', pb: 0.75, mb: 0 },
+      [theme.breakpoints.down('md')]: { gridColumn: 2, gridRow: 2, alignSelf: 'start', display: 'flex', flexDirection: 'column', gap: 0.75, mb: 0 },
     })}
   >
     {topic.views.map((view) => {
@@ -45,7 +45,7 @@ export const LabTabs = ({ topicPath, label, topics, topic, activeViewId }: LabTa
             color: isActive ? 'var(--topic-contrast)' : 'surface.tabText',
             transition: 'transform .15s, filter .15s',
             '&:hover, &:focus-visible': isActive ? {} : { transform: 'translateY(-3px)', filter: 'brightness(1.18)' },
-            [theme.breakpoints.down('md')]: { flex: '0 0 auto', minWidth: 0, fontSize: 11, p: '12px 10px', whiteSpace: 'nowrap' },
+            [theme.breakpoints.down('md')]: { fontSize: 11, p: '10px 12px', textAlign: 'left', borderRadius: '6px' },
           })}
         >
           {`${viewNumber(topics, topic, view)} ${view.title}`}
