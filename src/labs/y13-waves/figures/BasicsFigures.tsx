@@ -56,7 +56,7 @@ export const DiffractionGap = () => (
 
         return (
           <g key={x}>
-            <text x={x} y="30" fill={palette.yellow} fontSize="14">
+            <text x={x} y="30" fill={palette.ink} fontSize="14">
               {title}
             </text>
             <line x1={x} y1={BARRIER_Y} x2={left} y2={BARRIER_Y} stroke={palette.orange} strokeWidth="4" />
@@ -68,7 +68,7 @@ export const DiffractionGap = () => (
                 <g key={k} fill="none" stroke={palette.cyan} strokeWidth="1.8">
                   <line x1={x} y1={BARRIER_Y - radius + 14} x2={x + 360} y2={BARRIER_Y - radius + 14} />
                   {isWide ? (
-                    <path d={`M ${left - 18} ${beyondY + 18} A 18 18 0 0 1 ${left} ${beyondY} L ${right} ${beyondY} A 18 18 0 0 1 ${right + 18} ${beyondY + 18}`} />
+                    <path d={`M ${left - 18} ${beyondY - 18} A 18 18 0 0 0 ${left} ${beyondY} L ${right} ${beyondY} A 18 18 0 0 0 ${right + 18} ${beyondY - 18}`} />
                   ) : (
                     <path d={`M ${centre - radius} ${BARRIER_Y + 4} A ${radius} ${radius} 0 0 0 ${centre + radius} ${BARRIER_Y + 4}`} />
                   )}

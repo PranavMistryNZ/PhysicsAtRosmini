@@ -24,17 +24,22 @@ export const Readout = styled('div')(({ theme }) => ({
   borderLeft: '5px solid var(--topic)',
   fontSize: 13,
   lineHeight: 1.55,
-  fontVariantNumeric: 'tabular-nums',
+  fontVariantNumeric: 'lining-nums tabular-nums',
   '& strong': { color: 'var(--topic)' },
 }));
 
 const ControlLabel = styled('label')({
   display: 'flex',
+  flexWrap: 'wrap',
   justifyContent: 'space-between',
-  gap: 8,
+  gap: '0 8px',
   fontSize: 13,
-  '& output': { color: 'var(--topic)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' },
+  // A long value drops onto its own line, right-aligned, instead of running into the next control.
+  '& output': { marginLeft: 'auto', textAlign: 'right', color: 'var(--topic)', fontVariantNumeric: 'lining-nums tabular-nums' },
 });
+
+/** Grid items default to their content's width; zero lets a control shrink to its column. */
+const ControlCell = styled('div')({ minWidth: 0 });
 
 export type SliderControlProps = {
   readonly label: string;
@@ -52,7 +57,7 @@ export const SliderControl = ({ label, value, text, min, max, step, isDisabled =
   const labelId = useId();
 
   return (
-    <div>
+    <ControlCell>
       <ControlLabel id={labelId}>
         <span>{label}</span>
         <output>{text}</output>
@@ -69,7 +74,7 @@ export const SliderControl = ({ label, value, text, min, max, step, isDisabled =
         sx={{ color: 'var(--topic)' }}
         onChange={(_event, next) => onChange(Array.isArray(next) ? (next[0] ?? value) : next)}
       />
-    </div>
+    </ControlCell>
   );
 };
 

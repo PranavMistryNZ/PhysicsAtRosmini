@@ -4,6 +4,59 @@ import { RearrangePractice } from '../../sims/RearrangePractice';
 
 Every Level 2 Physics formula, from the class formula sheet. Rearrange each one to make the given variable the subject, type your answer, and check it. Any correct form is accepted. Your progress is saved on this device.
 
+### Rearranging in five steps
+
+Take small steps and write every one down, even the easy ones. One change per line.
+
+1. **Write down the formula** exactly as it appears on the formula sheet.
+2. **Find the subject.** Circle or underline the variable you want on its own.
+3. **Undo adding and subtracting.** Move any term added to or taken away from the subject: do the opposite to both sides.
+4. **Undo multiplying and dividing, then squares and roots.** Divide both sides by anything multiplying the subject, multiply by anything dividing it, and square root last.
+5. **Write each new line under the one before, with the equals signs lined up.** Then read your last line: the subject should be on its own on one side.
+
+<WorkedExample title={<>Worked example · make <mark>&nbsp;a&nbsp;</mark> the subject of v<sub>f</sub> = v<sub>i</sub> + at</>}>
+
+Step 1 and 2: the formula is $v_f = v_i + at$ and the subject is $a$.
+
+Steps 3 to 5, one change per line, equals signs lined up:
+
+<Handwritten>
+
+$$
+\begin{aligned}
+v_f &= v_i + at && \text{the formula} \\
+v_f - v_i &= at && \text{subtract } v_i \text{ from both sides} \\
+\frac{v_f - v_i}{t} &= a && \text{divide both sides by } t \\
+a &= \frac{v_f - v_i}{t} && \text{write the subject on the left}
+\end{aligned}
+$$
+
+</Handwritten>
+
+</WorkedExample>
+
+<WorkedExample title={<>Worked example · make <mark>&nbsp;v&nbsp;</mark> the subject of E<sub>k</sub> = ½mv²</>}>
+
+Step 1 and 2: the formula is $E_k = \frac{1}{2}mv^{2}$ and the subject is $v$. Nothing is added or subtracted, so step 3 has nothing to do.
+
+<Handwritten>
+
+$$
+\begin{aligned}
+E_k &= \tfrac{1}{2}mv^{2} && \text{the formula} \\
+2E_k &= mv^{2} && \text{multiply both sides by 2} \\
+\frac{2E_k}{m} &= v^{2} && \text{divide both sides by } m \\
+\sqrt{\frac{2E_k}{m}} &= v && \text{square root both sides, last} \\
+v &= \sqrt{\frac{2E_k}{m}} && \text{write the subject on the left}
+\end{aligned}
+$$
+
+</Handwritten>
+
+</WorkedExample>
+
+Only put the numbers in once the formula is rearranged. Then substitute, solve, and give the unit.
+
 <RearrangePractice />
 
 Use the keypad, or type: `/` for divide, `*` or nothing for multiply (`2ad` means 2 × a × d), `^2` for squared, `sqrt( )` for a square root and `asin( )` for sin⁻¹. Use brackets around a whole top or bottom line: `(v_f - v_i)/a`. Subscripts can be typed with or without the underscore: `vf` and `v_f` both work, and Δ can be typed as `D`.

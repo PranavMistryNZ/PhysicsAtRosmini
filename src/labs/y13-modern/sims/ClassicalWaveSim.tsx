@@ -16,7 +16,7 @@ const LONG_DELAY_SECONDS = 100;
 const LEGEND = [
   { color: palette.cyan, label: 'Balls (electrons) gaining energy' },
   { color: palette.yellow, label: 'Escaped balls' },
-  { color: '#b98a56', label: 'Plank (metal surface)' },
+  { color: '#b98a56', label: 'Energy well (metal): its rim is the escape energy' },
 ];
 
 type Tally = { readonly escaped: number; readonly meanKinetic: number; readonly firstEscape: number | undefined; readonly since: number };
@@ -57,7 +57,7 @@ export const ClassicalWaveSim = () => {
   return (
     <div>
       <SimulationCanvas
-        label="Water waves passing under a floating plank that rises and falls. Balls on the plank bounce higher as they gain energy and fly off when they pass the escape energy line."
+        label="Water waves passing under a floating plank that rises and falls. Balls in an energy well on the plank bounce higher as they gain energy and fly out over the rim when they reach the escape energy."
         height={{ wide: 400, narrow: 420 }}
         onAdvance={(seconds) => advanceRun(run.current, seconds, amplitude, frequency, Math.random)}
         onReadout={() => setTally(tallyOf(run.current))}

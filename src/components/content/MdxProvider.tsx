@@ -14,6 +14,7 @@ import { Disclosure } from './Disclosure';
 import { Fact, FactGrid } from './FactGrid';
 import { Figure } from './Figure';
 import { Formula } from './Formula';
+import { Handwritten } from './Handwritten';
 import { IntroStep } from './IntroStep';
 import { MdxLink } from './MdxLink';
 import { Note } from './Note';
@@ -44,6 +45,7 @@ const components = {
   Formula,
   Chain,
   Note,
+  Handwritten,
   CardGrid,
   ContentCard,
   FactGrid,

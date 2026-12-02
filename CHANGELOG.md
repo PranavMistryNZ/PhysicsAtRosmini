@@ -5,6 +5,14 @@ branch (`version-1.0`, `version-1.1`, …) that never changes afterwards.
 To see or restore an older version, ask Claude, or pick the branch from the
 branch menu on GitHub.
 
+## v2.23 · 2 December 2026 (Clearer simulations and a rearranging method)
+- Year 13 Modern: the classical wave lab holds the balls in an energy well; its top is the escape energy.
+- Year 13 Modern: the photoelectric lab no longer smears; electrons and photons have trails, and electron trails show speed, which changes with the collector voltage.
+- Year 13 Modern: the photoelectric graph marks the visible band with a rainbow and an outline, and the voltmeter leads are drawn cleanly.
+- Slider values that do not fit beside their label move onto their own line, on every lab.
+- Year 13 Waves: the diffraction figure titles are easier to read, and the wide-gap wavefronts curve the right way.
+- Year 12 Mechanics 0.5: a five-step method for rearranging formulae, with two handwritten worked examples.
+
 ## v2.22 · 2 December 2026 (Physics corrections)
 - Year 13 Mechanics: the damped spring is released from rest.
 - Year 12 Mechanics: in predict mode the starting velocity is fixed at zero.

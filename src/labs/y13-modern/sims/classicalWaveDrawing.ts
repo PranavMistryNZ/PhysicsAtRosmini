@@ -13,6 +13,8 @@ const WATER_LEVEL = '#56657f';
 const PLANK = '#b98a56';
 const PLANK_EDGE = '#e2b47f';
 const SPEED_BASE = 70;
+/** Width of the solid metal on each side of the hollow. */
+const SIDE = 44;
 
 const fillBall = (context: Context, x: number, y: number, color: string) => {
   context.fillStyle = color;
@@ -78,10 +80,17 @@ export const drawWaves = (context: Context, width: number, height: number, ampli
   context.rect(-plankLength / 2, -6, plankLength, 12);
   context.fill();
   context.stroke();
-  context.fillRect(-plankLength / 2, -14, 5, 8);
-  context.fillRect(plankLength / 2 - 5, -14, 5, 8);
-  line(context, -plankLength / 2 - 10, -6 - escapeHeight, plankLength / 2 + 10, -6 - escapeHeight, palette.red, 1.4, [6, 5]);
-  drawRichText(context, `${ZERO_WIDTH}escape energy`, plankLength / 2 + 10, -6 - escapeHeight - 6, palette.red, 11, 'right');
+  // The balls sit in a hollow sunk into solid metal. Its top surface is the escape energy: a ball must climb out onto it.
+  const rimY = -6 - escapeHeight;
+  [-1, 1].forEach((side) => {
+    const blockX = side < 0 ? -plankLength / 2 - SIDE : plankLength / 2;
+    context.beginPath();
+    context.rect(blockX, rimY, SIDE, escapeHeight + 12);
+    context.fill();
+    context.stroke();
+  });
+  line(context, -plankLength / 2, rimY, plankLength / 2, rimY, palette.red, 1.4, [6, 5]);
+  drawRichText(context, `${ZERO_WIDTH}escape energy (top of the well)`, 0, rimY - 8, palette.red, 11, 'center');
 
   run.balls
     .filter((ball) => ball.wait <= 0)
@@ -99,8 +108,13 @@ export const drawWaves = (context: Context, width: number, height: number, ampli
 
   run.flying.forEach((flyer) => {
     const speed = SPEED_BASE + 16 * Math.sqrt(flyer.kinetic);
-    const x = slotX(flyer.slot) + flyer.direction * speed * 0.55 * flyer.seconds;
-    const y = -6 - escapeHeight - speed * 0.85 * flyer.seconds + 170 * flyer.seconds ** 2;
+    // Fast enough sideways to clear the rim before falling back to its height.
+    const startX = slotX(flyer.slot);
+    const toRimEdge = plankLength / 2 + SIDE -Math.abs(startX);
+    const backToRimSeconds = (speed * 0.85) / 170;
+    const sideways = Math.max(speed * 0.55, toRimEdge / backToRimSeconds);
+    const x = startX + flyer.direction * sideways * flyer.seconds;
+    const y = rimY - speed * 0.85 * flyer.seconds + 170 * flyer.seconds ** 2;
 
     fillBall(context, x, y, palette.yellow);
   });

@@ -4,7 +4,7 @@ import AccordionSummary from '@mui/material/AccordionSummary';
 import type { ReactNode } from 'react';
 
 export type DisclosureProps = {
-  readonly title: string;
+  readonly title: ReactNode;
   readonly children: ReactNode;
 };
 

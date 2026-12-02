@@ -1,4 +1,4 @@
-import { arrow, line, path, plotFrame, wavelengthColor, wavy, type PlotArea } from '../../../simulation/drawing';
+import { arrow, clear, line, path, plotFrame, wavelengthColor, wavy, type PlotArea } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { fixed } from '../../../simulation/format';
@@ -57,6 +57,10 @@ const FADED_METALS = [2.1, 4.3, 5.6];
 const JOULE_LABEL_FACTOR = 1.602;
 const GRAPH_TICKS = [0, 2, 4, 6, 8, 10];
 const GRAPH_ENERGY_MIN = -2;
+/** Photon trail length, as a fraction of the lamp-to-plate distance. */
+const PHOTON_TRAIL = 0.12;
+/** Height of the rainbow strip that marks the visible band on the graph. */
+const VISIBLE_STRIP = 10;
 
 const ZERO_WIDTH = '​';
 const plain = (text: string) => `${ZERO_WIDTH}${text}`;
@@ -82,7 +86,7 @@ const drawSupply = (context: Context, centreX: number, wireY: number, voltage: n
   context.fillRect(centreX - 34, wireY - 16, 68, 32);
 
   const direction = voltage < 0 ? -1 : 1;
-  context.strokeStyle = METER_RIM;
+  context.strokeStyle = WIRE;
   context.lineWidth = 2;
   context.beginPath();
   context.moveTo(centreX - 34, wireY);
@@ -93,6 +97,7 @@ const drawSupply = (context: Context, centreX: number, wireY: number, voltage: n
   context.lineTo(centreX + 34, wireY);
   context.stroke();
 
+  context.strokeStyle = METER_RIM;
   [-14, 14].forEach((offset) => {
     context.lineWidth = 2;
     context.beginPath();
@@ -185,6 +190,19 @@ const drawBeam = (context: Context, lampX: number, lampY: number, faceX: number,
     const startY = lampY + 10;
     const x = lampX + (faceX - lampX) * progress * 0.84;
     const y = startY + (targetY - startY) * progress * 0.84;
+
+    // Every photon travels at c, so every trail is the same length. White keeps it visible against the beam.
+    const tailX = x - (faceX - lampX) * PHOTON_TRAIL;
+    const tailY = y - (targetY - startY) * PHOTON_TRAIL;
+    const trail = context.createLinearGradient(tailX, tailY, x, y);
+    trail.addColorStop(0, 'rgba(255,255,255,0)');
+    trail.addColorStop(1, 'rgba(255,255,255,.85)');
+    context.strokeStyle = trail;
+    context.lineWidth = 2.5;
+    context.beginPath();
+    context.moveTo(tailX, tailY);
+    context.lineTo(x, y);
+    context.stroke();
     wavy(context, x, y, x + (faceX - lampX) * 0.14, y + (targetY - startY) * 0.14, colour);
   }
 };
@@ -218,19 +236,28 @@ const drawPhotoelectrons = (context: Context, scene: PhotoelectricScene, emitter
     const y = tubeY + tubeHeight * 0.2 + electron.y * tubeHeight * 0.6;
     const rgb = electron.direction > 0 ? FORWARD_RGB : BACK_RGB;
 
-    context.fillStyle = `rgba(${rgb},.22)`;
-    context.beginPath();
-    context.arc(x, y, 6, 0, 7);
-    context.fill();
-    context.fillStyle = `rgb(${rgb})`;
-    context.beginPath();
-    context.arc(x, y, 2.8, 0, 7);
-    context.fill();
-
-    // Arrow length shows speed, which goes as the square root of the kinetic energy at this point.
+    // Trail length shows speed, which goes as the square root of the kinetic energy here, so the collector voltage changes it.
     const kinetic = Math.max(electron.startEnergy + scene.voltage * electron.x, 0);
-    const length = Math.min(30, 11 * Math.sqrt(kinetic));
-    if (length >= 3) arrow(context, x + electron.direction * 7, y, x + electron.direction * (7 + length), y, `rgb(${rgb})`, 1.6, 5);
+    const length = Math.min(40, 14 * Math.sqrt(kinetic));
+    const tailX = x - electron.direction * length;
+    const trail = context.createLinearGradient(tailX, y, x, y);
+    trail.addColorStop(0, `rgba(${rgb},0)`);
+    trail.addColorStop(1, `rgba(${rgb},.9)`);
+    context.strokeStyle = trail;
+    context.lineWidth = 3;
+    context.lineCap = 'round';
+    context.beginPath();
+    context.moveTo(tailX, y);
+    context.lineTo(x, y);
+    context.stroke();
+
+    context.fillStyle = `rgb(${rgb})`;
+    context.strokeStyle = '#05070d';
+    context.lineWidth = 1.2;
+    context.beginPath();
+    context.arc(x, y, 4, 0, 7);
+    context.fill();
+    context.stroke();
   });
 };
 
@@ -266,12 +293,6 @@ const drawCircuit = (context: Context, width: number, isNarrow: boolean, scene: 
   context.lineTo(rightX, centreY);
   context.lineTo(collectorX + 2, centreY);
   context.stroke();
-  context.beginPath();
-  context.moveTo(supplyX - 34, supplyY);
-  context.lineTo(supplyX - 34, supplyY + 40);
-  context.lineTo(supplyX + 34, supplyY + 40);
-  context.lineTo(supplyX + 34, supplyY);
-  context.stroke();
   context.fillStyle = METER_RIM;
   [leftX, rightX].forEach((x) => {
     context.beginPath();
@@ -296,7 +317,7 @@ const drawCircuit = (context: Context, width: number, isNarrow: boolean, scene: 
   const tube = drawTube(context, tubeX, tubeY, tubeWidth, tubeHeight);
 
   drawRichText(context, plain('electrons'), tubeX + tubeWidth / 2, tubeY + 14, INK, 12, 'center');
-  drawRichText(context, plain('arrow length = speed'), tubeX + tubeWidth / 2, tubeY + tubeHeight + 70, palette.muted, 9, 'center');
+  drawRichText(context, plain('trail length = speed'), tubeX + tubeWidth / 2, tubeY + tubeHeight + 70, palette.muted, 9, 'center');
   drawRichText(context, plain('evacuated quartz tube'), tubeX + tubeWidth / 2, tubeY + tubeHeight + 52, palette.muted, 10, 'center');
   drawRichText(context, plain('−'), tube.left - 14, centreY - 9, palette.yellow, 20, 'center');
   drawRichText(context, plain('+'), tube.right + 14, centreY - 9, palette.yellow, 20, 'center');
@@ -318,10 +339,26 @@ const drawCircuit = (context: Context, width: number, isNarrow: boolean, scene: 
   drawMeter(context, rightX, ammeterY, 'µA');
   drawRichText(context, plain(`${fixed(scene.current, 2)} µA`), rightX - 24, ammeterY + 5, palette.yellow, 14, 'right');
   drawRichText(context, plain('microammeter'), rightX - 24, ammeterY + 20, palette.muted, 10, 'right');
+  drawSupply(context, supplyX, supplyY, scene.voltage);
+
+  // The voltmeter leads go on after the supply, which paints over its own area.
+  context.strokeStyle = WIRE;
+  context.lineWidth = 2;
+  context.beginPath();
+  context.moveTo(supplyX - 34, supplyY);
+  context.lineTo(supplyX - 34, supplyY + 40);
+  context.lineTo(supplyX + 34, supplyY + 40);
+  context.lineTo(supplyX + 34, supplyY);
+  context.stroke();
+  context.fillStyle = METER_RIM;
+  [supplyX - 34, supplyX + 34].forEach((x) => {
+    context.beginPath();
+    context.arc(x, supplyY, 3, 0, 7);
+    context.fill();
+  });
   drawMeter(context, supplyX, supplyY + 40, 'V');
   drawRichText(context, plain(`${scene.voltage > 0 ? '+' : ''}${fixed(scene.voltage, 2)} V`), supplyX + 46, supplyY + 45, palette.yellow, 14);
   drawRichText(context, plain('voltmeter'), supplyX - 46, supplyY + 45, palette.muted, 10, 'right');
-  drawSupply(context, supplyX, supplyY, scene.voltage);
 
   return { circuitWidth, circuitBottom: supplyY + 30 };
 };
@@ -406,7 +443,20 @@ const drawGraph = (context: Context, area: PlotArea, scene: PhotoelectricScene) 
   const visibleEnd = toX(frequencyOfWavelengthNm(VISIBLE_MIN_NM) / FREQUENCY_UNIT);
   context.fillStyle = 'rgba(255,255,255,.04)';
   context.fillRect(visibleStart, y, visibleEnd - visibleStart, height);
-  drawRichText(context, plain('visible'), (visibleStart + visibleEnd) / 2, y + height - 10, palette.muted, 9, 'center');
+  context.strokeStyle = palette.muted;
+  context.lineWidth = 1;
+  context.setLineDash([4, 4]);
+  context.strokeRect(visibleStart, y, visibleEnd - visibleStart, height);
+  context.setLineDash([]);
+
+  // A rainbow along the bottom of the band: each pixel column takes the colour of its frequency.
+  const stripTop = y + height - VISIBLE_STRIP;
+  for (let column = Math.ceil(visibleStart); column < visibleEnd; column++) {
+    const frequency = (FREQUENCY_MAX * FREQUENCY_UNIT * (column - x)) / width;
+    context.fillStyle = wavelengthColor(wavelengthNm(frequency));
+    context.fillRect(column, stripTop, 1, VISIBLE_STRIP);
+  }
+  drawRichText(context, plain('visible light'), (visibleStart + visibleEnd) / 2, stripTop - 6, INK, 10, 'center');
 
   context.save();
   context.strokeStyle = palette.red;
@@ -442,6 +492,7 @@ const drawGraph = (context: Context, area: PlotArea, scene: PhotoelectricScene) 
 
 /** Draws the whole canvas and returns where the graph is, for click handling. */
 export const drawPhotoelectric = (context: Context, width: number, height: number, isNarrow: boolean, scene: PhotoelectricScene): GraphArea => {
+  clear(context, width, height);
   const { circuitWidth, circuitBottom } = drawCircuit(context, width, isNarrow, scene);
   const area: GraphArea = isNarrow
     ? { x: 46, y: circuitBottom + 60, width: width - 46 - 24, height: height - (circuitBottom + 60) - 40 }
