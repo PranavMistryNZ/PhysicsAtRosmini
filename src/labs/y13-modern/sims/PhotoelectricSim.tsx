@@ -41,9 +41,10 @@ const RECORD_SCATTER = 0.008;
 const FADED_METAL_NOTE = 'Faded: caesium, zinc, platinum (same slope, different threshold)';
 
 const Y_AXIS_OPTIONS = [
-  { value: 'ev', label: 'E_k(max) in eV' },
-  { value: 'j', label: 'E_k(max) in J' },
-  { value: 'v', label: 'Stopping voltage V_s' },
+  // Native dropdown options are plain text, so subscripts are Unicode characters.
+  { value: 'ev', label: 'Eₖ₍ₘₐₓ₎ in eV' },
+  { value: 'j', label: 'Eₖ₍ₘₐₓ₎ in J' },
+  { value: 'v', label: 'Stopping voltage Vₛ' },
 ];
 
 const metalOptions = METALS.map(({ name, workFunction }) => ({ value: String(workFunction), label: `${name} (${workFunction} eV)` }));
@@ -58,19 +59,33 @@ const LEGEND = [
 
 const signed = (value: number) => `${value > 0 ? '+' : ''}${fixed(value, 2)}`;
 
-const FitReadout = ({ points, workFunction }: { points: readonly RecordedPoint[]; workFunction: number }) => {
+type FitReadoutProps = { readonly points: readonly RecordedPoint[]; readonly workFunction: number; readonly yAxis: YAxisQuantity };
+
+/** The fit is in eV; each vertical axis reads its gradient and intercept in its own unit. */
+const FitReadout = ({ points, workFunction, yAxis }: FitReadoutProps) => {
   const fit = fitLine(points.filter((point) => point.workFunction === workFunction && !point.isZero));
   if (!fit) return <>Record two or more points for this metal (at different wavelengths) to draw the line.</>;
 
+  const inJoules = yAxis === 'j';
+  const scale = inJoules ? ELEMENTARY_CHARGE : 1;
+  const gradientUnit = { ev: 'eV s', j: 'J s', v: 'V s' }[yAxis];
+  const gradientMeaning = inJoules ? '$h$ (Planck’s constant)' : '$h/e$, so $h$ = gradient × $e$ = ';
+  const interceptText = inJoules ? sci(fit.intercept * scale) : fixed(fit.intercept, 2);
+  const interceptUnit = { ev: 'eV', j: 'J', v: 'V' }[yAxis];
+
   return (
     <>
-      Best-fit line: gradient = {sci(fit.gradient)} eV s = <strong>{sci(fit.gradient * ELEMENTARY_CHARGE)} J s</strong> (Planck&apos;s constant).
+      Best-fit line: gradient = <strong>{sci(fit.gradient * scale)} {gradientUnit}</strong>
+      <MathText>{` = ${gradientMeaning}`}</MathText>
+      {!inJoules && <strong>{sci(fit.gradient * ELEMENTARY_CHARGE)} J s</strong>}.
       <br />
       <MathText>{`$x$-intercept: threshold frequency $f_{0}$ = `}</MathText>
       <strong>{sci(fit.thresholdFrequency)} Hz</strong>.
       <br />
-      <MathText>{`$y$-intercept: $-\\phi$ = `}</MathText>
-      <strong>{fixed(fit.intercept, 2)} eV</strong>
+      <MathText>{yAxis === 'v' ? `$y$-intercept: $-\\phi/e$ = ` : `$y$-intercept: $-\\phi$ = `}</MathText>
+      <strong>
+        {interceptText} {interceptUnit}
+      </strong>
       <MathText>{`, so the work function is ${fixed(-fit.intercept, 2)} eV.`}</MathText>
     </>
   );
@@ -221,7 +236,7 @@ export const PhotoelectricSim = () => {
           )}
         </Readout>
         <Readout sx={{ borderLeftColor: palette.yellow }}>
-          <FitReadout points={points} workFunction={workFunction} />
+          <FitReadout points={points} workFunction={workFunction} yAxis={yAxis} />
         </Readout>
       </ControlBar>
     </div>

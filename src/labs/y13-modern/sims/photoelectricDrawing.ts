@@ -68,7 +68,7 @@ const plain = (text: string) => `${ZERO_WIDTH}${text}`;
 /** The graph rectangle, in canvas pixels, kept so a click can be turned into a frequency. */
 export type GraphArea = PlotArea;
 
-const yAxisTitle = (yAxis: YAxisQuantity) => (yAxis === 'j' ? 'E_k(max) (×10⁻¹⁹ J)' : yAxis === 'v' ? 'V_s (V)' : 'E_k(max) (eV)');
+const yAxisTitle = (yAxis: YAxisQuantity) => (yAxis === 'j' ? 'E_kmax (×10⁻¹⁹ J)' : yAxis === 'v' ? 'V_s (V)' : 'E_kmax (eV)');
 
 const drawMeter = (context: Context, x: number, y: number, symbol: string) => {
   context.fillStyle = METER_FACE;
@@ -437,7 +437,7 @@ const drawGraph = (context: Context, area: PlotArea, scene: PhotoelectricScene) 
     line(context, x - 4, toY(value), x, toY(value), palette.axis, 1);
     drawRichText(context, plain(scene.yAxis === 'j' ? (value * JOULE_LABEL_FACTOR).toFixed(1) : String(value)), x - 7, toY(value) + 4, palette.muted, 10, 'right');
   });
-  drawRichText(context, `${ZERO_WIDTH}${yAxisTitle(scene.yAxis)}`, x + 4, y - 8, INK, 11);
+  drawRichText(context, yAxisTitle(scene.yAxis), x + 4, y - 8, INK, 11);
 
   const visibleStart = toX(frequencyOfWavelengthNm(VISIBLE_MAX_NM) / FREQUENCY_UNIT);
   const visibleEnd = toX(frequencyOfWavelengthNm(VISIBLE_MIN_NM) / FREQUENCY_UNIT);

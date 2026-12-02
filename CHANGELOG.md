@@ -5,6 +5,11 @@ branch (`version-1.0`, `version-1.1`, …) that never changes afterwards.
 To see or restore an older version, ask Claude, or pick the branch from the
 branch menu on GitHub.
 
+## v2.24 · 2 December 2026 (Photoelectric graph units)
+- Year 13 Modern: the photoelectric best-fit readout gives the gradient and intercept in the units of the chosen vertical axis, and says how the gradient gives h.
+- Year 13 Modern: the photoelectric axis title and axis menu show E_k(max) and V_s with subscripts.
+- Year 13 Mechanics: the rolling and SHM colour keys show E_k and E_p with subscripts.
+
 ## v2.23 · 2 December 2026 (Clearer simulations and a rearranging method)
 - Year 13 Modern: the classical wave lab holds the balls in an energy well; its top is the escape energy.
 - Year 13 Modern: the photoelectric lab no longer smears; electrons and photons have trails, and electron trails show speed, which changes with the collector voltage.

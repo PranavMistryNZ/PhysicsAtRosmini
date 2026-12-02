@@ -10,9 +10,9 @@ import { G0, isNarrow, plain, TAU } from './mechCommon';
 import { accelerationOf, advance, finalSpeed, finishTime, newRun, RACERS, type RollParams, type RollRun } from './roll';
 
 const LEGEND = [
-  { color: palette.yellow, label: 'Linear E_k' },
-  { color: palette.cyan, label: 'Rotational E_k' },
-  { color: palette.grey, label: 'E_p still to lose' },
+  { color: palette.yellow, label: 'Linear $E_k$' },
+  { color: palette.cyan, label: 'Rotational $E_k$' },
+  { color: palette.grey, label: '$E_p$ still to lose' },
 ];
 const ORDINALS = ['st', 'nd', 'rd', 'th'];
 const BAR_BACK = '#141c30';

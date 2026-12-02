@@ -16,8 +16,8 @@ const LEGEND = [
   { color: palette.violet, label: 'Displacement, x' },
   { color: palette.yellow, label: 'Velocity, v' },
   { color: palette.red, label: 'Acceleration, a' },
-  { color: palette.cyan, label: 'Kinetic energy, E_k' },
-  { color: palette.green, label: 'Potential energy, E_p' },
+  { color: palette.cyan, label: 'Kinetic energy, $E_k$' },
+  { color: palette.green, label: 'Potential energy, $E_p$' },
 ];
 const MODE_OPTIONS = [
   { value: 'spring', label: 'Mass on a spring' },
