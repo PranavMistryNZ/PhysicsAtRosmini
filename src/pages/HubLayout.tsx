@@ -107,7 +107,7 @@ export const HubLayout = ({ title, eyebrow, accent, children }: HubLayoutProps) 
             <SchoolCrest />
             <Box sx={{ minWidth: 0 }}>
               <Typography sx={{ fontSize: 12, letterSpacing: '.2em', textTransform: 'uppercase', color: 'info.main' }}>{eyebrow}</Typography>
-              <Typography component="h1" sx={{ mt: 0.5, fontSize: 'clamp(28px, 4vw, 44px)', letterSpacing: '.08em', textTransform: 'uppercase', fontWeight: 400 }}>
+              <Typography component="h1" sx={{ mt: 0.5, fontSize: 'clamp(28px, 4vw, 44px)', letterSpacing: '.08em', textTransform: 'uppercase', fontWeight: 400, overflowWrap: 'anywhere' }}>
                 {title}
               </Typography>
             </Box>
