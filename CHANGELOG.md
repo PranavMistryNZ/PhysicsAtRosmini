@@ -5,6 +5,9 @@ branch (`version-1.0`, `version-1.1`, …) that never changes afterwards.
 To see or restore an older version, ask Claude, or pick the branch from the
 branch menu on GitHub.
 
+## v2.1 · 2 December 2026 (No My progress button in the lab header)
+- Removed the My progress button from the top of every lab. Labs still save as before. My progress opens from Home, under MY in the left menu.
+
 ## v2.0 · 2 December 2026 (Major revision: the whole website rebuilt)
 - The whole website is rebuilt as one app with React, TypeScript, MUI and MDX. All nine Year 12 and Year 13 labs, the home page, My progress and the Teacher page have moved to it, with one shared design.
 - Saved work on a student's device is kept, and progress codes made by the old website still load.

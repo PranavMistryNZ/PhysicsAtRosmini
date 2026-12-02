@@ -1,7 +1,5 @@
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import { Link as RouterLink } from 'react-router';
 import { PHONE_CORNER_WIDTH, TOP_BAR_HEIGHT } from './railStyles';
 import { SchoolCrest } from './SchoolCrest';
 import { ThemeSwitch } from './ThemeSwitch';
@@ -12,8 +10,6 @@ export type LabHeaderProps = {
   /** Lines shown on the right, for example the standard and the credits. */
   readonly details: readonly string[];
 };
-
-const pillSx = { borderRadius: 999, height: 30, bgcolor: 'var(--topic)', color: 'var(--topic-contrast)', fontWeight: 800, fontSize: 12, letterSpacing: '.1em', '&:hover': { bgcolor: 'var(--topic)', filter: 'brightness(1.12)' } };
 
 export const LabHeader = ({ eyebrow, title, details }: LabHeaderProps) => (
   <Box
@@ -48,9 +44,6 @@ export const LabHeader = ({ eyebrow, title, details }: LabHeaderProps) => (
           ))}
         </Typography>
         <Box sx={{ display: 'grid', gap: 0.75, width: 'max-content', ml: 'auto', mt: 0.75 }}>
-          <Button component={RouterLink} to="/progress" size="small" sx={pillSx}>
-            My progress
-          </Button>
           <ThemeSwitch />
         </Box>
       </Box>
