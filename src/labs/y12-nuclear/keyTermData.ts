@@ -44,7 +44,7 @@ export const KEY_TERM_GROUPS: readonly TermGroup[] = [
       { name: 'Ionisation', meaning: 'A process that removes electrons from atoms, leaving them positively charged ions.' },
       { name: 'Parent nuclide', meaning: 'The nucleus that undergoes a nuclear change, such as radioactive decay.' },
       { name: 'Daughter nuclide', meaning: 'The nucleus that is produced by the nuclear change.' },
-      { name: 'Half-life (τ)', meaning: 'The average time for half the nuclei in a sample to decay. Each half-life, the count halves.' },
+      { name: 'Half-life (τ)', meaning: 'The time for half of the radioactive nuclei in a sample to decay. Each half-life, the count halves.' },
     ],
   },
   {

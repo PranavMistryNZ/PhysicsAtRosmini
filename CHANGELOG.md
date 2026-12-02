@@ -5,6 +5,14 @@ branch (`version-1.0`, `version-1.1`, …) that never changes afterwards.
 To see or restore an older version, ask Claude, or pick the branch from the
 branch menu on GitHub.
 
+## v2.22 · 2 December 2026 (Physics corrections)
+- Year 13 Mechanics: the damped spring is released from rest.
+- Year 12 Mechanics: in predict mode the starting velocity is fixed at zero.
+- Year 13 Waves: light frequencies use c = 3.00 × 10⁸ m s⁻¹ (450 nm is 667 THz, 650 nm is 462 THz).
+- Year 12 Nuclear: half-life defined as the time for half the nuclei to decay; the fuel comparison is about 1200 times.
+- Year 13 Modern: beta decay releases up to a few MeV; a note on 931.5 MeV against the rounded constants; fission and fusion energies match the lab.
+- Correct idea counts and section numbers on several Year 12 and Year 13 Mechanics and Electrical pages.
+
 ## v2.21 · 2 December 2026 (Phone menus, Georgia font and an animated EM wave)
 - On phones and narrow windows, lesson tabs sit in a column beside the topic menu, so nothing scrolls sideways.
 - Home, My progress and Teacher use the same phone layout as the labs: the Home corner at the top left, the menu in a column below it and the bar to the bottom of the page.

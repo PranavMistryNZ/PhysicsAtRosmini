@@ -440,7 +440,7 @@ export const VerticalLab = () => {
         </ToggleButtonGroup>
         <SliderControl label="Acceleration due to gravity, g" value={g} text={`${g.toFixed(1)} m s⁻²`} min={0.5} max={25} step={0.1} onChange={(next) => change(() => setG(next))} />
         {!heightLocked && <SliderControl label="Starting height above the ground" value={height} text={`${height} m`} min={0} max={HEIGHT_MAX} step={1} onChange={(next) => change(() => setHeight(next))} />}
-        <SliderControl label="Starting velocity (+ up, − down)" value={speed} text={`${signed(speed, 0, true)} m s⁻¹`} min={-15} max={25} step={1} onChange={(next) => change(() => setSpeed(next))} />
+        {!isChallenge && <SliderControl label="Starting velocity (+ up, − down)" value={speed} text={`${signed(speed, 0, true)} m s⁻¹`} min={-15} max={25} step={1} onChange={(next) => change(() => setSpeed(next))} />}
         <div style={{ gridColumn: '1 / -1', display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <Button variant={hasAir ? 'contained' : 'outlined'} aria-pressed={hasAir} onClick={() => change(() => setHasAir((on) => !on))}>Air resistance</Button>
           <Button variant={isCompare ? 'contained' : 'outlined'} aria-pressed={isCompare} onClick={() => change(() => setIsCompare((on) => !on))}>Heavy and light side by side</Button>

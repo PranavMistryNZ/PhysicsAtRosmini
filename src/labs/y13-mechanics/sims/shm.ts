@@ -25,8 +25,8 @@ export const derive = (p: ShmParams): ShmDerived => {
 
 export const momentAt = (d: ShmDerived, t: number): ShmMoment => {
   const e = Math.exp(-d.gam * t);
-  const x = d.A * e * Math.cos(d.wd * t);
-  const v = d.A * e * (-d.gam * Math.cos(d.wd * t) - d.wd * Math.sin(d.wd * t));
+  const x = d.A * e * (Math.cos(d.wd * t) + (d.gam / d.wd) * Math.sin(d.wd * t));
+  const v = (-d.A * d.w * d.w * e * Math.sin(d.wd * t)) / d.wd;
 
   return { x, v, a: -d.w * d.w * x - 2 * d.gam * v };
 };

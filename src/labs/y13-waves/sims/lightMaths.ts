@@ -1,4 +1,4 @@
-const SPEED_OF_LIGHT = 299792458;
+const SPEED_OF_LIGHT = 3.0e8;
 const HZ_PER_THZ = 1e12;
 const METRES_PER_NM = 1e-9;
 
