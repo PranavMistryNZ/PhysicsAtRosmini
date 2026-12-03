@@ -1,3 +1,5 @@
+import { fmt } from '../../../simulation/format';
+
 const STOP_STEP_DEG = 90;
 const STOP_COUNT = 4;
 const HOLD_SECONDS = 1.5;
@@ -30,3 +32,16 @@ const CAPTIONS: Readonly<Record<number, string>> = {
 
 /** Explanation for a quarter-cycle phase difference, undefined between them. */
 export const phaseCaption = (phaseDeg: number) => CAPTIONS[Math.round(phaseDeg) % 360];
+
+/** Phase difference in radians as a multiple of pi, for TeX-free readouts. */
+export const radiansText = (phaseDeg: number) => (Math.round(phaseDeg) ? `${fmt(phaseDeg / 180, 2)}π rad` : '0 rad');
+
+/** Matching points a phase difference can be measured between, with where each sits in a sine cycle. */
+export const REFERENCE_POINTS = [
+  { value: 'crest', label: 'Crest', cycleDeg: 90 },
+  { value: 'trough', label: 'Trough', cycleDeg: 270 },
+  { value: 'rising', label: 'Equilibrium, moving up', cycleDeg: 0 },
+  { value: 'falling', label: 'Equilibrium, moving down', cycleDeg: 180 },
+] as const;
+
+export type ReferencePoint = (typeof REFERENCE_POINTS)[number];

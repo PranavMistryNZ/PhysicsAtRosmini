@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { phaseCaption, sweepPhase, sweepSecondsAt } from './phaseSweepMaths';
+import { phaseCaption, radiansText, sweepPhase, sweepSecondsAt } from './phaseSweepMaths';
 
 describe('sweepPhase', () => {
   it.for<[number, number]>([
@@ -35,5 +35,15 @@ describe('phaseCaption', () => {
 
   it('has no caption between quarter cycles', () => {
     expect(phaseCaption(45)).toBeUndefined();
+  });
+});
+
+describe('radiansText', () => {
+  it('writes zero without a stray pi', () => {
+    expect(radiansText(0)).toBe('0 rad');
+  });
+
+  it('writes other phases as a multiple of pi', () => {
+    expect(radiansText(90)).toBe('0.5π rad');
   });
 });

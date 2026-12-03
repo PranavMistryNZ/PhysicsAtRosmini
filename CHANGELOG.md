@@ -5,6 +5,10 @@ branch (`version-1.0`, `version-1.1`, …) that never changes afterwards.
 To see or restore an older version, ask Claude, or pick the branch from the
 branch menu on GitHub.
 
+## v2.26 · 3 December 2026 (Phase measured from any matching point)
+- Year 13 Waves: the phase simulation has a "Measure from" menu (crest, trough, equilibrium moving up or down). The markers move to the chosen points while the phase difference stays the same, and new text explains why equilibrium points must be moving the same way.
+- Year 13 Waves: Wave 1 stays visible when the waves are in phase, zero phase reads "0 rad", and the explanation uses the full width on desktop.
+
 ## v2.25 · 3 December 2026 (Phase comparison simulation)
 - Year 13 Waves: "Phase along a wave" now compares two waves on one set of axes. Wave 2 sweeps from 0° to 360° behind Wave 1, pausing at every quarter cycle with an explanation, and a slider sets the phase by hand.
 
