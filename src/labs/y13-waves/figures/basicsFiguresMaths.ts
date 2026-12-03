@@ -1,15 +1,3 @@
-export type SineSpan = { readonly left: number; readonly right: number; readonly wavelength: number; readonly mid: number; readonly amplitude: number };
-
-const POINT_STEP_PX = 4;
-
-/** Points of a sine wave that starts at the rest line and rises, for an SVG polyline. */
-export const sinePoints = ({ left, right, wavelength, mid, amplitude }: SineSpan) => {
-  const points: string[] = [];
-  for (let x = left; x <= right; x += POINT_STEP_PX) points.push(`${x},${mid - amplitude * Math.sin(((x - left) / wavelength) * 2 * Math.PI)}`);
-
-  return points.join(' ');
-};
-
 export type Hyperbola = {
   /** Path difference in wavelengths: whole for an antinodal line, half-odd for a nodal line. */
   readonly order: number;

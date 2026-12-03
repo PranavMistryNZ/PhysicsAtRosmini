@@ -1,7 +1,8 @@
 import { ElectromagneticWave } from '../../../../simulation/ElectromagneticWave';
 import { TransverseWave, LongitudinalWave } from '../../sims/IntroWaves';
 import { DistanceGraph, TimeGraph, PhaseFigure } from '../../figures/WaveFigures';
-import { PhaseAlongWave, DiffractionGap, TwoSourceLines } from '../../figures/BasicsFigures';
+import { DiffractionGap, TwoSourceLines } from '../../figures/BasicsFigures';
+import { PhaseSweep } from '../../sims/PhaseSweep';
 
 ## Wave foundations
 
@@ -120,15 +121,17 @@ When waves overlap, the resultant displacement is the sum of the individual disp
 
 <IntroStep title="1.1.7 · Phase along a wave, in degrees">
 
-One complete wavelength is one complete cycle, which is **360°** of phase. So the phase difference between two points on the same wave depends on what fraction of a wavelength separates them:
+Phase is always a comparison: it only means something when one wave (or one point) is measured against another. Below, Wave 2 has the same wavelength as Wave 1 and slides along as the phase difference $\varphi$ grows from 0° to 360°. It pauses at every quarter cycle. Pause it or drag the slider to choose a phase yourself.
+
+<PhaseSweep />
+
+One complete wavelength is one complete cycle, which is **360°** (or $2\pi$ rad) of phase. So the phase difference depends on what fraction of a wavelength separates matching points:
 
 <Formula>
 
 $$\text{phase difference}=\frac{\text{separation}}{\lambda}\times 360^\circ$$
 
 </Formula>
-
-<PhaseAlongWave />
 
 | Separation | Phase difference | Description |
 | --- | --- | --- |

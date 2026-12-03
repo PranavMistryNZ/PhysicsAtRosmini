@@ -5,6 +5,9 @@ branch (`version-1.0`, `version-1.1`, …) that never changes afterwards.
 To see or restore an older version, ask Claude, or pick the branch from the
 branch menu on GitHub.
 
+## v2.25 · 3 December 2026 (Phase comparison simulation)
+- Year 13 Waves: "Phase along a wave" now compares two waves on one set of axes. Wave 2 sweeps from 0° to 360° behind Wave 1, pausing at every quarter cycle with an explanation, and a slider sets the phase by hand.
+
 ## v2.24 · 2 December 2026 (Photoelectric graph units)
 - Year 13 Modern: the photoelectric best-fit readout gives the gradient and intercept in the units of the chosen vertical axis, and says how the gradient gives h.
 - Year 13 Modern: the photoelectric axis title and axis menu show E_k(max) and V_s with subscripts.

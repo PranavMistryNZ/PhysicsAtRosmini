@@ -1,40 +1,6 @@
 import { LabFigure } from '../../../components/content/LabFigure';
 import { palette } from '../../../simulation/palette';
-import { hyperbolaPath, hyperbolaX, sinePoints } from './basicsFiguresMaths';
-
-const PHASE_WAVE = { left: 40, wavelength: 360, mid: 120, amplitude: 70 };
-const PHASE_MARKS = [
-  { name: 'A', x: 130, label: '' },
-  { name: 'D', x: 220, label: '¼λ → 90°' },
-  { name: 'B', x: 310, label: '½λ → 180° (exactly out of phase)' },
-  { name: 'C', x: 490, label: '1λ → 360° (in phase)' },
-];
-
-/** A wave with A, D, B and C a quarter, half and whole wavelength along it. */
-export const PhaseAlongWave = () => (
-  <LabFigure caption="A wave with points A, D, B and C marked. D is a quarter wavelength from A, B is half a wavelength from A and C is one wavelength from A">
-    <svg viewBox="0 0 820 290" role="img" aria-label="A wave with points A, D, B and C marked. D is a quarter wavelength from A, B is half a wavelength from A and C is one wavelength from A">
-      <line x1="40" y1="120" x2="780" y2="120" stroke={palette.axis} strokeDasharray="4 5" />
-      <polyline points={sinePoints({ ...PHASE_WAVE, right: 780 })} fill="none" stroke={palette.cyan} strokeWidth="2.4" />
-      <text x="662" y="28" fill={palette.muted} fontSize="14">
-        wave direction →
-      </text>
-      {PHASE_MARKS.map(({ name, x, label }) => (
-        <g key={name}>
-          <circle cx={x} cy={120 - PHASE_WAVE.amplitude * Math.sin(((x - PHASE_WAVE.left) / PHASE_WAVE.wavelength) * 2 * Math.PI)} r="6" fill={palette.orange} />
-          <text x={x} y={name === 'A' ? 36 : 120 + 66} fill={palette.orange} fontSize="17" fontWeight="600" textAnchor="middle">
-            {name}
-          </text>
-          {label ? (
-            <text x="40" y={name === 'D' ? 214 : name === 'B' ? 246 : 278} fill={palette.yellow} fontSize="14">
-              {label}
-            </text>
-          ) : null}
-        </g>
-      ))}
-    </svg>
-  </LabFigure>
-);
+import { hyperbolaPath, hyperbolaX } from './basicsFiguresMaths';
 
 const GAP_PANELS = [
   { x: 30, gap: 34, title: 'Gap width ≈ wavelength', note: 'Strong diffraction: nearly semicircular wavefronts' },
