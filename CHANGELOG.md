@@ -5,6 +5,10 @@ branch (`version-1.0`, `version-1.1`, …) that never changes afterwards.
 To see or restore an older version, ask Claude, or pick the branch from the
 branch menu on GitHub.
 
+## v2.27 · 3 December 2026 (Phase joins Describe the wave; figure contrast)
+- Year 13 Waves: the phase simulation and its explanation move into "1.1.5 · Describe the wave: wavelength, period and phase", replacing the three-row phase figure. The old 1.1.7 step is gone and later steps are renumbered.
+- Figures: coloured labels, curves and markers use darker forms on the light theme so they stay readable.
+
 ## v2.26 · 3 December 2026 (Phase measured from any matching point)
 - Year 13 Waves: the phase simulation has a "Measure from" menu (crest, trough, equilibrium moving up or down). The markers move to the chosen points while the phase difference stays the same, and new text explains why equilibrium points must be moving the same way.
 - Year 13 Waves: Wave 1 stays visible when the waves are in phase, zero phase reads "0 rad", and the explanation uses the full width on desktop.

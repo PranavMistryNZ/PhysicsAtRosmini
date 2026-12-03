@@ -21,9 +21,6 @@ export const sinePath = ({ left, right, wavelength, mid, amplitude, shift = 0 }:
   return points.join(' ');
 };
 
-/** Pixels a wave is shifted for a phase difference in degrees. */
-export const phaseShift = (wavelength: number, degrees: number) => (wavelength * degrees) / 360;
-
 export const DEEP_SLOPE = 0.839;
 export const SHALLOW_SLOPE = 0.418;
 export const BOUNDARY_X = 320;

@@ -1,6 +1,6 @@
 import { ElectromagneticWave } from '../../../../simulation/ElectromagneticWave';
 import { TransverseWave, LongitudinalWave } from '../../sims/IntroWaves';
-import { DistanceGraph, TimeGraph, PhaseFigure } from '../../figures/WaveFigures';
+import { DistanceGraph, TimeGraph } from '../../figures/WaveFigures';
 import { DiffractionGap, TwoSourceLines } from '../../figures/BasicsFigures';
 import { PhaseSweep } from '../../sims/PhaseSweep';
 
@@ -58,7 +58,7 @@ The animation shows a **linearly polarised** EM wave: the electric field oscilla
 
 </IntroStep>
 
-<IntroStep title="1.1.5 · Describe the wave">
+<IntroStep title="1.1.5 · Describe the wave: wavelength, period and phase">
 
 Six quantities help describe and compare waves. The graphs below use the same colours, axes and measurement style.
 
@@ -90,10 +90,6 @@ $$f=\frac{1}{T} \quad\text{and}\quad v=f\lambda \quad (v \text{ in } \mathrm{m\,
 
 </Formula>
 
-<PhaseFigure />
-
-**Phase** describes where a wave is in its cycle. **0°:** the waves match exactly. **45°:** Wave 2 is shifted slightly relative to Wave 1. **180°:** a crest of Wave 1 lines up with a trough of Wave 2. The vertical separation is for clarity only.
-
 | Symbol | Name | Unit |
 | --- | --- | --- |
 | λ | Wavelength | metres · m |
@@ -105,23 +101,7 @@ $$f=\frac{1}{T} \quad\text{and}\quad v=f\lambda \quad (v \text{ in } \mathrm{m\,
 
 **Reading the graphs:** a displacement–distance graph shows different positions at one instant; a displacement–time graph shows one position over time. A whole cycle corresponds to 360° or 2π rad.
 
-</IntroStep>
-
-<IntroStep title="1.1.6 · Combine waves">
-
-When waves overlap, the resultant displacement is the sum of the individual displacements.
-
-**Constructive interference:** the waves combine to give a larger resultant displacement.
-
-**Destructive interference:** the waves combine to give a smaller resultant displacement.
-
-**Diffraction:** when waves pass through a gap, they spread into the region beyond the gap. The amount of spreading increases as the gap narrows and becomes pronounced when the gap width is similar to the wavelength.
-
-</IntroStep>
-
-<IntroStep title="1.1.7 · Phase along a wave, in degrees">
-
-Phase is always a comparison: it only means something when one wave (or one point) is measured against another. Below, Wave 2 has the same wavelength as Wave 1 and slides along as the phase difference $\varphi$ grows from 0° to 360°. It pauses at every quarter cycle. Pause it or drag the slider to choose a phase yourself.
+**Phase** is always a comparison: it only means something when one wave (or one point) is measured against another. Below, Wave 2 has the same wavelength as Wave 1 and slides along as the phase difference $\varphi$ grows from 0° to 360°. It pauses at every quarter cycle. Pause it or drag the slider to choose a phase yourself.
 
 <PhaseSweep />
 
@@ -147,7 +127,19 @@ $$\text{phase difference}=\frac{\text{separation}}{\lambda}\times 360^\circ$$
 
 </IntroStep>
 
-<IntroStep title="1.1.8 · Diffraction: gap size and wavelength">
+<IntroStep title="1.1.6 · Combine waves">
+
+When waves overlap, the resultant displacement is the sum of the individual displacements.
+
+**Constructive interference:** the waves combine to give a larger resultant displacement.
+
+**Destructive interference:** the waves combine to give a smaller resultant displacement.
+
+**Diffraction:** when waves pass through a gap, they spread into the region beyond the gap. The amount of spreading increases as the gap narrows and becomes pronounced when the gap width is similar to the wavelength.
+
+</IntroStep>
+
+<IntroStep title="1.1.7 · Diffraction: gap size and wavelength">
 
 **Diffraction** is the spreading of a wave as it passes through a gap or around the edge of an obstacle. Every kind of wave does it: water waves, sound, light, radio waves and X-rays.
 
@@ -165,7 +157,7 @@ $$\text{phase difference}=\frac{\text{separation}}{\lambda}\times 360^\circ$$
 
 </IntroStep>
 
-<IntroStep title="1.1.9 · Two point sources: nodal and antinodal lines">
+<IntroStep title="1.1.8 · Two point sources: nodal and antinodal lines">
 
 Two point sources that are **in phase** and have the **same wavelength** send out circular wavefronts that overlap. The result is a steady pattern of lines fanning out from between the sources.
 

@@ -5,6 +5,25 @@ import { palette } from '../../simulation/palette';
 /** Drawing colours that need a darker form on the light theme. */
 const LIGHT_RED = '#b3261e';
 const LIGHT_YELLOW = '#9a6b00';
+const LIGHT_GREEN = '#1b7f4c';
+const LIGHT_CYAN = '#006987';
+const LIGHT_ORANGE = '#a8521a';
+
+/** Figures set palette colours as SVG attributes; CSS beats presentation attributes, so these darken them on the light theme. */
+const LIGHT_FORMS = [
+  [palette.red, LIGHT_RED],
+  [palette.yellow, LIGHT_YELLOW],
+  [palette.green, LIGHT_GREEN],
+  [palette.cyan, LIGHT_CYAN],
+  [palette.orange, LIGHT_ORANGE],
+] as const;
+
+const lightAttributeRules = Object.fromEntries(
+  LIGHT_FORMS.flatMap(([dark, light]) => [
+    [`& [fill="${dark}"]`, { fill: light }],
+    [`& [stroke="${dark}"]`, { stroke: light }],
+  ]),
+);
 
 /** The drawing classes the Modern physics figures use: axes, curves, fills and text. */
 const Drawings = styled('div')(({ theme }) => ({
@@ -27,6 +46,7 @@ const Drawings = styled('div')(({ theme }) => ({
   '& .mu': { fill: 'currentColor', opacity: 0.75 },
   '& text': { fontFamily: 'inherit', fontSize: 12 },
   ...theme.applyStyles('light', {
+    ...lightAttributeRules,
     '& .c2': { stroke: LIGHT_RED },
     '& .t2, & .f2': { fill: LIGHT_RED },
     '& .c3': { stroke: LIGHT_YELLOW },

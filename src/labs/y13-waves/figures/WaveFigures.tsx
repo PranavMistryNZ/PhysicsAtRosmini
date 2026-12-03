@@ -1,6 +1,6 @@
 import { LabFigure } from '../../../components/content/LabFigure';
 import { palette } from '../../../simulation/palette';
-import { BOUNDARY_X, chevronPath, phaseShift, sinePath, wavefronts, type Segment } from './waveFiguresMaths';
+import { BOUNDARY_X, chevronPath, sinePath, wavefronts, type Segment } from './waveFiguresMaths';
 
 const GRAPH_LEFT = 80;
 const GRAPH_WAVELENGTH = 260;
@@ -79,66 +79,6 @@ export const TimeGraph = () => (
             {label}
           </text>
         </g>
-      ))}
-    </svg>
-  </LabFigure>
-);
-
-const PHASE_LEFT = 110;
-const PHASE_RIGHT = 600;
-const PHASE_WAVELENGTH = 245;
-const PHASE_AMPLITUDE = 18;
-const PHASE_ROW_HEIGHT = 128;
-const PHASE_MARK_X = PHASE_LEFT + PHASE_WAVELENGTH / 4;
-
-const PHASE_ROWS = [
-  { title: 'IN PHASE · 0°', note: 'crests line up', degrees: 0 },
-  { title: '45° OUT OF PHASE', note: 'shifted ⅛ cycle', degrees: 45 },
-  { title: '180° OUT OF PHASE (antiphase)', note: 'crest lines up with trough', degrees: 180 },
-];
-
-const PhaseRow = ({ title, note, degrees, offset }: { title: string; note: string; degrees: number; offset: number }) => {
-  const shift = phaseShift(PHASE_WAVELENGTH, degrees);
-  const wave = (mid: number, wavelengthShift: number) => ({ left: PHASE_LEFT, right: PHASE_RIGHT, wavelength: PHASE_WAVELENGTH, mid, amplitude: PHASE_AMPLITUDE, shift: wavelengthShift });
-  const first = 46 + offset;
-  const second = 100 + offset;
-  const bracketY = 73 + offset;
-
-  return (
-    <>
-      <text x="14" y={20 + offset} fontSize="13" fontWeight="600">
-        {title}
-      </text>
-      <text x="600" y={20 + offset} textAnchor="end" fill={palette.green} fontSize="12">
-        {note}
-      </text>
-      {[first, second].map((y, index) => (
-        <g key={y}>
-          <line className="guide" x1={PHASE_LEFT} y1={y} x2={PHASE_RIGHT} y2={y} />
-          <text className="mu" x="14" y={y + 5} fontSize="12">{`wave ${index + 1}`}</text>
-        </g>
-      ))}
-      <path className="c1 thin" d={sinePath(wave(first, 0))} />
-      <path className="c3 thin" d={sinePath(wave(second, shift))} />
-      <line className="guide" x1={PHASE_MARK_X} y1={first - PHASE_AMPLITUDE} x2={PHASE_MARK_X} y2={second + 22} />
-      <circle cx={PHASE_MARK_X} cy={first - PHASE_AMPLITUDE} r="4.5" fill="var(--topic)" />
-      <circle cx={PHASE_MARK_X + shift} cy={second - PHASE_AMPLITUDE} r="4.5" fill={palette.yellow} />
-      {degrees > 0 && (
-        <g stroke={palette.green} strokeWidth="2">
-          <line x1={PHASE_MARK_X} y1={bracketY} x2={PHASE_MARK_X + shift} y2={bracketY} />
-          <line x1={PHASE_MARK_X} y1={bracketY - 6} x2={PHASE_MARK_X} y2={bracketY + 6} />
-          <line x1={PHASE_MARK_X + shift} y1={bracketY - 6} x2={PHASE_MARK_X + shift} y2={bracketY + 6} />
-        </g>
-      )}
-    </>
-  );
-};
-
-export const PhaseFigure = () => (
-  <LabFigure caption="The phase difference is the sideways shift between matching crests, as a fraction of a whole cycle. The waves are drawn one above the other only so you can see them both.">
-    <svg viewBox="0 0 640 378" role="img" aria-label="Three pairs of waves: in phase with crests lined up, 45 degrees out of phase shifted an eighth of a cycle, and 180 degrees out of phase with each crest lined up with a trough">
-      {PHASE_ROWS.map((row, index) => (
-        <PhaseRow key={row.title} {...row} offset={index * PHASE_ROW_HEIGHT} />
       ))}
     </svg>
   </LabFigure>
