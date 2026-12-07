@@ -8,7 +8,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { impact, type Landing } from './impulseMaths';
-import { SegmentedControl } from './SegmentedControl';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 
 const GRAPH_SECONDS = 0.45;
 const CURVE_POINTS = 100;

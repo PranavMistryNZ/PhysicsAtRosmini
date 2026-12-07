@@ -1,6 +1,7 @@
 import Button from '@mui/material/Button';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
+import { SIMULATION_RADIUS_PX } from '../../../simulation/SimulationCanvas';
 import { clamp } from './canvasKit';
 import { plainWavelengthRgb } from './gratingMaths';
 import {
@@ -24,6 +25,8 @@ import { useWavelength } from './WavelengthContext';
 
 const VIEW_WIDTH = 800;
 const VIEW_HEIGHT = 440;
+/** The double-slit wave view shares this space in a tab, so it matches the diagram's shape. */
+export const PATH_DIFFERENCE_ASPECT_RATIO = VIEW_WIDTH / VIEW_HEIGHT;
 const PHASE_SPEED = 6;
 const ARC_RADIUS = 150;
 const SMALL_ARC_RADIUS = 40;
@@ -139,7 +142,7 @@ export const PathDifference = () => {
         <svg
           ref={svgRef}
           viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
-          style={{ display: 'block', minWidth: 640, width: '100%', touchAction: 'pan-x' }}
+          style={{ display: 'block', minWidth: 640, width: '100%', touchAction: 'pan-x', borderRadius: SIMULATION_RADIUS_PX }}
           role="img"
           aria-label="Two slits S1 and S2 a distance d apart, a screen a distance L away, and a point P on the screen. Waves travel from each slit to P; the extra distance is highlighted as the path difference."
           onPointerMove={moveDrag}
@@ -154,7 +157,7 @@ export const PathDifference = () => {
               <rect x={insetX + 1} y={insetY + 1} width={BOX.width - 2} height={BOX.height - 2} />
             </clipPath>
           </defs>
-          <rect width={VIEW_WIDTH} height={VIEW_HEIGHT} rx="10" fill="#080e20" />
+          <rect width={VIEW_WIDTH} height={VIEW_HEIGHT} fill="#080e20" />
           <g>
             {[
               [30, slitOne.y - 5],

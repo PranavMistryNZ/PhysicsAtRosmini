@@ -11,7 +11,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { guessLabels, liftAt, liftNote, predictionPrompt, scalesOf, SNAP_HOLD_SECONDS, tripDuration, verdictText, type Guess, type Trip } from './liftMaths';
-import { SegmentedControl } from './SegmentedControl';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { GRAVITY, signed } from './signed';
 
 const TRIP_OPTIONS = [

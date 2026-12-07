@@ -10,38 +10,46 @@ export type CanvasFrame = {
   readonly height: number;
 };
 
+/**
+ * Fixed CSS heights, where the narrow one is used below NARROW_WIDTH_PX of container width,
+ * or a width / height ratio so the height follows the width.
+ */
+export type CanvasHeight = { readonly wide: number; readonly narrow: number } | { readonly aspectRatio: number };
+
 export type SimulationCanvasProps = {
   /** Accessible name. */
   readonly label: string;
-  /** The narrow height is used below NARROW_WIDTH_PX of container width. */
-  readonly height: { readonly wide: number; readonly narrow: number };
+  readonly height: CanvasHeight;
   readonly onDraw: (frame: CanvasFrame) => void;
   /** Absent for static drawings, which have no animation loop. */
   readonly onAdvance?: (deltaSeconds: number) => void;
   /** Called at most 10 times a second while animating, for updating React state. */
   readonly onReadout?: () => void;
   readonly isPaused?: boolean;
-} & Pick<ComponentProps<'canvas'>, 'onPointerDown' | 'onPointerMove' | 'onPointerUp' | 'onPointerCancel'>;
+} & Pick<ComponentProps<'canvas'>, 'onPointerDown' | 'onPointerMove' | 'onPointerUp' | 'onPointerCancel' | 'onPointerLeave'>;
 
 export const NARROW_WIDTH_PX = 600;
+/** Corner radius of every simulation frame, also used by SVG diagrams that sit beside them. */
+export const SIMULATION_RADIUS_PX = 10;
 export const MAX_STEP_SECONDS = 0.05;
 export const READOUT_INTERVAL_MS = 100;
 
 const KATEX_FONTS = ['16px KaTeX_Main', 'italic 16px KaTeX_Math'];
 
 /** The height is set in CSS so it is reserved before the first draw, and the draw reads it back from the layout. */
-const Frame = styled('div', { shouldForwardProp: (prop) => prop !== 'canvasHeight' })<{ canvasHeight: SimulationCanvasProps['height'] }>(({ canvasHeight }) => ({
+const Frame = styled('div', { shouldForwardProp: (prop) => prop !== 'canvasHeight' })<{ canvasHeight: CanvasHeight }>(({ canvasHeight }) => ({
   position: 'relative',
   overflow: 'hidden',
   containerType: 'inline-size',
   background: palette.background,
   border: `1px solid ${palette.frameBorder}`,
-  borderRadius: 3,
+  borderRadius: SIMULATION_RADIUS_PX,
   '& canvas': {
     display: 'block',
     width: '100%',
-    height: canvasHeight.wide,
-    [`@container (width < ${NARROW_WIDTH_PX}px)`]: { height: canvasHeight.narrow },
+    ...('aspectRatio' in canvasHeight
+      ? { aspectRatio: canvasHeight.aspectRatio }
+      : { height: canvasHeight.wide, [`@container (width < ${NARROW_WIDTH_PX}px)`]: { height: canvasHeight.narrow } }),
   },
 }));
 

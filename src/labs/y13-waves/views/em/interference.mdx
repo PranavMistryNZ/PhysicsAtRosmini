@@ -1,7 +1,6 @@
 import { Quiz } from '../../../../components/content/Quiz';
 import { SharedWavelength } from '../../sims/WavelengthContext';
-import { PathDifference } from '../../sims/PathDifference';
-import { DoubleSlit } from '../../sims/DoubleSlit';
+import { InterferenceViews } from '../../sims/InterferenceViews';
 
 <SectionIdentity number="01 ·" title="WAVE SYSTEMS & INTERFERENCE">Light · coherent sources · interference · diffraction gratings</SectionIdentity>
 
@@ -11,7 +10,9 @@ import { DoubleSlit } from '../../sims/DoubleSlit';
 
 Drag the point **P** up and down the screen (or use the slider and buttons). Light from S₁ and S₂ travels different distances to reach P. The extra distance travelled by one wave is the **path difference**. When it is a whole number of wavelengths, the two waves arrive **in phase** and add up: a bright fringe.
 
-<PathDifference />
+Switch to **Wave view** to change the wavelength, slit spacing and screen distance and see the predicted spacing of bright fringes. It uses the ideal coherent two-slit model and does not include the single-slit diffraction envelope.
+
+<InterferenceViews />
 
 <WorkedExample title="From path difference to the exam formula nλ = dx/L">
 
@@ -25,12 +26,6 @@ The white ticks on the highlighted path difference are one wavelength apart, so 
 
 </WorkedExample>
 
-## Double-slit interference
-
-Modify wavelength, slit spacing and screen distance. Observe the predicted spacing of bright fringes. The rendered fringe pattern uses the ideal coherent two-slit model and does not include the single-slit diffraction envelope.
-
-<DoubleSlit />
-
 <Formula>
 
 $$n\lambda=\frac{dx}{L}$$
@@ -38,8 +33,6 @@ $$n\lambda=\frac{dx}{L}$$
 </Formula>
 
 Given in the exam resource. For adjacent bright fringes put $n$ = 1, so the fringe spacing = $\lambda L$/$d$. (In the formula, $dx$ means $d$ × $x$.) Convert λ and d to metres.
-
-Horizontal axis: position across the screen (mm); alternating bands indicate constructive and destructive interference.
 
 </SharedWavelength>
 

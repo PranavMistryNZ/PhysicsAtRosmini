@@ -9,7 +9,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { isGuessOnTarget, solveCollision, type CollisionSettings, type CollisionType } from './collideMaths';
-import { SegmentedControl } from './SegmentedControl';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { signed } from './signed';
 
 type Phase = 'ready' | 'run' | 'done';

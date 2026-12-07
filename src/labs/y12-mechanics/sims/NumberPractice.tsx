@@ -5,7 +5,7 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { useState } from 'react';
 import { markAnswer, PRACTICE_TYPES, practiceQuestion, questionPrompt, type PracticeType, type Verdict } from './numbersMaths';
-import { SegmentedControl } from './SegmentedControl';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 
 export const NumberPractice = () => {
   const [type, setType] = useState<PracticeType>('mix');

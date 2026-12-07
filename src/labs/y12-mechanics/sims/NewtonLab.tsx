@@ -11,7 +11,7 @@ import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { accelerationOf, advanceBox, forcesOn, FRICTION, newtonNote, RUN_SECONDS, type Surface } from './newtonMaths';
 import { resultantArrow } from './resultantArrow';
-import { SegmentedControl } from './SegmentedControl';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { clamp, GRAVITY } from './signed';
 
 const SURFACES = [

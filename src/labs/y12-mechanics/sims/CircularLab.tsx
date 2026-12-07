@@ -25,7 +25,7 @@ import {
   type Fractions,
 } from './circularMaths';
 import { resultantArrow } from './resultantArrow';
-import { SegmentedControl } from './SegmentedControl';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 
 const NARROW_CANVAS = 620;
 const OFF_SCREEN_MARGIN = 40;

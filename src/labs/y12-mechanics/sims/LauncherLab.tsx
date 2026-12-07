@@ -9,7 +9,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { advanceLaunch, energiesAt, FLAT_LENGTH, GRAPH_SECONDS, launcherHud, launcherNote, launchSpeed, newLaunch, predictedHeight, RAMP_ANGLE, storedEnergy, type LauncherSettings } from './launcherMaths';
-import { SegmentedControl } from './SegmentedControl';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { clamp } from './signed';
 
 type Surface = 'smooth' | 'rough';

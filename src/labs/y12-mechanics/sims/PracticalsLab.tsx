@@ -35,7 +35,8 @@ import {
   type Reading,
 } from './practicalsMaths';
 import { ScatterGraph } from './ScatterGraph';
-import { SegmentedControl } from './SegmentedControl';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
+import { SimTabs } from '../../../simulation/SimTabs';
 import { GRAVITY } from './signed';
 
 type Practical = 'hooke' | 'torque';
@@ -342,9 +343,8 @@ export const PracticalsLab = () => {
   const [practical, setPractical] = useState<Practical>('hooke');
 
   return (
-    <div>
-      <SegmentedControl<Practical> label="Practical" value={practical} options={[['hooke', "A · Hooke's law"], ['torque', 'B · Investigating torques']]} onChange={setPractical} />
+    <SimTabs<Practical> label="Practical" value={practical} options={[['hooke', "A · Hooke's law"], ['torque', 'B · Investigating torques']]} onChange={setPractical}>
       {practical === 'hooke' ? <HookeLab /> : <TorqueLab />}
-    </div>
+    </SimTabs>
   );
 };

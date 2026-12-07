@@ -10,7 +10,7 @@ import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { addForces, addNote, resolveForce, RESOLVE_NOTE, type Pair } from './forceVectorsMaths';
 import { resultantArrow } from './resultantArrow';
-import { SegmentedControl } from './SegmentedControl';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 
 const MODES = [
   ['add', 'Add two forces'],

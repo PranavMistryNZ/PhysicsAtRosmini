@@ -11,7 +11,7 @@ import { drawGrip } from '../../../simulation/grip';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
-import { SegmentedControl } from './SegmentedControl';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { DECELERATION, distanceAt, hitSpeed, speedAt, stopOf, toKmh, type Road } from './stoppingMaths';
 
 const ROADS = [

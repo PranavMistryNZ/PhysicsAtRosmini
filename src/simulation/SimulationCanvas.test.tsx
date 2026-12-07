@@ -31,6 +31,14 @@ const putOnScreen = () => act(() => browser.setOnScreen(true));
 const run = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 
 describe('SimulationCanvas', () => {
+  it('sizes the canvas by aspect ratio instead of a fixed height when given one', () => {
+    const { getByRole } = renderCanvas({ height: { aspectRatio: 2 } });
+    const style = getComputedStyle(getByRole('img'));
+
+    expect(style.aspectRatio).toBe('2 / 1');
+    expect(style.height).toBe('auto');
+  });
+
   it('draws and advances nothing while it is off screen', () => {
     const onAdvance = vi.fn();
     const { onDraw } = renderCanvas({ onAdvance });
