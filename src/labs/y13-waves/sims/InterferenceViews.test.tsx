@@ -33,4 +33,17 @@ describe('Interference view switch', () => {
     expect(screen.getByRole('slider', SLIT_SLIDER)).toBeTruthy();
     expect(screen.queryByRole('slider', POINT_SLIDER)).toBeNull();
   });
+
+  it('opens the Feynman view with its photon controls', () => {
+    render(
+      <ThemeProvider theme={theme} defaultMode="light">
+        <InterferenceViews />
+      </ThemeProvider>,
+    );
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Feynman view' }));
+
+    expect(screen.getByRole('button', { name: 'Fire photons' })).toBeTruthy();
+    expect(screen.queryByRole('slider', SLIT_SLIDER)).toBeNull();
+  });
 });

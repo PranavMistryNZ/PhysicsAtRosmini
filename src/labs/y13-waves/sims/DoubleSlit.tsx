@@ -28,6 +28,9 @@ const NARROW_PX = 480;
 const MIN_NM = 400;
 const MAX_NM = 700;
 const GRIP_MARGIN = 16;
+/** Orders labelled on the screen, as on the path difference diagram: positive above the centre. */
+const FRINGE_ORDERS = [-2, -1, 0, 1, 2];
+const FRINGE_SEARCH_STEPS = 40;
 /** Pointer left of this fraction of the barrier position drags the wavelength. */
 const WAVELENGTH_ZONE = 0.8;
 
@@ -137,6 +140,35 @@ const drawWaves = ({ context, width, height }: CanvasFrame, nm: number, slitMm: 
     context.fillStyle = rgba(red, green, blue, 0.08 + 0.92 * intensity);
     context.fillRect(screenX + 6, j * cellY, boardWidth - 8, cellY + 1);
   }
+
+  // Bright fringe of order n sits where the path difference S1P - S2P is n wavelengths, found by bisection below the centre.
+  const pathDifferenceAt = (row: number) => Math.hypot(screen - barrier, row - upper) - Math.hypot(screen - barrier, row - lower);
+  const fringeRow = (order: number) => {
+    if (pathDifferenceAt(gridHeight) < order * wavePx) return undefined;
+
+    let low = centre;
+    let high = gridHeight;
+    for (let step = 0; step < FRINGE_SEARCH_STEPS; step++) {
+      const middle = (low + high) / 2;
+      if (pathDifferenceAt(middle) < order * wavePx) low = middle;
+      else high = middle;
+    }
+
+    return (low + high) / 2;
+  };
+  FRINGE_ORDERS.forEach((order) => {
+    const row = fringeRow(Math.abs(order));
+    if (row === undefined) return;
+
+    const y = (order > 0 ? 2 * centre - row : row) * cellY;
+    context.strokeStyle = palette.ink;
+    context.lineWidth = 1.5;
+    context.beginPath();
+    context.moveTo(width - 16, y);
+    context.lineTo(width - 4, y);
+    context.stroke();
+    tag(context, `n = ${order}`, width - 20, y + 4, 'right');
+  });
 
   context.fillStyle = '#e4e9f2';
   context.fillRect(screenX, 0, 5, height);

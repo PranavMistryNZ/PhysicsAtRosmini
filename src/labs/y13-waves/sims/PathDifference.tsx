@@ -135,9 +135,6 @@ export const PathDifference = () => {
 
   return (
     <div>
-      <p>
-        <small>Swipe the diagram sideways to see the screen and drag P.</small>
-      </p>
       <div style={{ overflowX: 'auto' }}>
         <svg
           ref={svgRef}
