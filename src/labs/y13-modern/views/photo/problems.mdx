@@ -1,8 +1,46 @@
 import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+import { GuidedProblem } from '../../../../components/content/GuidedProblem';
+import { kineticEnergyProblem, thresholdProblem, workFunctionProblem } from '../../guidedProblems';
 
 ## The photoelectric effect · practice problems
 
-Original practice questions in the style of AS91525. These are not NZQA questions. $h = 6.63 \times 10^{-34}$ J s, $c = 3.00 \times 10^{8}$ m s⁻¹, $e = 1.60 \times 10^{-19}$ C.
+Original practice questions in the style of AS91525. These are not NZQA questions. Stuck? Open the hints before the worked answer. $h = 6.63 \times 10^{-34}$ J s, $c = 3.00 \times 10^{8}$ m s⁻¹, $e = 1.60 \times 10^{-19}$ C.
+
+### How to solve a photoelectric problem
+
+Use the same four steps every time.
+
+1. <strong>What do you know?</strong> Write down every quantity with its unit. Change nm into m ($\times 10^{-9}$) straight away.
+2. <strong>What do you need?</strong> Write the symbol you are looking for, such as $E_{k(\text{max})}$, $V_s$, $\phi$, $f_0$ or $\lambda_0$.
+3. <strong>Which equation links them?</strong> Use the table below. Some questions need two or three equations in a row.
+4. <strong>Substitute, solve and check.</strong> Put every energy in the same unit before you add or subtract. Check the unit and that the size is sensible.
+
+| If you know | and you want | use |
+| ----------- | ------------ | --- |
+| wavelength $\lambda$ | photon energy $E$ | $E = hc/\lambda$ |
+| frequency $f$ | photon energy $E$ | $E = hf$ |
+| energy in J | energy in eV | divide by $1.60 \times 10^{-19}$ (multiply to go back) |
+| photon energy and $\phi$ | fastest electrons' energy | $E_{k(\text{max})} = hf - \phi$ |
+| $E_{k(\text{max})}$ in eV | stopping voltage | $V_s$ in V is the same number |
+| work function $\phi$ | threshold frequency | $f_0 = \phi/h$ ($\phi$ in J) |
+| threshold frequency $f_0$ | threshold wavelength | $\lambda_0 = c/f_0$ |
+| a $V_s$ against $f$ graph | $h$ or $\phi$ | gradient $= h/e$, $x$-intercept $= f_0$ |
+
+<Note>Most lost marks are unit slips: nm left as nm, or eV subtracted from joules. The guided problems below tell you when they spot one.</Note>
+
+### Guided problems
+
+Answer each step to open the next. Use <strong>Hint</strong> if you are stuck, or <strong>Show me</strong> to see the step worked. Press <strong>New numbers</strong> for a fresh problem. You can type answers like 3.98e-19 or 3.98 x 10^-19.
+
+<GuidedProblem createProblem={() => kineticEnergyProblem()} />
+
+<GuidedProblem createProblem={() => workFunctionProblem()} />
+
+<GuidedProblem createProblem={() => thresholdProblem()} />
+
+### Exam-style questions
+
+Now try these without the steps laid out. Open the hints only if you need them.
 
 <ExamQuestion title="QUESTION ONE" subject="Sodium photocell">
 
@@ -13,6 +51,14 @@ Violet light of wavelength <strong>400 nm</strong> falls on sodium, which has a 
 <strong>(b)</strong> Calculate the maximum kinetic energy of the photoelectrons and the stopping voltage. <Level>Merit</Level>
 
 <strong>(c)</strong> Calculate the threshold wavelength for sodium. Explain why red light of 650 nm cannot eject electrons from sodium, however bright it is. <Level>Excellence</Level>
+
+<Hint title="Show hints · Question One">
+
+- <strong>(a)</strong> Use $E = hc/\lambda$ with $\lambda$ in metres (400 nm = $400\times10^{-9}$ m). Divide joules by $1.60\times10^{-19}$ to get eV.
+- <strong>(b)</strong> Use $E_{k(\text{max})} = hf - \phi$ with both energies in eV. The stopping voltage in volts is the same number as $E_{k(\text{max})}$ in eV.
+- <strong>(c)</strong> Change $\phi$ into joules, then use $\lambda_{0} = hc/\phi$. For the red light, compare the energy of <em>one</em> photon with the work function.
+
+</Hint>
 
 <ModelAnswer title="Show worked answer · Question One">
 
@@ -36,6 +82,14 @@ A student measures the stopping voltage for a metal at two frequencies: <strong>
 
 <strong>(c)</strong> Find the work function in eV and the threshold frequency. Explain why using brighter light would not change these results. <Level>Excellence</Level>
 
+<Hint title="Show hints · Question Two">
+
+- <strong>(a)</strong> $E_{k} = eV_{s}$: multiply each voltage by $1.60\times10^{-19}$.
+- <strong>(b)</strong> On a graph of $E_{k}$ against $f$ the gradient is $h$. Gradient = change in $E_{k}$ ÷ change in $f$.
+- <strong>(c)</strong> Rearrange $E_{k} = hf - \phi$ at either point to find $\phi$, then $f_{0} = \phi/h$. For brightness, ask: does it change the energy of each photon, or only the number of photons?
+
+</Hint>
+
 <ModelAnswer title="Show worked answer · Question Two">
 
 <strong>(a)</strong> $E_{k} = eV_{s}$: $1.60 \times 10^{-19} \times 1.65 = 2.64 \times 10^{-19}$ J and $1.60 \times 10^{-19} \times 3.72 = 5.95 \times 10^{-19}$ J.
@@ -57,6 +111,14 @@ A student plots stopping voltage $V_{s}$ versus frequency $f$ for a metal. The s
 <strong>(b)</strong> Use the gradient of the graph to find a value for Planck's constant. <Level>Merit</Level>
 
 <strong>(c)</strong> Describe and explain how the graph would change if (i) a metal with a larger work function were used, and (ii) brighter light were used with the original metal. <Level>Excellence</Level>
+
+<Hint title="Show hints · Question Three">
+
+- <strong>(a)</strong> The line meets the frequency axis where $V_{s} = 0$: that frequency is $f_{0}$. Then $\phi = hf_{0}$.
+- <strong>(b)</strong> Gradient = rise ÷ run = $h/e$, so $h$ = gradient × $e$.
+- <strong>(c)</strong> Look at $V_{s} = \dfrac{h}{e}f - \dfrac{\phi}{e}$. Which part depends on the metal? Does brightness appear anywhere in it?
+
+</Hint>
 
 <ModelAnswer title="Show worked answer · Question Three">
 

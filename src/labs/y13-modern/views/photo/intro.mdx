@@ -8,6 +8,12 @@ Seven ideas. 1.1.1 and 1.1.2 introduce quantised energy; 1.1.3 to 1.1.6 cover th
 
 <IntroStep title="1.1.1 · Black-body radiation and the quantisation of energy">
 
+<PlainWords>
+
+Hot objects glow. Physics before 1900 predicted they should give out an endless amount of ultraviolet, which is impossible. Planck fixed the problem by saying energy can only be given out in fixed-size packets, called quanta.
+
+</PlainWords>
+
 All hot bodies radiate. An ideal radiator is called a <strong>black body</strong>. Classical physics assumed the thermal energy of a hot body is shared among its atoms, making them vibrate and emit electromagnetic waves of every frequency.
 
 - At long wavelengths the classical prediction matched experiment.
@@ -37,6 +43,12 @@ $$
 
 <IntroStep title="1.1.2 · Photons and the electronvolt">
 
+<PlainWords>
+
+Light comes in packets called photons. Bluer light (higher frequency) means <strong>bigger</strong> packets. Brighter light means <strong>more</strong> packets, not bigger ones.
+
+</PlainWords>
+
 Light spreads out like a wave (it reflects, refracts, diffracts and interferes), but it delivers its energy in packets called <strong>photons</strong>. Each photon is one quantum of energy:
 
 <Formula>
@@ -50,6 +62,18 @@ $$
 - Higher frequency (shorter wavelength) means more energy per photon: a UV photon carries more energy than a red one.
 - Brighter light of the same colour means <em>more</em> photons per second, not more energetic ones. A beam gets dimmer as it spreads out, but the energy of each photon does not change.
 
+<WorkedExample title="Worked example · energy of a green photon">
+
+<strong>Question:</strong> find the energy of one photon of green light, wavelength 500 nm, in joules and in eV.
+
+1. Convert the wavelength to metres: $\lambda = 500\ \text{nm} = 500\times10^{-9}\ \text{m}$.
+2. Use $E = hc/\lambda$: $E = \dfrac{6.63\times10^{-34}\times3.00\times10^{8}}{500\times10^{-9}} = 3.98\times10^{-19}\ \text{J}$.
+3. To change joules into eV, divide by $1.60\times10^{-19}$: $E = \dfrac{3.98\times10^{-19}}{1.60\times10^{-19}} = 2.49\ \text{eV}$.
+
+<strong>Check:</strong> visible photons are about 1.8 to 3.1 eV, so 2.49 eV for green is sensible.
+
+</WorkedExample>
+
 Photon and particle energies are tiny, so we use the <strong>electronvolt</strong>: the work done on an electron when it moves through a potential difference of one volt.
 
 <Formula>
@@ -61,11 +85,18 @@ $$
 </Formula>
 
 - 1 J = 6.25 × 10¹⁸ eV.
+- J to eV: divide by $1.60\times10^{-19}$. eV to J: multiply by $1.60\times10^{-19}$.
 - Visible photons are about 1.8 eV (red) to 3.1 eV (violet).
 
 </IntroStep>
 
 <IntroStep title="1.1.3 · The photoelectric effect: discovery and observations">
+
+<PlainWords>
+
+Shine the right light on a metal and electrons pop out. The <strong>colour</strong> (frequency) decides whether they come out and how fast they go. The <strong>brightness</strong> only decides how many come out.
+
+</PlainWords>
 
 When some metals are illuminated by visible or ultraviolet light, electrons are emitted from the surface. This is the <strong>photoelectric effect</strong>.
 
@@ -84,6 +115,12 @@ The experiments show:
 
 <IntroStep title="1.1.4 · Why the wave model fails">
 
+<PlainWords>
+
+If light were only a spread-out wave, any light would work in the end if it was bright enough or you waited long enough. That is not what happens, so light cannot be only a wave.
+
+</PlainWords>
+
 In the wave model, the energy of light is spread evenly over the wave front, so every electron in the surface absorbs an equal small share.
 
 <table>
@@ -101,6 +138,20 @@ None of the wave predictions matches the observations. A new model of light was 
 </IntroStep>
 
 <IntroStep title="1.1.5 · Einstein's photon model and the work function">
+
+<PlainWords>
+
+Think of leaving the metal as paying an exit fee. Each photon pays for <strong>one</strong> electron, all in one go. If the photon has less energy than the fee, that electron stays put, however many photons arrive. Whatever energy is left over after paying becomes the electron's kinetic energy.
+
+<Formula>
+
+$$
+\underbrace{hf}_{\text{photon's energy}}=\underbrace{\phi}_{\text{exit fee}}+\underbrace{E_{k(\text{max})}}_{\text{left over}}
+$$
+
+</Formula>
+
+</PlainWords>
 
 In 1905 Einstein used Planck's idea: light is made of photons, each delivering one quantum $E = hf$. When a photon meets an electron it is <strong>either</strong> reflected with no loss of energy, <strong>or</strong> it gives up <strong>all</strong> its energy to that one electron.
 
@@ -130,9 +181,28 @@ $$
 - It is a <em>maximum</em> because most electrons lose some energy in collisions with atoms on the way to the surface.
 - Threshold wavelength: $\lambda_{0} = hc/\phi$.
 
+<WorkedExample title="Worked example · electrons from potassium">
+
+<strong>Question:</strong> ultraviolet light of wavelength 300 nm shines on potassium, which has a work function of 2.30 eV. Find the maximum kinetic energy of the electrons, and the threshold frequency.
+
+1. Photon energy: $E = \dfrac{hc}{\lambda} = \dfrac{6.63\times10^{-34}\times3.00\times10^{8}}{300\times10^{-9}} = 6.63\times10^{-19}\ \text{J}$.
+2. Put both energies in the same unit. In eV: $\dfrac{6.63\times10^{-19}}{1.60\times10^{-19}} = 4.14\ \text{eV}$.
+3. Pay the exit fee: $E_{k(\text{max})} = hf - \phi = 4.14 - 2.30 = 1.84\ \text{eV}$, which is $1.84\times1.60\times10^{-19} = 2.94\times10^{-19}\ \text{J}$.
+4. Threshold: the photon only just pays the fee, so $hf_{0} = \phi$. Change $\phi$ into joules first: $2.30\times1.60\times10^{-19} = 3.68\times10^{-19}$ J. Then $f_{0} = \dfrac{\phi}{h} = \dfrac{3.68\times10^{-19}}{6.63\times10^{-34}} = 5.55\times10^{14}\ \text{Hz}$.
+
+<strong>Watch out:</strong> never subtract eV from joules. Change everything to the same unit before you subtract.
+
+</WorkedExample>
+
 </IntroStep>
 
 <IntroStep title="1.1.6 · Stopping potential">
+
+<PlainWords>
+
+Push back on the electrons with a voltage. The voltage that only just stops the fastest electrons is the stopping voltage. Its value in volts is the same number as their maximum kinetic energy in electronvolts.
+
+</PlainWords>
 
 In the experiment, light of known frequency falls on the metal plate. Emitted electrons cross to a collector, and a sensitive meter shows the current. An opposing voltage $V$ is then applied, so the electrons are pulled back towards the plate they came from. The work done on each electron is $W = QV = eV$, so only electrons with enough kinetic energy still reach the collector.
 
@@ -145,6 +215,16 @@ eV_s=\tfrac{1}{2}mv_{\text{max}}^{2}=hf-\phi
 $$
 
 </Formula>
+
+<WorkedExample title="Worked example · work function from a stopping voltage">
+
+<strong>Question:</strong> light of frequency $7.50\times10^{14}$ Hz gives a stopping voltage of 0.80 V. Find the work function of the metal in eV.
+
+1. Photon energy: $hf = 6.63\times10^{-34}\times7.50\times10^{14} = 4.97\times10^{-19}\ \text{J} = \dfrac{4.97\times10^{-19}}{1.60\times10^{-19}} = 3.11\ \text{eV}$.
+2. Stopping voltage gives the kinetic energy straight away: $V_{s} = 0.80$ V, so $E_{k(\text{max})} = 0.80$ eV.
+3. Rearrange $hf = \phi + E_{k(\text{max})}$: $\phi = 3.11 - 0.80 = 2.31\ \text{eV}$.
+
+</WorkedExample>
 
 Measuring $V_{s}$ for light of several frequencies gives a straight-line graph:
 
@@ -169,6 +249,12 @@ $$
 </IntroStep>
 
 <IntroStep title="1.1.7 · Wave–particle duality">
+
+<PlainWords>
+
+Light travels and spreads out like a wave, but it hands over its energy like a particle, one photon at a time.
+
+</PlainWords>
 
 Light cannot be described by one model alone. Some experiments can only be explained if light is a <strong>wave</strong>; others only if it arrives as <strong>particles</strong> (photons). Using whichever model fits the situation is called <strong>wave–particle duality</strong>.
 
