@@ -5,6 +5,16 @@ branch (`version-1.0`, `version-1.1`, …) that never changes afterwards.
 To see or restore an older version, ask Claude, or pick the branch from the
 branch menu on GitHub.
 
+## v2.29 · 8 December 2026 (Feynman photon view)
+- Year 13 Waves: the interference simulation has a third tab, "Feynman view". It treats light as photons: one arrow for each path adds up to the chance of a photon landing at P, and photons can be fired one at a time to watch the fringes build up.
+- Year 13 Waves: the wave view labels the bright fringe orders (n = -2 to 2) on the screen, matching the path difference diagram.
+- Year 13 Waves: the "swipe the diagram sideways" hint above the path difference diagram is gone.
+
+## v2.28 · 8 December 2026 (Tabbed interference simulations)
+- Year 13 Waves: the path difference diagram and the double-slit wave view share one space, with tabs to switch between them.
+- Year 13 Waves: in the wave view, the wavelength, slit spacing and screen distance L can be dragged on the canvas, with hover hints and value labels, and the screen moves with L.
+- Every simulation frame has the same rounded corners, and simulations that swap in one space use real tabs.
+
 ## v2.27 · 3 December 2026 (Phase joins Describe the wave; figure contrast)
 - Year 13 Waves: the phase simulation and its explanation move into "1.1.5 · Describe the wave: wavelength, period and phase", replacing the three-row phase figure. The old 1.1.7 step is gone and later steps are renumbered.
 - Figures: coloured labels, curves and markers use darker forms on the light theme so they stay readable.
