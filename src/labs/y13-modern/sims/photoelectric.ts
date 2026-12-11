@@ -1,3 +1,4 @@
+import type { Point } from '../../../simulation/drawing';
 import { ELEMENTARY_CHARGE, LIGHT_SPEED, NANOMETRES_PER_METRE, PLANCK } from './constants';
 
 export type Metal = { readonly name: string; readonly workFunction: number; readonly color: string };
@@ -20,16 +21,17 @@ export const DEFAULT_METAL = METALS[1]!;
 /** Frequency is set in units of 10^14 Hz. */
 export const FREQUENCY_UNIT = 1e14;
 export const FREQUENCY_MIN = 0.5;
-export const FREQUENCY_MAX = 30;
+/** The frequency axis of the exam graphs, wide enough to pass the platinum threshold. */
+export const FREQUENCY_MAX = 16;
 export const FREQUENCY_STEP = 0.05;
 
 export const VOLTAGE_STEP = 0.02;
 export const VOLTAGE_MAX = 3;
-/** Caesium at the top frequency needs 10.33 V to stop its electrons. */
-export const VOLTAGE_MIN = -10.4;
+/** Caesium at the top frequency needs 4.54 V to stop its electrons. */
+export const VOLTAGE_MIN = -4.6;
 
 /** Top of the graph, in eV, above the largest kinetic energy the controls can reach. */
-export const GRAPH_ENERGY_MAX = 11;
+export const GRAPH_ENERGY_MAX = 5;
 
 export const photonEnergy = (frequency: number) => (PLANCK * frequency) / ELEMENTARY_CHARGE;
 
@@ -50,13 +52,64 @@ export const thresholdWavelengthNm = (workFunction: number) => wavelengthNm(thre
 /** The collector voltage that stops every electron, rounded up to a step of the voltage slider. */
 export const stoppingVoltage = (kinetic: number) => -Math.ceil(kinetic / VOLTAGE_STEP) * VOLTAGE_STEP;
 
-/** Photocurrent in microamps. Electrons turned back by a negative collector fall away as the voltage grows. */
+export const ZERO_VOLTAGE_FRACTION = 0.7;
+export const SATURATION_VOLTAGE = 1.0;
+export const MAX_SATURATION_CURRENT = 2.0;
+const CURVE_SAMPLES = 96;
+
+/** Photocurrent in microamps. Rises from zero at the stopping voltage, through ZERO_VOLTAGE_FRACTION at 0 V, to saturation at SATURATION_VOLTAGE. */
 export const photocurrent = (kinetic: number, intensityPercent: number, voltage: number) => {
   if (kinetic <= 0 || intensityPercent <= 0) return 0;
 
-  const collected = voltage >= 0 ? 1 : Math.max(0, 1 - -voltage / kinetic);
+  let collected: number;
+  if (voltage >= SATURATION_VOLTAGE) {
+    collected = 1;
+  } else if (voltage >= 0) {
+    collected = ZERO_VOLTAGE_FRACTION + (1 - ZERO_VOLTAGE_FRACTION) * (voltage / SATURATION_VOLTAGE);
+  } else {
+    collected = ZERO_VOLTAGE_FRACTION * Math.max(0, 1 - -voltage / kinetic);
+  }
 
-  return ((2.0 * intensityPercent) / 100) * collected;
+  return ((MAX_SATURATION_CURRENT * intensityPercent) / 100) * collected;
+};
+
+/** Samples the current-voltage curve from VOLTAGE_MIN to VOLTAGE_MAX, including exact kink voltages. */
+export const currentVoltageCurve = (kinetic: number, intensityPercent: number): Point[] => {
+  const step = (VOLTAGE_MAX - VOLTAGE_MIN) / CURVE_SAMPLES;
+  const voltages = Array.from({ length: CURVE_SAMPLES + 1 }, (_, index) =>
+    index === CURVE_SAMPLES ? VOLTAGE_MAX : VOLTAGE_MIN + index * step,
+  );
+  const kinks = [0, SATURATION_VOLTAGE, ...(kinetic > 0 ? [-kinetic] : [])].filter(
+    (voltage) => voltage > VOLTAGE_MIN && voltage < VOLTAGE_MAX,
+  );
+  const sorted = [...new Set([...voltages, ...kinks])].sort((a, b) => a - b);
+
+  return sorted.map((voltage) => [voltage, photocurrent(kinetic, intensityPercent, voltage)] as const);
+};
+
+const FREQUENCY_DRAG_PX_PER_UNIT = 12;
+const INTENSITY_DRAG_PX_PER_PERCENT = 1.6;
+const INTENSITY_STEP = 5;
+const VOLTAGE_DRAG_PX_PER_VOLT = 26;
+
+const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
+
+export const dragFrequency = (startUnits: number, deltaX: number, pxPerUnit = FREQUENCY_DRAG_PX_PER_UNIT) => {
+  const clamped = clamp(startUnits + deltaX / pxPerUnit, FREQUENCY_MIN, FREQUENCY_MAX);
+
+  return Number((Math.round(clamped / FREQUENCY_STEP) * FREQUENCY_STEP).toFixed(2));
+};
+
+export const dragIntensity = (startIntensity: number, deltaY: number, pxPerPercent = INTENSITY_DRAG_PX_PER_PERCENT) => {
+  const clamped = clamp(startIntensity - deltaY / pxPerPercent, 0, 100);
+
+  return Math.round(clamped / INTENSITY_STEP) * INTENSITY_STEP;
+};
+
+export const dragVoltage = (startVoltage: number, deltaX: number, pxPerVolt = VOLTAGE_DRAG_PX_PER_VOLT) => {
+  const clamped = clamp(startVoltage + deltaX / pxPerVolt, VOLTAGE_MIN, VOLTAGE_MAX);
+
+  return Number((Math.round(clamped / VOLTAGE_STEP) * VOLTAGE_STEP).toFixed(2));
 };
 
 export type RecordedPoint = {

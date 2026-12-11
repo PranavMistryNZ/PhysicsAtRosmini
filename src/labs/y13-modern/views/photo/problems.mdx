@@ -1,4 +1,5 @@
 import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+import { LabFigure } from '../../../../components/content/LabFigure';
 
 ## The photoelectric effect · practice problems
 
@@ -65,6 +66,234 @@ A student plots stopping voltage $V_{s}$ versus frequency $f$ for a metal. The s
 <strong>(b)</strong> $eV_{s} = hf - \phi$, so $V_{s} = (h/e)f - \phi /e$ and the gradient is $h/e$. Gradient = $1.24/(8.6 \times 10^{14} - 5.6 \times 10^{14}) = 4.13 \times 10^{-15}$ V s. $h = 4.13 \times 10^{-15} \times 1.60 \times 10^{-19} = 6.6 \times 10^{-34}$ J s.
 
 <strong>(c)</strong> (i) The gradient is $h/e$, which does not depend on the metal, so the new line is parallel to the first. A larger work function means each electron needs more energy to escape, so the threshold frequency $f_{0} = \phi /h$ is higher: the line is shifted to the right, and the stopping voltage is smaller at every frequency. (ii) Brighter light means more photons per second, but each photon still has energy $hf$, so the maximum kinetic energy and the stopping voltage are unchanged. The graph is exactly the same; only the current, below the stopping voltage, increases.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION FOUR" subject="Graph completion">
+
+A student shines light of several frequencies onto a clean metal cathode in a photocell and measures the maximum kinetic energy $E_{k(\text{max})}$ of the emitted electrons. The results are plotted below with a line of best fit drawn over the measured range.
+
+<LabFigure caption="Measured maximum kinetic energy versus frequency for a metal cathode.">
+<svg viewBox="0 0 460 238" role="img" aria-label="Graph of maximum kinetic energy versus frequency on graph paper with five plotted cross results and a solid straight line drawn from 6.5 to 11 times 10 to the 14 hertz, stopping short of both axes.">
+<defs>
+<pattern id="prob-q4-min" x="66" y="126" width="6" height="6" patternUnits="userSpaceOnUse">
+<path d="M 6 0 L 0 0 0 6" fill="none" stroke="currentColor" strokeWidth="0.5" opacity="0.12" />
+</pattern>
+<pattern id="prob-q4-maj" x="66" y="126" width="30" height="30" patternUnits="userSpaceOnUse">
+<rect width="30" height="30" fill="url(#prob-q4-min)" />
+<path d="M 30 0 L 0 0 0 30" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.26" />
+</pattern>
+<marker id="prob-q4-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="currentColor" strokeWidth="1.6" />
+</marker>
+</defs>
+<rect x="66" y="36" width="360" height="150" fill="url(#prob-q4-maj)" />
+<rect x="66" y="36" width="360" height="150" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.26" />
+<line x1="66" y1="126" x2="438" y2="126" className="ax" markerEnd="url(#prob-q4-arr)" />
+<line x1="66" y1="186" x2="66" y2="22" className="ax" markerEnd="url(#prob-q4-arr)" />
+<line x1="261" y1="111.08" x2="396" y2="66.33" className="c1" />
+<path d="M 273 103.11 L 279 109.11 M 273 109.11 L 279 103.11 M 303 93.17 L 309 99.17 M 303 99.17 L 309 93.17 M 333 83.22 L 339 89.22 M 333 89.22 L 339 83.22 M 363 73.28 L 369 79.28 M 363 79.28 L 369 73.28 M 393 63.33 L 399 69.33 M 393 69.33 L 399 63.33" className="c1 thin" />
+<text x="66" y="202" textAnchor="middle" className="mu">0</text>
+<text x="126" y="202" textAnchor="middle" className="mu">2</text>
+<text x="186" y="202" textAnchor="middle" className="mu">4</text>
+<text x="246" y="202" textAnchor="middle" className="mu">6</text>
+<text x="306" y="202" textAnchor="middle" className="mu">8</text>
+<text x="366" y="202" textAnchor="middle" className="mu">10</text>
+<text x="426" y="202" textAnchor="middle" className="mu">12</text>
+<text x="58" y="190" textAnchor="end" className="mu">−4</text>
+<text x="58" y="160" textAnchor="end" className="mu">−2</text>
+<text x="58" y="130" textAnchor="end" className="mu">0</text>
+<text x="58" y="100" textAnchor="end" className="mu">2</text>
+<text x="58" y="70" textAnchor="end" className="mu">4</text>
+<text x="58" y="40" textAnchor="end" className="mu">6</text>
+<text x="426" y="222" textAnchor="end" className="mu">f (×10¹⁴ Hz)</text>
+<text x="22" y="111" textAnchor="middle" className="mu" transform="rotate(-90 22 111)">E<tspan dy="3" fontSize="9">K</tspan><tspan dy="-3"> (×10⁻¹⁹ J)</tspan></text>
+</svg>
+</LabFigure>
+
+<strong>(a)</strong> By extending the line back on the graph, determine the threshold frequency $f_{0}$ and the work function $\phi$ (from the vertical intercept) in joules. <Level>Achievement</Level>
+
+<strong>(b)</strong> Use two points on the line to calculate an experimental value for Planck's constant $h$. <Level>Merit</Level>
+
+<strong>(c)</strong> Explain what would change, and what would stay the same, if the experiment were repeated using a much brighter source over the same range of frequencies. Use the photon model in your explanation. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Four">
+
+<strong>(a)</strong> Extending the line back meets the frequency axis at $f_{0} = 5.0 \times 10^{14}$ Hz. Continuing the dashed extension to $f = 0$ meets the vertical axis at $-3.3 \times 10^{-19}$ J (or $-3.32 \times 10^{-19}$ J). Because the vertical intercept is $-\phi$, the work function is $\phi = 3.3 \times 10^{-19}$ J.
+
+<strong>(b)</strong> From the equation $E_{k(\text{max})} = hf - \phi$, the gradient equals Planck's constant $h$. Using the points $(7.0 \times 10^{14}\ \text{Hz},\ 1.33 \times 10^{-19}\ \text{J})$ and $(11.0 \times 10^{14}\ \text{Hz},\ 3.98 \times 10^{-19}\ \text{J})$:
+
+$$
+h = \frac{(3.98 - 1.33) \times 10^{-19}}{(11.0 - 7.0) \times 10^{14}} = \frac{2.65 \times 10^{-19}}{4.0 \times 10^{14}} = 6.63 \times 10^{-34}\ \text{J s}
+$$
+
+<strong>(c)</strong> A brighter source delivers more photons per second, so more electrons are emitted per second and the photocurrent increases. However, light energy arrives in discrete photons of energy $E = hf$, and one electron absorbs one photon. Increasing the brightness does not change the energy of each photon, so the maximum kinetic energy $E_{k(\text{max})} = hf - \phi$ at each frequency, the threshold frequency $f_{0}$, the work function $\phi$ and the gradient $h$ all stay the same: the line on the graph does not change.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION FIVE" subject="Two emitter surfaces">
+
+The graph shows maximum kinetic energy $E_{k(\text{max})}$ against frequency $f$ for two different emitter surfaces, <strong>P</strong> and <strong>Q</strong>.
+
+<LabFigure caption="Maximum kinetic energy versus frequency for two emitter surfaces, P and Q.">
+<svg viewBox="0 0 440 232" role="img" aria-label="Graph of maximum kinetic energy versus frequency on graph paper showing two parallel straight lines starting on the frequency axis for emitter surfaces P and Q.">
+<defs>
+<pattern id="prob-q5-min" x="70" y="188" width="8" height="8" patternUnits="userSpaceOnUse">
+<path d="M 8 0 L 0 0 0 8" fill="none" stroke="currentColor" strokeWidth="0.5" opacity="0.12" />
+</pattern>
+<pattern id="prob-q5-maj" x="70" y="188" width="32" height="32" patternUnits="userSpaceOnUse">
+<rect width="32" height="32" fill="url(#prob-q5-min)" />
+<path d="M 32 0 L 0 0 0 32" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.26" />
+</pattern>
+<marker id="prob-q5-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="currentColor" strokeWidth="1.6" />
+</marker>
+</defs>
+<rect x="70" y="28" width="320" height="160" fill="url(#prob-q5-maj)" />
+<rect x="70" y="28" width="320" height="160" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.26" />
+<line x1="70" y1="188" x2="404" y2="188" className="ax" markerEnd="url(#prob-q5-arr)" />
+<line x1="70" y1="188" x2="70" y2="14" className="ax" markerEnd="url(#prob-q5-arr)" />
+<line x1="150" y1="188" x2="390" y2="28.88" className="c1" />
+<line x1="262" y1="188" x2="390" y2="103.14" className="c2" />
+<path d="M 195 153.2 L 201 159.2 M 195 159.2 L 201 153.2 M 259 110.7 L 265 116.7 M 259 116.7 L 265 110.7 M 323 68.3 L 329 74.3 M 323 74.3 L 329 68.3" className="c1 thin" />
+<path d="M 291 163.8 L 297 169.8 M 291 169.8 L 297 163.8 M 323 142.6 L 329 148.6 M 323 148.6 L 329 142.6 M 355 121.3 L 361 127.3 M 355 127.3 L 361 121.3" className="c2 thin" />
+<text x="70" y="204" textAnchor="middle" className="mu">0</text>
+<text x="134" y="204" textAnchor="middle" className="mu">2</text>
+<text x="198" y="204" textAnchor="middle" className="mu">4</text>
+<text x="262" y="204" textAnchor="middle" className="mu">6</text>
+<text x="326" y="204" textAnchor="middle" className="mu">8</text>
+<text x="390" y="204" textAnchor="middle" className="mu">10</text>
+<text x="62" y="192" textAnchor="end" className="mu">0</text>
+<text x="62" y="160" textAnchor="end" className="mu">1</text>
+<text x="62" y="128" textAnchor="end" className="mu">2</text>
+<text x="62" y="96" textAnchor="end" className="mu">3</text>
+<text x="62" y="64" textAnchor="end" className="mu">4</text>
+<text x="62" y="32" textAnchor="end" className="mu">5</text>
+<text x="390" y="222" textAnchor="end" className="mu">f (×10¹⁴ Hz)</text>
+<text x="22" y="108" textAnchor="middle" className="mu" transform="rotate(-90 22 108)">E<tspan dy="3" fontSize="9">K</tspan><tspan dy="-3"> (×10⁻¹⁹ J)</tspan></text>
+<text x="282" y="68" textAnchor="end" className="t1">Surface P</text>
+<text x="352" y="156" className="t2">Surface Q</text>
+</svg>
+</LabFigure>
+
+<strong>(a)</strong> Explain why the two lines are parallel. Calculate the work function of surface Q in joules and in eV. <Level>Achievement</Level>
+
+<strong>(b)</strong> Near-infrared radiation of frequency $3.4 \times 10^{14}$ Hz is shone onto both surfaces. Identify which surface emits photoelectrons and explain why, using values from the graph. <Level>Merit</Level>
+
+<strong>(c)</strong> The infrared source is replaced with violet light of frequency $7.5 \times 10^{14}$ Hz. Describe and explain what happens at each surface, and compare the maximum kinetic energies of the emitted electrons. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Five">
+
+<strong>(a)</strong> From $E_{k(\text{max})} = hf - \phi$, the gradient of both lines is Planck's constant $h$, a universal constant that does not depend on the surface, so the lines are parallel. Surface Q meets the frequency axis at $f_{0,\text{Q}} = 6.0 \times 10^{14}$ Hz. Its work function is $\phi_{\text{Q}} = hf_{0,\text{Q}} = 6.63 \times 10^{-34} \times 6.0 \times 10^{14} = 3.98 \times 10^{-19}$ J. In eV: $3.98 \times 10^{-19} / 1.60 \times 10^{-19} = 2.49$ eV.
+
+<strong>(b)</strong> Only <strong>surface P</strong> emits photoelectrons. From the graph, surface P has a threshold frequency of $2.5 \times 10^{14}$ Hz ($\phi_{\text{P}} = 1.66 \times 10^{-19}$ J) while surface Q has $f_{0,\text{Q}} = 6.0 \times 10^{14}$ Hz. A photon of frequency $3.4 \times 10^{14}$ Hz carries energy $E = hf = 6.63 \times 10^{-34} \times 3.4 \times 10^{14} = 2.25 \times 10^{-19}$ J. Since $3.4 \times 10^{14}\ \text{Hz} > 2.5 \times 10^{14}\ \text{Hz}$ ($E > \phi_{\text{P}}$), electrons are emitted from P with $E_{k(\text{max})} = 0.60 \times 10^{-19}$ J. For Q, $3.4 \times 10^{14}\ \text{Hz} < 6.0 \times 10^{14}\ \text{Hz}$ ($E < \phi_{\text{Q}}$), so no single photon has enough energy to free an electron from Q.
+
+<strong>(c)</strong> A violet photon has energy $E = 6.63 \times 10^{-34} \times 7.5 \times 10^{14} = 4.97 \times 10^{-19}$ J ($3.11$ eV). Since $7.5 \times 10^{14}$ Hz is greater than the threshold frequency of both surfaces, <strong>both P and Q emit electrons</strong>. Electrons emitted from surface P have a greater maximum kinetic energy ($E_{k,\text{P}} = 4.97 \times 10^{-19} - 1.66 \times 10^{-19} = 3.31 \times 10^{-19}$ J, or $2.07$ eV) than those from surface Q ($E_{k,\text{Q}} = 4.97 \times 10^{-19} - 3.98 \times 10^{-19} = 0.99 \times 10^{-19}$ J, or $0.62$ eV), because less of the photon's energy is needed to overcome P's smaller work function.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION SIX" subject="Filters and saturation">
+
+White light from a lamp passes through a colour filter onto a potassium emitter plate ($\phi = 2.30$ eV) inside an evacuated photocell connected to a microammeter and a variable d.c. supply.
+
+<LabFigure caption="White light passes through a colour filter onto a potassium photocell connected to a variable d.c. supply and a microammeter.">
+<svg viewBox="0 0 460 226" role="img" aria-label="Circuit diagram of a photocell: white light passes through a colour filter onto a curved emitter plate shaped like a left parenthesis inside a glass envelope, facing a small collector plate, wired in series with a microammeter and a variable d.c. supply drawn as a cell with a diagonal arrow.">
+<defs>
+<marker id="prob-q6-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="currentColor" strokeWidth="1.6" />
+</marker>
+</defs>
+<circle cx="210" cy="86" r="52" className="ring" />
+<path d="M 178 54 Q 158 86 178 118" className="c1" />
+<line x1="244" y1="74" x2="244" y2="98" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+<line x1="168" y1="86" x2="104" y2="86" className="ax" />
+<line x1="104" y1="86" x2="104" y2="178" className="ax" />
+<line x1="104" y1="178" x2="202" y2="178" className="ax" />
+<line x1="244" y1="86" x2="322" y2="86" className="ax" />
+<line x1="322" y1="86" x2="322" y2="115" className="ax" />
+<circle cx="322" cy="132" r="17" className="ax" />
+<text x="322" y="136" textAnchor="middle" className="mu" fontWeight="600">µA</text>
+<line x1="322" y1="149" x2="322" y2="178" className="ax" />
+<line x1="322" y1="178" x2="220" y2="178" className="ax" />
+<line x1="202" y1="164" x2="202" y2="192" stroke="currentColor" strokeWidth="1.8" />
+<line x1="220" y1="170" x2="220" y2="186" stroke="currentColor" strokeWidth="3.8" />
+<line x1="188" y1="198" x2="238" y2="158" className="c3 thin" markerEnd="url(#prob-q6-arr)" />
+<line x1="320" y1="18" x2="280" y2="38" className="mu" stroke="currentColor" strokeWidth="1.6" markerEnd="url(#prob-q6-arr)" />
+<rect x="264" y="28" width="10" height="28" rx="2" transform="rotate(-26 269 42)" className="f1" opacity="0.65" />
+<line x1="264" y1="46" x2="176" y2="80" className="c1 thin" markerEnd="url(#prob-q6-arr)" />
+<text x="326" y="20" className="mu">white light</text>
+<text x="284" y="54" className="t1">colour filter</text>
+<text x="150" y="46" textAnchor="end" className="t1">emitter plate</text>
+<text x="268" y="77" className="mu">collector plate</text>
+<text x="345" y="136" className="mu">microammeter</text>
+<text x="211" y="214" textAnchor="middle" className="mu">variable d.c. supply</text>
+</svg>
+</LabFigure>
+
+<strong>(a)</strong> With a blue filter in place, light of frequency $6.40 \times 10^{14}$ Hz reaches the emitter. Calculate the energy of one photon in joules and in eV. <Level>Achievement</Level>
+
+<strong>(b)</strong> With the blue filter in place, the supply is connected to attract photoelectrons towards the collector. As the supply voltage is increased from $0$ V, the microammeter reading rises and then levels off at a constant value above about $+1$ V. Explain why. <Level>Merit</Level>
+
+<strong>(c)</strong> The supply is reversed to apply an opposing voltage of $-0.40$ V, and the blue filter is replaced with a red filter ($f = 4.50 \times 10^{14}$ Hz). Explain why turning up the lamp's brightness produces no current with the red filter, whereas switching to a violet filter ($f = 7.20 \times 10^{14}$ Hz) gives a current on the microammeter. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Six">
+
+<strong>(a)</strong> $E = hf = 6.63 \times 10^{-34} \times 6.40 \times 10^{14} = 4.24 \times 10^{-19}$ J. In eV: $4.24 \times 10^{-19} / 1.60 \times 10^{-19} = 2.65$ eV.
+
+<strong>(b)</strong> Photoelectrons are emitted with a range of kinetic energies and directions, so at $0$ V some electrons do not reach the collector. Making the collector more positive attracts a larger proportion of the emitted electrons across the tube, so the current rises. Once the voltage reaches about $+1$ V, every emitted electron is already being collected. Increasing the voltage further cannot collect more electrons than the rate at which photons release them, so the current reaches a constant saturation value.
+
+<strong>(c)</strong> A red photon carries energy $E = hf = 6.63 \times 10^{-34} \times 4.50 \times 10^{14} = 2.98 \times 10^{-19}$ J $= 1.86$ eV, which is less than potassium's work function ($2.30$ eV). One electron absorbs one photon, so no electron gains enough energy to escape. Making the lamp brighter sends more photons per second, not more energy per photon, so still zero electrons are emitted and the current stays zero. With the violet filter, each photon has $E = 6.63 \times 10^{-34} \times 7.20 \times 10^{14} = 4.77 \times 10^{-19}$ J $= 2.98$ eV $> 2.30$ eV, freeing electrons with up to $E_{k(\text{max})} = 2.98 - 2.30 = 0.68$ eV. Since $0.68$ eV is greater than the $0.40$ eV needed to overcome the $-0.40$ V opposing voltage, the fastest electrons reach the collector and produce a current.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION SEVEN" subject="Evidence for the particle model">
+
+A student measures the stopping voltage $V_{s}$ of a metal emitter at five frequencies of ultraviolet light and records the results in the table below.
+
+<table>
+<thead>
+<tr><th>Frequency, $f$ ($\times 10^{14}$ Hz)</th><th>Stopping voltage, $V_{s}$ (V)</th></tr>
+</thead>
+<tbody>
+<tr><td>9.0</td><td>0.41</td></tr>
+<tr><td>10.0</td><td>0.83</td></tr>
+<tr><td>11.0</td><td>1.24</td></tr>
+<tr><td>12.0</td><td>1.66</td></tr>
+<tr><td>13.0</td><td>2.07</td></tr>
+</tbody>
+</table>
+
+<strong>(a)</strong> If these results are plotted with $V_{s}$ on the vertical axis and $f$ on the horizontal axis, state what the horizontal intercept and the extrapolated vertical intercept represent. <Level>Achievement</Level>
+
+<strong>(b)</strong> Use the data in the table to determine the metal's threshold frequency $f_{0}$ and its work function $\phi$ in joules. <Level>Merit</Level>
+
+<strong>(c)</strong> Name <strong>three</strong> photoelectric observations that the classical wave model cannot explain, and explain how the photon model accounts for each one. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Seven">
+
+<strong>(a)</strong> The horizontal intercept (where $V_{s} = 0$) represents the <strong>threshold frequency</strong> $f_{0}$, the minimum frequency needed to emit electrons. The extrapolated vertical intercept (at $f = 0$) represents $-\phi /e$, where $\phi$ is the work function of the metal.
+
+<strong>(b)</strong> From $eV_{s} = hf - \phi$, $V_{s} = (h/e)f - \phi /e$. Using the first and last points, the gradient is:
+
+$$
+\frac{h}{e} = \frac{2.07 - 0.41}{(13.0 - 9.0) \times 10^{14}} = \frac{1.66}{4.0 \times 10^{14}} = 4.15 \times 10^{-15}\ \text{V s}
+$$
+
+Each increase of $1.0 \times 10^{14}$ Hz increases $V_{s}$ by $0.415$ V, so stepping back from $9.0 \times 10^{14}$ Hz ($V_{s} = 0.41$ V) gives $V_{s} = 0$ at $f_{0} = 8.0 \times 10^{14}$ Hz (horizontal intercept). Equivalently, $f_{0} = 9.0 \times 10^{14} - 0.41 / (4.15 \times 10^{-15}) = 8.0 \times 10^{14}$ Hz. Extrapolating to $f = 0$ gives a vertical intercept of $-(4.15 \times 10^{-15}) \times (8.0 \times 10^{14}) = -3.32$ V $= -\phi /e$, so $\phi = e \times 3.32 = 5.31 \times 10^{-19}$ J (or $\phi = hf_{0} = 6.63 \times 10^{-34} \times 8.0 \times 10^{14} = 5.30 \times 10^{-19}$ J $= 3.31$ eV).
+
+<strong>(c)</strong> Three observations the wave model fails to explain:
+
+- <strong>Threshold frequency:</strong> Wave theory predicts any frequency should eject electrons if the wave is intense enough, yet no emission occurs below $f_{0}$. In the photon model, one electron absorbs one photon of energy $hf$, so emission happens only when $hf \ge \phi$.
+- <strong>No time delay:</strong> Wave theory spreads energy over the wavefront, predicting dim light should take time to build up enough energy. In reality emission is instant even for very dim light, because one electron receives the whole energy $hf$ of a single photon at once.
+- <strong>Maximum kinetic energy independent of intensity:</strong> Wave theory predicts brighter light (larger amplitude) should give faster electrons. In fact $E_{k(\text{max})}$ depends only on frequency, because higher intensity only increases the number of photons per second, leaving each photon's energy $hf$ and $E_{k(\text{max})} = hf - \phi$ unchanged.
 
 </ModelAnswer>
 

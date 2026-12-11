@@ -6,7 +6,7 @@ import { PhotoelectricSim } from '../../sims/PhotoelectricSim';
 
 ## Photoelectric lab
 
-Light shines through the glass of an evacuated tube onto the <strong>emitter</strong> plate. Electrons freed from the emitter cross the vacuum to the <strong>collector</strong> and return through the circuit, where the <strong>microammeter</strong> (in series with the tube) measures the current. The <strong>voltmeter</strong> (across the tube) reads the collector voltage set by the variable supply: a negative voltage repels the electrons. Choose the emitter metal, the wavelength and the brightness. Find the <strong>stopping voltage</strong> where the current just falls to zero, then press <strong>Record point</strong> and build a graph of $E_{k(\text{max})}$ versus frequency.
+Light shines through the glass of an evacuated tube onto the <strong>emitter</strong> plate. Electrons freed from the emitter cross the vacuum to the <strong>collector</strong> and return through the circuit, where the <strong>microammeter</strong> (in series with the tube) measures the current. The <strong>voltmeter</strong> (across the tube) reads the collector voltage set by the variable supply: a negative voltage repels the electrons. Choose the emitter metal, the light frequency, the brightness and the collector voltage. Find the <strong>stopping voltage</strong> where the current just falls to zero, then press <strong>Record point</strong> to build a graph of $E_{k(\text{max})}$ or $V_{s}$ versus frequency, or switch to the <strong>Current against voltage</strong> graph and use <strong>Keep curve</strong> to compare settings.
 
 <PhotoelectricSim />
 
@@ -71,9 +71,54 @@ The same electron energy can be written three ways. In an experiment you measure
 <IntroStep title="Graph 1 · Maximum kinetic energy versus frequency">
 
 <LabFigure caption="Maximum kinetic energy versus frequency for two metals.">
-
-<svg viewBox="0 0 520 262" role="img" aria-label="Graph of maximum kinetic energy versus frequency: a straight line starting at the threshold frequency, with a dashed extension back to minus the work function on the energy axis, and a parallel line for a second metal."> <line x1="70" y1="170" x2="490" y2="170" className="ax" /><line x1="70" y1="20" x2="70" y2="248" className="ax" /> <line x1="70" y1="235" x2="200" y2="170" className="c1 dash" /><line x1="200" y1="170" x2="460" y2="40" className="c1" /> <line x1="300" y1="170" x2="480" y2="80" className="c2" /> <circle cx="200" cy="170" r="4" className="f1" /><circle cx="300" cy="170" r="4" className="f2" /><circle cx="70" cy="235" r="4" className="f1" /> <line x1="330" y1="105" x2="400" y2="105" className="guide" /><line x1="400" y1="105" x2="400" y2="70" className="guide" /> <text x="490" y="188" textAnchor="end" className="mu">frequency, f →</text><text x="62" y="28" textAnchor="end" className="mu">E<tspan dy="3" fontSize="9">k(max)</tspan></text> <text x="208" y="190" className="t1">f₀ (metal A)</text><text x="308" y="190" className="t2">f₀ (metal B)</text> <text x="78" y="250" className="t1">intercept = −φ</text><text x="322" y="62" textAnchor="end" className="t1">gradient = h</text> <text x="490" y="158" textAnchor="end" className="t2">metal B: larger φ</text> <text x="130" y="160" textAnchor="middle" className="mu">no electrons</text> </svg>
-
+<svg viewBox="0 0 460 238" role="img" aria-label="Graph of maximum kinetic energy versus frequency on graph paper: a straight line with small cross data points starting at the threshold frequency, a dashed extension back to minus the work function on the vertical axis, and a parallel line for a second metal.">
+<defs>
+<pattern id="pe-g1-min" x="66" y="126" width="6" height="6" patternUnits="userSpaceOnUse">
+<path d="M 6 0 L 0 0 0 6" fill="none" stroke="currentColor" strokeWidth="0.5" opacity="0.12" />
+</pattern>
+<pattern id="pe-g1-maj" x="66" y="126" width="30" height="30" patternUnits="userSpaceOnUse">
+<rect width="30" height="30" fill="url(#pe-g1-min)" />
+<path d="M 30 0 L 0 0 0 30" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.26" />
+</pattern>
+<marker id="pe-g1-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="currentColor" strokeWidth="1.6" />
+</marker>
+</defs>
+<rect x="66" y="36" width="360" height="150" fill="url(#pe-g1-maj)" />
+<rect x="66" y="36" width="360" height="150" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.26" />
+<line x1="66" y1="126" x2="438" y2="126" className="ax" markerEnd="url(#pe-g1-arr)" />
+<line x1="66" y1="186" x2="66" y2="22" className="ax" markerEnd="url(#pe-g1-arr)" />
+<line x1="66" y1="180.75" x2="231" y2="126" className="c1 dash" />
+<line x1="231" y1="126" x2="426" y2="61.35" className="c1" />
+<line x1="276" y1="126" x2="426" y2="76.2" className="c2" />
+<path d="M 243 118.05 L 249 124.05 M 243 124.05 L 249 118.05 M 273 108.15 L 279 114.15 M 273 114.15 L 279 108.15 M 303 98.25 L 309 104.25 M 303 104.25 L 309 98.25 M 333 88.2 L 339 94.2 M 333 94.2 L 339 88.2 M 363 78.3 L 369 84.3 M 363 84.3 L 369 78.3 M 393 68.4 L 399 74.4 M 393 74.4 L 399 68.4" className="c1 thin" />
+<line x1="306" y1="101.25" x2="366" y2="101.25" className="guide" />
+<line x1="366" y1="101.25" x2="366" y2="81.3" className="guide" />
+<circle cx="231" cy="126" r="3.5" className="f1" />
+<circle cx="276" cy="126" r="3.5" className="f2" />
+<circle cx="66" cy="180.75" r="3.5" className="f1" />
+<text x="66" y="202" textAnchor="middle" className="mu">0</text>
+<text x="126" y="202" textAnchor="middle" className="mu">2</text>
+<text x="186" y="202" textAnchor="middle" className="mu">4</text>
+<text x="246" y="202" textAnchor="middle" className="mu">6</text>
+<text x="306" y="202" textAnchor="middle" className="mu">8</text>
+<text x="366" y="202" textAnchor="middle" className="mu">10</text>
+<text x="426" y="202" textAnchor="middle" className="mu">12</text>
+<text x="58" y="190" textAnchor="end" className="mu">−4</text>
+<text x="58" y="160" textAnchor="end" className="mu">−2</text>
+<text x="58" y="130" textAnchor="end" className="mu">0</text>
+<text x="58" y="100" textAnchor="end" className="mu">2</text>
+<text x="58" y="70" textAnchor="end" className="mu">4</text>
+<text x="58" y="40" textAnchor="end" className="mu">6</text>
+<text x="426" y="222" textAnchor="end" className="mu">f (×10¹⁴ Hz)</text>
+<text x="22" y="111" textAnchor="middle" className="mu" transform="rotate(-90 22 111)">E<tspan dy="3" fontSize="9">K</tspan><tspan dy="-3"> (×10⁻¹⁹ J)</tspan></text>
+<text x="224" y="116" textAnchor="end" className="t1">f₀ (A)</text>
+<text x="280" y="148" className="t2">f₀ (B)</text>
+<text x="58" y="175" textAnchor="end" className="t1">−φ</text>
+<text x="328" y="68" textAnchor="end" className="t1">gradient = h</text>
+<text x="422" y="124" textAnchor="end" className="t2">metal B: larger φ</text>
+<text x="136" y="116" textAnchor="middle" className="mu">no electrons</text>
+</svg>
 </LabFigure>
 
 From $E_{k(\text{max})} = hf - \phi$, which has the form $y = mx + c$:
@@ -97,9 +142,55 @@ From $E_{k(\text{max})} = hf - \phi$, which has the form $y = mx + c$:
 <IntroStep title="Graph 2 · Stopping voltage versus frequency">
 
 <LabFigure caption="Stopping voltage versus frequency for two metals.">
-
-<svg viewBox="0 0 520 262" role="img" aria-label="Graph of stopping voltage versus frequency: a straight line starting at the threshold frequency, with a dashed extension back to minus the work function divided by e on the voltage axis, and a parallel line for a second metal."> <line x1="70" y1="170" x2="490" y2="170" className="ax" /><line x1="70" y1="20" x2="70" y2="248" className="ax" /> <line x1="70" y1="235" x2="200" y2="170" className="c1 dash" /><line x1="200" y1="170" x2="460" y2="40" className="c1" /> <line x1="300" y1="170" x2="480" y2="80" className="c2" /> <circle cx="200" cy="170" r="4" className="f1" /><circle cx="300" cy="170" r="4" className="f2" /><circle cx="70" cy="235" r="4" className="f1" /> <line x1="330" y1="105" x2="400" y2="105" className="guide" /><line x1="400" y1="105" x2="400" y2="70" className="guide" /> <text x="490" y="188" textAnchor="end" className="mu">frequency, f →</text><text x="62" y="28" textAnchor="end" className="mu">V<tspan dy="3" fontSize="9">s</tspan></text> <text x="208" y="190" className="t1">f₀ (metal A)</text><text x="308" y="190" className="t2">f₀ (metal B)</text> <text x="78" y="250" className="t1">intercept = −φ/e</text><text x="322" y="62" textAnchor="end" className="t1">gradient = h/e</text> <text x="490" y="158" textAnchor="end" className="t2">metal B: larger φ</text> <text x="130" y="160" textAnchor="middle" className="mu">no electrons</text> </svg>
-
+<svg viewBox="0 0 460 250" role="img" aria-label="Graph of stopping voltage versus frequency on graph paper: a straight line with small cross data points starting at the threshold frequency, a dashed extension back to minus the work function divided by e on the voltage axis, and a parallel line for a second metal.">
+<defs>
+<pattern id="pe-g2-min" x="66" y="120" width="6" height="6" patternUnits="userSpaceOnUse">
+<path d="M 6 0 L 0 0 0 6" fill="none" stroke="currentColor" strokeWidth="0.5" opacity="0.12" />
+</pattern>
+<pattern id="pe-g2-maj" x="66" y="120" width="30" height="30" patternUnits="userSpaceOnUse">
+<rect width="30" height="30" fill="url(#pe-g2-min)" />
+<path d="M 30 0 L 0 0 0 30" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.26" />
+</pattern>
+<marker id="pe-g2-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="currentColor" strokeWidth="1.6" />
+</marker>
+</defs>
+<rect x="66" y="30" width="360" height="180" fill="url(#pe-g2-maj)" />
+<rect x="66" y="30" width="360" height="180" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.26" />
+<line x1="66" y1="120" x2="438" y2="120" className="ax" markerEnd="url(#pe-g2-arr)" />
+<line x1="66" y1="210" x2="66" y2="18" className="ax" markerEnd="url(#pe-g2-arr)" />
+<line x1="66" y1="188.4" x2="231" y2="120" className="c1 dash" />
+<line x1="231" y1="120" x2="426" y2="39.3" className="c1" />
+<line x1="276" y1="120" x2="426" y2="57.9" className="c2" />
+<path d="M 243 110.7 L 249 116.7 M 243 116.7 L 249 110.7 M 273 98.4 L 279 104.4 M 273 104.4 L 279 98.4 M 303 85.8 L 309 91.8 M 303 91.8 L 309 85.8 M 333 73.5 L 339 79.5 M 333 79.5 L 339 73.5 M 363 61.2 L 369 67.2 M 363 67.2 L 369 61.2 M 393 48.6 L 399 54.6 M 393 54.6 L 399 48.6" className="c1 thin" />
+<line x1="306" y1="88.8" x2="366" y2="88.8" className="guide" />
+<line x1="366" y1="88.8" x2="366" y2="64.2" className="guide" />
+<circle cx="231" cy="120" r="3.5" className="f1" />
+<circle cx="276" cy="120" r="3.5" className="f2" />
+<circle cx="66" cy="188.4" r="3.5" className="f1" />
+<text x="66" y="135" textAnchor="middle" className="mu">0</text>
+<text x="126" y="135" textAnchor="middle" className="mu">2</text>
+<text x="186" y="135" textAnchor="middle" className="mu">4</text>
+<text x="246" y="135" textAnchor="middle" className="mu">6</text>
+<text x="306" y="135" textAnchor="middle" className="mu">8</text>
+<text x="366" y="135" textAnchor="middle" className="mu">10</text>
+<text x="426" y="135" textAnchor="middle" className="mu">12</text>
+<text x="58" y="214" textAnchor="end" className="mu">−3</text>
+<text x="58" y="184" textAnchor="end" className="mu">−2</text>
+<text x="58" y="154" textAnchor="end" className="mu">−1</text>
+<text x="58" y="124" textAnchor="end" className="mu">0</text>
+<text x="58" y="94" textAnchor="end" className="mu">1</text>
+<text x="58" y="64" textAnchor="end" className="mu">2</text>
+<text x="58" y="34" textAnchor="end" className="mu">3</text>
+<text x="426" y="228" textAnchor="end" className="mu">f (×10¹⁴ Hz)</text>
+<text x="22" y="120" textAnchor="middle" className="mu" transform="rotate(-90 22 120)">Stopping voltage (V)</text>
+<text x="226" y="112" textAnchor="end" className="t1">f₀ (A)</text>
+<text x="280" y="148" className="t2">f₀ (B)</text>
+<text x="58" y="201" textAnchor="end" className="t1">−φ/e</text>
+<text x="328" y="54" textAnchor="end" className="t1">gradient = h/e</text>
+<text x="422" y="118" textAnchor="end" className="t2">metal B: larger φ</text>
+<text x="136" y="112" textAnchor="middle" className="mu">no electrons</text>
+</svg>
 </LabFigure>
 
 The stopping voltage measures the maximum kinetic energy, $eV_{s} = E_{k(\text{max})}$, so $V_{s} = \dfrac{h}{e}f - \dfrac{\phi}{e}$. It is Graph 1 with the vertical axis divided by $e$.
@@ -121,14 +212,50 @@ The stopping voltage measures the maximum kinetic energy, $eV_{s} = E_{k(\text{m
 <IntroStep title="Graph 3 · Current versus voltage, different intensities">
 
 <LabFigure caption="Current versus voltage: same frequency, three intensities.">
-
-<svg viewBox="0 0 520 236" role="img" aria-label="Graph of photocurrent versus collector voltage for three light intensities at the same frequency. All three curves reach zero at the same negative stopping voltage and level off at different saturation currents."> <line x1="50" y1="200" x2="490" y2="200" className="ax" /><line x1="270" y1="24" x2="270" y2="212" className="ax" /><text x="490" y="218" textAnchor="end" className="mu">collector voltage, V →</text><text x="278" y="30" className="mu">current, I</text><text x="270" y="228" textAnchor="middle" className="mu">0</text><text x="60" y="218" className="mu">negative (opposing)</text><path d="M166 200 C230 200 262 50 312 50 L480 50" className="c1" /><path d="M166 200 C230 200 262 100 312 100 L480 100" className="c3" /><path d="M166 200 C230 200 262 150 312 150 L480 150" className="c2" /> <circle cx="166" cy="200" r="4" className="f1" /><text x="158" y="190" textAnchor="end" className="t1">−Vs (same for all)</text> <text x="486" y="42" textAnchor="end" className="t1">high intensity</text><text x="486" y="92" textAnchor="end" className="t3">medium intensity</text><text x="486" y="142" textAnchor="end" className="t2">low intensity</text> </svg>
-
+<svg viewBox="0 0 460 218" role="img" aria-label="Graph of photocurrent versus supply voltage on graph paper for three light intensities at the same frequency. All three curves reach zero at the same negative stopping voltage, rise past zero volts, and level off at different saturation currents around +1 V.">
+<defs>
+<pattern id="pe-g3-min" x="66" y="36" width="6" height="6" patternUnits="userSpaceOnUse">
+<path d="M 6 0 L 0 0 0 6" fill="none" stroke="currentColor" strokeWidth="0.5" opacity="0.12" />
+</pattern>
+<pattern id="pe-g3-maj" x="66" y="36" width="30" height="30" patternUnits="userSpaceOnUse">
+<rect width="30" height="30" fill="url(#pe-g3-min)" />
+<path d="M 30 0 L 0 0 0 30" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.26" />
+</pattern>
+<marker id="pe-g3-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="currentColor" strokeWidth="1.6" />
+</marker>
+</defs>
+<rect x="66" y="36" width="360" height="120" fill="url(#pe-g3-maj)" />
+<rect x="66" y="36" width="360" height="120" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.26" />
+<line x1="66" y1="156" x2="438" y2="156" className="ax" markerEnd="url(#pe-g3-arr)" />
+<line x1="246" y1="156" x2="246" y2="20" className="ax" markerEnd="url(#pe-g3-arr)" />
+<path d="M 156 156 C 204 156, 252 36, 306 36 L 426 36" className="c1" />
+<path d="M 156 156 C 204 156, 252 78, 306 78 L 426 78" className="c3" />
+<path d="M 156 156 C 204 156, 252 120, 306 120 L 426 120" className="c2" />
+<circle cx="156" cy="156" r="3.5" className="f1" />
+<text x="66" y="174" textAnchor="middle" className="mu">−3</text>
+<text x="126" y="174" textAnchor="middle" className="mu">−2</text>
+<text x="186" y="174" textAnchor="middle" className="mu">−1</text>
+<text x="246" y="174" textAnchor="middle" className="mu">0</text>
+<text x="306" y="174" textAnchor="middle" className="mu">+1</text>
+<text x="366" y="174" textAnchor="middle" className="mu">+2</text>
+<text x="426" y="174" textAnchor="middle" className="mu">+3</text>
+<text x="238" y="129" textAnchor="end" className="mu">0.5</text>
+<text x="238" y="99" textAnchor="end" className="mu">1.0</text>
+<text x="238" y="69" textAnchor="end" className="mu">1.5</text>
+<text x="238" y="39" textAnchor="end" className="mu">2.0</text>
+<text x="426" y="196" textAnchor="end" className="mu">Supply voltage (V)</text>
+<text x="256" y="24" className="mu">Current (µA)</text>
+<text x="148" y="146" textAnchor="end" className="t1">−V<tspan dy="2" fontSize="9">s</tspan><tspan dy="-2"> (same)</tspan></text>
+<text x="422" y="52" textAnchor="end" className="t1">high intensity</text>
+<text x="422" y="94" textAnchor="end" className="t3">medium intensity</text>
+<text x="422" y="136" textAnchor="end" className="t2">low intensity</text>
+</svg>
 </LabFigure>
 
 The frequency is fixed and only the brightness changes.
 
-- <strong>Positive voltage:</strong> every emitted electron is collected, so the current levels off at a <strong>saturation current</strong>. Brighter light means more photons per second, more electrons per second and a higher saturation current.
+- <strong>Positive voltage:</strong> the current rises from $0$ V until, around $+1$ V, every emitted electron is collected and the current levels off at a <strong>saturation current</strong>. Brighter light means more photons per second, more electrons per second and a higher saturation current.
 - <strong>Negative voltage:</strong> the electrons are slowed, and only the faster ones arrive, so the current falls. It falls gradually because the electrons have a range of kinetic energies.
 - <strong>Stopping voltage:</strong> all three curves reach zero at the <em>same</em> $-V_{s}$, because the maximum kinetic energy depends on the frequency, not the intensity.
 
@@ -136,7 +263,7 @@ The frequency is fixed and only the brightness changes.
 
 - "Brighter light needs a bigger stopping voltage." The photons are more numerous, not more energetic, so $V_{s}$ is unchanged.
 - "Increasing the positive voltage keeps increasing the current." Once every electron is collected, a larger voltage cannot collect more. Only brighter light can.
-- "The current is zero at zero voltage." Electrons leave with kinetic energy, so they reach the collector with no help.
+- "The current is zero at zero voltage." Electrons leave with kinetic energy, so many reach the collector with no applied voltage.
 
 </Misconceptions>
 
@@ -145,15 +272,53 @@ The frequency is fixed and only the brightness changes.
 <IntroStep title="Graph 4 · Current versus voltage, different frequencies">
 
 <LabFigure caption="Current versus voltage: three frequencies, the same number of photons per second.">
-
-<svg viewBox="0 0 520 236" role="img" aria-label="Graph of photocurrent versus collector voltage for three light frequencies. The curves reach zero at different stopping voltages, the highest frequency needing the largest stopping voltage, and level off at the same saturation current."> <line x1="50" y1="200" x2="490" y2="200" className="ax" /><line x1="270" y1="24" x2="270" y2="212" className="ax" /><text x="490" y="218" textAnchor="end" className="mu">collector voltage, V →</text><text x="278" y="30" className="mu">current, I</text><text x="270" y="228" textAnchor="middle" className="mu">0</text><path d="M114 200 C211 200 262 70 312 70 L480 70" className="c1" /><path d="M166 200 C230 200 262 70 312 70 L480 70" className="c3" /><path d="M218 200 C250 200 262 70 312 70 L480 70" className="c2" /> <circle cx="114" cy="200" r="4" className="f1" /><circle cx="166" cy="200" r="4" className="f3b" /><circle cx="218" cy="200" r="4" className="f2" /> <text x="114" y="218" textAnchor="middle" className="t1">high f</text><text x="166" y="218" textAnchor="middle" className="t3">medium f</text><text x="218" y="218" textAnchor="middle" className="t2">low f</text> <text x="486" y="62" textAnchor="end" className="mu">same saturation current</text> </svg>
-
+<svg viewBox="0 0 460 218" role="img" aria-label="Graph of photocurrent versus supply voltage on graph paper for three light frequencies. The curves reach zero at different negative stopping voltages, rise past zero volts, and level off around +1 V at the same saturation current.">
+<defs>
+<pattern id="pe-g4-min" x="66" y="36" width="6" height="6" patternUnits="userSpaceOnUse">
+<path d="M 6 0 L 0 0 0 6" fill="none" stroke="currentColor" strokeWidth="0.5" opacity="0.12" />
+</pattern>
+<pattern id="pe-g4-maj" x="66" y="36" width="30" height="30" patternUnits="userSpaceOnUse">
+<rect width="30" height="30" fill="url(#pe-g4-min)" />
+<path d="M 30 0 L 0 0 0 30" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.26" />
+</pattern>
+<marker id="pe-g4-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="currentColor" strokeWidth="1.6" />
+</marker>
+</defs>
+<rect x="66" y="36" width="360" height="120" fill="url(#pe-g4-maj)" />
+<rect x="66" y="36" width="360" height="120" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.26" />
+<line x1="66" y1="156" x2="438" y2="156" className="ax" markerEnd="url(#pe-g4-arr)" />
+<line x1="246" y1="156" x2="246" y2="20" className="ax" markerEnd="url(#pe-g4-arr)" />
+<path d="M 102 156 C 175 156, 245 66, 306 66 L 426 66" className="c1" />
+<path d="M 156 156 C 204 156, 252 66, 306 66 L 426 66" className="c3" />
+<path d="M 210 156 C 242 156, 268 66, 306 66 L 426 66" className="c2" />
+<circle cx="102" cy="156" r="3.5" className="f1" />
+<circle cx="156" cy="156" r="3.5" className="f3b" />
+<circle cx="210" cy="156" r="3.5" className="f2" />
+<text x="66" y="174" textAnchor="middle" className="mu">−3</text>
+<text x="126" y="174" textAnchor="middle" className="mu">−2</text>
+<text x="186" y="174" textAnchor="middle" className="mu">−1</text>
+<text x="246" y="174" textAnchor="middle" className="mu">0</text>
+<text x="306" y="174" textAnchor="middle" className="mu">+1</text>
+<text x="366" y="174" textAnchor="middle" className="mu">+2</text>
+<text x="426" y="174" textAnchor="middle" className="mu">+3</text>
+<text x="238" y="129" textAnchor="end" className="mu">0.5</text>
+<text x="238" y="99" textAnchor="end" className="mu">1.0</text>
+<text x="238" y="69" textAnchor="end" className="mu">1.5</text>
+<text x="238" y="39" textAnchor="end" className="mu">2.0</text>
+<text x="426" y="196" textAnchor="end" className="mu">Supply voltage (V)</text>
+<text x="256" y="24" className="mu">Current (µA)</text>
+<text x="102" y="144" textAnchor="middle" className="t1">high f</text>
+<text x="156" y="144" textAnchor="middle" className="t3">med f</text>
+<text x="210" y="144" textAnchor="middle" className="t2">low f</text>
+<text x="422" y="54" textAnchor="end" className="mu">same saturation current</text>
+</svg>
 </LabFigure>
 
 Now the frequency changes, with the same number of photons arriving per second.
 
 - Higher frequency means more energy per photon, a larger $E_{k(\text{max})}$ and so a <strong>larger stopping voltage</strong>: the curve reaches zero further to the left.
-- The saturation current is the same, because the same number of photons frees the same number of electrons each second.
+- Each curve rises past $0$ V and levels off around $+1$ V at the same saturation current, because the same number of photons frees the same number of electrons each second.
 
 <Misconceptions>
 
@@ -167,9 +332,43 @@ Now the frequency changes, with the same number of photons arriving per second.
 <IntroStep title="Graph 5 · Current versus intensity">
 
 <LabFigure caption="Current versus intensity (collector positive, so every electron is collected).">
-
-<svg viewBox="0 0 520 236" role="img" aria-label="Graph of photocurrent versus light intensity. Above the threshold frequency the current is directly proportional to intensity; below the threshold frequency the current stays at zero."> <line x1="70" y1="200" x2="490" y2="200" className="ax" /><line x1="70" y1="24" x2="70" y2="200" className="ax" /> <line x1="70" y1="200" x2="460" y2="50" className="c1" /><line x1="70" y1="197" x2="470" y2="197" className="c2" /> <text x="490" y="218" textAnchor="end" className="mu">light intensity →</text><text x="78" y="30" className="mu">current, I</text> <text x="330" y="88" textAnchor="end" className="t1">f above f₀: I ∝ intensity</text><text x="470" y="188" textAnchor="end" className="t2">f below f₀: no current at any intensity</text> </svg>
-
+<svg viewBox="0 0 460 226" role="img" aria-label="Graph of photocurrent versus light intensity on graph paper. Above the threshold frequency the current is directly proportional to intensity; below the threshold frequency the current stays at zero.">
+<defs>
+<pattern id="pe-g5-min" x="70" y="34" width="7" height="7" patternUnits="userSpaceOnUse">
+<path d="M 7 0 L 0 0 0 7" fill="none" stroke="currentColor" strokeWidth="0.5" opacity="0.12" />
+</pattern>
+<pattern id="pe-g5-maj" x="70" y="34" width="35" height="35" patternUnits="userSpaceOnUse">
+<rect width="35" height="35" fill="url(#pe-g5-min)" />
+<path d="M 35 0 L 0 0 0 35" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.26" />
+</pattern>
+<marker id="pe-g5-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="currentColor" strokeWidth="1.6" />
+</marker>
+</defs>
+<rect x="70" y="34" width="350" height="140" fill="url(#pe-g5-maj)" />
+<rect x="70" y="34" width="350" height="140" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.26" />
+<line x1="70" y1="174" x2="434" y2="174" className="ax" markerEnd="url(#pe-g5-arr)" />
+<line x1="70" y1="174" x2="70" y2="18" className="ax" markerEnd="url(#pe-g5-arr)" />
+<line x1="70" y1="174" x2="420" y2="34" className="c1" />
+<line x1="70" y1="172.5" x2="420" y2="172.5" className="c2" />
+<path d="M 137 143 L 143 149 M 137 149 L 143 143 M 207 115 L 213 121 M 207 121 L 213 115 M 277 87 L 283 93 M 277 93 L 283 87 M 347 59 L 353 65 M 347 65 L 353 59 M 417 31 L 423 37 M 417 37 L 423 31" className="c1 thin" />
+<path d="M 137 169.5 L 143 175.5 M 137 175.5 L 143 169.5 M 207 169.5 L 213 175.5 M 207 175.5 L 213 169.5 M 277 169.5 L 283 175.5 M 277 175.5 L 283 169.5 M 347 169.5 L 353 175.5 M 347 175.5 L 353 169.5" className="c2 thin" />
+<text x="70" y="192" textAnchor="middle" className="mu">0</text>
+<text x="140" y="192" textAnchor="middle" className="mu">20</text>
+<text x="210" y="192" textAnchor="middle" className="mu">40</text>
+<text x="280" y="192" textAnchor="middle" className="mu">60</text>
+<text x="350" y="192" textAnchor="middle" className="mu">80</text>
+<text x="420" y="192" textAnchor="middle" className="mu">100</text>
+<text x="62" y="178" textAnchor="end" className="mu">0</text>
+<text x="62" y="143" textAnchor="end" className="mu">0.5</text>
+<text x="62" y="108" textAnchor="end" className="mu">1.0</text>
+<text x="62" y="73" textAnchor="end" className="mu">1.5</text>
+<text x="62" y="38" textAnchor="end" className="mu">2.0</text>
+<text x="420" y="212" textAnchor="end" className="mu">Light intensity (%)</text>
+<text x="22" y="104" textAnchor="middle" className="mu" transform="rotate(-90 22 104)">Current (µA)</text>
+<text x="266" y="74" textAnchor="end" className="t1">f above f₀: I ∝ intensity</text>
+<text x="414" y="164" textAnchor="end" className="t2">f below f₀: I = 0 at any intensity</text>
+</svg>
 </LabFigure>
 
 - Above the threshold frequency the line is straight and passes through the origin: doubling the intensity doubles the number of photons per second, and so doubles the current.
@@ -187,9 +386,43 @@ Now the frequency changes, with the same number of photons arriving per second.
 <IntroStep title="Graph 6 · Maximum kinetic energy versus intensity">
 
 <LabFigure caption="Maximum kinetic energy versus intensity.">
-
-<svg viewBox="0 0 520 236" role="img" aria-label="Graph of maximum kinetic energy versus light intensity: horizontal lines, one for each frequency, with the higher frequency giving the higher line."> <line x1="70" y1="200" x2="490" y2="200" className="ax" /><line x1="70" y1="24" x2="70" y2="200" className="ax" /> <line x1="80" y1="70" x2="470" y2="70" className="c1" /><line x1="80" y1="140" x2="470" y2="140" className="c3" /> <text x="490" y="218" textAnchor="end" className="mu">light intensity →</text><text x="78" y="30" className="mu">E<tspan dy="3" fontSize="9">k(max)</tspan></text> <text x="466" y="60" textAnchor="end" className="t1">higher frequency</text><text x="466" y="130" textAnchor="end" className="t3">lower frequency (still above f₀)</text> </svg>
-
+<svg viewBox="0 0 460 226" role="img" aria-label="Graph of maximum kinetic energy versus light intensity on graph paper: horizontal lines with small cross data points, one for each frequency, with the higher frequency giving the higher line.">
+<defs>
+<pattern id="pe-g6-min" x="70" y="34" width="7" height="7" patternUnits="userSpaceOnUse">
+<path d="M 7 0 L 0 0 0 7" fill="none" stroke="currentColor" strokeWidth="0.5" opacity="0.12" />
+</pattern>
+<pattern id="pe-g6-maj" x="70" y="34" width="35" height="35" patternUnits="userSpaceOnUse">
+<rect width="35" height="35" fill="url(#pe-g6-min)" />
+<path d="M 35 0 L 0 0 0 35" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.26" />
+</pattern>
+<marker id="pe-g6-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="currentColor" strokeWidth="1.6" />
+</marker>
+</defs>
+<rect x="70" y="34" width="350" height="140" fill="url(#pe-g6-maj)" />
+<rect x="70" y="34" width="350" height="140" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.26" />
+<line x1="70" y1="174" x2="434" y2="174" className="ax" markerEnd="url(#pe-g6-arr)" />
+<line x1="70" y1="174" x2="70" y2="18" className="ax" markerEnd="url(#pe-g6-arr)" />
+<line x1="105" y1="69" x2="420" y2="69" className="c1" />
+<line x1="105" y1="125" x2="420" y2="125" className="c3" />
+<path d="M 137 66 L 143 72 M 137 72 L 143 66 M 207 66 L 213 72 M 207 72 L 213 66 M 277 66 L 283 72 M 277 72 L 283 66 M 347 66 L 353 72 M 347 72 L 353 66 M 417 66 L 423 72 M 417 72 L 423 66" className="c1 thin" />
+<path d="M 137 122 L 143 128 M 137 128 L 143 122 M 207 122 L 213 128 M 207 128 L 213 122 M 277 122 L 283 128 M 277 128 L 283 122 M 347 122 L 353 128 M 347 128 L 353 122 M 417 122 L 423 128 M 417 128 L 423 122" className="c3 thin" />
+<text x="70" y="192" textAnchor="middle" className="mu">0</text>
+<text x="140" y="192" textAnchor="middle" className="mu">20</text>
+<text x="210" y="192" textAnchor="middle" className="mu">40</text>
+<text x="280" y="192" textAnchor="middle" className="mu">60</text>
+<text x="350" y="192" textAnchor="middle" className="mu">80</text>
+<text x="420" y="192" textAnchor="middle" className="mu">100</text>
+<text x="62" y="178" textAnchor="end" className="mu">0</text>
+<text x="62" y="143" textAnchor="end" className="mu">1</text>
+<text x="62" y="108" textAnchor="end" className="mu">2</text>
+<text x="62" y="73" textAnchor="end" className="mu">3</text>
+<text x="62" y="38" textAnchor="end" className="mu">4</text>
+<text x="420" y="212" textAnchor="end" className="mu">Light intensity (%)</text>
+<text x="22" y="104" textAnchor="middle" className="mu" transform="rotate(-90 22 104)">E<tspan dy="3" fontSize="9">K</tspan><tspan dy="-3"> (×10⁻¹⁹ J)</tspan></text>
+<text x="414" y="59" textAnchor="end" className="t1">higher frequency</text>
+<text x="414" y="115" textAnchor="end" className="t3">lower frequency (above f₀)</text>
+</svg>
 </LabFigure>
 
 - The line is horizontal. Intensity changes how many photons arrive, not the energy $hf$ of each one, so $E_{k(\text{max})} = hf - \phi$ stays the same.

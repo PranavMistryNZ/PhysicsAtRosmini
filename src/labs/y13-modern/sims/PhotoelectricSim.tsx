@@ -3,6 +3,8 @@ import Button from '@mui/material/Button';
 import { useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SelectControl, SliderControl } from '../../../simulation/controls';
+import type { PlotArea, Point } from '../../../simulation/drawing';
+import { SimTabs } from '../../../simulation/SimTabs';
 import { SimulationCanvas, NARROW_WIDTH_PX } from '../../../simulation/SimulationCanvas';
 import { palette } from '../../../simulation/palette';
 import { fixed, sci } from '../../../simulation/format';
@@ -14,9 +16,14 @@ import {
   FREQUENCY_STEP,
   FREQUENCY_UNIT,
   METALS,
+  SATURATION_VOLTAGE,
   VOLTAGE_MAX,
   VOLTAGE_MIN,
   VOLTAGE_STEP,
+  currentVoltageCurve,
+  dragFrequency,
+  dragIntensity,
+  dragVoltage,
   maxKineticEnergy,
   photocurrent,
   photonEnergy,
@@ -27,7 +34,15 @@ import {
   fitLine,
   type RecordedPoint,
 } from './photoelectric';
-import { drawPhotoelectric, type GraphArea, type Photoelectron, type YAxisQuantity } from './photoelectricDrawing';
+import {
+  drawPhotoelectric,
+  type GraphMode,
+  type KeptCurve,
+  type PhotoelectricHitAreas,
+  type PhotoelectricScene,
+  type Photoelectron,
+  type YAxisQuantity,
+} from './photoelectricDrawing';
 import { SimLegend } from '../../../simulation/SimLegend';
 
 const DEFAULT_FREQUENCY_UNITS = 7.5;
@@ -52,12 +67,43 @@ const metalOptions = METALS.map(({ name, workFunction }) => ({ value: String(wor
 const LEGEND = [
   { color: palette.cyan, label: 'Photoelectrons' },
   { color: '#ff9eb5', label: 'Electrons turned back' },
-  { color: palette.yellow, label: 'Recorded points' },
-  { color: palette.red, label: 'Best-fit line' },
-  { color: '#8a96b0', label: FADED_METAL_NOTE },
+  { color: palette.yellow, label: 'Recorded points (frequency graph)' },
+  { color: palette.red, label: 'Best-fit line / live I-V curve' },
+  { color: '#8a96b0', label: `${FADED_METAL_NOTE} / kept I-V curves` },
 ];
 
 const signed = (value: number) => `${value > 0 ? '+' : ''}${fixed(value, 2)}`;
+const inArea = (area: PlotArea, x: number, y: number) => x >= area.x && x <= area.x + area.width && y >= area.y && y <= area.y + area.height;
+
+const dragTargetAt = (areas: PhotoelectricHitAreas, x: number, y: number): DragTarget | undefined => {
+  if (inArea(areas.lamp, x, y)) return 'lamp';
+  if (inArea(areas.supply, x, y)) return 'supply';
+
+  return undefined;
+};
+
+type DragTarget = NonNullable<PhotoelectricScene['drag']>;
+
+/** Where a drag started and the settings at that moment, so the drag changes them by its distance. */
+type ActiveDrag = {
+  readonly target: DragTarget;
+  readonly startX: number;
+  readonly startY: number;
+  readonly startFrequency: number;
+  readonly startIntensity: number;
+  readonly startVoltage: number;
+};
+
+type CurrentNoteInput = { readonly intensity: number; readonly voltage: number; readonly current: number };
+
+const currentNote = ({ intensity, voltage, current }: CurrentNoteInput) => {
+  if (intensity <= 0) return ' (no light)';
+  if (voltage >= SATURATION_VOLTAGE) return ' (saturation: every emitted electron is collected)';
+  if (voltage >= 0) return ' (below saturation: some emitted electrons miss the collector)';
+  if (current === 0) return ' (every electron is turned back)';
+
+  return ` (only electrons faster than ${fixed(-voltage, 2)} eV reach the collector)`;
+};
 
 type FitReadoutProps = { readonly points: readonly RecordedPoint[]; readonly workFunction: number; readonly yAxis: YAxisQuantity };
 
@@ -93,12 +139,16 @@ const FitReadout = ({ points, workFunction, yAxis }: FitReadoutProps) => {
 
 export const PhotoelectricSim = () => {
   const [workFunction, setWorkFunction] = useState(DEFAULT_METAL.workFunction);
+  const [graphMode, setGraphMode] = useState<GraphMode>('frequency');
   const [yAxis, setYAxis] = useState<YAxisQuantity>('ev');
   const [frequencyUnits, setFrequencyUnits] = useState(DEFAULT_FREQUENCY_UNITS);
   const [intensity, setIntensity] = useState(DEFAULT_INTENSITY);
   const [voltage, setVoltage] = useState(0);
   const [points, setPoints] = useState<readonly RecordedPoint[]>([]);
-  const run = useRef({ electrons: [] as Photoelectron[], emitted: 0, current: 0, clock: 0, graph: undefined as GraphArea | undefined });
+  const [keptCurves, setKeptCurves] = useState<readonly KeptCurve[]>([]);
+  const [dragState, setDragState] = useState<{ readonly target: DragTarget; readonly pointer: Point } | undefined>(undefined);
+  const dragRef = useRef<ActiveDrag | undefined>(undefined);
+  const run = useRef({ electrons: [] as Photoelectron[], emitted: 0, current: 0, clock: 0, areas: undefined as PhotoelectricHitAreas | undefined });
 
   const metal = METALS.find((candidate) => candidate.workFunction === workFunction) ?? DEFAULT_METAL;
   const frequency = frequencyUnits * FREQUENCY_UNIT;
@@ -136,40 +186,125 @@ export const PhotoelectricSim = () => {
     state.clock += seconds;
   };
 
+  const keepCurve = () => {
+    const label = `${intensity}%, ${Number(frequencyUnits.toFixed(2))} × 10¹⁴ Hz`;
+    setKeptCurves((existing) => [
+      ...existing,
+      {
+        points: currentVoltageCurve(kinetic, intensity),
+        label,
+        saturation: photocurrent(kinetic, intensity, VOLTAGE_MAX),
+      },
+    ]);
+  };
+
   const handlePointerDown = (event: PointerEvent<HTMLCanvasElement>) => {
-    const graph = run.current.graph;
-    if (!graph) return;
+    const areas = run.current.areas;
+    if (!areas) return;
 
     const bounds = event.currentTarget.getBoundingClientRect();
     const x = event.clientX - bounds.left;
     const y = event.clientY - bounds.top;
-    if (x < graph.x || x > graph.x + graph.width || y < graph.y || y > graph.y + graph.height) return;
 
-    const clicked = Math.max(FREQUENCY_MIN, Math.min(FREQUENCY_MAX, ((x - graph.x) / graph.width) * FREQUENCY_MAX));
+    const target = dragTargetAt(areas, x, y);
+    if (target) {
+      dragRef.current = {
+        target,
+        startX: x,
+        startY: y,
+        startFrequency: frequencyUnits,
+        startIntensity: intensity,
+        startVoltage: voltage,
+      };
+      setDragState({ target, pointer: [x, y] });
+      event.currentTarget.setPointerCapture(event.pointerId);
+      event.currentTarget.style.cursor = 'grabbing';
+      return;
+    }
+
+    if (graphMode !== 'frequency' || !inArea(areas.graph, x, y)) return;
+
+    const clicked = Math.max(FREQUENCY_MIN, Math.min(FREQUENCY_MAX, ((x - areas.graph.x) / areas.graph.width) * FREQUENCY_MAX));
     const rounded = Number(clicked.toFixed(2));
     setFrequencyUnits(rounded);
     recordPoint(rounded * FREQUENCY_UNIT);
   };
 
+  const handlePointerMove = (event: PointerEvent<HTMLCanvasElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    const active = dragRef.current;
+
+    if (active) {
+      const deltaX = x - active.startX;
+      const deltaY = y - active.startY;
+      setDragState({ target: active.target, pointer: [x, y] });
+
+      if (active.target === 'lamp') {
+        setFrequencyUnits(dragFrequency(active.startFrequency, deltaX));
+        setIntensity(dragIntensity(active.startIntensity, deltaY));
+      } else {
+        setVoltage(dragVoltage(active.startVoltage, deltaX));
+      }
+      return;
+    }
+
+    const areas = run.current.areas;
+    if (!areas) return;
+
+    const isDraggable = dragTargetAt(areas, x, y) !== undefined;
+    const isGraphClick = graphMode === 'frequency' && inArea(areas.graph, x, y);
+    event.currentTarget.style.cursor = isDraggable ? 'grab' : isGraphClick ? 'crosshair' : '';
+  };
+
+  const endDrag = (event: PointerEvent<HTMLCanvasElement>) => {
+    if (!dragRef.current) return;
+
+    dragRef.current = undefined;
+    setDragState(undefined);
+    event.currentTarget.style.cursor = '';
+  };
+
+  const handlePointerLeave = (event: PointerEvent<HTMLCanvasElement>) => {
+    if (!dragRef.current) event.currentTarget.style.cursor = '';
+  };
+
   return (
-    <div>
+    <SimTabs<GraphMode>
+      label="Graph"
+      value={graphMode}
+      options={[
+        ['frequency', 'Energy against frequency'],
+        ['voltage', 'Current against voltage'],
+      ]}
+      onChange={setGraphMode}
+    >
       <SimulationCanvas
-        label="Circuit diagram of a vacuum photocell: a lamp shines on the emitter plate, electrons cross to the collector, a microammeter is in series with the tube, a voltmeter is across it and a variable d.c. supply completes the circuit. Beside it is a graph of maximum kinetic energy versus frequency."
+        label="Circuit diagram of a vacuum photocell: a lamp shines on a curved emitter plate, electrons cross to the collector plate, a microammeter is in series with the tube, a voltmeter is across it and a variable d.c. supply completes the circuit. Drag the lamp to change frequency and brightness, or drag the variable d.c. supply to change collector voltage. Beside it is a graph of maximum kinetic energy or stopping voltage versus frequency, or photocurrent versus collector voltage."
         height={{ wide: 470, narrow: 770 }}
         onAdvance={advance}
         onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onPointerLeave={handlePointerLeave}
         onDraw={({ context, width, height }) => {
           const state = run.current;
-          state.graph = drawPhotoelectric(context, width, height, width < NARROW_WIDTH_PX, {
+          state.areas = drawPhotoelectric(context, width, height, width < NARROW_WIDTH_PX, {
             metal,
             frequency,
             intensity,
             voltage,
+            graph: graphMode,
             yAxis,
             points,
+            keptCurves,
             electrons: state.electrons,
             current: state.current,
             clock: state.clock,
+            drag: dragState?.target,
+            dragPointer: dragState?.pointer,
           });
         }}
       />
@@ -184,7 +319,9 @@ export const PhotoelectricSim = () => {
             setWorkFunction(Number(value));
           }}
         />
-        <SelectControl label="Vertical axis" value={yAxis} options={Y_AXIS_OPTIONS} onChange={(value) => setYAxis(value as YAxisQuantity)} />
+        {graphMode === 'frequency' && (
+          <SelectControl label="Vertical axis" value={yAxis} options={Y_AXIS_OPTIONS} onChange={(value) => setYAxis(value as YAxisQuantity)} />
+        )}
         <SliderControl
           label="Frequency, f"
           value={frequencyUnits}
@@ -197,13 +334,26 @@ export const PhotoelectricSim = () => {
         <SliderControl label="Brightness (intensity)" value={intensity} text={`${intensity}%`} min={0} max={100} step={5} onChange={setIntensity} />
         <SliderControl label="Collector voltage, V" value={voltage} text={`${signed(voltage)} V`} min={VOLTAGE_MIN} max={VOLTAGE_MAX} step={VOLTAGE_STEP} onChange={setVoltage} />
         <Box sx={{ gridColumn: '1 / -1', display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-          <Button variant="contained" size="small" onClick={() => recordPoint(frequency)}>
-            Record point
-          </Button>
+          {graphMode === 'frequency' ? (
+            <Button variant="contained" size="small" onClick={() => recordPoint(frequency)}>
+              Record point
+            </Button>
+          ) : (
+            <Button variant="contained" size="small" onClick={keepCurve}>
+              Keep curve
+            </Button>
+          )}
           <Button variant="outlined" size="small" onClick={() => setVoltage(kinetic > 0 ? stoppingVoltage(kinetic) : 0)}>
             Find stopping voltage
           </Button>
-          <Button variant="outlined" size="small" onClick={() => setPoints([])}>
+          <Button
+            variant="outlined"
+            size="small"
+            onClick={() => {
+              setPoints([]);
+              setKeptCurves([]);
+            }}
+          >
             Clear graph
           </Button>
         </Box>
@@ -227,7 +377,7 @@ export const PhotoelectricSim = () => {
               </MathText>
               <br />
               Current: {fixed(current, 2)} µA
-              {voltage < 0 ? (current === 0 ? ' (every electron is turned back)' : ` (only electrons faster than ${fixed(-voltage, 2)} eV reach the collector)`) : ' (every electron is collected)'}.
+              {currentNote({ intensity, voltage, current })}.
             </>
           ) : (
             <>
@@ -235,10 +385,12 @@ export const PhotoelectricSim = () => {
             </>
           )}
         </Readout>
-        <Readout sx={{ borderLeftColor: palette.yellow }}>
-          <FitReadout points={points} workFunction={workFunction} yAxis={yAxis} />
-        </Readout>
+        {graphMode === 'frequency' && (
+          <Readout sx={{ borderLeftColor: palette.yellow }}>
+            <FitReadout points={points} workFunction={workFunction} yAxis={yAxis} />
+          </Readout>
+        )}
       </ControlBar>
-    </div>
+    </SimTabs>
   );
 };
