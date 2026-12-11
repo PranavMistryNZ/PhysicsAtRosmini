@@ -17,11 +17,11 @@ afterEach(() => {
 const bandTitles = () => screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
 
 describe('home page cards', () => {
-  it('lists Year 13 before Year 12 with the labs in each', async () => {
+  it('lists Year 12 before Year 13, matching the year rail, with the labs in each', async () => {
     visit('/?year=all');
 
     expect(await screen.findByRole('heading', { name: 'Physics@Rosmini', level: 1 })).toBeInTheDocument();
-    expect(bandTitles()).toEqual(['Year 13 · NCEA Level 3', 'Year 12 · NCEA Level 2']);
+    expect(bandTitles()).toEqual(['Year 12 · NCEA Level 2', 'Year 13 · NCEA Level 3']);
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(9);
   });
 
@@ -128,7 +128,7 @@ describe('filters and search', () => {
     visit('/?year=all');
 
     await userEvent.click(await screen.findByRole('button', { name: 'Labs ready' }));
-    expect(shownTitles()).toEqual(['Modern Physics', 'Mechanics']);
+    expect(shownTitles()).toEqual(['Mechanics', 'Modern Physics']);
 
     await userEvent.click(screen.getByRole('button', { name: 'All' }));
     expect(shownTitles()).toHaveLength(9);
