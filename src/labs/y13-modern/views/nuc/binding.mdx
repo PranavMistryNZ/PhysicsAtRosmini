@@ -1,4 +1,6 @@
 import { BindingEnergySim } from '../../sims/BindingEnergySim';
+import { LiquidDropSim } from '../../sims/LiquidDropSim';
+import { NucleonShellsSim } from '../../sims/NucleonShellsSim';
 
 <SectionIdentity number="3.2" title="Binding energy">The curve that explains why fission and fusion both release energy.</SectionIdentity>
 
@@ -14,6 +16,78 @@ Each point is a real nucleus. <strong>Click a point</strong> (or choose from the
 - <strong>Fission:</strong> U-235 (7.6 MeV per nucleon) splits into barium and krypton (about 8.3 and 8.5 MeV per nucleon). With 236 nucleons each gaining about 0.8 MeV, about 170–200 MeV is released.
 - <strong>Fusion:</strong> deuterium (1.1) and tritium (2.8) make helium-4 (7.1). The jump is much bigger per nucleon, which is why fusion releases more energy per kilogram.
 - Helium-4 sits well above its neighbours: an alpha particle is an especially stable package, which is why heavy nuclei emit alpha particles.
+
+### Three definitions to learn word for word
+
+- <strong>Mass defect (mass deficit):</strong> the mass of the separate protons and neutrons minus the mass of the nucleus.
+- <strong>Binding energy:</strong> the energy needed to separate a nucleus completely into its protons and neutrons. It equals the energy released when the nucleus forms, $E = \Delta mc^{2}$.
+- <strong>Binding energy per nucleon:</strong> the average energy needed to remove one nucleon from the nucleus, found by dividing the binding energy by the nucleon number $A$.
+
+### Why the curve has this shape
+
+| Nucleus | $^{2}$H | $^{4}$He | $^{7}$Li | $^{12}$C | $^{16}$O | $^{56}$Fe | $^{238}$U |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Binding energy per nucleon (MeV) | 1.1 | 7.1 | 5.6 | 7.7 | 8.0 | 8.8 | 7.6 |
+
+- <strong>The steep rise.</strong> The strong force only reaches a nucleon's nearest neighbours. In a small nucleus most nucleons are on the surface with few neighbours, so each one is held loosely. In a bigger nucleus more nucleons are surrounded on all sides, so each is held more tightly.
+- <strong>The peak.</strong> Once a nucleon is surrounded by neighbours, adding more nucleons further away does not hold it any tighter, so the curve levels off near iron.
+- <strong>The slow fall.</strong> Electric repulsion acts between every pair of protons across the whole nucleus, so it grows faster than the strong-force attraction as the nucleus gets bigger. Heavy nuclei need extra neutrons to stay together (uranium-238 has 92 protons and 146 neutrons), and each nucleon is less tightly bound on average.
+- <strong>Why helium-4 is so much higher than lithium.</strong> Nucleons obey the same rule as electrons in an atom: no two can be in exactly the same state (the Pauli exclusion principle). The lowest energy level in a nucleus has room for two protons (spin up and spin down) and two neutrons. Helium-4 fills it exactly, so all four nucleons sit in the deepest level and each one is touching all three others. Lithium-7 has 3 protons and 4 neutrons, so three nucleons have to go into the next level up. They are further out, less tightly held, and pull the average down. Helium-4's full level works like a noble gas's full electron shell.
+- <strong>Alpha clusters.</strong> The same idea explains why beryllium-8 (two helium-4 nuclei together) falls apart into two alpha particles almost at once, and why carbon-12 and oxygen-16 (three and four helium-4s' worth) also sit a little above the smooth curve.
+- <strong>Turn it upside down.</strong> Plot the <em>energy</em> of each nucleon instead and you get a valley with iron at the bottom. Reactions run downhill into the valley, and the energy the nucleons lose is released.
+- <strong>Total versus per nucleon.</strong> Uranium-238 has a much bigger total binding energy than iron-56 (about 1800 MeV against about 490 MeV) because it has more nucleons. Stability is judged by the <strong>per nucleon</strong> value.
+
+### See it: build the curve one term at a time
+
+This graph builds the curve from the ideas above, one at a time. The red dots are the measured nuclei. Step through <strong>Terms in the model</strong> and watch the line change:
+
+- <strong>Volume:</strong> every nucleon is held equally by its neighbours. The line is flat at about 16 MeV per nucleon, far too high.
+- <strong>+ Surface:</strong> nucleons on the surface have fewer neighbours. Small nuclei are mostly surface, so the left end drops: the steep rise appears.
+- <strong>+ Coulomb:</strong> every proton repels every other proton, and big nuclei have the most protons. The right end sags, so a peak near iron and the slow fall appear.
+- <strong>+ Asymmetry:</strong> unequal numbers of protons and neutrons cost a little energy. The line settles onto the measured dots.
+
+Move the <strong>Nucleon number A</strong> slider to see how big each term is for one nucleus. Look at where the final line misses: helium-4, carbon-12 and oxygen-16 sit well above it. A smooth model cannot explain those bumps; the next picture can.
+
+<LiquidDropSim />
+
+### See it: why helium-4 stands out
+
+Nucleons sit in energy levels inside the nucleus, like electrons in an atom, with protons and neutrons filling their own levels. Each level holds two of a kind (one spin up, one spin down) in the lowest level and six in the next. Step through the light nuclei with <strong>Next</strong>, or click a bar:
+
+- <strong>Hydrogen-2 to helium-3:</strong> the lowest level starts to fill.
+- <strong>Helium-4:</strong> 2 protons and 2 neutrons fill the lowest level exactly. Every nucleon is in the deepest level, so the binding energy per nucleon jumps to 7.1 MeV.
+- <strong>Lithium-6 and lithium-7:</strong> the lowest level is full, so the extra nucleons go into the higher, shallower level. They are held less tightly, and the average drops to about 5.5 MeV.
+- <strong>Oxygen-16:</strong> 8 protons and 8 neutrons fill the second level too, and oxygen-16 stands out again. 2 and 8 are the first two <em>magic numbers</em>.
+
+<NucleonShellsSim />
+
+### Beyond the exam: the theory behind the curve
+
+The curve is measured, from accurate masses of real nuclei, but two models explain it.
+
+<strong>The liquid drop model.</strong> In 1935 Carl von Weizsäcker treated the nucleus like a drop of liquid: each nucleon sticks only to its neighbours, like molecules in a drop. This gives the <strong>semi-empirical mass formula</strong> for the binding energy $B$ of a nucleus with $A$ nucleons and $Z$ protons:
+
+<Formula>
+
+$$
+B = a_{V}A - a_{S}A^{2/3} - a_{C}\frac{Z(Z-1)}{A^{1/3}} - a_{A}\frac{(A-2Z)^{2}}{A} \pm \delta
+$$
+
+</Formula>
+
+| Term | What it is | Effect on the curve |
+| --- | --- | --- |
+| Volume, $a_{V}A$ | every nucleon is bound to its neighbours by the strong force | the same amount per nucleon: sets the level of the plateau |
+| Surface, $-a_{S}A^{2/3}$ | nucleons on the surface have fewer neighbours | a big loss for small nuclei: the steep rise |
+| Coulomb, $-a_{C}Z(Z-1)/A^{1/3}$ | every proton repels every other proton | a growing loss for big nuclei: the slow fall |
+| Asymmetry, $-a_{A}(A-2Z)^{2}/A$ | unequal numbers of protons and neutrons cost energy (Pauli principle) | why light stable nuclei have $N \approx Z$ |
+| Pairing, $\pm\delta$ | protons pair with protons, neutrons with neutrons | even–even nuclei a little more bound, odd–odd a little less |
+
+The first four terms are the steps in the graph above; pairing nudges single nuclei up or down rather than shaping the curve, so the smooth line leaves it out. The surface term pulls the curve down at the left and the Coulomb term pulls it down at the right, so there must be a peak in between: it lands near iron. The constants $a_{V}$, $a_{S}$, $a_{C}$, $a_{A}$ and $\delta$ are fitted to measured masses (roughly 16, 18, 0.7 and 24 MeV, with $\delta$ about $11/\sqrt{A}$ MeV). With them the formula gives iron-56 about 8.8 MeV per nucleon and uranium-238 about 7.6 MeV per nucleon, close to the measured values.
+
+<strong>The shell model.</strong> The liquid drop is smooth, so it misses the bumps. For helium-4 it predicts only about 5.7 MeV per nucleon, well below the real 7.1. In 1949 Maria Goeppert Mayer and Hans Jensen showed that nucleons fill energy levels in shells, like electrons in an atom. Nuclei with a full shell of protons or neutrons are extra tightly bound. The full-shell numbers, called <strong>magic numbers</strong>, are 2, 8, 20, 28, 50, 82 and 126. Helium-4 (2 protons, 2 neutrons) and oxygen-16 (8 and 8) are <em>doubly magic</em>, which is why they stand out. Lead-208 (82 protons, 126 neutrons) is doubly magic too, and is the heaviest stable nucleus: the thorium-232 decay chain ends there.
+
+Together the two models describe nuclear masses well: the liquid drop gives the overall shape and the shell model adds the bumps. Neither is derived fully from the strong force itself; that is still an active area of research.
 
 <WorkedExample title="Which mass deficit? Binding or reaction">
 
@@ -78,5 +152,89 @@ Sentence starters:
 - <em>More energy is needed to remove a nucleon from ..., so it is more stable.</em>
 
 <strong>A common mistake.</strong> "The products have less energy, so they are less stable" has it backwards. Less energy for each nucleon means more tightly bound and <strong>more</strong> stable, like a ball at the bottom of a deep hole.
+
+</WorkedExample>
+
+<WorkedExample title="Binding energy per nucleon, in joules and MeV">
+
+Oxygen-16 nucleus $26.55289 \times 10^{-27}$ kg, $m_{p} = 1.67262 \times 10^{-27}$ kg, $m_{n} = 1.67493 \times 10^{-27}$ kg.
+
+1. <strong>Count the nucleons.</strong> $Z = 8$ protons, $N = 16 - 8 = 8$ neutrons.
+2. <strong>Separate nucleons:</strong> $8 \times 1.67262 + 8 \times 1.67493 = 26.78040 \times 10^{-27}$ kg.
+3. <strong>Mass defect:</strong> $\Delta m = 26.78040 - 26.55289 = 0.22751 \times 10^{-27}$ kg $= 2.2751 \times 10^{-28}$ kg.
+4. <strong>Binding energy:</strong> $E = \Delta mc^{2} = 2.2751 \times 10^{-28} \times 9.00 \times 10^{16} = 2.05 \times 10^{-11}$ J.
+5. <strong>Per nucleon:</strong> $2.0476 \times 10^{-11} \div 16 = 1.28 \times 10^{-12}$ J.
+6. <strong>In MeV</strong>, if asked: divide by $1.60 \times 10^{-19}$ to get eV, then by $10^{6}$: $1.28 \times 10^{-12} \div 1.60 \times 10^{-19} = 8.0 \times 10^{6}$ eV $= 8.0$ MeV.
+
+<strong>Keep every figure until the end.</strong> The mass defect is a small difference between two big, nearly equal numbers. Round the masses to three decimal places first and you get $\Delta m = 0.231 \times 10^{-27}$ kg, which is 1.5% out before you have started. Copy the masses exactly, subtract, and round only the final answer (usually to 3 significant figures).
+
+<strong>Watch the power of ten.</strong> $0.22751 \times 10^{-27}$ kg is $2.2751 \times 10^{-28}$ kg, not $10^{-27}$. Write it out in full before you multiply by $c^{2}$.
+
+</WorkedExample>
+
+<WorkedExample title="Which nucleus is more stable? Compare per nucleon">
+
+Carbon-11 and boron-11 both have 11 nucleons. Carbon-11 nucleus $18.27945 \times 10^{-27}$ kg (6 protons, 5 neutrons); boron-11 nucleus $18.27683 \times 10^{-27}$ kg (5 protons, 6 neutrons).
+
+- Carbon-11: separate nucleons $6 \times 1.67262 + 5 \times 1.67493 = 18.41037$, so $\Delta m = 0.13092 \times 10^{-27}$ kg. Binding energy $1.18 \times 10^{-11}$ J, or $1.07 \times 10^{-12}$ J per nucleon.
+- Boron-11: separate nucleons $5 \times 1.67262 + 6 \times 1.67493 = 18.41268$, so $\Delta m = 0.13585 \times 10^{-27}$ kg. Binding energy $1.22 \times 10^{-11}$ J, or $1.11 \times 10^{-12}$ J per nucleon.
+
+<strong>Answer in terms of nucleon energy:</strong> boron-11 has the greater binding energy per nucleon, so its nucleons are at a lower energy. More energy is needed to remove a nucleon from boron-11, so boron-11 is more stable.
+
+This matches what happens: carbon-11 is radioactive and decays to boron-11 by β⁺ emission (it is used in PET scans). An unstable nucleus decays towards a more tightly bound one.
+
+When the question gives the two binding energies per nucleon, skip the calculation and go straight to the explanation. Never compare total binding energies of nuclei with different nucleon numbers.
+
+</WorkedExample>
+
+<WorkedExample title="Energy released, worked from binding energies">
+
+If you know the binding energy of every nucleus in a reaction, you do not need the masses:
+
+<Formula>
+
+$$
+E_\text{released} = \text{total binding energy of products} - \text{total binding energy of reactants}
+$$
+
+</Formula>
+
+Deuterium–tritium fusion, $^{2}_{1}$H + $^{3}_{1}$H → $^{4}_{2}$He + $^{1}_{0}$n. Binding energies: deuterium $3.57 \times 10^{-13}$ J, tritium $1.361 \times 10^{-12}$ J, helium-4 $4.540 \times 10^{-12}$ J. A free neutron has no binding energy.
+
+- Reactants: $3.57 \times 10^{-13} + 1.361 \times 10^{-12} = 1.718 \times 10^{-12}$ J.
+- Products: $4.540 \times 10^{-12}$ J.
+- Energy released $= 4.540 \times 10^{-12} - 1.718 \times 10^{-12} = 2.82 \times 10^{-12}$ J (17.6 MeV).
+
+The mass route gives the same answer: $(3.34358 + 5.00736) - (6.64466 + 1.67493) = 0.03135 \times 10^{-27}$ kg, and $0.03135 \times 10^{-27} \times 9.00 \times 10^{16} = 2.82 \times 10^{-12}$ J. Both routes measure the same thing: the extra binding energy of the products is the energy released.
+
+From a graph you can estimate the same way: total binding energy = binding energy per nucleon × $A$. For helium-4, $4 \times 7.1 = 28.4$ MeV; for the reactants, $2 \times 1.1 + 3 \times 2.8 = 10.6$ MeV. Released: about 18 MeV.
+
+</WorkedExample>
+
+<WorkedExample title="Beta decay: count the electron">
+
+Phosphorus-32 (used to treat some cancers) decays by β⁻ emission: $^{32}_{15}$P → $^{32}_{16}$S + $^{\ 0}_{-1}$e + antineutrino. Nucleus masses: phosphorus-32 $53.08026 \times 10^{-27}$ kg, sulfur-32 $53.07630 \times 10^{-27}$ kg, electron $0.00091 \times 10^{-27}$ kg.
+
+- Products: $53.07630 + 0.00091 = 53.07721 \times 10^{-27}$ kg.
+- $\Delta m = 53.08026 - 53.07721 = 0.00305 \times 10^{-27}$ kg $= 3.05 \times 10^{-30}$ kg.
+- $E = \Delta mc^{2} = 3.05 \times 10^{-30} \times 9.00 \times 10^{16} = 2.75 \times 10^{-13}$ J (1.72 MeV).
+
+<strong>The trap:</strong> leave out the electron and you get $3.56 \times 10^{-13}$ J, about 30% too much. The electron is a product, so its mass goes on the products side. (The antineutrino's mass is too small to matter.)
+
+<strong>If all of it became one photon</strong>, $f = E / h = 2.75 \times 10^{-13} \div 6.63 \times 10^{-34} = 4.14 \times 10^{20}$ Hz. In a real decay the energy is shared between the electron and the antineutrino as kinetic energy.
+
+</WorkedExample>
+
+<WorkedExample title="What each grade needs: explain why energy is released">
+
+Thorium-232 decays by alpha emission: $^{232}_{\ 90}$Th → $^{228}_{\ 88}$Ra + $^{4}_{2}$He. "Use binding energy to explain why energy is released." The same idea, answered at three levels:
+
+<strong>Achieved:</strong> <em>Energy is released because the binding energy per nucleon increases.</em> One correct link, no reasoning about the nucleons.
+
+<strong>Merit:</strong> <em>The products have a greater average binding energy per nucleon than thorium-232, so the nucleons in the products are at a lower energy. The energy the nucleons lose is released.</em> The link to nucleon energy is what lifts it.
+
+<strong>Excellence:</strong> <em>Thorium-232 is past iron on the binding energy curve. After the decay, the nucleons in radium-228 and the alpha particle have a greater average binding energy per nucleon, so they are more tightly bound and at a lower energy. Mass–energy is conserved, so the energy the nucleons lose is released as kinetic energy of the alpha particle and the radium nucleus, and the products have less mass than the thorium nucleus ($\Delta m = E / c^{2}$).</em> Every step is linked: binding energy, nucleon energy, energy released, and mass.
+
+Check your own answer: does each sentence say <strong>why</strong> the next one follows? A list of true facts without "so" or "because" stays at Achieved.
 
 </WorkedExample>
