@@ -1,10 +1,36 @@
+import { ArrowLengthsFigure } from '../../figures/ArrowLengthsFigure';
+import { LevelSpacingFigure } from '../../figures/LevelSpacingFigure';
 import { EnergyLevelsSim } from '../../sims/EnergyLevelsSim';
+import { PlaceLinesActivity } from '../../sims/PlaceLinesActivity';
+import { SeriesBandsActivity } from '../../sims/SeriesBandsActivity';
 
 <SectionIdentity number="2.2" title="Energy levels">Make the hydrogen electron jump between levels and build its spectrum.</SectionIdentity>
 
 ## Hydrogen energy level lab
 
-The electron starts in the ground state. <strong>Click a level</strong> on the diagram to make it jump there, or pick a level in the menu and press <strong>Jump</strong>. Jumping down emits a photon; jumping up needs a photon of exactly the right energy to be absorbed. Each line is added to the spectrum below. Use <strong>Absorption</strong> mode to see dark lines on a rainbow instead.
+The electron starts in the ground state. <strong>Drag from one level to another</strong> on the diagram to make that jump: the arrow shows its colour and energy before you let go. You can also <strong>click a level</strong> to send the electron there from where it is, or choose <strong>Jump from level</strong> and <strong>Jump to level</strong> in the menus and press <strong>Jump</strong>. Jumping down emits a photon; jumping up needs a photon of exactly the right energy to be absorbed. Each line is added to the spectrum below. Use <strong>Absorption</strong> mode to see dark lines on a rainbow instead. Set the <strong>Spectrum axis</strong> to <strong>Frequency</strong> to see the spectrum the way exam diagrams draw it, and the <strong>Energy unit</strong> to <strong>Joules</strong> to read the levels in J.
+
+<WorkedExample title="How to use the Rydberg formula">
+
+$$
+\dfrac{1}{\lambda} = R\left(\dfrac{1}{S^{2}} - \dfrac{1}{L^{2}}\right), \qquad R = 1.097 \times 10^{7}\,\mathrm{m^{-1}}
+$$
+
+- $S$ is the <strong>series number</strong>: the lower of the two levels. $S$ = 1 is Lyman, $S$ = 2 is Balmer, $S$ = 3 is Paschen. $S$ is where the electron lands in emission and where it starts in absorption.
+- $L$ is the higher of the two levels. For ionisation $L = \infty$, so $1/L^{2} = 0$.
+- $S$ is always smaller than $L$, so $1/S^{2}$ is bigger than $1/L^{2}$ and the bracket is always positive. A wavelength, frequency or photon energy is never negative. If you get a negative answer, you have swapped $S$ and $L$.
+- Emission and absorption between the same two levels use the same $S$ and $L$, so they give the same wavelength. A jump from $n$ = 3 down to 2 emits a 656 nm photon, and a jump from 2 up to 3 absorbs a 656 nm photon. The direction only tells you whether the photon is given out or taken in.
+- Then find the energy with $E = \dfrac{hc}{\lambda}$ and the frequency with $f = \dfrac{c}{\lambda}$.
+
+For example, for the jump from $n$ = 4 down to $n$ = 2, $S$ = 2 (Balmer) and $L$ = 4:
+
+$$
+\dfrac{1}{\lambda} = 1.097 \times 10^{7}\left(\dfrac{1}{2^{2}} - \dfrac{1}{4^{2}}\right) = 1.097 \times 10^{7} \times 0.1875 = 2.06 \times 10^{6}\,\mathrm{m^{-1}}
+$$
+
+so $\lambda = 4.86 \times 10^{-7}$ m (486 nm, blue-green) and $E = \dfrac{hc}{\lambda} = 4.09 \times 10^{-19}$ J (2.55 eV). The lab shows this working for every jump you make.
+
+</WorkedExample>
 
 <EnergyLevelsSim />
 
@@ -14,4 +40,79 @@ The electron starts in the ground state. <strong>Click a level</strong> on the d
 - The levels get closer together as $n$ increases, so the lines in each series crowd together towards the series limit.
 - Only the Balmer series (ending on $n$ = 2) lands in the visible range. Lyman is ultraviolet; Paschen is infrared.
 - Bigger drops mean more energetic photons and shorter wavelengths: every Lyman line is more energetic than every Balmer line.
+- On the frequency axis the three series never overlap: Paschen (infrared) at low frequency, Balmer (visible) in the middle, Lyman (ultraviolet) at high frequency. Each series bunches up at its high-frequency end.
+- Switch the <strong>Spectrum axis</strong> back to <strong>Wavelength</strong> and the order flips: Lyman moves to the left (short wavelength), Paschen to the right, and each series now bunches up at its short-wavelength end. The lab's wavelength axis is a log scale so all three series fit; exam diagrams usually draw a linear scale, but the order and the bunched end are the same.
+- Jumping up from $n$ = 1 to another level takes an <strong>excitation</strong> energy: the electron stays in the atom. Jumping to $n$ = ∞ takes the <strong>ionisation</strong> energy, 13.6 eV from the ground state: the electron leaves the atom.
 - The absorption lines are at exactly the same wavelengths as the emission lines.
+
+<WorkedExample title="Why the lines bunch: the shape of the graph">
+
+The pattern of the lines in a series comes straight from the shape of a graph of $E_n = -13.6/n^{2}$ eV against $n$.
+
+<LevelSpacingFigure />
+
+1. <strong>The shape.</strong> $E_n$ is proportional to $-1/n^{2}$, an inverse-square curve. It rises steeply at first, then levels off towards an <strong>asymptote</strong> at $E = 0$ ($n = \infty$). A bound electron gets closer and closer to $E = 0$ but never reaches it.
+2. <strong>The levels crowd together.</strong> Equal steps in $n$ give smaller and smaller steps in energy: $n$ = 2 to 3 is 1.89 eV, 3 to 4 is 0.66 eV, 4 to 5 is 0.31 eV and 5 to 6 is 0.17 eV.
+3. <strong>So the lines crowd together.</strong> Every Balmer line comes from a drop to $n$ = 2, with $hf = E_n - E_2$. The gap between two neighbouring lines is the gap between their two upper levels, so the lines get closer together exactly as fast as the levels do. On a frequency axis they bunch at the high-frequency end.
+4. <strong>The asymptote is the series limit.</strong> The drops get closer and closer to $E_\infty - E_2 = 3.40$ eV but never go past it, so the lines pile up at the series limit ($8.21 \times 10^{14}$ Hz, 365 nm).
+
+The same happens in every series: only the level the drops end on changes.
+
+In an exam, say it like this: <em>the energy levels get closer together as $n$ increases, so drops from the high levels to the same lower level have almost the same energy, and the lines crowd together at the high-frequency end of the series.</em>
+
+<strong>A true hyperbola.</strong> The $E$ against $n$ curve is inverse-square, not a hyperbola. The hyperbola in this topic is $\lambda = hc/\Delta E$: wavelength is inversely proportional to the jump, so doubling the jump halves the wavelength. That is why a wavelength axis is not spaced in proportion to the jumps, and why the lines bunch at the short-wavelength end of a wavelength axis.
+
+</WorkedExample>
+
+<WorkedExample title="Where are the series? exam-style practice">
+
+Exam questions may give a sketch of the electromagnetic spectrum with only visible light marked, and ask where the Lyman and Paschen series are. Mark all three series on the sketch below.
+
+<SeriesBandsActivity />
+
+</WorkedExample>
+
+<WorkedExample title="Measure the arrows: frequency and wavelength">
+
+On an energy level diagram drawn to scale, you can read each jump with a ruler: an arrow's length is proportional to its $\Delta E$.
+
+<ArrowLengthsFigure />
+
+- <strong>Frequency is proportional to the length.</strong> $\Delta E = hf$, so $f \propto \Delta E \propto$ length. Twice the length gives twice the frequency.
+- <strong>Wavelength is inversely proportional to the length.</strong> $\lambda = hc/\Delta E$, so $\lambda \propto 1/$length. Twice the length gives half the wavelength. The longest arrow gives the shortest wavelength.
+
+| Arrow length | Frequency | Wavelength |
+| --- | --- | --- |
+| twice as long | twice as high | half as long |
+| three times as long | three times as high | a third as long |
+
+For example, arrow A is 2.0 cm long and gives a 600 nm line ($5.0 \times 10^{14}$ Hz). Arrow B is 3.0 cm long, $3.0 / 2.0 = 1.5$ times longer:
+
+- frequency: $1.5 \times 5.0 \times 10^{14} = 7.5 \times 10^{14}$ Hz;
+- wavelength: $600 / 1.5 = 400$ nm. Not $600 \times 1.5 = 900$ nm: a longer arrow can never give a longer wavelength.
+
+<strong>Jumps that add up.</strong> Arrow C crosses both gaps, so its length is $2.0 + 3.0 = 5.0$ cm. Energies and frequencies add: $f_C = 5.0 + 7.5 = 12.5 \times 10^{14}$ Hz. Wavelengths do not add: $\lambda_C$ is not $600 + 400 = 1000$ nm. Instead $\dfrac{1}{\lambda_C} = \dfrac{1}{600} + \dfrac{1}{400}$, so $\lambda_C = 240$ nm, the same as $600 \times 2.0 / 5.0$.
+
+</WorkedExample>
+
+<WorkedExample title="Place the lines: exam-style practice">
+
+Exam questions often show an energy level diagram drawn to scale and ask you to draw the spectral lines in their correct positions on a frequency axis. This atom is made up, so its levels are not hydrogen's. Press <strong>New atom</strong> for another one.
+
+<PlaceLinesActivity />
+
+<WorkedExample title="How to solve it">
+
+1. <strong>Get each jump's energy.</strong> Read $\Delta E = E_\text{upper} - E_\text{lower}$ from the level values, or measure each arrow with a ruler: on a diagram drawn to scale, an arrow's length is proportional to its $\Delta E$.
+2. <strong>Turn energy into frequency.</strong> The photon carries away the energy gap, so $\Delta E = hf$ and $f = \Delta E / h$. Frequency is proportional to $\Delta E$, so each line's distance from 0 is proportional to its arrow's length.
+3. <strong>Use the line you are given as the scale.</strong> Distance of a line from 0 = (its $\Delta E$ ÷ the given line's $\Delta E$) × the given line's distance.
+4. <strong>Check the order and the sums.</strong> The longest arrow is the line furthest from 0 and the shortest is the closest. If one jump crosses the same gaps as two smaller jumps put together, its line sits at the sum of their two distances.
+5. <strong>Mark the red end.</strong> Red light has the lowest frequency of visible light, so the red end is the low-frequency end, next to 0.
+
+For example, the given line comes from a 1.2 eV jump and is drawn 2.0 cm from 0. A 3.0 eV jump is $3.0 / 1.2 = 2.5$ times bigger, so its line goes $2.5 \times 2.0 = 5.0$ cm from 0.
+
+Only a frequency (or energy) axis is spaced this way. On a wavelength axis $\lambda = hc / \Delta E$, so the biggest jump has the shortest wavelength, and the spacing is not in proportion to the arrows.
+
+</WorkedExample>
+
+</WorkedExample>

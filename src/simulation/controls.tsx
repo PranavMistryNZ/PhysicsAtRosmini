@@ -87,8 +87,9 @@ export type SelectControlProps = {
   readonly onChange: (value: string) => void;
 };
 
+// A native select always shows an option, so the label must stay raised even when the value is empty.
 export const SelectControl = ({ label, value, options, onChange }: SelectControlProps) => (
-  <TextField select size="small" label={label} value={value} slotProps={{ select: { native: true } }} onChange={(event) => onChange(event.target.value)}>
+  <TextField select size="small" label={label} value={value} slotProps={{ select: { native: true }, inputLabel: { shrink: true } }} onChange={(event) => onChange(event.target.value)}>
     {options.map((option) => (
       <option key={option.value} value={option.value}>
         {option.label}

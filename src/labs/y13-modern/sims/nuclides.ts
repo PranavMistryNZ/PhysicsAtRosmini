@@ -1,6 +1,10 @@
+import { fixed } from '../../../simulation/format';
+
 /** Energy equal to one atomic mass unit, in MeV. */
 export const MEV_PER_U = 931.5;
-export const KG_PER_U = 1.661e-27;
+/** More figures than the lesson's 1.661, so masses written in kg match exam data to their last decimal place. */
+export const KG_PER_U = 1.66054e-27;
+const KG_PER_EXAM_UNIT = 1e-27;
 export const JOULES_PER_MEV = 1.6e-13;
 export const PROTON_MASS_U = 1.00728;
 export const NEUTRON_MASS_U = 1.00867;
@@ -50,7 +54,18 @@ export const NUCLIDES: readonly Nuclide[] = [
   nuclide('Pu', 239, 94, 7.56),
 ];
 
-export const nuclideName = ({ symbol, a }: Nuclide) => `${symbol}-${a}`;
+export type MassUnit = 'u' | 'kg';
+
+export const MASS_UNITS = [
+  ['u', 'u'],
+  ['kg', '× 10⁻²⁷ kg'],
+] as const satisfies readonly (readonly [MassUnit, string])[];
+
+/** A mass held in u, written in the chosen unit. Exam papers give kg as a multiple of 10^-27 kg. */
+export const massText = (massU: number, unit: MassUnit, places: number) =>
+  unit === 'u' ? `${fixed(massU, places)} u` : `${fixed((massU * KG_PER_U) / KG_PER_EXAM_UNIT, places)} × 10⁻²⁷ kg`;
+
+export const nuclideName =({ symbol, a }: Nuclide) => `${symbol}-${a}`;
 
 export const findNuclide = (name: string) => NUCLIDES.find((candidate) => nuclideName(candidate) === name)!;
 

@@ -66,6 +66,44 @@ export const plotFrame = (context: Context, area: PlotArea, range: PlotRange, la
   return { toX, toY };
 };
 
+/** Squares of graph paper: major lines every `xStep` and `yStep` data units, each square split into `minorPerStep` minor squares. */
+export type PaperGrid = { readonly xStep: number; readonly yStep: number; readonly minorPerStep: number };
+
+const PAPER_MINOR = 'rgba(140,160,210,.09)';
+const PAPER_MAJOR = 'rgba(140,160,210,.24)';
+const STEP_TOLERANCE = 1e-9;
+const AXIS_HEAD = 8;
+
+/** Whole multiples of `step` from `min` to `max`, inclusive. */
+const stepsBetween = (min: number, max: number, step: number) => {
+  const first = Math.ceil(min / step - STEP_TOLERANCE);
+  const last = Math.floor(max / step + STEP_TOLERANCE);
+
+  return Array.from({ length: Math.max(0, last - first + 1) }, (_, index) => (first + index) * step);
+};
+
+/** Draws exam-style graph paper with arrowed axes through zero, and returns the maps from data to canvas positions. */
+export const graphPaper = (context: Context, area: PlotArea, range: PlotRange, grid: PaperGrid) => {
+  const { x, y, width, height } = area;
+  const { xMin, xMax, yMin, yMax } = range;
+  const toX = (value: number) => x + ((value - xMin) / (xMax - xMin)) * width;
+  const toY = (value: number) => y + ((yMax - value) / (yMax - yMin)) * height;
+
+  const drawLines = (xStep: number, yStep: number, color: string) => {
+    stepsBetween(xMin, xMax, xStep).forEach((value) => line(context, toX(value), y, toX(value), y + height, color));
+    stepsBetween(yMin, yMax, yStep).forEach((value) => line(context, x, toY(value), x + width, toY(value), color));
+  };
+  drawLines(grid.xStep / grid.minorPerStep, grid.yStep / grid.minorPerStep, PAPER_MINOR);
+  drawLines(grid.xStep, grid.yStep, PAPER_MAJOR);
+
+  const axisX = Math.min(Math.max(toX(0), x), x + width);
+  const axisY = Math.min(Math.max(toY(0), y), y + height);
+  arrow(context, x, axisY, x + width + AXIS_HEAD, axisY, palette.ink, AXIS_LINE_WIDTH, AXIS_HEAD);
+  arrow(context, axisX, y + height, axisX, y - AXIS_HEAD, palette.ink, AXIS_LINE_WIDTH, AXIS_HEAD);
+
+  return { toX, toY, xTicks: stepsBetween(xMin, xMax, grid.xStep), yTicks: stepsBetween(yMin, yMax, grid.yStep) };
+};
+
 /** Draws a curve through data points, mapped with the functions plotFrame returned. */
 export const path = (
   context: Context,

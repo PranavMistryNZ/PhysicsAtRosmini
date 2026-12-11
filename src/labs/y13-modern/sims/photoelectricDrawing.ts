@@ -1,7 +1,9 @@
-import { arrow, clear, line, path, plotFrame, wavelengthColor, wavy, type PlotArea } from '../../../simulation/drawing';
+import { clear, graphPaper, line, path, wavelengthColor, type PlotArea, type Point } from '../../../simulation/drawing';
+import { fixed, sci } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
-import { drawRichText } from '../../../simulation/richText';
-import { fixed } from '../../../simulation/format';
+import { drawRichText, drawRichTextOnBackdrop } from '../../../simulation/richText';
+import { ELEMENTARY_CHARGE } from './constants';
+import { drawCircuit } from './photocellCircuitDrawing';
 import {
   FREQUENCY_MAX,
   FREQUENCY_UNIT,
@@ -9,9 +11,14 @@ import {
   METALS,
   VISIBLE_MAX_NM,
   VISIBLE_MIN_NM,
+  VOLTAGE_MAX,
+  VOLTAGE_MIN,
+  currentVoltageCurve,
   fitLine,
   frequencyOfWavelengthNm,
   maxKineticEnergy,
+  photocurrent,
+  photonEnergy,
   thresholdFrequency,
   thresholdWavelengthNm,
   wavelengthNm,
@@ -22,6 +29,7 @@ import {
 type Context = CanvasRenderingContext2D;
 
 export type YAxisQuantity = 'ev' | 'j' | 'v';
+export type GraphMode = 'frequency' | 'voltage';
 
 /** An electron crossing the tube. Positions run 0 (emitter) to 1 (collector). */
 export type Photoelectron = {
@@ -31,36 +39,54 @@ export type Photoelectron = {
   direction: 1 | -1;
 };
 
+export type KeptCurve = {
+  readonly points: readonly Point[];
+  readonly label: string;
+  readonly saturation: number;
+};
+
 export type PhotoelectricScene = {
   readonly metal: Metal;
   /** Hz. */
   readonly frequency: number;
   readonly intensity: number;
   readonly voltage: number;
+  readonly graph: GraphMode;
   readonly yAxis: YAxisQuantity;
   readonly points: readonly RecordedPoint[];
+  readonly keptCurves: readonly KeptCurve[];
   readonly electrons: readonly Photoelectron[];
   /** Smoothed photocurrent in microamps, for the meter and the drifting circuit electrons. */
   readonly current: number;
   /** Seconds, for the light waves and the circuit electrons. */
   readonly clock: number;
+  readonly drag?: 'lamp' | 'supply';
+  readonly dragPointer?: Point;
+};
+
+export type PhotoelectricHitAreas = {
+  readonly graph: PlotArea;
+  readonly lamp: PlotArea;
+  readonly supply: PlotArea;
 };
 
 const INK = palette.ink;
-const WIRE = '#8a96b0';
-const METER_FACE = '#141c30';
-const METER_RIM = '#c0c8d8';
-const TURNED_BACK = '#ff9eb5';
-const FORWARD_RGB = '120,217,247';
-const BACK_RGB = '255,158,181';
 const FADED_METALS = [2.1, 4.3, 5.6];
-const JOULE_LABEL_FACTOR = 1.602;
-const GRAPH_TICKS = [0, 2, 4, 6, 8, 10];
-const GRAPH_ENERGY_MIN = -2;
-/** Photon trail length, as a fraction of the lamp-to-plate distance. */
-const PHOTON_TRAIL = 0.12;
+/** One eV in units of 10^-19 J, the unit of the exam's energy axis. */
+const JOULE_AXIS_SCALE = ELEMENTARY_CHARGE / 1e-19;
+/** Room below the work-function intercept, in axis units, so the intercept is not on the edge. */
+const INTERCEPT_MARGIN = 0.3;
+const MINOR_SQUARES = 5;
+const X_LABEL_EVERY = 2;
+const CROSS_HALF = 5;
 /** Height of the rainbow strip that marks the visible band on the graph. */
 const VISIBLE_STRIP = 10;
+const VOLTAGE_Y_MAX = 2.2;
+const VOLTAGE_Y_STEP = 0.5;
+const VOLTAGE_X_STEP = 1;
+const LABEL_BACKDROP = 'rgba(7,11,23,0.85)';
+/** Pixels left of the stopping voltage dot needed for its label. */
+const STOP_LABEL_ROOM = 84;
 
 const ZERO_WIDTH = '​';
 const plain = (text: string) => `${ZERO_WIDTH}${text}`;
@@ -68,300 +94,12 @@ const plain = (text: string) => `${ZERO_WIDTH}${text}`;
 /** The graph rectangle, in canvas pixels, kept so a click can be turned into a frequency. */
 export type GraphArea = PlotArea;
 
-const yAxisTitle = (yAxis: YAxisQuantity) => (yAxis === 'j' ? 'E_kmax (×10⁻¹⁹ J)' : yAxis === 'v' ? 'V_s (V)' : 'E_kmax (eV)');
+const yAxisTitle = (yAxis: YAxisQuantity) => (yAxis === 'j' ? 'E_K (×10⁻¹⁹ J)' : yAxis === 'v' ? 'Stopping voltage (V)' : 'E_K (eV)');
 
-const drawMeter = (context: Context, x: number, y: number, symbol: string) => {
-  context.fillStyle = METER_FACE;
-  context.beginPath();
-  context.arc(x, y, 17, 0, 7);
-  context.fill();
-  context.strokeStyle = METER_RIM;
-  context.lineWidth = 2;
-  context.stroke();
-  drawRichText(context, plain(symbol), x, y + 5, INK, 13, 'center');
-};
+/** Axis units per eV: the graph keeps energies in eV and only its labels change. */
+const axisScale = (yAxis: YAxisQuantity) => (yAxis === 'j' ? JOULE_AXIS_SCALE : 1);
 
-const drawSupply = (context: Context, centreX: number, wireY: number, voltage: number) => {
-  context.fillStyle = palette.background;
-  context.fillRect(centreX - 34, wireY - 16, 68, 32);
-
-  const direction = voltage < 0 ? -1 : 1;
-  context.strokeStyle = WIRE;
-  context.lineWidth = 2;
-  context.beginPath();
-  context.moveTo(centreX - 34, wireY);
-  context.lineTo(centreX - 20, wireY);
-  context.moveTo(centreX - 8, wireY);
-  context.lineTo(centreX + 8, wireY);
-  context.moveTo(centreX + 20, wireY);
-  context.lineTo(centreX + 34, wireY);
-  context.stroke();
-
-  context.strokeStyle = METER_RIM;
-  [-14, 14].forEach((offset) => {
-    context.lineWidth = 2;
-    context.beginPath();
-    context.moveTo(centreX + offset + direction * 6, wireY - 13);
-    context.lineTo(centreX + offset + direction * 6, wireY + 13);
-    context.stroke();
-    context.lineWidth = 5;
-    context.beginPath();
-    context.moveTo(centreX + offset - direction * 6, wireY - 7);
-    context.lineTo(centreX + offset - direction * 6, wireY + 7);
-    context.stroke();
-  });
-  arrow(context, centreX - 30, wireY + 20, centreX + 30, wireY - 22, palette.orange, 1.8, 8);
-
-  if (voltage !== 0) {
-    drawRichText(context, plain(direction > 0 ? '+' : '−'), centreX + 46, wireY - 8, palette.yellow, 15, 'center');
-    drawRichText(context, plain(direction > 0 ? '−' : '+'), centreX - 46, wireY - 8, palette.yellow, 15, 'center');
-  }
-  drawRichText(context, plain('variable d.c. supply'), centreX, wireY - 22, palette.muted, 10, 'center');
-  const note = voltage < 0 ? 'collector negative: electrons are repelled' : voltage > 0 ? 'collector positive: electrons are attracted' : 'no applied voltage';
-  drawRichText(context, plain(note), centreX, wireY - 36, voltage < 0 ? TURNED_BACK : palette.muted, 10, 'center');
-};
-
-const drawCircuitElectrons = (context: Context, corners: readonly (readonly [number, number])[], scene: PhotoelectricScene) => {
-  if (scene.current <= 0.02) return;
-
-  const lengths = corners.slice(1).map(([x, y], index) => Math.hypot(x - corners[index]![0], y - corners[index]![1]));
-  const total = lengths.reduce((sum, length) => sum + length, 0);
-  const gap = 30;
-  const offset = (scene.clock * (18 + 40 * Math.min(1, scene.current))) % gap;
-
-  context.fillStyle = 'rgba(120,217,247,.85)';
-  for (let distance = offset; distance < total; distance += gap) {
-    let remaining = distance;
-    let index = 0;
-    while (index < lengths.length - 1 && remaining > lengths[index]!) {
-      remaining -= lengths[index]!;
-      index++;
-    }
-    const fraction = remaining / lengths[index]!;
-    const [x0, y0] = corners[index]!;
-    const [x1, y1] = corners[index + 1]!;
-    context.beginPath();
-    context.arc(x0 + (x1 - x0) * fraction, y0 + (y1 - y0) * fraction, 2.3, 0, 7);
-    context.fill();
-  }
-};
-
-const drawLamp = (context: Context, lampX: number, lampY: number, wavelength: number, intensity: number) => {
-  const colour = wavelengthColor(wavelength);
-
-  context.fillStyle = '#3a4560';
-  context.beginPath();
-  context.moveTo(lampX - 13, lampY - 16);
-  context.lineTo(lampX + 13, lampY - 16);
-  context.lineTo(lampX + 9, lampY + 6);
-  context.lineTo(lampX - 9, lampY + 6);
-  context.closePath();
-  context.fill();
-  context.fillStyle = intensity > 0 ? colour : palette.axis;
-  context.beginPath();
-  context.arc(lampX, lampY + 6, 8, 0, Math.PI);
-  context.fill();
-
-  const band = wavelength < 380 ? ' · ultraviolet' : wavelength > 700 ? ' · deep red' : '';
-  drawRichText(context, plain(`${fixed(wavelength, 0)} nm${band}`), lampX + 20, lampY - 2, palette.muted, 11);
-  drawRichText(context, plain('lamp'), lampX + 20, lampY - 15, palette.muted, 10);
-};
-
-const drawBeam = (context: Context, lampX: number, lampY: number, faceX: number, centreY: number, half: number, scene: PhotoelectricScene) => {
-  if (scene.intensity <= 0) return;
-
-  const colour = wavelengthColor(wavelengthNm(scene.frequency));
-  context.save();
-  context.globalAlpha = 0.1 + (0.42 * scene.intensity) / 100;
-  context.fillStyle = colour;
-  context.beginPath();
-  context.moveTo(lampX - 7, lampY + 6);
-  context.lineTo(lampX + 7, lampY + 10);
-  context.lineTo(faceX, centreY + half);
-  context.lineTo(faceX, centreY - half);
-  context.closePath();
-  context.fill();
-  context.restore();
-
-  const count = 4 + Math.round(scene.intensity / 20);
-  for (let i = 0; i < count; i++) {
-    const targetY = centreY - half + ((i + 0.5) / count) * 2 * half;
-    const progress = (scene.clock / 0.7 + i / count) % 1;
-    const startY = lampY + 10;
-    const x = lampX + (faceX - lampX) * progress * 0.84;
-    const y = startY + (targetY - startY) * progress * 0.84;
-
-    // Every photon travels at c, so every trail is the same length. White keeps it visible against the beam.
-    const tailX = x - (faceX - lampX) * PHOTON_TRAIL;
-    const tailY = y - (targetY - startY) * PHOTON_TRAIL;
-    const trail = context.createLinearGradient(tailX, tailY, x, y);
-    trail.addColorStop(0, 'rgba(255,255,255,0)');
-    trail.addColorStop(1, 'rgba(255,255,255,.85)');
-    context.strokeStyle = trail;
-    context.lineWidth = 2.5;
-    context.beginPath();
-    context.moveTo(tailX, tailY);
-    context.lineTo(x, y);
-    context.stroke();
-    wavy(context, x, y, x + (faceX - lampX) * 0.14, y + (targetY - startY) * 0.14, colour);
-  }
-};
-
-const drawTube = (context: Context, tubeX: number, tubeY: number, tubeWidth: number, tubeHeight: number) => {
-  const x = tubeX - 24;
-  const y = tubeY - 16;
-  const width = tubeWidth + 48;
-  const height = tubeHeight + 32;
-  const radius = height / 2;
-
-  context.beginPath();
-  context.moveTo(x + radius, y);
-  context.lineTo(x + width - radius, y);
-  context.arc(x + width - radius, y + radius, radius, -Math.PI / 2, Math.PI / 2);
-  context.lineTo(x + radius, y + height);
-  context.arc(x + radius, y + radius, radius, Math.PI / 2, Math.PI * 1.5);
-  context.closePath();
-  context.fillStyle = 'rgba(135,187,236,.07)';
-  context.fill();
-  context.strokeStyle = '#7385a8';
-  context.lineWidth = 2.2;
-  context.stroke();
-
-  return { left: x, right: x + width };
-};
-
-const drawPhotoelectrons = (context: Context, scene: PhotoelectricScene, emitterX: number, collectorX: number, tubeY: number, tubeHeight: number) => {
-  scene.electrons.forEach((electron) => {
-    const x = emitterX + 10 + electron.x * (collectorX - emitterX - 14);
-    const y = tubeY + tubeHeight * 0.2 + electron.y * tubeHeight * 0.6;
-    const rgb = electron.direction > 0 ? FORWARD_RGB : BACK_RGB;
-
-    // Trail length shows speed, which goes as the square root of the kinetic energy here, so the collector voltage changes it.
-    const kinetic = Math.max(electron.startEnergy + scene.voltage * electron.x, 0);
-    const length = Math.min(40, 14 * Math.sqrt(kinetic));
-    const tailX = x - electron.direction * length;
-    const trail = context.createLinearGradient(tailX, y, x, y);
-    trail.addColorStop(0, `rgba(${rgb},0)`);
-    trail.addColorStop(1, `rgba(${rgb},.9)`);
-    context.strokeStyle = trail;
-    context.lineWidth = 3;
-    context.lineCap = 'round';
-    context.beginPath();
-    context.moveTo(tailX, y);
-    context.lineTo(x, y);
-    context.stroke();
-
-    context.fillStyle = `rgb(${rgb})`;
-    context.strokeStyle = '#05070d';
-    context.lineWidth = 1.2;
-    context.beginPath();
-    context.arc(x, y, 4, 0, 7);
-    context.fill();
-    context.stroke();
-  });
-};
-
-/** Draws the tube, circuit and meters, and returns the room left for the graph. */
-const drawCircuit = (context: Context, width: number, isNarrow: boolean, scene: PhotoelectricScene) => {
-  const circuitWidth = isNarrow ? width : width * 0.52;
-  const tubeX = circuitWidth * 0.2;
-  const tubeWidth = circuitWidth * 0.6;
-  const tubeY = 92;
-  const tubeHeight = 118;
-  const centreY = tubeY + tubeHeight / 2;
-  const emitterX = tubeX + 12;
-  const collectorX = tubeX + tubeWidth - 12;
-  const leftX = tubeX - 46;
-  const rightX = tubeX + tubeWidth + 46;
-  const ammeterY = tubeY + tubeHeight + 44;
-  const voltmeterY = tubeY + tubeHeight + 98;
-  const supplyY = tubeY + tubeHeight + 158;
-  const supplyX = (leftX + rightX) / 2;
-  const plateHalf = tubeHeight * 0.36;
-  const lampX = emitterX + 52;
-  const lampY = 30;
-
-  context.strokeStyle = WIRE;
-  context.lineWidth = 2;
-  context.lineJoin = 'round';
-  context.setLineDash([]);
-  context.beginPath();
-  context.moveTo(emitterX - 2, centreY);
-  context.lineTo(leftX, centreY);
-  context.lineTo(leftX, supplyY);
-  context.lineTo(rightX, supplyY);
-  context.lineTo(rightX, centreY);
-  context.lineTo(collectorX + 2, centreY);
-  context.stroke();
-  context.fillStyle = METER_RIM;
-  [leftX, rightX].forEach((x) => {
-    context.beginPath();
-    context.arc(x, voltmeterY, 3.4, 0, 7);
-    context.fill();
-  });
-
-  drawCircuitElectrons(
-    context,
-    [
-      [collectorX + 2, centreY],
-      [rightX, centreY],
-      [rightX, supplyY],
-      [leftX, supplyY],
-      [leftX, centreY],
-      [emitterX - 2, centreY],
-    ],
-    scene,
-  );
-  drawBeam(context, lampX, lampY, emitterX + 5, centreY, plateHalf, scene);
-  drawLamp(context, lampX, lampY, wavelengthNm(scene.frequency), scene.intensity);
-  const tube = drawTube(context, tubeX, tubeY, tubeWidth, tubeHeight);
-
-  drawRichText(context, plain('electrons'), tubeX + tubeWidth / 2, tubeY + 14, INK, 12, 'center');
-  drawRichText(context, plain('trail length = speed'), tubeX + tubeWidth / 2, tubeY + tubeHeight + 70, palette.muted, 9, 'center');
-  drawRichText(context, plain('evacuated quartz tube'), tubeX + tubeWidth / 2, tubeY + tubeHeight + 52, palette.muted, 10, 'center');
-  drawRichText(context, plain('−'), tube.left - 14, centreY - 9, palette.yellow, 20, 'center');
-  drawRichText(context, plain('+'), tube.right + 14, centreY - 9, palette.yellow, 20, 'center');
-
-  context.fillStyle = scene.metal.color;
-  context.fillRect(emitterX - 4, centreY - plateHalf, 9, plateHalf * 2);
-  context.strokeStyle = '#05070d';
-  context.lineWidth = 1.5;
-  context.strokeRect(emitterX - 4, centreY - plateHalf, 9, plateHalf * 2);
-  context.fillStyle = '#2a3146';
-  context.fillRect(collectorX - 4, centreY - plateHalf, 9, plateHalf * 2);
-  context.strokeStyle = WIRE;
-  context.strokeRect(collectorX - 4, centreY - plateHalf, 9, plateHalf * 2);
-  drawRichText(context, plain(scene.metal.name), emitterX + 14, tubeY + tubeHeight + 32, scene.metal.color, 11, 'center');
-  drawRichText(context, plain('collector'), collectorX - 4, tubeY + tubeHeight + 32, palette.muted, 11, 'center');
-
-  drawPhotoelectrons(context, scene, emitterX, collectorX, tubeY, tubeHeight);
-
-  drawMeter(context, rightX, ammeterY, 'µA');
-  drawRichText(context, plain(`${fixed(scene.current, 2)} µA`), rightX - 24, ammeterY + 5, palette.yellow, 14, 'right');
-  drawRichText(context, plain('microammeter'), rightX - 24, ammeterY + 20, palette.muted, 10, 'right');
-  drawSupply(context, supplyX, supplyY, scene.voltage);
-
-  // The voltmeter leads go on after the supply, which paints over its own area.
-  context.strokeStyle = WIRE;
-  context.lineWidth = 2;
-  context.beginPath();
-  context.moveTo(supplyX - 34, supplyY);
-  context.lineTo(supplyX - 34, supplyY + 40);
-  context.lineTo(supplyX + 34, supplyY + 40);
-  context.lineTo(supplyX + 34, supplyY);
-  context.stroke();
-  context.fillStyle = METER_RIM;
-  [supplyX - 34, supplyX + 34].forEach((x) => {
-    context.beginPath();
-    context.arc(x, supplyY, 3, 0, 7);
-    context.fill();
-  });
-  drawMeter(context, supplyX, supplyY + 40, 'V');
-  drawRichText(context, plain(`${scene.voltage > 0 ? '+' : ''}${fixed(scene.voltage, 2)} V`), supplyX + 46, supplyY + 45, palette.yellow, 14);
-  drawRichText(context, plain('voltmeter'), supplyX - 46, supplyY + 45, palette.muted, 10, 'right');
-
-  return { circuitWidth, circuitBottom: supplyY + 30 };
-};
+const axisUnit = (yAxis: YAxisQuantity) => ({ ev: 'eV', j: '× 10⁻¹⁹ J', v: 'V' })[yAxis];
 
 const drawFadedMetal = (context: Context, workFunction: number, toX: (value: number) => number, toY: (value: number) => number) => {
   const metal = METALS.find((candidate) => candidate.workFunction === workFunction)!;
@@ -381,8 +119,11 @@ const drawFadedMetal = (context: Context, workFunction: number, toX: (value: num
   context.stroke();
   context.restore();
 
-  const labelFrequency = thresholdFrequency(1.5 + workFunction) / FREQUENCY_UNIT;
-  if (labelFrequency < FREQUENCY_MAX) drawRichText(context, plain(metal.name), toX(labelFrequency) + 5, toY(1.5) - 6, metal.color, 10);
+  const endKinetic = maxKineticEnergy(FREQUENCY_MAX * FREQUENCY_UNIT, workFunction);
+  if (endKinetic > 0 && endKinetic <= GRAPH_ENERGY_MAX) {
+    const yOffset = endKinetic > GRAPH_ENERGY_MAX - 0.8 ? 12 : -6;
+    drawRichText(context, plain(metal.name), toX(FREQUENCY_MAX) - 4, toY(endKinetic) + yOffset, metal.color, 10, 'right');
+  }
 };
 
 const drawFit = (context: Context, area: PlotArea, scene: PhotoelectricScene, toX: (value: number) => number, toY: (value: number) => number) => {
@@ -422,22 +163,46 @@ const drawFit = (context: Context, area: PlotArea, scene: PhotoelectricScene, to
     2.6,
   );
   context.restore();
-  drawRichText(context, scene.yAxis === 'v' ? 'intercept = −φ/e' : 'intercept = −φ', toX(0) + 6, toY(valueAt(0)) - 6, palette.red, 10);
+
+  const scale = axisScale(scene.yAxis);
+  const interceptName = scene.yAxis === 'v' ? '−φ/e' : '−φ';
+  const interceptText = `${interceptName} = ${fixed(fit.intercept * scale, 2)} ${axisUnit(scene.yAxis)}`;
+  const isThresholdOnGraph = thresholdUnits > 0 && thresholdUnits < FREQUENCY_MAX;
+  context.fillStyle = palette.red;
+  context.beginPath();
+  context.arc(toX(0), toY(valueAt(0)), 4, 0, 7);
+  context.fill();
+  drawRichText(context, interceptText, toX(0) + 8, toY(valueAt(0)) + 4, palette.red, 11);
+  if (!isThresholdOnGraph) return;
+
+  context.beginPath();
+  context.arc(toX(thresholdUnits), toY(0), 4, 0, 7);
+  context.fill();
+
+  const thresholdX = toX(thresholdUnits);
+  const labelY = toY(0) + 30;
+  const alignRight = thresholdUnits > FREQUENCY_MAX * 0.72;
+  const textX = alignRight ? thresholdX - 6 : thresholdX + 6;
+  drawRichTextOnBackdrop(context, `f₀ = ${sci(fit.thresholdFrequency)} Hz`, textX, labelY, palette.red, 11, LABEL_BACKDROP, alignRight ? 'right' : 'left');
 };
 
-const drawGraph = (context: Context, area: PlotArea, scene: PhotoelectricScene) => {
+const drawFrequencyGraph = (context: Context, area: PlotArea, scene: PhotoelectricScene) => {
   const { x, y, width, height } = area;
-  const { toX, toY } = plotFrame(context, area, { xMin: 0, xMax: FREQUENCY_MAX, yMin: GRAPH_ENERGY_MIN, yMax: GRAPH_ENERGY_MAX }, { y: '', x: plain('f (×10¹⁴ Hz)') });
   const phi = scene.metal.workFunction;
   const kinetic = maxKineticEnergy(scene.frequency, phi);
 
+  // The axis runs down past −φ for the chosen metal, so the extended line meets it on the paper.
+  const scale = axisScale(scene.yAxis);
+  const axisMin = -Math.ceil(phi * scale + INTERCEPT_MARGIN);
+  const axisMax = Math.ceil(GRAPH_ENERGY_MAX * scale);
+  const range = { xMin: 0, xMax: FREQUENCY_MAX, yMin: axisMin / scale, yMax: axisMax / scale };
+  const { toX, toY, xTicks, yTicks } = graphPaper(context, area, range, { xStep: 1, yStep: 1 / scale, minorPerStep: MINOR_SQUARES });
+
+  xTicks.filter((tick) => tick > 0 && tick % X_LABEL_EVERY === 0).forEach((tick) => drawRichText(context, plain(String(tick)), toX(tick), toY(0) + 14, palette.muted, 10, 'center'));
+  yTicks.forEach((value) => drawRichText(context, plain(fixed(value * scale, 1)), x - 6, toY(value) + 4, palette.muted, 10, 'right'));
+  drawRichText(context, plain('f (×10¹⁴ Hz)'), x + width, toY(0) - 8, INK, 11, 'right');
+  drawRichText(context, yAxisTitle(scene.yAxis), x + 6, y - 6, INK, 11);
   drawRichText(context, plain('click the graph to take a reading'), x + 8, y + 14, palette.muted, 10);
-  for (let tick = 0; tick <= FREQUENCY_MAX; tick += 5) drawRichText(context, plain(String(tick)), toX(tick), y + height + 13, palette.muted, 10, 'center');
-  GRAPH_TICKS.forEach((value) => {
-    line(context, x - 4, toY(value), x, toY(value), palette.axis, 1);
-    drawRichText(context, plain(scene.yAxis === 'j' ? (value * JOULE_LABEL_FACTOR).toFixed(1) : String(value)), x - 7, toY(value) + 4, palette.muted, 10, 'right');
-  });
-  drawRichText(context, yAxisTitle(scene.yAxis), x + 4, y - 8, INK, 11);
 
   const visibleStart = toX(frequencyOfWavelengthNm(VISIBLE_MAX_NM) / FREQUENCY_UNIT);
   const visibleEnd = toX(frequencyOfWavelengthNm(VISIBLE_MIN_NM) / FREQUENCY_UNIT);
@@ -467,19 +232,19 @@ const drawGraph = (context: Context, area: PlotArea, scene: PhotoelectricScene) 
   context.lineTo(toX(thresholdFrequency(phi) / FREQUENCY_UNIT), toY(0));
   context.stroke();
   context.restore();
-  drawRichText(context, `${scene.yAxis === 'v' ? 'V_s = 0 V' : 'E_k = 0'} for λ > ${fixed(thresholdWavelengthNm(phi), 0)} nm (no emission)`, toX(0) + 8, toY(0) + 17, palette.cyan, 10);
+  drawRichText(context, scene.yAxis === 'v' ? 'V_s = 0 V' : 'E_k = 0', toX(0) + 6, toY(0) - 34, palette.cyan, 10);
+  drawRichText(context, `λ > ${fixed(thresholdWavelengthNm(phi), 0)} nm`, toX(0) + 6, toY(0) - 21, palette.cyan, 10);
+  drawRichText(context, plain('no emission'), toX(0) + 6, toY(0) - 8, palette.cyan, 10);
 
   FADED_METALS.filter((workFunction) => workFunction !== phi).forEach((workFunction) => drawFadedMetal(context, workFunction, toX, toY));
 
+  // Crosses, as the exam marks plotted results.
   scene.points.forEach((point) => {
     const colour = point.workFunction === phi ? palette.yellow : palette.grey;
-    context.strokeStyle = colour;
-    context.fillStyle = colour;
-    context.lineWidth = 2;
-    context.beginPath();
-    context.arc(toX(point.frequency / FREQUENCY_UNIT), toY(point.kinetic), point.isZero ? 5 : 4.5, 0, 7);
-    if (point.isZero) context.stroke();
-    else context.fill();
+    const pointX = toX(point.frequency / FREQUENCY_UNIT);
+    const pointY = toY(point.kinetic);
+    line(context, pointX - CROSS_HALF, pointY - CROSS_HALF, pointX + CROSS_HALF, pointY + CROSS_HALF, colour, 2.2);
+    line(context, pointX - CROSS_HALF, pointY + CROSS_HALF, pointX + CROSS_HALF, pointY - CROSS_HALF, colour, 2.2);
   });
   context.strokeStyle = palette.cyan;
   context.lineWidth = 2;
@@ -490,14 +255,120 @@ const drawGraph = (context: Context, area: PlotArea, scene: PhotoelectricScene) 
   drawFit(context, area, scene, toX, toY);
 };
 
-/** Draws the whole canvas and returns where the graph is, for click handling. */
-export const drawPhotoelectric = (context: Context, width: number, height: number, isNarrow: boolean, scene: PhotoelectricScene): GraphArea => {
+const drawVoltageGraph = (context: Context, area: PlotArea, scene: PhotoelectricScene) => {
+  const { x, y, width, height } = area;
+  const kinetic = maxKineticEnergy(scene.frequency, scene.metal.workFunction);
+  const range = { xMin: VOLTAGE_MIN, xMax: VOLTAGE_MAX, yMin: 0, yMax: VOLTAGE_Y_MAX };
+  const { toX, toY, xTicks, yTicks } = graphPaper(context, area, range, { xStep: VOLTAGE_X_STEP, yStep: VOLTAGE_Y_STEP, minorPerStep: MINOR_SQUARES });
+
+  xTicks.forEach((tick) => drawRichText(context, plain(String(tick)), toX(tick), toY(0) + 14, palette.muted, 10, 'center'));
+  yTicks.forEach((value) => drawRichText(context, plain(fixed(value, 1)), x - 6, toY(value) + 4, palette.muted, 10, 'right'));
+  drawRichText(context, plain('Collector voltage (V)'), x + width, toY(0) + 30, INK, 11, 'right');
+  drawRichText(context, plain('I (µA)'), toX(0) + 8, y + 6, INK, 11);
+
+  context.save();
+  context.beginPath();
+  context.rect(x, y, width, height);
+  context.clip();
+
+  const placedLabelYs: number[] = [];
+  scene.keptCurves.forEach((kept) => {
+    path(context, kept.points, toX, toY, palette.grey, 1.8);
+    let labelY = Math.max(y + 12, Math.min(y + height - 6, toY(kept.saturation) - 6));
+    while (placedLabelYs.some((existing) => Math.abs(existing - labelY) < 12) && labelY > y + 14) {
+      labelY -= 12;
+    }
+    placedLabelYs.push(labelY);
+    drawRichText(context, plain(kept.label), x + width - 4, labelY, palette.muted, 10, 'right');
+  });
+
+  const liveCurve = currentVoltageCurve(kinetic, scene.intensity);
+  path(context, liveCurve, toX, toY, palette.red, 2.6);
+  context.restore();
+
+  const current = photocurrent(kinetic, scene.intensity, scene.voltage);
+  context.fillStyle = palette.red;
+  context.strokeStyle = INK;
+  context.lineWidth = 1.5;
+  context.beginPath();
+  context.arc(toX(scene.voltage), toY(current), 5, 0, 7);
+  context.fill();
+  context.stroke();
+
+  if (kinetic <= 0) {
+    drawRichText(context, plain('No electrons emitted (f < f₀)'), x + width / 2, toY(VOLTAGE_Y_MAX * 0.5), palette.cyan, 11, 'center');
+    return;
+  }
+
+  if (scene.intensity <= 0) return;
+
+  const stopX = toX(-kinetic);
+  context.fillStyle = palette.red;
+  context.beginPath();
+  context.arc(stopX, toY(0), 4, 0, 7);
+  context.fill();
+
+  // The curve rises to the right of the dot, so the label sits to its left unless that runs off the graph.
+  const hasRoomOnLeft = stopX > x + STOP_LABEL_ROOM;
+  const labelX = hasRoomOnLeft ? stopX - 8 : stopX + 8;
+  drawRichTextOnBackdrop(context, `V_s = ${fixed(kinetic, 2)} V`, labelX, toY(0) - 12, palette.red, 11, LABEL_BACKDROP, hasRoomOnLeft ? 'right' : 'left');
+};
+
+/** Draws the drag overlay panel next to the pointer. */
+const drawDragOverlay = (context: Context, width: number, height: number, scene: PhotoelectricScene, targetArea: PlotArea) => {
+  if (!scene.drag) return;
+
+  const kinetic = maxKineticEnergy(scene.frequency, scene.metal.workFunction);
+  const liveCurrent = photocurrent(kinetic, scene.intensity, scene.voltage);
+  const isStopped = kinetic > 0 && scene.intensity > 0 && liveCurrent === 0;
+
+  const lines: readonly { readonly text: string; readonly color: string }[] =
+    scene.drag === 'lamp'
+      ? [
+          { text: `f = ${fixed(scene.frequency / FREQUENCY_UNIT, 2)} × 10¹⁴ Hz`, color: INK },
+          { text: `λ = ${fixed(wavelengthNm(scene.frequency), 0)} nm`, color: palette.muted },
+          { text: `E = ${fixed(photonEnergy(scene.frequency), 2)} eV`, color: palette.cyan },
+          { text: plain(`Brightness: ${scene.intensity}%`), color: palette.yellow },
+        ]
+      : [
+          { text: `V = ${scene.voltage > 0 ? '+' : ''}${fixed(scene.voltage, 2)} V`, color: INK },
+          { text: `I = ${fixed(liveCurrent, 2)} µA`, color: palette.cyan },
+          ...(isStopped ? [{ text: plain('stopping voltage reached'), color: palette.yellow }] : []),
+        ];
+
+  const panelWidth = scene.drag === 'supply' && isStopped ? 156 : 138;
+  const lineHeight = 15;
+  const panelHeight = 12 + lines.length * lineHeight;
+  const [anchorX, anchorY] = scene.dragPointer ?? [targetArea.x + targetArea.width, targetArea.y];
+  const preferredY = anchorY - panelHeight - 10;
+  const boxX = Math.max(8, Math.min(width - panelWidth - 8, anchorX + 16));
+  const boxY = Math.max(8, Math.min(height - panelHeight - 8, preferredY < 8 ? anchorY + 18 : preferredY));
+
+  context.fillStyle = 'rgba(12,18,34,0.94)';
+  context.fillRect(boxX, boxY, panelWidth, panelHeight);
+  context.strokeStyle = palette.orange;
+  context.lineWidth = 1.5;
+  context.strokeRect(boxX, boxY, panelWidth, panelHeight);
+
+  lines.forEach((entry, index) => {
+    drawRichText(context, entry.text, boxX + 8, boxY + 18 + index * lineHeight, entry.color, 11);
+  });
+};
+
+/** Draws the whole canvas and returns the hit areas for graph clicks and circuit drags. */
+export const drawPhotoelectric = (context: Context, width: number, height: number, isNarrow: boolean, scene: PhotoelectricScene): PhotoelectricHitAreas => {
   clear(context, width, height);
-  const { circuitWidth, circuitBottom } = drawCircuit(context, width, isNarrow, scene);
-  const area: GraphArea = isNarrow
+  const { circuitWidth, circuitBottom, lamp, supply } = drawCircuit(context, width, isNarrow, scene);
+  const graph: GraphArea = isNarrow
     ? { x: 46, y: circuitBottom + 60, width: width - 46 - 24, height: height - (circuitBottom + 60) - 40 }
     : { x: circuitWidth + 40, y: 24, width: width - circuitWidth - 40 - 24, height: height - 70 };
-  drawGraph(context, area, scene);
 
-  return area;
+  if (scene.graph === 'voltage') drawVoltageGraph(context, graph, scene);
+  else drawFrequencyGraph(context, graph, scene);
+
+  if (scene.drag) {
+    drawDragOverlay(context, width, height, scene, scene.drag === 'lamp' ? lamp : supply);
+  }
+
+  return { graph, lamp, supply };
 };

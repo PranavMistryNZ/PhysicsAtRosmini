@@ -6,15 +6,15 @@ export type TextAlign = 'left' | 'center' | 'right';
 export type TextBase = 'alphabetic' | 'middle' | 'top' | 'bottom';
 
 /** Letter pairs that are products of single symbols, such as 'mv' for m times v. */
-const PRODUCTS = new Set(['mv', 'mg', 'mr', 'GM', 'Fr', 'kx', 'hf', 'mc', 'Iw', 'Mm', 'IR', 'VI', 'LI', 'BA', 'BvL', 'BIL', 'RC', 'LC', 'QV', 'CV', 'iR', 'ir', 'fL', 'fC']);
+const PRODUCTS = new Set(['mv', 'mg', 'mr', 'GM', 'Fr', 'kx', 'hf', 'hc','mc', 'Iw', 'Mm', 'IR', 'VI', 'LI', 'BA', 'BvL', 'BIL', 'RC', 'LC', 'QV', 'CV', 'iR', 'ir', 'fL', 'fC']);
 const GREEK_SYMBOLS = 'ετωφπλθ';
 const SUBSCRIPT_DIGITS = '₀₁₂₃₄₅₆₇₈₉';
-const SUPERSCRIPT_CHARS: Readonly<Record<string, string>> = { '²': '2', '³': '3', '¹': '1', '⁰': '0', '⁻': '−' };
+const SUPERSCRIPT_CHARS: Readonly<Record<string, string>> = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '−' };
 /** Unit prefixes: a number followed by one of these is still a number with a unit. */
 const UNIT_PREFIXES = 'µkMmnp';
 
 const SUBSCRIPT_RUN = /^[A-Za-z0-9]+/;
-const SUPERSCRIPT_RUN = /^[²³¹⁰⁻]+/;
+const SUPERSCRIPT_RUN = /^[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/;
 const NUMBER_RUN = /^[0-9.]+/;
 const WORD_RUN = /^[A-Za-z]+/;
 const ZERO_WIDTH_SPACE = '​';
@@ -99,6 +99,18 @@ const fontFor = (token: Token, size: number) => {
   return token.font === 'math' ? `italic ${pixels}px KaTeX_Math, "Times New Roman", serif` : `${pixels}px KaTeX_Main, "Times New Roman", serif`;
 };
 
+const measureTokens = (context: CanvasRenderingContext2D, text: string, size: number) => {
+  const tokens: Token[] = text.startsWith(ZERO_WIDTH_SPACE) ? [{ text: text.slice(1), font: 'main' }] : tokenize(text);
+  const widths = tokens.map((token) => {
+    context.font = fontFor(token, size);
+    const extra = token.font === 'math' && !token.position ? size * MATH_SPACING : 0;
+
+    return context.measureText(token.text).width + extra;
+  });
+
+  return { tokens, widths, total: widths.reduce((sum, width) => sum + width, 0) };
+};
+
 /** Draws a label. A text starting with a zero-width space is drawn as it is, without typesetting. */
 export const drawRichText = (
   context: CanvasRenderingContext2D,
@@ -110,14 +122,7 @@ export const drawRichText = (
   align: TextAlign = 'left',
   base: TextBase = 'alphabetic',
 ) => {
-  const tokens: Token[] = text.startsWith(ZERO_WIDTH_SPACE) ? [{ text: text.slice(1), font: 'main' }] : tokenize(text);
-  const widths = tokens.map((token) => {
-    context.font = fontFor(token, size);
-    const extra = token.font === 'math' && !token.position ? size * MATH_SPACING : 0;
-
-    return context.measureText(token.text).width + extra;
-  });
-  const total = widths.reduce((sum, width) => sum + width, 0);
+  const { tokens, widths, total } = measureTokens(context, text, size);
 
   let left = x - total * ALIGN_SHIFT[align];
   context.fillStyle = color;
@@ -146,4 +151,25 @@ export const drawRichText = (
 
     left += width;
   });
+};
+
+const BACKDROP_PADDING = 3;
+
+/** Draws a label on a filled box sized to the text, so lines behind it do not cross it. Alphabetic baseline. */
+export const drawRichTextOnBackdrop = (
+  context: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  color: string,
+  size: number,
+  backdrop: string,
+  align: TextAlign = 'left',
+) => {
+  const { total } = measureTokens(context, text, size);
+  const left = x - total * ALIGN_SHIFT[align];
+
+  context.fillStyle = backdrop;
+  context.fillRect(left - BACKDROP_PADDING, y - size - BACKDROP_PADDING, total + 2 * BACKDROP_PADDING, size * 1.4 + 2 * BACKDROP_PADDING);
+  drawRichText(context, text, x, y, color, size, align);
 };

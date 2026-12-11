@@ -11,6 +11,7 @@ import { LabPathContext } from './LabPath';
 import { LabRail } from './LabRail';
 import { LabSearch } from './LabSearch';
 import { LabTabs } from './LabTabs';
+import { SiteFooter } from './SiteFooter';
 import { FRAME_COLUMN_GAP, PHONE_CORNER_WIDTH, RAIL_WIDTH } from './railStyles';
 import { topicVars } from './topicVars';
 
@@ -66,6 +67,7 @@ export const LabLayout = ({ lab, definition, topic, view }: LabLayoutProps) => {
                 </Suspense>
               </MdxProvider>
             </Box>
+            <SiteFooter color="var(--topic)" sx={(theme) => ({ [theme.breakpoints.down('md')]: { gridColumn: '1 / -1' } })} />
           </Box>
         </Box>
       </Box>

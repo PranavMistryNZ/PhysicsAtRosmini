@@ -1,17 +1,15 @@
 import Box from '@mui/material/Box';
-import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import type { ReactNode } from 'react';
 import { Link as RouterLink, useLocation } from 'react-router';
 import { HomeCorner } from '../components/layout/HomeCorner';
 import { SchoolCrest } from '../components/layout/SchoolCrest';
+import { SiteFooter } from '../components/layout/SiteFooter';
 import { ThemeSwitch } from '../components/layout/ThemeSwitch';
 import { FRAME_COLUMN_GAP, PHONE_CORNER_WIDTH, RAIL_GAP, RAIL_WIDTH, TOP_BAR_HEIGHT, railCodeSx, railEndSx, railLinkSx, railTopSx } from '../components/layout/railStyles';
 import { TOPIC_CONTRAST } from '../theme/theme';
 import { hubColor, type HubColor } from './hubColors';
 import { saveYear, useHubYear, type HubYear } from './hubYear';
-
-const FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSchizHUA4RxM-53Heo9GMfAC-XPuQLlhhcqRJeMv4dWc9PETw/viewform?usp=publish-editor';
 
 type RailEntry = {
   readonly color: HubColor;
@@ -119,20 +117,7 @@ export const HubLayout = ({ title, eyebrow, accent, children }: HubLayoutProps) 
 
         {children}
 
-        <Box
-          component="footer"
-          sx={{ borderTop: '9px solid', borderColor: 'var(--hub)', mt: 2, p: 1.5, textAlign: 'right', color: 'text.secondary', fontSize: 11, letterSpacing: '.12em', displayPrint: 'none' }}
-        >
-          PHYSICS · ROSMINI COLLEGE | LCARS-INSPIRED CLASSROOM PROTOTYPE
-          <br />
-          <span>Contact: Pranav Mistry · Rosmini College · pmistry [at] rosmini.school.nz</span>
-          <br />
-          <span>A work in progress</span>
-          <br />
-          <Link href={FEEDBACK_FORM} target="_blank" rel="noopener" color="inherit">
-            Send feedback
-          </Link>
-        </Box>
+        <SiteFooter color="var(--hub)" />
       </Box>
     </Box>
   );

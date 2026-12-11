@@ -7,7 +7,8 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas } from '../../../simulation/SimulationCanvas';
 import { fixed, sci } from '../../../simulation/format';
-import { JOULES_PER_MEV } from './nuclides';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
+import { JOULES_PER_MEV, MASS_UNITS, massText, type MassUnit } from './nuclides';
 import { REACTIONS, chargeTotal, grouped, massTotal, nucleonTotal, reactionEnergy, type Particle } from './reactions';
 
 const CONVERGE_SECONDS = 1;
@@ -33,6 +34,7 @@ const drawParticles = (context: CanvasRenderingContext2D, particles: readonly Pa
 
 export const ReactionEnergySim = () => {
   const [index, setIndex] = useState(0);
+  const [massUnit, setMassUnit] = useState<MassUnit>('u');
   const clock = useRef(0);
   const reaction = REACTIONS[index] ?? REACTIONS[0];
   const { massDefect, megaElectronvolts, kilograms } = reactionEnergy(reaction);
@@ -69,6 +71,7 @@ export const ReactionEnergySim = () => {
             setIndex(Number(value));
           }}
         />
+        <SegmentedControl label="Mass unit" value={massUnit} options={MASS_UNITS} onChange={setMassUnit} />
         <Button variant="outlined" size="small" onClick={() => (clock.current = 0)}>
           Replay
         </Button>
@@ -77,9 +80,9 @@ export const ReactionEnergySim = () => {
           <br />
           <MathText>{`Nucleons: ${nucleonTotal(reaction.before)} to ${nucleonTotal(reaction.after)}; charge: ${chargeTotal(reaction.before)} to ${chargeTotal(reaction.after)} ${balanced ? '(balanced)' : '(not balanced)'}.`}</MathText>
           <br />
-          <MathText>{`Mass before ${fixed(massTotal(reaction.before), 6)} u, after ${fixed(massTotal(reaction.after), 6)} u.`}</MathText>
+          <MathText>{`Mass before ${massText(massTotal(reaction.before), massUnit, 6)}, after ${massText(massTotal(reaction.after), massUnit, 6)}.`}</MathText>
           <br />
-          <MathText>{`$\\Delta m$ = ${fixed(massDefect, 6)} u = ${sci(kilograms)} kg; $E$ = ${fixed(megaElectronvolts, 2)} MeV = ${sci(megaElectronvolts * JOULES_PER_MEV)} J.`}</MathText>
+          <MathText>{`$\\Delta m$ = ${massText(massDefect, massUnit, 6)} = ${sci(kilograms)} kg; $E$ = ${fixed(megaElectronvolts, 2)} MeV = ${sci(megaElectronvolts * JOULES_PER_MEV)} J.`}</MathText>
         </Readout>
       </ControlBar>
     </div>
