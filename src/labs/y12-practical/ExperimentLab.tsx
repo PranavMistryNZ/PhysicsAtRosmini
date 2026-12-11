@@ -8,8 +8,8 @@ import { clear, line } from '../../simulation/drawing';
 import { fmt } from '../../simulation/format';
 import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
+import { SegmentedControl } from '../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
-import { ChoiceGroup } from './ChoiceGroup';
 import { EXPERIMENTS, rawXMax, rawYMax, reading, type Experiment } from './experiments';
 import { NONLINEAR_TRANSFORMS, fitLine, transformById, transformedLabel, type TransformId } from './plotter';
 
@@ -167,7 +167,7 @@ export const ExperimentLab = () => {
 
   return (
     <Box sx={{ display: 'grid', gap: 2 }}>
-      <ChoiceGroup label="Experiment" value={experimentId} options={EXPERIMENTS.map((candidate) => ({ value: candidate.id, label: shortName(candidate) }))} onChange={chooseExperiment} />
+      <SegmentedControl label="Experiment" value={experimentId} options={EXPERIMENTS.map((candidate) => [candidate.id, shortName(candidate)] as const)} onChange={chooseExperiment} />
       <SimulationCanvas
         label="Two graphs: raw data on the left, the transformed data with a line of best fit on the right"
         height={{ wide: 420, narrow: 600 }}
@@ -176,7 +176,7 @@ export const ExperimentLab = () => {
       />
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 2 }}>
         <Box sx={{ display: 'grid', gap: 1, alignContent: 'start' }}>
-          <ChoiceGroup label="Transform the x-values" value={transformId} options={NONLINEAR_TRANSFORMS.map((option) => ({ value: option.id, label: option.label }))} onChange={setTransformId} />
+          <SegmentedControl label="Transform the x-values" value={transformId} options={NONLINEAR_TRANSFORMS.map((option) => [option.id, option.label] as const)} onChange={setTransformId} />
           <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
             <Button variant="contained" size="small" onClick={takeSix}>
               Take 6 readings

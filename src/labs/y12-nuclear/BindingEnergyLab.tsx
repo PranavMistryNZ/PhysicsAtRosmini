@@ -1,5 +1,3 @@
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import { useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../components/content/MathText';
 import { ControlBar, Readout, SliderControl } from '../../simulation/controls';
@@ -7,6 +5,7 @@ import { clear } from '../../simulation/drawing';
 import { fmt } from '../../simulation/format';
 import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
+import { SegmentedControl } from '../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { MAX_MASS_NUMBER, REACTIONS, bindingPerNucleon, type Nuclide, type ReactionName } from './bindingEnergy';
 import { drawGrip } from '../../simulation/grip';
@@ -14,6 +13,7 @@ import { JOULES_PER_MEV, energyFromMassLost } from './physics';
 
 const PLOT = { left: 58, right: 16, top: 20, bottom: 40 };
 const MAX_BINDING = 9.5;
+const REACTION_OPTIONS = [['fusion', 'Fusion: D + T → He-4 + n'], ['fission', 'Fission: U-235 + n → Ba-141 + Kr-92 + 3n']] as const;
 
 export const BindingEnergyLab = () => {
   const [name, setName] = useState<ReactionName>('fusion');
@@ -77,10 +77,7 @@ export const BindingEnergyLab = () => {
 
   return (
     <div>
-      <ToggleButtonGroup exclusive size="small" value={name} aria-label="Reaction" sx={{ mb: 1 }} onChange={(_event, next: ReactionName | null) => next && setName(next)}>
-        <ToggleButton value="fusion">Fusion: D + T → He-4 + n</ToggleButton>
-        <ToggleButton value="fission">Fission: U-235 + n → Ba-141 + Kr-92 + 3n</ToggleButton>
-      </ToggleButtonGroup>
+      <SegmentedControl label="Reaction" value={name} options={REACTION_OPTIONS} onChange={setName} />
       <SimulationCanvas
         label="Binding energy per nucleon against mass number, with reactant and product markers"
         height={{ wide: 420, narrow: 340 }}

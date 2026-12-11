@@ -7,8 +7,8 @@ import { Note } from '../../components/content/Note';
 import { Readout } from '../../simulation/controls';
 import { clear } from '../../simulation/drawing';
 import { palette } from '../../simulation/palette';
+import { SegmentedControl } from '../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
-import { ChoiceGroup } from './ChoiceGroup';
 import { expectedGradient, fitCase, GRAPH_CASES, graphCaseById, isAnswerAccepted, isGradientAccepted, type GraphCase, type GraphCaseId } from './graphCases';
 import { drawDot, drawPanelAxes, panelX, panelY, PLAIN, splitPanels } from './panelDrawing';
 import { NONLINEAR_TRANSFORMS, transformById, transformedLabel, type TransformId } from './plotter';
@@ -18,8 +18,8 @@ const Y_HEADROOM = 1.12;
 const X_HEADROOM = 1.1;
 const LEFT_MARGIN = 50;
 const POINT_RADIUS = 6;
-const TRANSFORM_OPTIONS = NONLINEAR_TRANSFORMS.map((transform) => ({ value: transform.id, label: transform.label }));
-const CASE_OPTIONS = GRAPH_CASES.map((graphCase) => ({ value: graphCase.id, label: graphCase.buttonLabel }));
+const TRANSFORM_OPTIONS = NONLINEAR_TRANSFORMS.map((transform) => [transform.id, transform.label] as const);
+const CASE_OPTIONS = GRAPH_CASES.map((graphCase) => [graphCase.id, graphCase.buttonLabel] as const);
 
 const typedNumber = (text: string) => {
   const value = parseFloat(text);
@@ -122,8 +122,8 @@ export const GraphPractice = () => {
       <SimulationCanvas label="Raw data on graph 1 and transformed data with a line of best fit on graph 2" height={{ wide: 420, narrow: 560 }} onDraw={(frame) => drawGraphs(frame, graphCase, transformId)} />
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 2 }}>
         <Box sx={{ display: 'grid', gap: 1.5, alignContent: 'start' }}>
-          <ChoiceGroup label="Case" value={caseId} options={CASE_OPTIONS} onChange={chooseCase} />
-          <ChoiceGroup label="Transform the x-values" value={transformId} options={TRANSFORM_OPTIONS} onChange={chooseTransform} />
+          <SegmentedControl label="Case" value={caseId} options={CASE_OPTIONS} onChange={chooseCase} />
+          <SegmentedControl label="Transform the x-values" value={transformId} options={TRANSFORM_OPTIONS} onChange={chooseTransform} />
           <TextField size="small" type="number" label="Gradient of your straight line (units left off)" placeholder="e.g. 0.00177" value={gradientText} slotProps={{ htmlInput: { step: 'any' } }} onChange={(event) => setGradientText(event.target.value)} />
           <Box>
             <Button variant="contained" size="small" onClick={checkGradient}>

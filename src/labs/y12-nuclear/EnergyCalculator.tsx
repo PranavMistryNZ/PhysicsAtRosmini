@@ -1,11 +1,12 @@
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import { useState } from 'react';
 import { MathText } from '../../components/content/MathText';
+import { SegmentedControl } from '../../simulation/SegmentedControl';
 import { EXAMPLE_FISSION, massEnergyWorking, type MassUnit } from './massEnergy';
+
+const MASS_UNITS = [['kg', 'kg'], ['u', 'u (atomic mass units)']] as const;
 
 export const EnergyCalculator = () => {
   const [before, setBefore] = useState(EXAMPLE_FISSION.before);
@@ -22,10 +23,7 @@ export const EnergyCalculator = () => {
       <Box sx={{ display: 'grid', gap: 1.5, alignContent: 'start' }}>
         {field('Mass before (kg, or u)', before, setBefore)}
         {field('Mass after (kg, or u)', after, setAfter)}
-        <ToggleButtonGroup exclusive size="small" value={unit} aria-label="Mass unit" onChange={(_event, next: MassUnit | null) => next && setUnit(next)}>
-          <ToggleButton value="kg">kg</ToggleButton>
-          <ToggleButton value="u">u (atomic mass units)</ToggleButton>
-        </ToggleButtonGroup>
+        <SegmentedControl label="Mass unit" value={unit} options={MASS_UNITS} onChange={setUnit} />
         {field('Reactions per second (optional)', reactions, setReactions)}
         <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>
           Type powers of ten as 3.09e-28. The example loaded is one U-235 fission: (neutron + U-235) → products.

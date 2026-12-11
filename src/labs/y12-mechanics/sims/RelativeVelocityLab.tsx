@@ -1,6 +1,4 @@
 import Button from '@mui/material/Button';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import { useRef, useState } from 'react';
 import { MathText } from '../../../components/content/MathText';
@@ -9,6 +7,7 @@ import { arrow, clear, line } from '../../../simulation/drawing';
 import { fmt } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { resultantArrow } from './resultantArrow';
 import {
@@ -31,6 +30,7 @@ const PANEL_MAX = 230;
 const BANK_HEIGHT = 40;
 const CHALLENGE_MIN_SHARE = 0.4;
 const CHALLENGE_SPREAD = 0.6;
+const SETTING_OPTIONS = [['river', 'Boat crossing a river'], ['plane', 'Plane in a crosswind']] as const;
 
 type Phase = 'ready' | 'go' | 'done';
 type Verdict = { readonly tone: 'info' | 'ok' | 'bad'; readonly text: string };
@@ -193,10 +193,7 @@ export const RelativeVelocityLab = () => {
 
   return (
     <div>
-      <ToggleButtonGroup exclusive size="small" aria-label="Context" value={setting} onChange={(_event, next: Setting | null) => next && chooseSetting(next)} sx={{ mb: 1 }}>
-        <ToggleButton value="river">Boat crossing a river</ToggleButton>
-        <ToggleButton value="plane">Plane in a crosswind</ToggleButton>
-      </ToggleButtonGroup>
+      <SegmentedControl label="Context" value={setting} options={SETTING_OPTIONS} onChange={chooseSetting} />
       <SimulationCanvas
         label={`Top-down view of ${setting === 'river' ? 'a boat crossing a river' : 'a plane crossing a crosswind'}, with its vector triangle`}
         height={{ wide: 440, narrow: 600 }}

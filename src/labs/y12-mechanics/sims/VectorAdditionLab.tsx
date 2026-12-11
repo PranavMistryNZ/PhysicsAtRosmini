@@ -1,6 +1,4 @@
 import Button from '@mui/material/Button';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import { useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../../components/content/MathText';
@@ -9,6 +7,7 @@ import { arrow, clear, line } from '../../../simulation/drawing';
 import { fmt } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { resultantArrow } from './resultantArrow';
 import { clamp, signed } from './signed';
@@ -16,6 +15,8 @@ import { additionNote, directionText, EAST_RANGE, NORTH_RANGE, PRESETS, randomPa
 
 const GRAB_RADIUS = 26;
 const RANDOM_LABEL = 'Random';
+const PRESET_OPTIONS = [...PRESETS.map(({ label }) => label), RANDOM_LABEL].map((label) => [label, label] as const);
+const OPERATIONS = [['add', 'A + B'], ['sub', 'A − B']] as const;
 
 type Geometry = { readonly toPoint: (x: number, y: number) => readonly [number, number]; readonly toMetres: (px: number, py: number) => readonly [number, number] };
 type Handle = 'A' | 'B';
@@ -185,11 +186,7 @@ export const VectorAdditionLab = () => {
 
   return (
     <div>
-      <ToggleButtonGroup exclusive size="small" aria-label="Examples" value={preset} onChange={(_event, next: string | null) => next && choosePreset(next)} sx={{ flexWrap: 'wrap', mb: 1 }}>
-        {[...PRESETS.map(({ label }) => label), RANDOM_LABEL].map((label) => (
-          <ToggleButton key={label} value={label}>{label}</ToggleButton>
-        ))}
-      </ToggleButtonGroup>
+      <SegmentedControl label="Examples" value={preset ?? ''} options={PRESET_OPTIONS} onChange={choosePreset} />
       <SimulationCanvas
         label="Grid with two displacement vectors drawn tip to tail and their resultant. Drag an arrowhead to change a vector."
         height={{ wide: 420, narrow: 320 }}
@@ -202,10 +199,7 @@ export const VectorAdditionLab = () => {
       <ControlBar>
         <Typography sx={{ gridColumn: '1 / -1', fontSize: 12, color: 'text.secondary' }}>{dragging ? `DRAGGING ${dragging}` : 'DRAG AN ARROWHEAD TO CHANGE A VECTOR'}</Typography>
         <div style={{ gridColumn: '1 / -1', display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <ToggleButtonGroup exclusive size="small" aria-label="Operation" value={operation} onChange={(_event, next: Operation | null) => next && setOperation(next)}>
-            <ToggleButton value="add">A + B</ToggleButton>
-            <ToggleButton value="sub">A − B</ToggleButton>
-          </ToggleButtonGroup>
+          <SegmentedControl label="Operation" value={operation} options={OPERATIONS} onChange={setOperation} />
           <Button variant={hasParallelogram ? 'contained' : 'outlined'} aria-pressed={hasParallelogram} onClick={() => setHasParallelogram((on) => !on)}>Show parallelogram</Button>
         </div>
         <SliderControl label="A, east part" value={ax} text={`${signed(ax, 0, true)} m`} min={-EAST_RANGE} max={EAST_RANGE} step={1} onChange={(next) => edit({ ...parts, ax: next })} />

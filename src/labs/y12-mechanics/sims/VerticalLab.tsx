@@ -3,8 +3,6 @@ import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import { useMemo, useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../../components/content/MathText';
@@ -13,6 +11,7 @@ import { arrow, clear, line } from '../../../simulation/drawing';
 import { fmt, nice } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { clamp, signed } from './signed';
 import {
@@ -40,6 +39,7 @@ const PLANETS = [
   [3.7, 'Mars'],
   [24.8, 'Jupiter'],
 ] as const;
+const PLANET_OPTIONS = PLANETS.map(([value, label]) => [String(value), label] as const);
 const HEIGHT_MAX = 60;
 const HEIGHT_DRAG_RADIUS = 28;
 const RESET_RADIUS = 34;
@@ -407,7 +407,7 @@ export const VerticalLab = () => {
   const equationNote = hasAir
     ? `With air resistance (${tex(`F_{\\text{air}} = kv^{2}`)}, ${tex(`k = ${AIR_K}\\,\\mathrm{kg\\,m^{-1}}`)}) the acceleration changes as the speed changes, so ${tex('v_{f} = v_{i} + at')} and ${tex('d = v_{i}t + \\tfrac{1}{2}at^{2}')} no longer apply. Air resistance always acts against the motion: it adds to gravity on the way up and works against it on the way down.`
     : `Taking up as positive. The acceleration is the same at every moment, on the way up, at the top and on the way down, so the constant-acceleration equations work. ${tex('d')} is the displacement from the starting point.`;
-  const gravityValue = PLANETS.find(([value]) => value === g)?.[0] ?? null;
+  const gravityValue = String(g);
 
   return (
     <div>
@@ -433,11 +433,7 @@ export const VerticalLab = () => {
       />
       <ControlBar>
         <Typography sx={{ gridColumn: '1 / -1', fontSize: 12, color: 'text.secondary' }}>{hudText}</Typography>
-        <ToggleButtonGroup exclusive size="small" aria-label="Gravity" value={gravityValue} onChange={(_event, next: number | null) => next !== null && change(() => setG(next))} sx={{ gridColumn: '1 / -1', flexWrap: 'wrap' }}>
-          {PLANETS.map(([value, label]) => (
-            <ToggleButton key={label} value={value}>{label}</ToggleButton>
-          ))}
-        </ToggleButtonGroup>
+        <SegmentedControl label="Gravity" value={gravityValue} options={PLANET_OPTIONS} onChange={(value) => change(() => setG(Number(value)))} />
         <SliderControl label="Acceleration due to gravity, g" value={g} text={`${g.toFixed(1)} m s⁻²`} min={0.5} max={25} step={0.1} onChange={(next) => change(() => setG(next))} />
         {!heightLocked && <SliderControl label="Starting height above the ground" value={height} text={`${height} m`} min={0} max={HEIGHT_MAX} step={1} onChange={(next) => change(() => setHeight(next))} />}
         {!isChallenge && <SliderControl label="Starting velocity (+ up, − down)" value={speed} text={`${signed(speed, 0, true)} m s⁻¹`} min={-15} max={25} step={1} onChange={(next) => change(() => setSpeed(next))} />}

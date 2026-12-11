@@ -1,11 +1,11 @@
-import Button from '@mui/material/Button';
 import { useState } from 'react';
 import { ControlBar, Readout, SelectControl } from '../../../simulation/controls';
 import { arrow, clear, line } from '../../../simulation/drawing';
 import { eng } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText, type TextAlign } from '../../../simulation/richText';
-import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
+import { NARROW_WIDTH_PX,SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { phasorSum, type AddMode } from './acMaths';
 import { GREEN, ROSE } from './circuitDrawing';
 import { useLcrLab } from './LcrLab';
@@ -16,6 +16,7 @@ type Order = 'L' | 'C';
 
 const STEPS: readonly Step[] = [1, 2, 3, 4];
 const STEP_NAMES: Readonly<Record<Step, string>> = { 1: 'Reference', 2: 'Directions', 3: 'Nose to tail', 4: 'Resultant' };
+const STEP_OPTIONS = STEPS.map((step) => [String(step), `${step} · ${STEP_NAMES[step]}`] as const);
 const DIAGRAMS = [
   { value: 'V', label: 'Voltage phasor diagram' },
   { value: 'Z', label: 'Impedance diagram (resistance and reactances)' },
@@ -177,11 +178,7 @@ export const LcrAddSim = () => {
     <div>
       <SimulationCanvas label="Nose-to-tail addition of the resistor, inductor and capacitor voltages or impedances, drawn step by step" height={{ wide: 380, narrow: 400 }} onDraw={draw} />
       <ControlBar>
-        {STEPS.map((value) => (
-          <Button key={value} variant={step === value ? 'contained' : 'outlined'} aria-pressed={step === value} onClick={() => setStep(value)}>
-            {`${value} · ${STEP_NAMES[value]}`}
-          </Button>
-        ))}
+        <SegmentedControl label="Step" value={String(step)} options={STEP_OPTIONS} onChange={(value) => setStep(STEPS.find((candidate) => String(candidate) === value) ?? 1)} />
         <SelectControl label="Diagram" value={mode} options={DIAGRAMS} onChange={(value) => setMode(value === 'Z' ? 'Z' : 'V')} />
         <SelectControl label="Order (nose to tail)" value={order} options={ORDERS} onChange={(value) => setOrder(value === 'C' ? 'C' : 'L')} />
         <Readout>

@@ -1,6 +1,4 @@
 import Button from '@mui/material/Button';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import { useRef, useState } from 'react';
 import { MathText } from '../../../components/content/MathText';
@@ -9,6 +7,7 @@ import { arrow, clear, line, plotFrame } from '../../../simulation/drawing';
 import { fmt, nice } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { distanceAt, graphNote, positionAt, SCENARIOS, turnTime, velocityAt, type Journey } from './motionGraphsMaths';
 import { signed } from './signed';
@@ -16,6 +15,7 @@ import { signed } from './signed';
 const CURVE_POINTS = 120;
 const TRACK_Y = 92;
 const GRAPHS_TOP = 140;
+const SCENARIO_OPTIONS = SCENARIOS.map(({ label }, index) => [String(index), label] as const);
 
 type Graph = { readonly title: string; readonly curve: (t: number) => number; readonly low: number; readonly high: number; readonly color: string; readonly shade: boolean };
 
@@ -170,11 +170,12 @@ export const MotionGraphsLab = () => {
 
   return (
     <div>
-      <ToggleButtonGroup exclusive size="small" aria-label="Scenarios" value={scenario} onChange={(_event, next: number | null) => next !== null && change(SCENARIOS[next]?.journey ?? journey, next)} sx={{ flexWrap: 'wrap', mb: 1 }}>
-        {SCENARIOS.map(({ label }, index) => (
-          <ToggleButton key={label} value={index}>{label}</ToggleButton>
-        ))}
-      </ToggleButtonGroup>
+      <SegmentedControl
+        label="Scenarios"
+        value={scenario === null ? '' : String(scenario)}
+        options={SCENARIO_OPTIONS}
+        onChange={(choice) => change(SCENARIOS[Number(choice)]?.journey ?? journey, Number(choice))}
+      />
       <SimulationCanvas
         label="A rover on a track above live distance-time, velocity-time and acceleration-time graphs"
         height={{ wide: 460, narrow: 720 }}

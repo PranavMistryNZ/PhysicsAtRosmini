@@ -89,9 +89,7 @@ export const LiquidDropSim = () => {
       />
       <SimLegend items={LEGEND} />
       <ControlBar>
-        <div style={{ gridColumn: '1 / -1' }}>
-          <SegmentedControl label="Terms in the model" value={stage} options={DROP_STAGES} onChange={setStage} />
-        </div>
+        <SegmentedControl label="Terms in the model" value={stage} options={DROP_STAGES} onChange={setStage} />
         <SliderControl label="Nucleon number A" value={nucleons} text={String(nucleons)} min={A_MIN} max={SLIDER_A_MAX} step={1} onChange={setNucleons} />
         <Readout>
           {`A = ${nucleons}, Z = ${z}: ${termList}, so the model gives ${fixed(total, 2)} MeV per nucleon.`}

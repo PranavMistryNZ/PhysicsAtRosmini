@@ -1,5 +1,3 @@
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../components/content/MathText';
@@ -8,6 +6,7 @@ import { clear } from '../../simulation/drawing';
 import { fmt } from '../../simulation/format';
 import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
+import { SegmentedControl } from '../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { PARTS, PART_RECTS, partAt, type PartId } from './powerStationParts';
 import { powerStation } from './physics';
@@ -15,6 +14,7 @@ import { powerStation } from './physics';
 const NOTE =
   'Energy per fission reaction: $3.20\\times10^{-11}\\,\\mathrm{J}$ (a typical value, about 200 MeV). Energy per day $= P\\,t$, then the number of reactions is $\\frac{E}{E_{\\text{reaction}}}$, and the mass used is that number times the mass of one U-235 nucleus. With efficiency $\\eta$, the reactor must make $P_{\\text{th}} = \\frac{P_{\\text{e}}}{\\eta}$, so more fuel is needed. At 100% the answer is about 3.16 kg per day for 3 GW.';
 const PIPE_COLOR = palette.yellow;
+const PART_OPTIONS = PARTS.map(({ id, name }) => [id, name] as const);
 
 export const PowerStationLab = () => {
   const [selected, setSelected] = useState<PartId>('reactor');
@@ -116,13 +116,7 @@ export const PowerStationLab = () => {
         onDraw={draw}
         onPointerUp={onPointerUp}
       />
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, my: 1 }} role="group" aria-label="Parts of the power station">
-        {PARTS.map(({ id, name }) => (
-          <Button key={id} size="small" variant={id === selected ? 'contained' : 'outlined'} aria-pressed={id === selected} onClick={() => setSelected(id)}>
-            {name}
-          </Button>
-        ))}
-      </Box>
+      <SegmentedControl label="Parts of the power station" value={selected} options={PART_OPTIONS} onChange={setSelected} />
       <Typography component="h3" sx={{ fontSize: 16, fontWeight: 700 }}>
         {part?.name}
       </Typography>

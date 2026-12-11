@@ -15,7 +15,6 @@ import { Fact, FactGrid } from './FactGrid';
 import { Figure } from './Figure';
 import { Formula } from './Formula';
 import { Handwritten } from './Handwritten';
-import { IntroStep } from './IntroStep';
 import { MdxLink } from './MdxLink';
 import { Note } from './Note';
 import { SectionIdentity } from './SectionIdentity';
@@ -40,7 +39,7 @@ const components = {
   th: TableCell,
   td: TableCell,
   SectionIdentity,
-  IntroStep,
+  IntroStep: Disclosure,
   Figure,
   Formula,
   Chain,

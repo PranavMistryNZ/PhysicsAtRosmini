@@ -3,8 +3,6 @@ import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import TextField from '@mui/material/TextField';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import { useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router';
 import { MathText } from '../../components/content/MathText';
@@ -14,6 +12,7 @@ import { clear, line } from '../../simulation/drawing';
 import { fmt } from '../../simulation/format';
 import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
+import { SegmentedControl } from '../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { PLAIN_TEXT, drawCross, drawGraphAxes } from './graphDrawing';
 import { PRESETS, TRANSFORMS, axisLabel, equationTex, fitLine, plotRange, texName, transformById, verdictFor, type Fit, type PlotPreset, type Transform, type TransformId } from './plotter';
@@ -25,6 +24,7 @@ type Point = { readonly x: number; readonly X: number; readonly y: number; reado
 export type PlotterHandoff = { readonly preset: PlotPreset };
 
 const VERDICT_COLOR = { ok: 'success.main', info: 'text.secondary', bad: 'error.main' } as const;
+const TRANSFORM_OPTIONS = TRANSFORMS.map((option) => [option.id, option.label] as const);
 const BLANK_ROWS = 5;
 const CANVAS_HEIGHT = { wide: 300, narrow: 260 };
 const CURVE_STEPS = 200;
@@ -165,13 +165,7 @@ export const GraphPlotter = () => {
 
         <Box sx={{ display: 'grid', gap: 1.5, alignContent: 'start' }}>
           <Box>Plot y against:</Box>
-          <ToggleButtonGroup exclusive size="small" value={transformId} aria-label="What to plot on the x-axis" onChange={(_event, next: TransformId | null) => next && setTransformId(next)}>
-            {TRANSFORMS.map((option) => (
-              <ToggleButton key={option.id} value={option.id}>
-                {option.label}
-              </ToggleButton>
-            ))}
-          </ToggleButtonGroup>
+          <SegmentedControl label="What to plot on the x-axis" value={transformId} options={TRANSFORM_OPTIONS} onChange={setTransformId} />
           <FormControlLabel control={<Checkbox checked={throughOrigin} onChange={(event) => setThroughOrigin(event.target.checked)} />} label="Line through the origin (most theories predict this)" />
           <Readout aria-live="polite">
             Gradient: <strong>{fit ? fmt(fit.m) + (gradientUnit ? ` ${gradientUnit}` : '') : '–'}</strong>

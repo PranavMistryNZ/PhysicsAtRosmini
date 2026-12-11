@@ -1,13 +1,12 @@
 import Button from '@mui/material/Button';
 import ButtonBase from '@mui/material/ButtonBase';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import { useState } from 'react';
 import { MathText } from '../../../components/content/MathText';
 import { clear, line } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { AXIS, explanation, makeQuestion, NAME, sample, STAGE_SECONDS, STAGES, TOTAL_SECONDS, type Mode, type Option, type Quantity } from './matchGraphMaths';
 
@@ -85,11 +84,15 @@ export const MatchTheGraph = () => {
 
   return (
     <div>
-      <ToggleButtonGroup exclusive size="small" aria-label="Question type" value={mode} onChange={(_event, chosen: Mode | null) => { if (chosen) { setMode(chosen); next(chosen); } }} sx={{ flexWrap: 'wrap', mb: 1 }}>
-        {MODES.map(([value, label]) => (
-          <ToggleButton key={value} value={value}>{label}</ToggleButton>
-        ))}
-      </ToggleButtonGroup>
+      <SegmentedControl
+        label="Question type"
+        value={mode}
+        options={MODES}
+        onChange={(chosen) => {
+          setMode(chosen);
+          next(chosen);
+        }}
+      />
       <Typography sx={{ fontSize: 16, my: 1 }}>
         Here is the {NAME[from]} graph.{from === 'a' ? ' The trolley starts from rest.' : ''} Which is the matching {NAME[to]} graph?
       </Typography>

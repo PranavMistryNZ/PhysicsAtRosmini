@@ -1,6 +1,4 @@
 import Button from '@mui/material/Button';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import { useRef, useState, type PointerEvent } from 'react';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
@@ -9,6 +7,7 @@ import { fmt } from '../../../simulation/format';
 import { drawGrip } from '../../../simulation/grip';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { clamp, pointerOnCanvas } from './canvasKit';
 import { pulseDuration, pulseReadings, ropeEndX, ropeHeight, type PulseMode, type Rope } from './pulsesMaths';
@@ -76,10 +75,10 @@ const drawRope = ({ context, width, height }: CanvasFrame, settings: Settings, r
   drawRichText(context, run.isRunning ? 'pulse travelling…' : 'click the rope to send a pulse · drag ● to move the start', 12, height - 10, palette.muted, 9);
 };
 
-const MODES: readonly { readonly value: PulseMode; readonly label: string }[] = [
-  { value: 'fixed', label: 'Fixed end' },
-  { value: 'free', label: 'Free end' },
-  { value: 'bnd', label: 'Boundary between ropes' },
+const MODES: readonly (readonly [PulseMode, string])[] = [
+  ['fixed', 'Fixed end'],
+  ['free', 'Free end'],
+  ['bnd', 'Boundary between ropes'],
 ];
 
 export const Pulses = () => {
@@ -130,17 +129,15 @@ export const Pulses = () => {
 
   return (
     <div>
-      <ToggleButtonGroup exclusive size="small" value={settings.mode} aria-label="Boundary" onChange={(_, mode: PulseMode | null) => {
-        if (!mode) return;
-        stop();
-        update({ mode });
-      }}>
-        {MODES.map(({ value, label }) => (
-          <ToggleButton key={value} value={value}>
-            {label}
-          </ToggleButton>
-        ))}
-      </ToggleButtonGroup>
+      <SegmentedControl
+        label="Boundary"
+        value={settings.mode}
+        options={MODES}
+        onChange={(mode) => {
+          stop();
+          update({ mode });
+        }}
+      />
       <SimulationCanvas
         label="A pulse travelling along a rope, reflecting from an end or a boundary"
         height={{ wide: 340, narrow: 260 }}

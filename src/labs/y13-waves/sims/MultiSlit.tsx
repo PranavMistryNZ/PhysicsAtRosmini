@@ -1,4 +1,3 @@
-import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import { useState } from 'react';
@@ -6,6 +5,7 @@ import { ControlBar, Readout, SliderControl } from '../../../simulation/controls
 import { clear, line } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { polyline } from './canvasKit';
 import {
@@ -140,7 +140,8 @@ const APERTURES: readonly (readonly [Aperture, string])[] = [
   [5, '5 slits'],
   [0, 'Diffraction grating'],
 ];
-const PRESETS = [100, 200, 300, 600];
+const APERTURE_OPTIONS = APERTURES.map(([value, name]) => [String(value), name] as const);
+const PRESET_OPTIONS = [100, 200, 300, 600].map((value) => [String(value), `${value} lines/mm${value === 200 ? ' (2024 exam)' : ''}`] as const);
 
 const drawWhite = ({ context, width, height }: CanvasFrame, aperture: Aperture, density: number) => {
   context.fillStyle = '#05070f';
@@ -255,20 +256,13 @@ export const WhiteLight = () => {
         onDraw={(frame) => drawWhite(frame, aperture, density)}
       />
       <ControlBar>
-        <div role="group" aria-label="Choose what the light passes through">
-          {APERTURES.map(([value, name]) => (
-            <Button key={value} size="small" variant={aperture === value ? 'contained' : 'outlined'} aria-pressed={aperture === value} onClick={() => setAperture(value)}>
-              {name}
-            </Button>
-          ))}
-        </div>
-        <div role="group" aria-label="Choose a slit spacing">
-          {PRESETS.map((value) => (
-            <Button key={value} size="small" variant={density === value ? 'contained' : 'outlined'} aria-pressed={density === value} onClick={() => setDensity(value)}>
-              {value} lines/mm{value === 200 ? ' (2024 exam)' : ''}
-            </Button>
-          ))}
-        </div>
+        <SegmentedControl
+          label="Choose what the light passes through"
+          value={String(aperture)}
+          options={APERTURE_OPTIONS}
+          onChange={(value) => setAperture(APERTURES.find(([candidate]) => String(candidate) === value)?.[0] ?? 2)}
+        />
+        <SegmentedControl label="Choose a slit spacing" value={String(density)} options={PRESET_OPTIONS} onChange={(value) => setDensity(Number(value))} />
         <SliderControl label="Or set your own: slits (lines) per mm" value={density} text={`${density} lines/mm`} min={100} max={800} step={10} onChange={setDensity} />
         <Readout>
           {aperture ? (
