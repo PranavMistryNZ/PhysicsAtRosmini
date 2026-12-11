@@ -1,25 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { METALS, currentVoltageCurve } from './photoelectric';
+import { recordingContext, type CanvasCall as Call } from '../../../test/browserFakes';
 import { drawPhotoelectric, type PhotoelectricScene } from './photoelectricDrawing';
-
-type Call = { readonly name: string; readonly args: readonly unknown[] };
-
-/** A canvas context that accepts every call and records the methods called. */
-const recordingContext = (calls: Call[]) =>
-  new Proxy({} as Record<string | symbol, unknown>, {
-    get: (target, name) =>
-      name in target
-        ? target[name]
-        : name === 'measureText'
-          ? () => ({ width: 0, actualBoundingBoxAscent: 0, actualBoundingBoxDescent: 0 })
-          : name === 'createLinearGradient'
-            ? () => ({ addColorStop: () => undefined })
-            : (...args: unknown[]) => calls.push({ name: String(name), args }),
-    set: (target, name, value) => {
-      target[name] = value;
-      return true;
-    },
-  }) as unknown as CanvasRenderingContext2D;
 
 const makeScene = (overrides: Partial<PhotoelectricScene> = {}): PhotoelectricScene => {
   const metal = METALS[0];

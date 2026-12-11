@@ -1,4 +1,6 @@
 import { LabFigure } from '../../../../components/content/LabFigure';
+import { HydrogenLevelsFigure, SpectrumSeriesFigure } from '../../figures/AtomFigures';
+import { BalmerAxesFigure } from '../../figures/BalmerAxesFigure';
 
 <SectionIdentity number="02" title="Models of the atom and spectra">Line spectra show that electrons in atoms can only have certain energies.</SectionIdentity>
 
@@ -63,6 +65,17 @@ So $\lambda = 4.05\times10^{-6}\ \text{m}$ = <b>4050 nm</b>, in the infrared. In
 </WorkedExample>
 
 Lines in a series crowd together towards a <strong>series limit</strong>, the line for $L = \infty$. The formula described the lines, but nobody yet knew <em>why</em> it worked.
+
+<SpectrumSeriesFigure />
+
+<strong>Frequency or wavelength?</strong> Exam diagrams draw spectra against either one, so check the axis before you answer. Because $f = c/\lambda$, the same lines look different on the two axes:
+
+<BalmerAxesFigure />
+
+- <strong>The order flips.</strong> On a frequency axis the red line (3 → 2) is at the low-frequency end. On a wavelength axis drawn the usual way, increasing to the right, it is at the long-wavelength end, on the right.
+- <strong>The bunched end flips too.</strong> The lines always crowd towards the series limit. That is the high-frequency end of a frequency axis, but the short-wavelength end of a wavelength axis.
+- <strong>The series swap ends.</strong> Against frequency: Paschen, then Balmer, then Lyman. Against wavelength: Lyman (shortest, ultraviolet), then Balmer, then Paschen (longest, infrared).
+- <strong>Only frequency is in proportion to energy.</strong> $f = \Delta E / h$, so on a frequency axis each line's distance from 0 is proportional to its jump. On a wavelength axis $\lambda = hc/\Delta E$, a hyperbola: doubling the jump halves the wavelength. So the biggest jump has the shortest wavelength and the spacing is not in proportion to the jumps.
 
 </IntroStep>
 
@@ -129,10 +142,17 @@ $$
 
 </Formula>
 
+<HydrogenLevelsFigure />
+
+- The <strong>electron volt</strong> (eV) is the energy an electron gains when it is accelerated through a potential difference of 1 V: $E = qV = 1.60\times10^{-19}\ \text{C}\times1\ \text{V} = 1.60\times10^{-19}$ J. Divide an energy in joules by $1.60\times10^{-19}$ to get it in eV.
 - Work must be done to remove an electron completely (to <strong>ionise</strong> the atom). A free electron is taken to have zero energy, so <strong>all bound levels are negative</strong>.
 - $n$ = 1 is the <strong>ground state</strong>, with the largest negative energy (−13.6 eV). In the ground state there is no unoccupied level beneath the electron.
 - In an <strong>excited state</strong> the electron has been raised to a higher level, leaving an unoccupied level beneath it.
 - The minimum energy needed to ionise a hydrogen atom from its ground state is <strong>13.6 eV</strong>.
+- <strong>Excitation energy</strong> lifts the electron to a higher level, but it stays bound to the atom, so it must exactly match the gap between two levels (10.2 eV for $n$ = 1 to 2). <strong>Ionisation energy</strong> takes the electron to $n$ = ∞, out of the atom. Any energy above the ionisation energy is accepted, and the extra becomes the free electron's kinetic energy.
+- <strong>Why the series never overlap:</strong> the gap from $n$ = 1 to $n$ = 2 (10.2 eV) is bigger than the whole range of energies above $n$ = 2 (3.4 eV). So even the smallest drop to $n$ = 1 releases more energy than the biggest drop to $n$ = 2, and every Lyman line has a higher frequency than every Balmer line. The same is true for Balmer and Paschen.
+- <strong>Why the lines bunch up:</strong> the higher levels get closer and closer together as they approach $n$ = ∞. Drops from these levels to the same lower level have nearly the same energy, so their lines crowd together at the high-frequency end of the series, up to the series limit.
+- <strong>Why one electron gives many lines:</strong> a discharge tube holds a huge number of hydrogen atoms. At any moment different electrons are in different excited levels and make different drops, and an electron can come down in several steps (for example 4 → 2 → 1). Each different drop gives its own line, so the spectrum shows all of them at once.
 - <strong>Limitations of the Bohr model:</strong> it only works for one-electron atoms, cannot explain the different brightness of lines, and does not explain <em>why</em> only those orbits are allowed.
 
 </IntroStep>
