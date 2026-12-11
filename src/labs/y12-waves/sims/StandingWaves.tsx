@@ -1,6 +1,4 @@
 import Button from '@mui/material/Button';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import { useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
@@ -9,9 +7,12 @@ import { fmt } from '../../../simulation/format';
 import { drawGrip } from '../../../simulation/grip';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { clamp, dot, pointerOnCanvas, polyline } from './canvasKit';
 import { HARMONICS, MAX_LENGTH_M, MIN_LENGTH_M, WAVE_SPEED, harmonic, nodeCountText, standingShare, travellingShares } from './standing';
+
+const HARMONIC_OPTIONS = HARMONICS.map((n) => [String(n), `n = ${n}`] as const);
 
 const STEPS = 240;
 const GRIP_RADIUS = 22;
@@ -88,11 +89,7 @@ export const StandingWaves = () => {
 
   return (
     <div>
-      <ToggleButtonGroup exclusive size="small" value={string.n} aria-label="Harmonic" onChange={(_, n: number | null) => n && update({ n })}>
-        {HARMONICS.map((n) => (
-          <ToggleButton key={n} value={n}>{`n = ${n}`}</ToggleButton>
-        ))}
-      </ToggleButtonGroup>
+      <SegmentedControl label="Harmonic" value={String(string.n)} options={HARMONIC_OPTIONS} onChange={(n) => update({ n: Number(n) })} />
       <SimulationCanvas
         label="A string fixed at both ends vibrating in a standing wave pattern with nodes and antinodes"
         height={{ wide: 320, narrow: 240 }}

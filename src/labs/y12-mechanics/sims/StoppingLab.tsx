@@ -1,6 +1,4 @@
 import Button from '@mui/material/Button';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import { useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../../components/content/MathText';
@@ -24,6 +22,7 @@ const DRIVERS = [
   [1.5, 'Tired 1.5 s'],
   [2.5, 'On a phone 2.5 s'],
 ] as const;
+const DRIVER_OPTIONS = DRIVERS.map(([seconds, label]) => [String(seconds), label] as const);
 const AFTER_STOP_SECONDS = 0.5;
 const ROAD_LEFT = 56;
 const CAR_WIDTH = 34;
@@ -229,11 +228,7 @@ export const StoppingLab = () => {
           <Button variant="contained" onClick={() => { reset(); go(); }}>HAZARD!</Button>
           <Button variant="outlined" onClick={reset}>Reset</Button>
         </div>
-        <ToggleButtonGroup exclusive size="small" aria-label="Driver" value={DRIVERS.find(([seconds]) => seconds === reaction)?.[0] ?? null} onChange={(_event, next: number | null) => next !== null && change(() => setReaction(next))} sx={{ gridColumn: '1 / -1', flexWrap: 'wrap' }}>
-          {DRIVERS.map(([seconds, label]) => (
-            <ToggleButton key={seconds} value={seconds}>{label}</ToggleButton>
-          ))}
-        </ToggleButtonGroup>
+        <SegmentedControl label="Driver" value={String(reaction)} options={DRIVER_OPTIONS} onChange={(seconds) => change(() => setReaction(Number(seconds)))} />
         <Typography role="status" sx={{ gridColumn: '1 / -1', fontSize: 13, color: hitAt ? 'error.main' : 'success.main' }}>
           {hitAt ? `The car cannot stop in ${gap} m. It hits the obstacle at ${fmt(toKmh(hit), 3)} km/h (${fmt(hit, 3)} m s⁻¹).` : `Stops ${fmt(gap - stop.stopping, 3)} m before the obstacle.`}
         </Typography>

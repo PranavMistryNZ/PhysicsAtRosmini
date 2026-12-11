@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { ControlBar, Readout, SelectControl, SliderControl } from '../../../simulation/controls';
 import { eng } from '../../../simulation/format';
 import { SimLegend } from '../../../simulation/SimLegend';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { palette } from '../../../simulation/palette';
 import { lcrAt, lcrRegion, resonantHertz, type LcrRegion } from './acMaths';
 import { GREEN, ROSE } from './circuitDrawing';
@@ -14,20 +15,20 @@ import { LcrDiagrams } from './LcrDiagrams';
 import { useLcrLab, type LcrLab } from './LcrLab';
 import { LcrSpiral } from './LcrSpiral';
 import { Lines } from './Lines';
-import { Scene3d, type PresetView, type ViewName } from './Scene3d';
+import { Scene3d, type ViewName } from './Scene3d';
 
 type Mode = 'curve' | 'circuit' | 'spiral';
 
-const MODES: ReadonlyArray<{ readonly value: Mode; readonly label: string }> = [
-  { value: 'curve', label: 'Resonance curve' },
-  { value: 'circuit', label: 'Circuit and phasor diagrams' },
-  { value: 'spiral', label: '3D phasor spiral' },
-];
-const VIEWS: ReadonlyArray<{ readonly value: PresetView; readonly label: string }> = [
-  { value: 'circle', label: 'Circle view' },
-  { value: 'side', label: 'Graph view' },
-  { value: '3d', label: '3D view' },
-];
+const MODES = [
+  ['curve', 'Resonance curve'],
+  ['circuit', 'Circuit and phasor diagrams'],
+  ['spiral', '3D phasor spiral'],
+] as const;
+const VIEWS = [
+  ['circle', 'Circle view'],
+  ['side', 'Graph view'],
+  ['3d', '3D view'],
+] as const;
 const DIAGRAMS = [
   { value: 'spin', label: 'Rotating' },
   { value: 'exam', label: 'Exam diagram (stopped, current horizontal)' },
@@ -94,13 +95,7 @@ export const LcrSim = () => {
 
   return (
     <div>
-      <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1, mb: 1, alignItems: 'center' }}>
-        {MODES.map(({ value, label }) => (
-          <Button key={value} variant={mode === value ? 'contained' : 'outlined'} aria-pressed={mode === value} onClick={() => setMode(value)}>
-            {label}
-          </Button>
-        ))}
-      </Stack>
+      <SegmentedControl label="Simulation view" value={mode} options={MODES} onChange={setMode} />
       {mode === 'curve' && (
         <>
           <LcrCurve lab={lab} />
@@ -116,11 +111,7 @@ export const LcrSim = () => {
       {mode === 'spiral' && (
         <>
           <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1, mb: 1, alignItems: 'center' }}>
-            {VIEWS.map(({ value, label }) => (
-              <Button key={value} variant={view === value ? 'contained' : 'outlined'} aria-pressed={view === value} onClick={() => scene.setView(value)}>
-                {label}
-              </Button>
-            ))}
+            <SegmentedControl<ViewName> label="Camera view" value={view} options={VIEWS} onChange={(value) => value !== 'free' && scene.setView(value)} />
             Drag to turn
           </Stack>
           <LcrSpiral lab={lab} scene={scene} options={{ isPlaying, isExam, isNoseToTail, showVoltageSpirals, showCurrent }} />

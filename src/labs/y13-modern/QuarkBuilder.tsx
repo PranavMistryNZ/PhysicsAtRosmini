@@ -1,10 +1,11 @@
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useState } from 'react';
+import { SegmentedControl } from '../../simulation/SegmentedControl';
 import { chargeText, particles, type Quark, type QuarkFlavour } from './quarks';
 
 const FLAVOUR_COLOURS: Record<QuarkFlavour, string> = { u: '#f0a66a', d: '#87bbec', s: '#5fd39a' };
+const PARTICLE_OPTIONS = particles.map(({ id, button }) => [id, button] as const);
 const INK = '#070b17';
 const COMBINING_BAR = '̄';
 
@@ -33,13 +34,7 @@ export const QuarkBuilder = () => {
 
   return (
     <>
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, my: 0.75 }}>
-        {particles.map(({ id, button }) => (
-          <Button key={id} variant={id === selectedId ? 'contained' : 'outlined'} size="small" aria-pressed={id === selectedId} onClick={() => setSelectedId(id)}>
-            {button}
-          </Button>
-        ))}
-      </Box>
+      <SegmentedControl label="Particle" value={selectedId} options={PARTICLE_OPTIONS} onChange={setSelectedId} />
       <Box aria-live="polite" sx={{ minHeight: 70, p: 1.25, borderRadius: 2, bgcolor: 'surface.inset', border: 1, borderColor: 'divider' }}>
         <Typography component="b" sx={{ fontWeight: 700 }}>
           {particle.name}

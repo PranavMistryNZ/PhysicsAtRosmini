@@ -8,7 +8,7 @@ export type DisclosureProps = {
   readonly children: ReactNode;
 };
 
-/** Hidden until opened. Lessons use it as WorkedExample and as ModelAnswer. */
+/** Hidden until opened. Lessons use it as IntroStep, WorkedExample and ModelAnswer, so every collapsible panel looks the same. */
 export const Disclosure = ({ title, children }: DisclosureProps) => (
   <Accordion
     disableGutters

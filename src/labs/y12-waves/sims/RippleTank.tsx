@@ -1,6 +1,4 @@
 import Alert from '@mui/material/Alert';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import { useMemo, useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../../components/content/MathText';
@@ -9,6 +7,7 @@ import { clear, line } from '../../../simulation/drawing';
 import { fixed, fmt } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { dot, hexToRgb, mixRgb } from './canvasKit';
 import {
@@ -27,8 +26,11 @@ import {
   type RippleField,
 } from './rippleTankMaths';
 
-type Mode = 'gap' | 'two';
-type View = 'live' | 'avg';
+const MODES = [['gap', 'Single gap · diffraction'], ['two', 'Two sources · interference']] as const;
+const VIEWS = [['live', 'Waves moving'], ['avg', 'Average (shows nodal lines)']] as const;
+
+type Mode = (typeof MODES)[number][0];
+type View = (typeof VIEWS)[number][0];
 
 const BACKGROUND = hexToRgb(palette.background);
 const CREST = hexToRgb(palette.cyan);
@@ -133,14 +135,8 @@ export const RippleTank = () => {
 
   return (
     <div>
-      <ToggleButtonGroup exclusive size="small" value={tank.mode} aria-label="Experiment" onChange={(_, mode: Mode | null) => mode && update({ mode, probe: undefined })} sx={{ mr: 1 }}>
-        <ToggleButton value="gap">Single gap · diffraction</ToggleButton>
-        <ToggleButton value="two">Two sources · interference</ToggleButton>
-      </ToggleButtonGroup>
-      <ToggleButtonGroup exclusive size="small" value={tank.view} aria-label="View" onChange={(_, view: View | null) => view && update({ view })}>
-        <ToggleButton value="live">Waves moving</ToggleButton>
-        <ToggleButton value="avg">Average (shows nodal lines)</ToggleButton>
-      </ToggleButtonGroup>
+      <SegmentedControl label="Experiment" value={tank.mode} options={MODES} onChange={(mode) => update({ mode, probe: undefined })} />
+      <SegmentedControl label="View" value={tank.view} options={VIEWS} onChange={(view) => update({ view })} />
       <SimulationCanvas
         label="Top view of a ripple tank"
         height={{ wide: 420, narrow: 260 }}

@@ -1,6 +1,4 @@
 import Alert from '@mui/material/Alert';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import { useState } from 'react';
 import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
@@ -8,6 +6,7 @@ import { arrow, clear, line } from '../../../simulation/drawing';
 import { fmt } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { dot } from './canvasKit';
 import { benchEquation, benchImage, benchRays, benchVerdict, type BenchControls, type BenchImage, type BenchKind } from './imageFormation';
@@ -168,13 +167,7 @@ export const OpticalBench = ({ kinds, label }: Props) => {
 
   return (
     <div>
-      <ToggleButtonGroup exclusive size="small" value={kind.id} aria-label="Type" onChange={(_, id: BenchKind['id'] | null) => id && setKindId(id)}>
-        {kinds.map(({ id, label: text }) => (
-          <ToggleButton key={id} value={id}>
-            {text}
-          </ToggleButton>
-        ))}
-      </ToggleButtonGroup>
+      <SegmentedControl label="Type" value={kind.id} options={kinds.map(({ id, label: text }) => [id, text] as const)} onChange={setKindId} />
       <SimulationCanvas label={label} height={{ wide: 320, narrow: 260 }} onDraw={(frame) => drawBench(frame, kind, controls, image)} />
       <ControlBar>
         <SliderControl label="Object distance, d_o" value={controls.objectDistance} text={`${controls.objectDistance} cm`} min={4} max={80} step={1} onChange={(objectDistance) => update({ objectDistance })} />

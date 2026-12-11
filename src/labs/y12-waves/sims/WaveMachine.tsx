@@ -1,6 +1,4 @@
 import Button from '@mui/material/Button';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import { useRef, useState } from 'react';
 import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
@@ -8,6 +6,7 @@ import { clear, line } from '../../../simulation/drawing';
 import { fixed, fmt } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { bracket, dot, polyline } from './canvasKit';
 import {
@@ -27,7 +26,9 @@ import {
   type MachineSettings,
 } from './waveMachineMaths';
 
-type WaveType = 'transverse' | 'longitudinal';
+const WAVE_TYPES = [['transverse', 'Transverse'], ['longitudinal', 'Longitudinal']] as const;
+
+type WaveType = (typeof WAVE_TYPES)[number][0];
 
 const MARKED = 20;
 const SLOW_FACTOR = 0.25;
@@ -124,10 +125,7 @@ export const WaveMachine = () => {
 
   return (
     <div>
-      <ToggleButtonGroup exclusive size="small" value={type} aria-label="Wave type" onChange={(_, next: WaveType | null) => next && setType(next)}>
-        <ToggleButton value="transverse">Transverse</ToggleButton>
-        <ToggleButton value="longitudinal">Longitudinal</ToggleButton>
-      </ToggleButtonGroup>
+      <SegmentedControl label="Wave type" value={type} options={WAVE_TYPES} onChange={setType} />
       <SimulationCanvas
         label="A row of particles carrying a wave, with a graph of displacement against position"
         height={{ wide: 380, narrow: 340 }}

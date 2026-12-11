@@ -4,7 +4,8 @@ import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SelectControl, SliderControl } from '../../../simulation/controls';
 import { clear, line } from '../../../simulation/drawing';
 import { drawRichText } from '../../../simulation/richText';
-import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
+import { SimulationCanvas,type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { clamp, dot, pointerOnCanvas } from './canvasKit';
 import {
   PIPE_MAX_FREQUENCY,
@@ -35,6 +36,10 @@ const AIR = '#f3a46c';
 const RESPONSE = '#8ddcff';
 const NOISE_HARMONICS = 40;
 
+const SOUNDS = [
+  ['tone', 'Single tone'],
+  ['noise', 'Noise (all frequencies)'],
+] as const;
 const PIPE_OPTIONS = [
   { value: 'closed', label: 'Closed at one end' },
   { value: 'open', label: 'Open at both ends' },
@@ -265,14 +270,7 @@ export const PipeResonance = () => {
         onPointerCancel={() => (isDragging.current = false)}
       />
       <ControlBar>
-        <div role="group" aria-label="Sound from the speaker">
-          <Button variant={isNoise ? 'outlined' : 'contained'} aria-pressed={!isNoise} onClick={() => setIsNoise(false)}>
-            Single tone
-          </Button>
-          <Button variant={isNoise ? 'contained' : 'outlined'} aria-pressed={isNoise} onClick={() => setIsNoise(true)}>
-            Noise (all frequencies)
-          </Button>
-        </div>
+        <SegmentedControl label="Sound from the speaker" value={isNoise ? 'noise' : 'tone'} options={SOUNDS} onChange={(value) => setIsNoise(value === 'noise')} />
         <SliderControl
           label="Driving frequency, f"
           value={driving}

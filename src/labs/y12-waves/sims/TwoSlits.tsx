@@ -1,14 +1,16 @@
 import Alert from '@mui/material/Alert';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import { useRef, useState } from 'react';
 import { ControlBar, Readout } from '../../../simulation/controls';
 import { clear, line } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { hexToRgb } from './canvasKit';
 import { BANDS, LIGHT_COLORS, bandLabel, bandSpacing, screenBrightness, slitReading } from './twoSlitsMaths';
+
+const COLOR_OPTIONS = LIGHT_COLORS.map(({ nm, name }) => [String(nm), `${name} ${nm} nm`] as const);
+const BAND_OPTIONS = BANDS.map(({ value, name }) => [String(value), name] as const);
 
 const REFERENCE_FRONT_PX = 15;
 const REFERENCE_NM = 532;
@@ -88,18 +90,8 @@ export const TwoSlits = () => {
 
   return (
     <div>
-      <ToggleButtonGroup exclusive size="small" value={color.nm} aria-label="Colour of light" sx={{ mr: 1 }} onChange={(_, nm: number | null) => setColor(LIGHT_COLORS.find((c) => c.nm === nm) ?? color)}>
-        {LIGHT_COLORS.map(({ nm, name }) => (
-          <ToggleButton key={nm} value={nm}>{`${name} ${nm} nm`}</ToggleButton>
-        ))}
-      </ToggleButtonGroup>
-      <ToggleButtonGroup exclusive size="small" value={band} aria-label="Band on the screen" onChange={(_, value: number | null) => value != null && setBand(value)}>
-        {BANDS.map(({ value, name }) => (
-          <ToggleButton key={value} value={value}>
-            {name}
-          </ToggleButton>
-        ))}
-      </ToggleButtonGroup>
+      <SegmentedControl label="Colour of light" value={String(color.nm)} options={COLOR_OPTIONS} onChange={(nm) => setColor(LIGHT_COLORS.find((c) => String(c.nm) === nm) ?? color)} />
+      <SegmentedControl label="Band on the screen" value={String(band)} options={BAND_OPTIONS} onChange={(value) => setBand(Number(value))} />
       <SimulationCanvas
         label="Light through two slits onto a screen"
         height={{ wide: 380, narrow: 300 }}
