@@ -9,7 +9,8 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas } from '../../../simulation/SimulationCanvas';
 import { fixed, sci } from '../../../simulation/format';
-import { JOULES_PER_MEV, KG_PER_U, NUCLIDES, findNuclide, nuclideName, summarise, type Nuclide } from './nuclides';
+import { JOULES_PER_MEV, MASS_UNITS, NUCLIDES, findNuclide, massText, nuclideName, summarise, type MassUnit, type Nuclide } from './nuclides';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimLegend } from '../../../simulation/SimLegend';
 
 const A_MAX = 250;
@@ -34,6 +35,7 @@ export const BindingEnergySim = () => {
   const [selected, setSelected] = useState('Fe-56');
   const [fission, setFission] = useState(true);
   const [fusion, setFusion] = useState(true);
+  const [massUnit, setMassUnit] = useState<MassUnit>('u');
   const area = useRef<PlotArea>({ x: 0, y: 0, width: 1, height: 1 });
   const nuclide = findNuclide(selected);
   const { neutrons, totalBinding, massDefect, separateMass } = summarise(nuclide);
@@ -81,6 +83,7 @@ export const BindingEnergySim = () => {
       <SimLegend items={LEGEND} />
       <ControlBar>
         <SelectControl label="Nuclide" value={selected} options={OPTIONS} onChange={setSelected} />
+        <SegmentedControl label="Mass unit" value={massUnit} options={MASS_UNITS} onChange={setMassUnit} />
         <Box sx={{ gridColumn: '1 / -1' }}>
           <FormControlLabel control={<Checkbox checked={fusion} onChange={(event) => setFusion(event.target.checked)} />} label="Show fusion" />
           <FormControlLabel control={<Checkbox checked={fission} onChange={(event) => setFission(event.target.checked)} />} label="Show fission" />
@@ -90,7 +93,7 @@ export const BindingEnergySim = () => {
           <br />
           <MathText>{`Binding energy per nucleon ${fixed(nuclide.bindingPerNucleon, 3)} MeV; total ${fixed(totalBinding, 1)} MeV = ${sci(totalBinding * JOULES_PER_MEV)} J.`}</MathText>
           <br />
-          <MathText>{`Mass defect $\\Delta m$ = ${fixed(massDefect, 4)} u = ${sci(massDefect * KG_PER_U)} kg; separate nucleons ${fixed(separateMass, 4)} u.`}</MathText>
+          <MathText>{`Mass defect $\\Delta m$ = ${massText(massDefect, massUnit, 5)}; separate nucleons ${massText(separateMass, massUnit, 5)}.`}</MathText>
         </Readout>
       </ControlBar>
     </div>

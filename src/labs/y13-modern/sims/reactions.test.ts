@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { NUCLIDES, findNuclide, summarise } from './nuclides';
+import { NUCLIDES, findNuclide, massText, summarise } from './nuclides';
 import { REACTIONS, chargeTotal, grouped, nucleonTotal, reactionEnergy } from './reactions';
 
 const reaction = (name: string) => REACTIONS.find((candidate) => candidate.name.startsWith(name))!;
@@ -40,5 +40,15 @@ describe('binding energy', () => {
     expect(iron.neutrons).toBe(30);
     expect(iron.totalBinding).toBeCloseTo(492.24, 2);
     expect(iron.massDefect).toBeCloseTo(0.5284, 4);
+  });
+});
+
+describe('massText', () => {
+  it('writes a mass in u unchanged', () => {
+    expect(massText(4.002603, 'u', 6)).toBe('4.002603 u');
+  });
+
+  it('writes a mass in kg as a multiple of 10^-27 kg, the way exam papers give it', () => {
+    expect(massText(4.002603, 'kg', 5)).toBe('6.64648 × 10⁻²⁷ kg');
   });
 });

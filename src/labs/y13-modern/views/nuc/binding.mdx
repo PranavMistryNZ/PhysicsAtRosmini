@@ -4,7 +4,7 @@ import { BindingEnergySim } from '../../sims/BindingEnergySim';
 
 ## Binding energy per nucleon
 
-Each point is a real nucleus. <strong>Click a point</strong> (or choose from the menu) to see its mass defect and binding energy. Tick the boxes to see a fission and a fusion reaction on the curve: both move towards the peak.
+Each point is a real nucleus. <strong>Click a point</strong> (or choose from the menu) to see its mass defect and binding energy. Set the <strong>Mass unit</strong> to <strong>× 10⁻²⁷ kg</strong> to read the masses the way exam papers give them. Tick the boxes to see a fission and a fusion reaction on the curve: both move towards the peak.
 
 <BindingEnergySim />
 
@@ -14,3 +14,69 @@ Each point is a real nucleus. <strong>Click a point</strong> (or choose from the
 - <strong>Fission:</strong> U-235 (7.6 MeV per nucleon) splits into barium and krypton (about 8.3 and 8.5 MeV per nucleon). With 236 nucleons each gaining about 0.8 MeV, about 170–200 MeV is released.
 - <strong>Fusion:</strong> deuterium (1.1) and tritium (2.8) make helium-4 (7.1). The jump is much bigger per nucleon, which is why fusion releases more energy per kilogram.
 - Helium-4 sits well above its neighbours: an alpha particle is an especially stable package, which is why heavy nuclei emit alpha particles.
+
+<WorkedExample title="Which mass deficit? Binding or reaction">
+
+Exam questions use two different mass deficits. Both use $E = \Delta mc^{2}$; they differ in what you subtract.
+
+| | Binding energy | Energy released by a reaction |
+| --- | --- | --- |
+| Question asks for | the energy to pull one nucleus completely apart | the energy given out by a decay, fission or fusion |
+| $\Delta m$ = | mass of the separate protons and neutrons − mass of the nucleus | mass of the reactants − mass of the products |
+| You need | $Z$, $N$, $m_{p}$, $m_{n}$ and the nucleus | every particle on both sides of the equation |
+| Per nucleon | divide by $A$ for binding energy per nucleon | not usually asked |
+
+<strong>Binding energy of carbon-12.</strong> Nucleus $19.92100 \times 10^{-27}$ kg, $m_{p} = 1.67262 \times 10^{-27}$ kg, $m_{n} = 1.67493 \times 10^{-27}$ kg.
+
+- Six protons and six neutrons: $6 \times 1.67262 + 6 \times 1.67493 = 20.08530 \times 10^{-27}$ kg.
+- $\Delta m = 20.08530 - 19.92100 = 0.16430 \times 10^{-27}$ kg $= 1.6430 \times 10^{-28}$ kg.
+- Binding energy $= \Delta mc^{2} = 1.6430 \times 10^{-28} \times 9.00 \times 10^{16} = 1.48 \times 10^{-11}$ J.
+- Per nucleon: $1.48 \times 10^{-11} \div 12 = 1.23 \times 10^{-12}$ J (7.70 MeV).
+
+<strong>Working backwards: find a missing mass.</strong> Some questions give the energy released and ask for the mass of one particle. Turn the energy into a mass first, then rearrange: mass of products = mass of reactants − $\Delta m$.
+
+Uranium-238 decays by alpha emission, $^{238}_{\ 92}$U → $^{234}_{\ 90}$Th + $^{4}_{2}$He, releasing $6.85 \times 10^{-13}$ J. Uranium-238 is $395.20883 \times 10^{-27}$ kg and helium-4 is $6.64466 \times 10^{-27}$ kg. Find the mass of thorium-234.
+
+- $\Delta m = E / c^{2} = 6.85 \times 10^{-13} \div 9.00 \times 10^{16} = 7.61 \times 10^{-30}$ kg $= 0.00761 \times 10^{-27}$ kg.
+- $m_\text{Th} = 395.20883 - 6.64466 - 0.00761 = 388.55656 \times 10^{-27}$ kg.
+
+Check: the products must be lighter than the reactants, so $m_\text{Th} + m_\text{He}$ must come out just below $m_\text{U}$.
+
+</WorkedExample>
+
+<WorkedExample title="Explain it in terms of nucleon energy">
+
+Exam questions often say "explain in terms of nucleon energy" or "using binding energy". Marks go to a chain of linked ideas, not to a single fact. Binding energy is the energy needed to free the nucleons, so <strong>more binding energy means each nucleon has less energy</strong>: it sits deeper in the nucleus and is harder to remove.
+
+<strong>Why does this reaction release energy?</strong>
+
+1. The nucleons in the products are more tightly bound than in the reactants: they have a greater binding energy per nucleon.
+2. So each nucleon in the products has less energy.
+3. The energy the nucleons lose is released, as kinetic energy of the products (and gamma photons).
+4. Mass–energy is conserved: the products have less energy, so they have less mass. The mass lost is $\Delta m = E / c^{2}$.
+
+<strong>Which nucleus is more stable?</strong>
+
+1. Compare <strong>binding energy per nucleon</strong>, not total binding energy: a bigger nucleus has more total binding energy just because it has more nucleons.
+2. The nucleus with the greater binding energy per nucleon has nucleons at a lower energy.
+3. More energy is needed to remove each nucleon, so that nucleus is more stable.
+
+<strong>Exothermic or endothermic?</strong>
+
+- Products have more total binding energy (less mass) than the reactants: energy is released, so the reaction is <strong>exothermic</strong>.
+- Products have less total binding energy (more mass): energy must be supplied, for example as the kinetic energy of an incoming particle, so the reaction is <strong>endothermic</strong>.
+
+<strong>Why does a heavy nucleus emit an alpha particle?</strong> A heavy nucleus is on the falling side of the curve, past iron. Losing an alpha particle moves the daughter nucleus towards the peak, and the alpha particle itself has a high binding energy per nucleon for its size. The nucleons end up more tightly bound, at a lower energy, so energy is released.
+
+<strong>Why is iron special?</strong> Iron-56 is at the peak: its nucleons have the greatest binding energy per nucleon, so they are at the lowest energy. Neither fusing iron nor splitting it lowers the nucleons' energy, so neither releases energy.
+
+Sentence starters:
+
+- <em>The nucleons in ... have a greater binding energy per nucleon than in ..., so they are at a lower energy ...</em>
+- <em>The energy lost by the nucleons is released as ...</em>
+- <em>Because mass–energy is conserved, the products have less mass ...</em>
+- <em>More energy is needed to remove a nucleon from ..., so it is more stable.</em>
+
+<strong>A common mistake.</strong> "The products have less energy, so they are less stable" has it backwards. Less energy for each nucleon means more tightly bound and <strong>more</strong> stable, like a ball at the bottom of a deep hole.
+
+</WorkedExample>
