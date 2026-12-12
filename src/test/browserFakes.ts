@@ -77,7 +77,7 @@ export const recordingContext = (calls: CanvasCall[]) =>
         ? target[name]
         : name === 'measureText'
           ? () => ({ width: 0, actualBoundingBoxAscent: 0, actualBoundingBoxDescent: 0 })
-          : name === 'createLinearGradient'
+          : name === 'createLinearGradient' || name === 'createRadialGradient'
             ? () => ({ addColorStop: () => undefined })
             : (...args: unknown[]) => calls.push({ name: String(name), args }),
     set: (target, name, value) => {

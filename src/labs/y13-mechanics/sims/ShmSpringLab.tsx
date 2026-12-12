@@ -1,6 +1,6 @@
 import { useRef, useState, type PointerEvent } from 'react';
 import { ControlBar, SliderControl } from '../../../simulation/controls';
-import { arrow, clear, line, path, plotFrame, type Point } from '../../../simulation/drawing';
+import { arrow, box3d, clear, coil, line, path, plotFrame, type Point } from '../../../simulation/drawing';
 import { fixed } from '../../../simulation/format';
 import { drawGrip } from '../../../simulation/grip';
 import { palette } from '../../../simulation/palette';
@@ -11,7 +11,6 @@ import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { ActionButton, ButtonRow, MechReadout } from './MechControls';
 import { isNarrow, plain, TAU } from './mechCommon';
 import { pointerPoint } from './canvasPointer';
-import { coil } from './oscCommon';
 import { PredictField } from './PredictField';
 import { checkPrediction, directionWord, hangingEnergy, hangingStretch, MAX_RELEASE, motionOf, sideWord, springLabWorking, type Arrangement, type Moment, type Motion, type SpringSetup, type StartKind, type Verdict } from './shmSpring';
 import { advanceSpringRun, FLIGHT_SECONDS, newSpringRun, shownMoment, startRun, WINDOW_PERIODS, type SpringRun } from './shmSpringRun';
@@ -37,6 +36,9 @@ const ORIENTATIONS: readonly (readonly ['flat' | 'hanging', string])[] = [
   ['hanging', 'Hanging'],
 ];
 const GRAB_PX = 30;
+/** Gap between turns of a spring at equilibrium. */
+const TURN_PITCH = 14;
+const MIN_TURNS = 5;
 const BLOCK_LONG = 40;
 const BLOCK_SHORT = 34;
 const ARROW_PX = 44;
@@ -95,17 +97,20 @@ const readoutLines = (setup: SpringSetup, motion: Motion, run: SpringRun, freeze
   return [...lines, verdictText('y', verdict.y), verdictText('v', verdict.v), verdictText('a', verdict.a)];
 };
 
-const drawSprings = (context: CanvasRenderingContext2D, at: ReturnType<typeof mapper>, from: number, to: number, setup: SpringSetup) => {
+/** Turns are fixed by the length at equilibrium, so the spring keeps its turns and they spread out as it stretches. */
+const drawSprings = (context: CanvasRenderingContext2D, at: ReturnType<typeof mapper>, from: number, to: number, restLength: number, setup: SpringSetup) => {
   const color = palette.cyan;
+  const turns = Math.max(MIN_TURNS, Math.round(restLength / TURN_PITCH));
   if (setup.arrangement === 'parallel') {
-    for (const side of [-9, 9]) coil(context, at(from, side), at(to, side), color);
+    for (const side of [-9, 9]) coil(context, at(from, side), at(to, side), color, turns);
 
     return;
   }
   if (setup.arrangement === 'series') {
     const middle = (from + to) / 2;
-    coil(context, at(from, 0), at(middle, 0), color);
-    coil(context, at(middle, 0), at(to, 0), palette.orange);
+    const half = Math.max(MIN_TURNS, Math.round(turns / 2));
+    coil(context, at(from, 0), at(middle, 0), color, half);
+    coil(context, at(middle, 0), at(to, 0), palette.orange, half);
     const [jx, jy] = at(middle, 0);
     context.fillStyle = '#8a96b0';
     context.beginPath();
@@ -114,14 +119,13 @@ const drawSprings = (context: CanvasRenderingContext2D, at: ReturnType<typeof ma
 
     return;
   }
-  coil(context, at(from, 0), at(to, 0), color);
+  coil(context, at(from, 0), at(to, 0), color, turns);
 };
 
 const blockRect = (context: CanvasRenderingContext2D, [cx, cy]: Point, vertical: boolean, color: string, filled: boolean) => {
   const [w, h] = vertical ? [BLOCK_SHORT, BLOCK_LONG] : [BLOCK_LONG, BLOCK_SHORT];
   if (filled) {
-    context.fillStyle = color;
-    context.fillRect(cx - w / 2, cy - h / 2, w, h);
+    box3d(context, cx, cy, w, h, color);
 
     return;
   }
@@ -187,7 +191,7 @@ const draw = ({ context, width, height }: CanvasFrame, setup: SpringSetup, run: 
     line(context, origin[0], bandY - 76, origin[0], height - 10, GUIDE, 1, [4, 4]);
     plain(context, 'equilibrium', origin[0] + 6, bandY - 68, palette.muted, 9);
   }
-  drawSprings(context, at, wallAlong, blockAlong + BLOCK_LONG / 2, setup);
+  drawSprings(context, at, wallAlong, blockAlong + BLOCK_LONG / 2, wallAlong - BLOCK_LONG / 2, setup);
   blockRect(context, blockCentre, vertical, palette.violet, true);
 
   // Bullet: in flight, then stuck in the block.

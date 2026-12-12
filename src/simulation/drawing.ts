@@ -196,6 +196,81 @@ export const wavy = (context: Context, x1: number, y1: number, x2: number, y2: n
   context.restore();
 };
 
+/** Depth of a box's far faces as a fraction of its shorter side, drawn up and to the right. */
+const BOX_DEPTH = { x: 0.3, y: -0.25 };
+const BOX_LIT = 'rgba(255,255,255,.25)';
+const BOX_DARK = 'rgba(0,0,0,.4)';
+
+const fillFace = (context: Context, points: readonly Point[], color: string, tint?: string) => {
+  context.beginPath();
+  for (const [x, y] of points) context.lineTo(x, y);
+  context.closePath();
+  context.fillStyle = color;
+  context.fill();
+  if (tint == null) return;
+
+  context.fillStyle = tint;
+  context.fill();
+};
+
+/** A solid box seen slightly from above and the right: a lit top, a shaded side and the front face centred on (cx, cy). */
+export const box3d = (context: Context, cx: number, cy: number, width: number, height: number, color: string) => {
+  const size = Math.min(width, height);
+  const [dx, dy] = [BOX_DEPTH.x * size, BOX_DEPTH.y * size];
+  const [left, right, top, bottom] = [cx - width / 2, cx + width / 2, cy - height / 2, cy + height / 2];
+
+  fillFace(context, [[left, top], [right, top], [right + dx, top + dy], [left + dx, top + dy]], color, BOX_LIT);
+  fillFace(context, [[right, top], [right + dx, top + dy], [right + dx, bottom + dy], [right, bottom]], color, BOX_DARK);
+  fillFace(context, [[left, top], [right, top], [right, bottom], [left, bottom]], color);
+};
+
+const COIL_TURNS = 9;
+const COIL_RADIUS = 8;
+const COIL_POINTS_PER_TURN = 16;
+/** How far the back of each turn sits along the axis, as a fraction of the radius, so the turns read as loops. */
+const COIL_TILT = 0.45;
+const COIL_BACK_ALPHA = 0.4;
+const COIL_LEAD = 6;
+
+/** A helical spring seen slightly from the side, between two points, with straight leads at each end. The back of each turn is faint. */
+export const coil = (context: Context, from: Point, to: Point, color: string, turns = COIL_TURNS) => {
+  const [x1, y1] = from;
+  const [x2, y2] = to;
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  if (length < 4 * COIL_LEAD) return;
+
+  const [ux, uy] = [(x2 - x1) / length, (y2 - y1) / length];
+  const body = length - 2 * COIL_LEAD;
+  const steps = turns * COIL_POINTS_PER_TURN;
+  const pointAt = (step: number): Point => {
+    const angle = (2 * Math.PI * step) / COIL_POINTS_PER_TURN;
+    const along = COIL_LEAD + (body * step) / steps + COIL_TILT * COIL_RADIUS * (Math.cos(angle) - 1);
+    const side = COIL_RADIUS * Math.sin(angle);
+
+    return [x1 + ux * along - uy * side, y1 + uy * along + ux * side];
+  };
+  const isFront = (step: number) => Math.cos((2 * Math.PI * (step + 0.5)) / COIL_POINTS_PER_TURN) > 0;
+
+  context.save();
+  context.strokeStyle = color;
+  context.lineCap = 'round';
+  for (const front of [false, true]) {
+    context.globalAlpha = front ? 1 : COIL_BACK_ALPHA;
+    context.lineWidth = front ? 2 : 1.5;
+    context.beginPath();
+    for (let step = 0; step < steps; step++) {
+      if (isFront(step) !== front) continue;
+
+      context.moveTo(...pointAt(step));
+      context.lineTo(...pointAt(step + 1));
+    }
+    context.stroke();
+  }
+  context.restore();
+  line(context, x1, y1, ...pointAt(0), color, 2);
+  line(context, ...pointAt(steps), x2, y2, color, 2);
+};
+
 const ULTRAVIOLET_COLOR = '#9a8cc4';
 const INFRARED_COLOR = '#8a5a5a';
 const VISIBLE_MIN_NM = 380;

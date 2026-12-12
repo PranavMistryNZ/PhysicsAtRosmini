@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { ControlBar, SelectControl, SliderControl } from '../../../simulation/controls';
-import { clear, line, path, plotFrame } from '../../../simulation/drawing';
+import { box3d, clear, coil, line, path, plotFrame } from '../../../simulation/drawing';
 import { fixed, nice } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
@@ -45,17 +45,10 @@ const draw = ({ context, width, height }: CanvasFrame, run: PeriodRun, mode: Per
   if (spring) {
     const top = 16;
     const my = midY + Math.cos(phase) * 30;
-    context.strokeStyle = '#9aa6bd';
-    context.lineWidth = 2;
-    context.beginPath();
-    context.moveTo(ox, top);
-    for (let i = 0; i <= 12; i++) context.lineTo(ox + (i % 2 ? 10 : -10) * (i > 0 && i < 12 ? 1 : 0), top + 8 + ((my - 18 - top - 8) * i) / 12);
-    context.lineTo(ox, my - 16);
-    context.stroke();
+    coil(context, [ox, top], [ox, my - 16], '#9aa6bd');
     line(context, ox - 34, top, ox + 34, top, '#6c7894', 4);
     const size = 12 + x * 14;
-    context.fillStyle = palette.violet;
-    context.fillRect(ox - size, my - 16, 2 * size, 26);
+    box3d(context, ox, my - 3, 2 * size, 26, palette.violet);
   } else {
     const length = Math.min(narrow ? 120 : height * 0.5, 30 + x * 90);
     const angle = 0.25 * Math.cos(phase);

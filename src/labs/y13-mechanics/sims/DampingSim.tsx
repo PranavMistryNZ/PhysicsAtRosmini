@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { ControlBar, SelectControl, SliderControl } from '../../../simulation/controls';
-import { clear, line, path, plotFrame, type Point } from '../../../simulation/drawing';
+import { box3d, clear, coil, line, path, plotFrame, type Point } from '../../../simulation/drawing';
 import { fixed } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { SimLegend } from '../../../simulation/SimLegend';
@@ -116,14 +116,7 @@ const draw = ({ context, width, height }: CanvasFrame, p: Params, run: DampingRu
 
   const top = midY - half - (narrow ? 14 : 4);
   line(context, ox - 30, top, ox + 30, top, '#6c7894', 4);
-  const coils = 12;
-  context.strokeStyle = '#9aa6bd';
-  context.lineWidth = 2;
-  context.beginPath();
-  context.moveTo(ox, top);
-  for (let i = 0; i <= coils; i++) context.lineTo(ox + (i > 0 && i < coils ? (i % 2 ? 10 : -10) : 0), top + 6 + ((my - 16 - top - 12) * i) / coils);
-  context.lineTo(ox, my - 16);
-  context.stroke();
+  coil(context, [ox, top], [ox, my - 16], '#9aa6bd');
   const tankTop = midY + p.A * scale + 34;
   const tankHeight = Math.max(40, Math.min(70, height - tankTop - 26));
   context.fillStyle = LIQUID[p.kind];
@@ -140,8 +133,7 @@ const draw = ({ context, width, height }: CanvasFrame, p: Params, run: DampingRu
   line(context, ox, my + 16, ox, paddleY, '#9aa6bd', 2);
   line(context, ox - 16, paddleY, ox + 16, paddleY, '#c8d0e0', 4);
   plain(context, DAMPER[p.kind], ox, tankTop + tankHeight + 15, palette.muted, 10, 'center');
-  context.fillStyle = palette.violet;
-  context.fillRect(ox - 17, my - 16, 34, 32);
+  box3d(context, ox, my, 34, 32, palette.violet);
   if (view.compare) {
     let lx = gx + 10;
     for (const kind of KINDS) {
