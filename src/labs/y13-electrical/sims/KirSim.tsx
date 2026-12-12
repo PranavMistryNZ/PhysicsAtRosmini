@@ -9,7 +9,8 @@ import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { Lines } from './Lines';
 import { GREEN, ROSE, WIRE, arrowHead, cellV, chevron, dot, resistorV } from './circuitDrawing';
-import { DEFAULT_CHOICES, arrowUp, junctionEquation, loopEquation, negativeCurrents, signedCurrents, solveCircuit, twoPlaces, type KirchhoffChoices } from './kirchhoffMaths';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
+import { DEFAULT_CHOICES, arrowUp, junctionEquation, kirchhoffWorking, loopEquation, negativeCurrents, signedCurrents, solveCircuit, twoPlaces, type KirchhoffChoices } from './kirchhoffMaths';
 
 const YELLOW = '#ffd76a';
 const CYAN = palette.cyan;
@@ -198,6 +199,7 @@ export const KirSim = ({ children }: KirSimProps) => {
         <Button variant="contained" onClick={() => setChoices(DEFAULT_CHOICES)}>
           Reset
         </Button>
+        <WorkingSteps steps={kirchhoffWorking(circuit, choices)} />
       </ControlBar>
       <Readout>
         <div style={{ overflowX: 'auto' }}>

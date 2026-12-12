@@ -9,9 +9,11 @@ import { eng, nice } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { ROSE, WIRE, coilSymbolV, energyDots } from './circuitDrawing';
 import { Lines } from './Lines';
 import { lrCircuit } from './LrCircuit';
+import { lrWorking } from './lrMaths';
 import { TAU_ROWS, type SwitchPosition } from './rcMaths';
 
 const YELLOW = '#ffd76a';
@@ -249,12 +251,14 @@ export const LrSim = () => {
               `Current: $\\mathrm{I}$ = ${eng(current, 'A', 3)}, $V_{R} = \\mathrm{I}R$ = ${eng(current * ohms, 'V', 3)}`,
               `Inductor: $V_{L}$ = ${eng(circuit.inductorVolts, 'V', 3)}, back emf = ${eng(backEmf, 'V', 3)}`,
               `Energy stored: $\\tfrac{1}{2}L\\mathrm{I}^{2}$ = ${eng(0.5 * henries * current * current, 'J', 3)}, $\\Delta \\mathrm{I}/\\Delta t$ = ${eng(backEmf / henries, 'A s⁻¹', 3)}`,
+              `Flux: $\\Phi = L\\mathrm{I}$ = ${eng(henries * current, 'Wb', 3)} (at $\\mathrm{I}_{\\text{max}}$: ${eng(henries * maxAmps, 'Wb', 3)})`,
             ]}
           />
         </Readout>
         <Readout>
           <Lines lines={[note(circuit)]} />
         </Readout>
+        <WorkingSteps steps={lrWorking(circuit)} />
       </ControlBar>
     </div>
   );

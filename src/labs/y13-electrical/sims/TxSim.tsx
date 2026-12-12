@@ -7,10 +7,11 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimLegend } from '../../../simulation/SimLegend';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { Lines } from './Lines';
 import { createDomains, drawTransformer } from './txDrawing';
 import { txLab } from './TxLab';
-import { dcTrace, MAINS_HERTZ, peakFlux, secondaryVoltsFor, transformerOutputs, transformerType, type TxPreset } from './txMaths';
+import { dcTrace, MAINS_HERTZ, peakFlux, secondaryVoltsFor, transformerOutputs, transformerType, txWorking, type TxPreset } from './txMaths';
 
 const SUPPLIES = [
   { value: 'ac', label: 'AC, 50 Hz' },
@@ -58,7 +59,7 @@ const readoutLines = (lab: typeof txLab) => {
   return [
     `**Type** ${transformerType(params)} (turns ratio $N_{s}/N_{p}$ = ${ratio.toPrecision(3)})`,
     `**Secondary voltage** $V_{s}$ = ${eng(outputs.secondaryVolts, 'V', 3)} (rms · peak ${eng(Math.SQRT2 * outputs.secondaryVolts, 'V', 3)} · $V_{p}N_{s}/N_{p}$)`,
-    `**Secondary current** $\\mathrm{I}_{s}$ = ${eng(outputs.secondaryAmps, 'A', 3)} ($\\mathrm{I}_{s} = V_{s}/R$)`,
+    `**Secondary current** $\\mathrm{I}_{s}$ = ${eng(outputs.secondaryAmps, 'A', 3)} ($\\mathrm{I}_{s} = V_{s}/R$, set by the load resistance)`,
     `**Primary current** $\\mathrm{I}_{p}$ = ${eng(outputs.primaryAmps ?? 0, 'A', 3)} ($\\mathrm{I}_{p} = P_{\\text{in}}/V_{p}$)`,
     `**Power** $P_{\\text{out}}$ = ${eng(outputs.powerOut, 'W', 3)} ($P_{\\text{in}}$ = ${eng(outputs.powerIn, 'W', 3)} · lost ${eng(lost, 'W', 3)})`,
   ];
@@ -150,7 +151,7 @@ export const TxSim = () => {
         <SliderControl label="Primary turns, N_p" value={lab.primaryTurns} text={`${lab.primaryTurns}`} min={50} max={2000} step={50} onChange={(value) => lab.set('primaryTurns', value)} />
         <SliderControl label="Secondary turns, N_s" value={lab.secondaryTurns} text={`${lab.secondaryTurns}`} min={10} max={4000} step={10} onChange={(value) => lab.set('secondaryTurns', value)} />
         <SliderControl label="Load resistance" value={lab.loadOhms} text={`${lab.loadOhms} Ω`} min={1} max={1000} step={1} onChange={(value) => lab.set('loadOhms', value)} />
-        <SliderControl label="Efficiency" value={lab.efficiencyPercent} text={`${lab.efficiencyPercent}%`} min={70} max={100} step={1} onChange={(value) => lab.set('efficiencyPercent', value)} />
+        <SliderControl label="Efficiency" value={lab.efficiencyPercent} text={`${lab.efficiencyPercent}%`} min={50} max={100} step={1} onChange={(value) => lab.set('efficiencyPercent', value)} />
         {!lab.isAc && (
           <Button variant="outlined" onClick={lab.toggleDc}>
             {lab.isDcOn ? 'Switch DC off' : 'Switch DC on'}
@@ -162,6 +163,7 @@ export const TxSim = () => {
         <Readout>
           <Lines lines={[noteFor(lab)]} />
         </Readout>
+        {lab.isAc && <WorkingSteps steps={txWorking(lab.params)} />}
       </ControlBar>
     </div>
   );
