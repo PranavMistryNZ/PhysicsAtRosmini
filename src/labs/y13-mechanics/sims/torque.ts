@@ -1,3 +1,5 @@
+import { texNumber } from '../../../simulation/texNumber';
+import type { WorkingStep } from '../../../simulation/WorkingSteps';
 import { G0 } from './mechCommon';
 
 export const WHEEL_INERTIA = 0.02;
@@ -34,6 +36,34 @@ export const accelerationOf = (run: TorqueRun, p: TorqueParams) => {
   }
 
   return { alpha: run.w > 0 ? -friction / i : 0, tension: 0 };
+};
+
+/** Exam working for the hanging mass falling the whole drop from rest. */
+export const torqueWorking = (p: TorqueParams): WorkingStep[] => {
+  const i = inertia(p);
+  const friction = frictionOf(p);
+  const weightTorque = p.m * G0 * p.r;
+  const alpha = Math.max(0, (weightTorque - friction) / (i + p.m * p.r * p.r));
+  const tension = p.m * (G0 - alpha * p.r);
+  const a = alpha * p.r;
+  const fallTime = a > 0 ? Math.sqrt((2 * DROP) / a) : Infinity;
+  const finalOmega = alpha * fallTime;
+  const speed = finalOmega * p.r;
+  const frictionWork = friction * (finalOmega * fallTime) / 2;
+
+  return [
+    { title: 'Rotational inertia', text: `$I = I_{\\text{wheel}} + 2m_{b}d^{2} = ${texNumber(WHEEL_INERTIA)} + 2 \\times ${texNumber(BRASS_MASS)} \\times ${texNumber(p.d)}^{2} = ${texNumber(i)}\\,\\mathrm{kg\\,m^{2}}$ (distance in metres).` },
+    { title: 'Equations', text: `Hanging mass: $mg - T = ma$. Wheel: $\\tau = Tr = I\\alpha$ with $a = r\\alpha$. So $\\alpha = \\dfrac{mgr${p.friction ? ' - \\tau_{f}' : ''}}{I + mr^{2}}$.` },
+    { title: 'Angular acceleration', text: `$\\alpha = \\dfrac{${texNumber(weightTorque)}${p.friction ? ` - ${texNumber(friction)}` : ''}}{${texNumber(i)} + ${texNumber(p.m * p.r * p.r)}} = ${texNumber(alpha)}\\,\\mathrm{rad\\,s^{-2}}$.` },
+    { title: 'Tension and torque', text: `$T = m(g - r\\alpha) = ${texNumber(tension)}\\,\\mathrm{N}$ (less than the weight $${texNumber(p.m * G0)}\\,\\mathrm{N}$ because the mass accelerates down). $\\tau = Tr = ${texNumber(tension * p.r)}\\,\\mathrm{N\\,m}$.` },
+    ...(a > 0
+      ? [
+          { title: 'At the floor', text: `$h = \\tfrac{1}{2}at^{2}$ gives $t = ${texNumber(fallTime)}\\,\\mathrm{s}$, so $\\omega = \\alpha t = ${texNumber(finalOmega)}\\,\\mathrm{rad\\,s^{-1}}$ and $v = r\\omega = ${texNumber(speed)}\\,\\mathrm{m\\,s^{-1}}$.` },
+          { title: 'Energy check', text: `$mgh = ${texNumber(p.m * G0 * DROP)}\\,\\mathrm{J}$ and $\\tfrac{1}{2}mv^{2} + \\tfrac{1}{2}I\\omega^{2} = ${texNumber(0.5 * p.m * speed * speed)} + ${texNumber(0.5 * i * finalOmega * finalOmega)}${p.friction ? ` + ${texNumber(frictionWork)}` : ''}\\,\\mathrm{J}$.` },
+        ]
+      : [{ title: 'No motion', text: 'The weight torque does not beat friction, so the wheel does not turn.' }]),
+    { title: 'Exam tip', text: 'Brass masses further out raise $I$, so $\\alpha = \\tau/I$ falls for the same hanging mass. Use $T$, not $mg$, for the torque.' },
+  ];
 };
 
 export const advance = (run: TorqueRun, p: TorqueParams, seconds: number) => {

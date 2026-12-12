@@ -1,16 +1,17 @@
 import { RollSim } from '../../sims/RollSim';
 
-<SectionIdentity number="3.4" title="Rolling race">Linear plus rotational kinetic energy: why a hoop loses to a ball.</SectionIdentity>
+<SectionIdentity number="3.4" title="Rolling race">Linear plus rotational kinetic energy: why a ring loses to a ball.</SectionIdentity>
 
 ## Rolling race
 
-Four objects with the same mass and radius are released from rest at the top of the same slope. Three roll without slipping; the block slides on ice with no friction. Predict the order, then press <strong>Race</strong>. The bars show how each object's energy is split between moving along and spinning.
+Choose two objects: a solid sphere, hollow sphere, solid cylinder or ring, or a block sliding on ice with no friction. <strong>Predict the winner</strong> with the buttons, then press <strong>Release</strong>. Both start from rest at the top of the same ramp, side by side, and the sim tells you whether you were right. The stacked bars show each object's energy split between moving along and spinning. Drag the top of the ramp to change its height, or change racer A's mass and radius.
 
 <RollSim />
 
 ### Look for these ideas
 
-- For any rolling object with $I = kmr^{2}$: $mgh = \tfrac{1}{2}mv^{2}(1 + k)$, so $v = \sqrt{2gh/(1 + k)}$. Mass and radius cancel; only the <em>shape</em> ($k$) matters.
-- The hoop ($k$ = 1) puts half its energy into spinning; the sphere ($k$ = 0.4) only 29%. So the sphere wins among the rollers.
+- For any rolling object with $I = kmr^{2}$ and $v = r\omega$: $mgh = \tfrac{1}{2}mv^{2}(1 + k)$, so $v = \sqrt{2gh/(1 + k)}$. Mass and radius cancel; only the <em>shape</em> ($k$) matters. For a solid sphere, $v = \sqrt{10gh/7}$.
+- The ring ($k$ = 1) puts half its energy into spinning; the solid sphere ($k$ = 0.4) only 29%. So the sphere wins among the rollers.
 - The frictionless block (no rotation) wins overall: all its energy is linear.
-- Change the angle: the times change, but never the order.
+- Two objects of the same shape tie, even if one is heavier or bigger. Change the mass and radius sliders to check.
+- Exam words: more $I$ means more of the same $E_p$ goes into rotational $E_k$, so less is left for linear $E_k$, giving a smaller speed.

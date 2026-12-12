@@ -6,14 +6,14 @@ import { palette } from '../../../simulation/palette';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { ActionButton, ButtonRow, MechReadout } from './MechControls';
 import { isNarrow, plain, TAU } from './mechCommon';
-import { changeMode, clearReadings, gradientOf, newRun, periodOf, RANGES, record, setMystery, type PeriodMode, type PeriodRun } from './period';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
+import { changeMode, clearReadings, gradientOf, MIN_FIT_POINTS, newRun, periodOf, periodWorking, RANGES, record, setMystery, type PeriodMode, type PeriodRun } from './period';
 
 const MODE_OPTIONS = [
   { value: 'spring', label: 'Mass on a spring: find k' },
   { value: 'pend', label: 'Pendulum: find g' },
 ];
 const RECENT_READINGS = 6;
-const MIN_FIT_POINTS = 3;
 
 const fitLines = (run: PeriodRun, mode: PeriodMode) => {
   const spring = mode === 'spring';
@@ -130,6 +130,7 @@ export const PeriodSim = () => {
         </ButtonRow>
         <MechReadout lines={rows.length ? rows : ['Readings appear here.']} />
         <MechReadout lines={fitLines(run.current, mode)} />
+        {run.current.pts.length >= MIN_FIT_POINTS && <WorkingSteps steps={periodWorking(run.current.pts, mode)} />}
       </ControlBar>
     </div>
   );

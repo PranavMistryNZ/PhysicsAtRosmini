@@ -1,17 +1,72 @@
 import { LoopSim } from '../../sims/LoopSim';
 
-<SectionIdentity number="2.2" title="Vertical circle">A roller coaster loop: see the forces change from the bottom to the top.</SectionIdentity>
+<SectionIdentity number="2.2" title="Vertical circle">A roller coaster loop: set the drop height and see when the car stays on the track.</SectionIdentity>
 
 ## Vertical circle lab
 
-A car runs round the inside of a frictionless vertical loop. Choose its speed at the bottom and the radius of the loop. The force arrows show the weight (always $mg$, down) and the support force from the track (always towards the centre). The net force is drawn in green. If the support force would have to be negative, the car leaves the track.
+A car starts at rest on a frictionless ramp and runs into a vertical loop. Drag the car (or the handle above it) up the ramp to set the drop height $h$. Use the sliders for the loop radius $r$ and the mass $m$. Before you press Release, choose your prediction: does it get round, or fall off? The arrows show the weight (always $mg$, down) and the support force $F_{N}$ from the track (always at right angles to the track). The readout on the picture gives the speed and the support force where the car is. If $F_{N}$ would have to be negative on the upper half, the car leaves the track and flies as a projectile.
+
+Choose **Inspect forces round the loop** to hold the car still at any point. Drag it round the loop, or use the Bottom, Side and Top buttons. The dashed arrows split the weight into its part along the radius and its part along the track. The green arrow is the resultant toward the centre, $\frac{mv^{2}}{r}$. The canvas shows the algebra for $F_{N}$ at the point you chose, step by step, and the exam working under the sim explains each step.
 
 <LoopSim />
 
 ### Look for these ideas
 
-- <strong>Bottom:</strong> the support force is much bigger than the weight. Riders feel "heavy": the readout shows how many $g$ they feel.
-- <strong>Top:</strong> weight and support force both point down. The support force is small, so riders feel light.
-- Press <strong>Set minimum speed</strong>: $v_b = \sqrt{5gr}$, so at the top $v = \sqrt{gr}$, $N = 0$ and the weight alone provides the centripetal force.
-- Go below the minimum speed and the car falls off the track before the top. Real coasters have wheels under the rail as well, for safety.
-- The mass slider changes the forces but not where the car leaves the track: the mass cancels in every equation.
+- <strong>Bottom:</strong> $F_{N} = mv^{2}/r + mg$, much bigger than the weight. On the straight approach $F_{N} = mg$.
+- <strong>Top:</strong> weight and support force both point down. Just getting round means $F_{N} = 0$ and $mg = mv^{2}/r$, so $v = \sqrt{gr}$.
+- Energy gives the drop height needed: $mgh = \tfrac{1}{2}mv^{2} + mg(2r)$ with $v^{2} = gr$ gives $h = 2.5r$, which is more than the diameter $2r$ because the car still moves at the top.
+- Try the challenge: find the smallest drop height that gets round. The feedback tells you how far you are from $2.5r$.
+- Below $2.5r$ but above $r$ the car leaves the track before the top. At or below $r$ it only rolls part way up the loop and back.
+- Change the mass and nothing changes about whether the car gets round: the mass cancels in every equation. Open the working to see the steps for your own $r$, $m$ and $h$.
+
+## How the forces add round the loop
+
+Only two forces act on the car: its weight $mg$, straight down, and the support force $F_{N}$ from the track, at right angles to the track and so along the radius. There is no separate "centripetal force". To move in a circle of radius $r$ at speed $v$, the parts of these two forces along the radius must add up to a resultant of $\frac{mv^{2}}{r}$ toward the centre. In each case below, take toward the centre as positive.
+
+### Speed at any point
+
+Measure the angle $\theta$ round the loop from the bottom. The car is then $h_{\theta} = r(1 - \cos\theta)$ above the bottom of the loop. With no friction, energy is conserved from the start at height $h$:
+
+$$mgh = mgh_{\theta} + \tfrac{1}{2}mv^{2} \quad\Rightarrow\quad v^{2} = 2g(h - h_{\theta})$$
+
+So the car is fastest at the bottom ($v^{2} = 2gh$) and slowest at the top ($v^{2} = 2g(h - 2r)$).
+
+### Bottom: the forces point opposite ways
+
+The centre is straight up. $F_{N}$ points up, toward the centre, and the weight points down, away from it:
+
+$$F_{N} - mg = \frac{mv^{2}}{r} \quad\Rightarrow\quad F_{N} = \frac{mv^{2}}{r} + mg$$
+
+The track must hold up the weight and also supply the whole resultant, so $F_{N}$ is larger than $mg$. Riders feel heavier. The weight is at right angles to the track, so the speed is not changing at this instant.
+
+### Side: the forces are at right angles
+
+The centre is level with the car. $F_{N}$ is horizontal, toward the centre. The weight is vertical, along the track, so it has no part along the radius:
+
+$$F_{N} = \frac{mv^{2}}{r}$$
+
+All of the weight acts along the track and slows the car with a tangential acceleration of $g$ on the way up. So here the resultant force is not toward the centre: it is the sum of $\frac{mv^{2}}{r}$ inward and $mg$ down.
+
+### Top: the forces point the same way
+
+The centre is straight down. The car is upside down, so the track pushes down on it: $F_{N}$ and the weight both point toward the centre:
+
+$$F_{N} + mg = \frac{mv^{2}}{r} \quad\Rightarrow\quad F_{N} = \frac{mv^{2}}{r} - mg$$
+
+The track cannot pull, so $F_{N} \geq 0$. That means $\frac{mv^{2}}{r} \geq mg$, which gives $v \geq \sqrt{gr}$. At exactly $v = \sqrt{gr}$ the weight alone supplies the resultant and $F_{N} = 0$: the riders feel weightless.
+
+### Any point in between
+
+The radius makes angle $\theta$ with the downward vertical, so the weight splits into $mg\cos\theta$ along the radius (pointing away from the centre) and $mg\sin\theta$ along the track:
+
+$$F_{N} - mg\cos\theta = \frac{mv^{2}}{r} \quad\Rightarrow\quad F_{N} = \frac{mv^{2}}{r} + mg\cos\theta$$
+
+Put $\theta = 0^{\circ}$, $90^{\circ}$ and $180^{\circ}$ into this and you get the bottom, side and top equations. Above the centre height $\cos\theta$ is negative, so the weight helps to pull the car toward the centre and $F_{N}$ drops.
+
+### Top and bottom compared
+
+Use the energy equation for $v^{2}$ at the bottom and at the top:
+
+$$F_{N,\text{bottom}} - F_{N,\text{top}} = \left(\frac{m(2gh)}{r} + mg\right) - \left(\frac{m\,2g(h - 2r)}{r} - mg\right) = 6mg$$
+
+Whatever the drop height, the track pushes $6mg$ harder at the bottom than at the top. For a car that just gets round ($F_{N,\text{top}} = 0$), the riders feel six times their weight at the bottom.

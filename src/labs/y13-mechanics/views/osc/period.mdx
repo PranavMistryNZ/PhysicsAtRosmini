@@ -1,12 +1,15 @@
 import { PeriodSim } from '../../sims/PeriodSim';
+import { PeriodTabs } from '../../sims/PeriodTabs';
 
 <SectionIdentity number="4.3" title="Period graphs">Find a spring constant or $g$ from the gradient of a straight-line graph.</SectionIdentity>
 
 ## Period investigation
 
-Time 10 oscillations for different masses (spring) or lengths (pendulum) and record each reading. The timings include a little human reaction-time error, like a real experiment. The graph plots $T^{2}$ against $m$ or $l$ and fits a line through the origin.
+Two tabs. **Period investigation:** time 10 oscillations for different masses (spring) or lengths (pendulum) and record each reading. The timings include a little human reaction-time error, like a real experiment. The graph plots $T^{2}$ against $m$ or $l$ and fits a line through the origin. After three readings, open <strong>Working</strong> for the step from the gradient to $k$ or $g$. **Swing a pendulum:** drag the bob out, let go, and change the length, the planet or the damping. The sim times the period itself, shows the energy bars and the total distance travelled, and has a working panel.
 
-<PeriodSim />
+<PeriodTabs investigation={<PeriodSim />} />
+
+Damping makes the swings shrink, but the timed period stays the same.
 
 ### Look for these ideas
 

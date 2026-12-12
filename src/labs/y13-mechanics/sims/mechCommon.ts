@@ -2,7 +2,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText, type TextAlign, type TextBase } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX } from '../../../simulation/SimulationCanvas';
 
-export const G0 = 9.8;
+export const G0 = 9.81;
 export const PANEL_BORDER = '#26324d';
 export const BAR_BACK = '#141c30';
 export const BAR_BORDER = '#33405e';

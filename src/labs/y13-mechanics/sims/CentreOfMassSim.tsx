@@ -5,7 +5,8 @@ import { fixed } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { SimLegend } from '../../../simulation/SimLegend';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
-import { centreOf, DEFAULT_MASSES, DEFAULT_POSITIONS, GRID_HEIGHT, GRID_WIDTH, randomMasses, randomPositions, snapToHalf, type GridPoint } from './centreOfMass';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
+import { centreOf, centreOfMassWorking, DEFAULT_MASSES, DEFAULT_POSITIONS, GRID_HEIGHT, GRID_WIDTH, randomMasses, randomPositions, snapToHalf, type GridPoint } from './centreOfMass';
 import { ActionButton, ButtonRow, MechReadout } from './MechControls';
 import { circle, plain, TAU } from './mechCommon';
 
@@ -177,6 +178,7 @@ export const CentreOfMassSim = () => {
           />
         </ButtonRow>
         <MechReadout lines={readoutLines(masses, positions)} />
+        <WorkingSteps steps={centreOfMassWorking(masses, positions)} />
       </ControlBar>
     </div>
   );

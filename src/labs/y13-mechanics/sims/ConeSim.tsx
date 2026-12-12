@@ -6,7 +6,8 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimLegend } from '../../../simulation/SimLegend';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
-import { coneMotion, coneRadians, type ConeParams } from './cone';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
+import { coneMotion, coneRadians, coneWorking, type ConeParams } from './cone';
 import { ActionButton, ButtonRow, MechReadout, ToggleBox } from './MechControls';
 import { circle, G0, isNarrow, plain, TAU } from './mechCommon';
 
@@ -65,7 +66,7 @@ const drawPendulum = (context: CanvasRenderingContext2D, lw: number, lh: number,
   drawRichText(context, 'θ', px + 8, py + 44, palette.muted, 12);
   line(context, px, cyo, px + rx, cyo, palette.orange, 1.4);
   plain(context, `r = ${fixed(d.radius, 2)} m`, px + rx / 2, cyo + ry + 18, palette.orange, 11, 'center');
-  plain(context, `L = ${fixed(p.length, 2)} m`, px - rx / 2 - 36, py + h / 2, palette.muted, 11, 'center');
+  plain(context, `L = ${fixed(p.length, 2)} m`, px + 48, py + 4, palette.muted, 11, 'left');
   plain(context, 'The bob moves in a horizontal circle', lw / 2, lh - 12, palette.muted, 10, 'center');
 };
 
@@ -132,6 +133,7 @@ export const ConeSim = () => {
         </ButtonRow>
         <ToggleBox label="Show the components of the tension" checked={showComponents} onChange={setShowComponents} />
         <MechReadout lines={readoutLines(p)} />
+        <WorkingSteps steps={coneWorking(p)} />
       </ControlBar>
     </div>
   );

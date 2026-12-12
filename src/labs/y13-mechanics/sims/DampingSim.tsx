@@ -7,7 +7,8 @@ import { SimLegend } from '../../../simulation/SimLegend';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { ActionButton, ButtonRow, MechReadout, ToggleBox } from './MechControls';
 import { isNarrow, plain, TAU } from './mechCommon';
-import { advance, displacementAt, KINDS, markedPeriod, NAMES, naturalOmega, newRun, PERIODS_SHOWN, RATIOS, type DampingKind, type DampingRun } from './damping';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
+import { advance, dampingWorking, displacementAt, KINDS, markedPeriod, NAMES, naturalOmega, newRun, PERIODS_SHOWN, RATIOS, type DampingKind, type DampingRun } from './damping';
 
 const LEGEND = [
   { color: palette.violet, label: 'Light damping' },
@@ -194,6 +195,7 @@ export const DampingSim = () => {
         <ToggleBox label="Show period marks" checked={view.marks} onChange={(marks) => setView({ ...view, marks })} />
         <ToggleBox label="Compare all damping levels" checked={view.compare} onChange={(compare) => setView({ ...view, compare })} />
         <MechReadout lines={readoutLines(p, run.current)} />
+        <WorkingSteps steps={dampingWorking(p.kind, p.T, p.A, run.current.t)} />
       </ControlBar>
     </div>
   );

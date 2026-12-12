@@ -5,9 +5,10 @@ import { fixed, nice } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { SimLegend } from '../../../simulation/SimLegend';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { ActionButton, ButtonRow, MechReadout } from './MechControls';
 import { isNarrow, plain, TAU } from './mechCommon';
-import { advance, dampingWord, DRIVE_AMPLITUDE, HEAVIEST, HISTORY_SECONDS, LIGHTEST, MAX_FREQUENCY, MIN_FREQUENCY, newRun, rateOf, steadyAmplitude, type ResonanceParams, type ResonanceRun } from './resonance';
+import { advance, dampingWord, DRIVE_AMPLITUDE, HEAVIEST, HISTORY_SECONDS, LIGHTEST, MAX_FREQUENCY, MIN_FREQUENCY, newRun, rateOf, resonanceWorking, steadyAmplitude, type ResonanceParams, type ResonanceRun } from './resonance';
 
 const LEGEND = [
   { color: palette.violet, label: 'Displacement of the mass' },
@@ -185,6 +186,7 @@ export const ResonanceSim = () => {
           <ActionButton label="Start from rest" onClick={() => (run.current = newRun())} />
         </ButtonRow>
         <MechReadout lines={readoutLines(p, run.current)} />
+        <WorkingSteps steps={resonanceWorking(p)} />
       </ControlBar>
     </div>
   );

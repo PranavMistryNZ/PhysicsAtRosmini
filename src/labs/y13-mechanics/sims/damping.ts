@@ -1,3 +1,5 @@
+import type { WorkingStep } from '../../../simulation/WorkingSteps';
+import { texNumber } from '../../../simulation/texNumber';
 import { TAU } from './mechCommon';
 
 export const PERIODS_SHOWN = 6;
@@ -44,3 +46,31 @@ export const advance = (run: DampingRun, T: number, seconds: number) => {
 };
 
 export const naturalOmega = (T: number) => TAU / T;
+
+const f = (value: number) => texNumber(value, 3);
+
+export const dampingWorking = (kind: DampingKind, T: number, A: number, t: number): WorkingStep[] => {
+  const z = RATIOS[kind];
+  const w0 = naturalOmega(T);
+  const Td = markedPeriod(z, T);
+  const x = displacementAt(z, w0, A, t);
+  const ratio = Math.exp(-z * w0 * Td);
+  const omega: WorkingStep = { title: 'Angular frequency', text: `$\\omega = \\dfrac{2\\pi}{T} = \\dfrac{2\\pi}{${f(T)}} = ${f(w0)}\\ \\text{rad s}^{-1}$ (natural, undamped).` };
+  const displacement: WorkingStep = { title: 'Displacement now', text: `At $t = ${f(t)}\\ \\text{s}$ the sim gives $x = ${f(x * 100)}\\ \\text{cm}$ from equilibrium.` };
+  const tip: WorkingStep = { title: 'Exam tip', text: 'Damping removes energy as heat. State the effect on the amplitude and say the period is unchanged, or only slightly longer when damping is heavy.' };
+
+  if (z === 0) return [omega, { title: 'Amplitude', text: `No energy is lost, so every peak stays at $A = ${f(A * 100)}\\ \\text{cm}$ and $T = ${f(T)}\\ \\text{s}$.` }, displacement, tip];
+  if (z < 1) {
+    return [
+      omega,
+      { title: 'Period', text: `The period stays almost the same: $T_d = \\dfrac{T}{\\sqrt{1 - \\zeta^{2}}} = ${f(Td)}\\ \\text{s}$ with $\\zeta = ${f(z)}$.` },
+      { title: 'Amplitude each period', text: `Each peak is $e^{-\\zeta\\omega T_d} = ${f(ratio)}$ of the one before, so after one period $A$ falls from ${f(A * 100)} cm to ${f(A * ratio * 100)} cm.` },
+      { title: 'Half-life', text: `The amplitude halves after $\\dfrac{\\ln 2}{\\zeta\\omega T_d} = ${f(Math.log(2) / (z * w0 * Td))}$ periods.` },
+      displacement,
+      tip,
+    ];
+  }
+  if (z === 1) return [omega, { title: 'Critical damping', text: `The system returns to equilibrium fastest, in about one period ($${f(T)}\\ \\text{s}$), without crossing it.` }, displacement, tip];
+
+  return [omega, { title: 'Over-damping', text: 'The system creeps back without oscillating and takes longer than critical damping, so no period can be measured.' }, displacement, tip];
+};

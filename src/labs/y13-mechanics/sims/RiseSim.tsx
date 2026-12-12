@@ -7,7 +7,8 @@ import { SimLegend } from '../../../simulation/SimLegend';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { ActionButton, ButtonRow, MechReadout } from './MechControls';
 import { bar, circle, G0, isNarrow, plain } from './mechCommon';
-import { advance, ARC_ANGLE, middleForce, newRun, roadAt, roadEnd, type RiseParams, type RiseRun } from './rise';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
+import { advance, ARC_ANGLE, middleForce, newRun, riseWorking, roadAt, roadEnd, type RiseParams, type RiseRun } from './rise';
 
 const DEFAULTS: RiseParams = { dip: false, v: 15, r: 50, m: 1200 };
 const LEGEND = [
@@ -124,8 +125,15 @@ const draw = ({ context, width, height }: CanvasFrame, run: RiseRun, p: RisePara
   const k = 64 / Math.max(p.m * G0, p.m * (G0 + (p.dip ? 1 : -1) * ((p.v * p.v) / p.r)));
   const ux = Math.sin(rotation);
   const uy = -Math.cos(rotation);
-  arrow(context, px + ux * 14, py + uy * 14, px + ux * 14, py + uy * 14 + p.m * G0 * k, palette.yellow, 3);
-  if (N > 0) arrow(context, px + ux * 14 - 10, py + uy * 14, px + ux * 14 - 10 + ux * N * k, py + uy * 14 + uy * N * k, palette.red, 3);
+  const weightTipY = py + uy * 14 + p.m * G0 * k;
+  arrow(context, px + ux * 14, py + uy * 14, px + ux * 14, weightTipY, palette.yellow, 3);
+  plain(context, 'mg', px + ux * 14 + 6, weightTipY, palette.yellow, 12, 'left');
+  if (N > 0) {
+    const tipX = px + ux * 14 - 10 + ux * N * k;
+    const tipY = py + uy * 14 + uy * N * k;
+    arrow(context, px + ux * 14 - 10, py + uy * 14, tipX, tipY, palette.red, 3);
+    plain(context, 'N', tipX - 8, tipY, palette.red, 12, 'right');
+  }
   if (air) plain(context, 'airborne: no support force', px, py - 44, palette.yellow, 11, 'center');
   plain(context, p.dip ? 'Through a dip: the centre of the circle is above the car' : 'Over a rise: the centre of the circle is below the car', lw / 2, lh - 10, palette.muted, 10, 'center');
 
@@ -177,6 +185,7 @@ export const RiseSim = () => {
           <ActionButton label={playing ? 'Pause' : 'Play'} onClick={() => setPlaying(!playing)} />
         </ButtonRow>
         <MechReadout lines={readoutLines(p, topForce(run.current, p))} />
+        <WorkingSteps steps={riseWorking(p)} />
       </ControlBar>
     </div>
   );

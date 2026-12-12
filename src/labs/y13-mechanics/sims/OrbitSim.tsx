@@ -1,154 +1,218 @@
-import { useEffect, useRef, useState } from 'react';
-import { ControlBar, SelectControl, SliderControl } from '../../../simulation/controls';
-import { arrow, clear, path, plotFrame } from '../../../simulation/drawing';
+import { useRef, useState, type PointerEvent } from 'react';
+import { ControlBar, SliderControl } from '../../../simulation/controls';
+import { clear, path, plotFrame } from '../../../simulation/drawing';
 import { fixed, nice, sci, superscript } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimLegend } from '../../../simulation/SimLegend';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
-import { ActionButton, ButtonRow, MechReadout } from './MechControls';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
+import { pointerPoint } from './canvasPointer';
+import { ActionButton, ButtonRow, MechReadout, ToggleBox } from './MechControls';
+import { DEFAULT_VIEW, groundPoint, orbitPoint, project, sliderOfRing, type GlobeView } from './globe';
 import { circle, isNarrow, plain, TAU } from './mechCommon';
-import { addPoint, BODIES, DEFAULT_SLIDER, formatDistance, formatPeriod, geostationaryHeight, GRAV, heightOf, ISS_HEIGHT, orbitOf, pointOf, sliderOf, type BodyId, type OrbitPoint } from './orbit';
+import { drawGlobe, globeScale, TRACK_COLOR, type Flight, type GlobeArea } from './OrbitSim.globe';
+import {
+  addPoint,
+  DEFAULT_SLIDER,
+  EARTH_SPIN,
+  formatClock,
+  formatDistance,
+  formatPeriod,
+  geostationaryLines,
+  gravityOn,
+  heightOf,
+  INCLINATION,
+  keplerGradient,
+  MAX_MASS,
+  MIN_MASS,
+  orbitOf,
+  orbitWorking,
+  pointOf,
+  speedUpLabel,
+  speedUpOf,
+  type OrbitPoint,
+  type OrbitSetup,
+} from './orbit';
 
 const LEGEND = [
   { color: palette.yellow, label: 'Satellite velocity' },
   { color: palette.red, label: 'Gravitational force (= centripetal force)' },
-  { color: palette.cyan, label: 'T²–r³ points' },
+  { color: palette.orange, label: 'Ground marker on the equator' },
+  { color: TRACK_COLOR, label: 'Ground track' },
+  { color: palette.cyan, label: 'T\u00B2-r\u00B3 points' },
 ];
-const POINT_DELAY_MS = 300;
-const BODY_OPTIONS = Object.entries(BODIES).map(([value, b]) => ({ value, label: b.name }));
+/** A small Earth stays grabbable for turning. */
+const MIN_SPIN_GRAB_PX = 36;
+const MIN_RING_FRACTION = 0.3;
+const NARROW_SPACE_HEIGHT = 340;
+const NARROW_CENTRE_Y = 170;
+const NARROW_MAX_RADIUS = 158;
+const DRAG_RADIANS_PER_PIXEL = 0.008;
+const MAX_PITCH = (80 * Math.PI) / 180;
+const SPIN_OPTIONS: [string, string][] = [
+  ['with', "With Earth's spin"],
+  ['against', "Against Earth's spin"],
+];
+const PLANE_OPTIONS: [string, string][] = [
+  ['equator', 'Over the equator'],
+  ['inclined', 'Inclined orbit'],
+];
 
-const readoutLines = (body: BodyId, slider: number) => {
-  const k = orbitOf(body, slider);
+/** A drag that began on the Earth turns it; one that began beside it sets the orbit height. */
+type Drag = { readonly kind: 'spin'; readonly x: number; readonly y: number } | { readonly kind: 'height' };
+
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+
+const readoutLines = (setup: OrbitSetup) => {
+  const { r, v, T } = orbitOf(heightOf(setup.slider));
 
   return [
-    `Orbit radius $r$ = ${k.body.name}'s radius + height = ${formatDistance(k.r)}.`,
-    `Orbital speed $v = \\sqrt{GM/r}$ = **${fixed(k.v / 1000, 2)} km s⁻¹**.`,
-    `Period $T = 2\\pi r/v$ = **${formatPeriod(k.T)}**.`,
-    `Gravitational field strength there $g = GM/r^{2}$ = ${fixed(k.g, k.g < 1 ? 3 : 2)} N kg⁻¹.`,
-    `$T^{2}/r^{3}$ = ${sci((k.T * k.T) / k.r ** 3, 3)} s² m⁻³ = $4\\pi^{2}/GM$, the same for every orbit of ${k.body.name}.`,
+    `Orbit radius $r$ = Earth's radius + height = ${formatDistance(r)}. Speed $v = \\sqrt{GM/r}$ = **${fixed(v / 1000, 2)} km s\u207B\u00B9**. Period $T$ = **${formatPeriod(T)}**.`,
+    `Gravity on the ${setup.mass} kg satellite = ${sci(gravityOn(setup.mass, r), 3)} N. Change the mass: the speed does not change.`,
   ];
 };
 
-const draw = ({ context, width, height }: CanvasFrame, body: BodyId, slider: number, points: readonly OrbitPoint[], angle: number) => {
-  clear(context, width, height);
-  const k = orbitOf(body, slider);
-  const narrow = isNarrow(width);
-  const lw = narrow ? width : width * 0.5;
-  const cx = lw / 2;
-  const cy = narrow ? 170 : height / 2;
-  const maxR = narrow ? 150 : Math.min(lw, height) / 2 - 26;
-  const s = maxR / k.r;
-  const planetRadius = Math.max(5, k.body.R * s);
-  for (let i = 0; i < 60; i++) {
-    const a = i * 2.4;
-    const rr = ((i * 37) % 100) / 100;
-    context.fillStyle = 'rgba(255,255,255,.25)';
-    context.fillRect((Math.sin(a) * 0.5 + 0.5) * lw, rr * (narrow ? 340 : height), 1.4, 1.4);
-  }
-  const gradient = context.createRadialGradient(cx - planetRadius * 0.35, cy - planetRadius * 0.35, planetRadius * 0.05, cx, cy, planetRadius);
-  gradient.addColorStop(0, k.body.color);
-  gradient.addColorStop(0.7, k.body.color);
-  gradient.addColorStop(1, '#0b1020');
-  context.fillStyle = gradient;
-  context.beginPath();
-  context.arc(cx, cy, planetRadius, 0, TAU);
-  context.fill();
-  context.strokeStyle = 'rgba(255,215,106,.35)';
-  context.setLineDash([4, 5]);
-  context.beginPath();
-  context.arc(cx, cy, maxR, 0, TAU);
-  context.stroke();
-  context.setLineDash([]);
-
-  const sx = cx + maxR * Math.cos(angle);
-  const sy = cy - maxR * Math.sin(angle);
-  arrow(context, sx, sy, sx - Math.sin(angle) * 44, sy - Math.cos(angle) * 44, palette.yellow, 2.4);
-  arrow(context, sx, sy, sx + (cx - sx) * 0.25, sy + (cy - sy) * 0.25, palette.red, 2.4);
-  context.fillStyle = palette.ink;
-  context.fillRect(sx - 4, sy - 4, 8, 8);
-  context.fillStyle = palette.cyan;
-  context.fillRect(sx - 12, sy - 2, 7, 4);
-  context.fillRect(sx + 5, sy - 2, 7, 4);
-  plain(context, `${k.body.name} (planet drawn to scale)`, 10, 18, palette.muted, 11);
-  plain(context, 'time speeded up', 10, narrow ? 336 : height - 10, palette.muted, 10);
-
-  const gx = narrow ? 50 : lw + 50;
-  const gy = narrow ? 360 : 30;
-  const gw = narrow ? width - 70 : width - lw - 70;
-  const gh = narrow ? height - gy - 40 : height - 80;
-  const xMax = nice(Math.max(...points.map((q) => q.x), k.r ** 3) * 1.05);
-  const yMax = nice(Math.max(...points.map((q) => q.y), k.T ** 2) * 1.05);
+const drawGraph = (context: CanvasRenderingContext2D, area: { x: number; y: number; width: number; height: number }, setup: OrbitSetup, points: readonly OrbitPoint[]) => {
+  const { r, T } = orbitOf(heightOf(setup.slider));
+  const xMax = nice(Math.max(...points.map((q) => q.x), r ** 3) * 1.05);
+  const yMax = nice(Math.max(...points.map((q) => q.y), T ** 2) * 1.05);
   const ex = Math.floor(Math.log10(xMax));
   const ey = Math.floor(Math.log10(yMax));
-  const { toX, toY } = plotFrame(context, { x: gx, y: gy, width: gw, height: gh }, { xMin: 0, xMax, yMin: 0, yMax }, { y: `\u200bT² (×10${superscript(ey)} s²)`, x: `\u200br³ (×10${superscript(ex)} m³)`, formatY: (v) => fixed(v / Math.pow(10, ey), 1) });
-  plain(context, fixed(xMax / Math.pow(10, ex), 1), gx + gw, gy + gh + 13, palette.muted, 10, 'center');
-  plain(context, '0', gx, gy + gh + 13, palette.muted, 10, 'center');
-  const gradientLine = (4 * Math.PI * Math.PI) / (GRAV * k.body.M);
-  path(context, [[0, 0], [xMax, gradientLine * xMax]], toX, toY, k.body.color, 1.4);
+  const { toX, toY } = plotFrame(context, area, { xMin: 0, xMax, yMin: 0, yMax }, { y: `\u200bT\u00B2 (\u00D710${superscript(ey)} s\u00B2)`, x: `\u200br\u00B3 (\u00D710${superscript(ex)} m\u00B3)`, formatY: (v) => fixed(v / Math.pow(10, ey), 1), formatX: (v) => fixed(v / Math.pow(10, ex), 1) });
+  path(context, [[0, 0], [xMax, keplerGradient() * xMax]], toX, toY, palette.green, 1.4);
+  plain(context, 'gradient 4\u03C0\u00B2/GM', area.x + area.width - 4, area.y + 14, palette.green, 10, 'right');
   points.forEach((q) => q.y <= yMax && circle(context, toX(q.x), toY(q.y), 4.5, q.color));
   context.strokeStyle = palette.yellow;
   context.lineWidth = 2;
   context.beginPath();
-  context.arc(toX(k.r ** 3), toY(k.T ** 2), 7, 0, TAU);
+  context.arc(toX(r ** 3), toY(T ** 2), 7, 0, TAU);
   context.stroke();
 };
 
-export const OrbitSim = () => {
-  const [body, setBody] = useState<BodyId>('earth');
-  const [slider, setSlider] = useState(DEFAULT_SLIDER);
-  const [points, setPoints] = useState<OrbitPoint[]>(() => [pointOf('earth', DEFAULT_SLIDER)]);
-  const angle = useRef(0);
-  const timer = useRef<number>(undefined);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+const draw = ({ context, width, height }: CanvasFrame, setup: OrbitSetup, flight: Flight, points: readonly OrbitPoint[], view: GlobeView, isTrackShown: boolean, area: { current: GlobeArea }) => {
+  clear(context, width, height);
+  const narrow = isNarrow(width);
+  const laneWidth = narrow ? width : width * 0.5;
+  const laneHeight = narrow ? NARROW_SPACE_HEIGHT : height;
+  const maxR = narrow ? NARROW_MAX_RADIUS : Math.min(laneWidth, height) / 2 - 18;
+  area.current = { cx: laneWidth / 2, cy: narrow ? NARROW_CENTRE_Y : height / 2, maxR, laneWidth, laneHeight };
 
-  const record = (nextBody: BodyId, nextSlider: number) => setPoints((old) => addPoint(old, pointOf(nextBody, nextSlider)));
-  const jump = (nextBody: BodyId, nextSlider: number) => {
-    setBody(nextBody);
-    setSlider(nextSlider);
-    record(nextBody, nextSlider);
+  drawGlobe(context, area.current, setup, flight, view, isTrackShown);
+  plain(context, globeScale(maxR, setup).isEnlarged ? 'Earth drawn larger than scale' : 'Earth and orbit to true scale', 10, 18, palette.muted, 11);
+  plain(context, flight.isLaunched ? `Time ${speedUpLabel(flight.speedUp)}   Orbit clock ${formatClock(flight.clock)}` : 'Drag the Earth to turn it. Drag outside it to change the height.', 10, laneHeight - 10, palette.muted, 10);
+
+  const graph = narrow
+    ? { x: 50, y: 360, width: width - 70, height: height - 360 - 40 }
+    : { x: laneWidth + 50, y: 30, width: width - laneWidth - 70, height: height - 80 };
+  drawGraph(context, graph, setup, points);
+};
+
+export const OrbitSim = () => {
+  const [setup, setSetup] = useState<OrbitSetup>({ slider: DEFAULT_SLIDER, mass: 1000, isWithSpin: true, isEquatorial: true });
+  const [points, setPoints] = useState<OrbitPoint[]>([]);
+  const [isChallenge, setIsChallenge] = useState(false);
+  const [, setTick] = useState(0);
+  const flight = useRef<Flight>({ angle: 0, earthTurn: 0, markerLon: 0, clock: 0, speedUp: 1, isLaunched: false });
+  const area = useRef<GlobeArea>({ cx: 0, cy: 0, maxR: 1, laneWidth: 0, laneHeight: 0 });
+  const [view, setView] = useState<GlobeView>(DEFAULT_VIEW);
+  const [isTrackShown, setIsTrackShown] = useState(true);
+  const drag = useRef<Drag | undefined>(undefined);
+  const refresh = () => setTick((tick) => tick + 1);
+
+  const change = (patch: Partial<OrbitSetup>) => {
+    setSetup((old) => ({ ...old, ...patch }));
+    flight.current = { ...flight.current, clock: 0, isLaunched: false };
   };
+  const launch = () => {
+    if (flight.current.isLaunched) return;
+
+    const { T } = orbitOf(heightOf(setup.slider));
+    const { angle, earthTurn } = flight.current;
+    const below = groundPoint(1, angle, setup.isEquatorial ? 0 : INCLINATION, earthTurn);
+    flight.current = { ...flight.current, markerLon: Math.atan2(below[1], below[0]), clock: 0, speedUp: speedUpOf(T), isLaunched: true };
+    setPoints((old) => addPoint(old, pointOf(setup, palette.cyan)));
+  };
+
+  const startDrag = (event: PointerEvent<HTMLCanvasElement>) => {
+    const [x, y] = pointerPoint(event);
+    const { cx, cy, maxR, laneWidth, laneHeight } = area.current;
+    if (x > laneWidth || y > laneHeight) return;
+
+    const isOnEarth = Math.hypot(x - cx, y - cy) <= Math.max(globeScale(maxR, setup).earthPx, MIN_SPIN_GRAB_PX);
+    if (!isOnEarth && flight.current.isLaunched) return;
+
+    drag.current = isOnEarth ? { kind: 'spin', x, y } : { kind: 'height' };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const moveDrag = (event: PointerEvent<HTMLCanvasElement>) => {
+    const current = drag.current;
+    if (!current) return;
+
+    const [x, y] = pointerPoint(event);
+    if (current.kind === 'spin') {
+      drag.current = { kind: 'spin', x, y };
+      setView(({ yaw, pitch }) => ({ yaw: yaw + (x - current.x) * DRAG_RADIANS_PER_PIXEL, pitch: clamp(pitch + (y - current.y) * DRAG_RADIANS_PER_PIXEL, -MAX_PITCH, MAX_PITCH) }));
+      return;
+    }
+
+    // The projection is linear in the ring size, so the satellite's screen distance over the ring size is the same at any size.
+    const { cx, cy, maxR } = area.current;
+    const satellite = project(orbitPoint(1, flight.current.angle, setup.isEquatorial ? 0 : INCLINATION), 0, view);
+    const ringFraction = Math.max(MIN_RING_FRACTION, Math.hypot(satellite.x, satellite.y));
+    change({ slider: sliderOfRing(maxR, Math.hypot(x - cx, y - cy) / ringFraction) });
+  };
+  const endDrag = () => {
+    drag.current = undefined;
+  };
+
+  const advance = (seconds: number) => {
+    const current = flight.current;
+    if (!current.isLaunched) return;
+
+    const { T } = orbitOf(heightOf(setup.slider));
+    const simSeconds = seconds * current.speedUp;
+    current.angle += (setup.isWithSpin ? 1 : -1) * (TAU / T) * simSeconds;
+    current.earthTurn += EARTH_SPIN * simSeconds;
+    current.clock += simSeconds;
+  };
+
+  const readout = [
+    ...readoutLines(setup),
+    ...(flight.current.isLaunched || isChallenge ? geostationaryLines(setup) : []),
+    ...(isChallenge && !flight.current.isLaunched ? ['Challenge: make the satellite geostationary. Set the height, the direction and the plane, then launch.'] : []),
+  ];
+  const planeLabel = setup.isEquatorial ? 'equator' : 'inclined orbit';
 
   return (
     <div>
       <SimulationCanvas
-        label="A satellite orbiting a planet, with a graph of period squared against radius cubed"
+        label={`A turnable 3D globe of the Earth with a satellite orbiting in ${planeLabel}, beside a graph of period squared against radius cubed`}
         height={{ wide: 600, narrow: 600 }}
-        onAdvance={(seconds) => {
-          const ap = Math.min(30, Math.max(1.5, 4 * Math.sqrt(orbitOf(body, slider).T / 5400)));
-          angle.current += (TAU * seconds) / ap;
-        }}
-        onDraw={(frame) => draw(frame, body, slider, points, angle.current)}
+        onAdvance={advance}
+        onReadout={refresh}
+        onDraw={(frame) => draw(frame, setup, flight.current, points, view, isTrackShown, area)}
+        onPointerDown={startDrag}
+        onPointerMove={moveDrag}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
       />
       <SimLegend items={LEGEND} />
       <ControlBar>
-        <SelectControl
-          label="Planet"
-          value={body}
-          options={BODY_OPTIONS}
-          onChange={(value) => {
-            setBody(value as BodyId);
-            record(value as BodyId, slider);
-          }}
-        />
-        <SliderControl
-          label="Height above the surface"
-          value={slider}
-          text={formatDistance(heightOf(slider))}
-          min={0}
-          max={1}
-          step={0.005}
-          onChange={(value) => {
-            setSlider(value);
-            window.clearTimeout(timer.current);
-            timer.current = window.setTimeout(() => record(body, value), POINT_DELAY_MS);
-          }}
-        />
+        <SliderControl label="Height above the surface" value={setup.slider} text={formatDistance(heightOf(setup.slider))} min={0} max={1} step={0.005} onChange={(slider) => change({ slider })} />
+        <SliderControl label="Mass of the satellite" value={setup.mass} text={`${setup.mass} kg`} min={MIN_MASS} max={MAX_MASS} step={100} onChange={(mass) => change({ mass })} />
+        <SegmentedControl label="Direction" value={setup.isWithSpin ? 'with' : 'against'} options={SPIN_OPTIONS} onChange={(value) => change({ isWithSpin: value === 'with' })} />
+        <SegmentedControl label="Orbit plane" value={setup.isEquatorial ? 'equator' : 'inclined'} options={PLANE_OPTIONS} onChange={(value) => change({ isEquatorial: value === 'equator' })} />
+        <ToggleBox label="Challenge: make it geostationary" checked={isChallenge} onChange={setIsChallenge} />
+        <ToggleBox label="Show ground track" checked={isTrackShown} onChange={setIsTrackShown} />
         <ButtonRow>
-          <ActionButton label="ISS (400 km)" onClick={() => jump('earth', sliderOf(ISS_HEIGHT))} />
-          <ActionButton label="Geostationary" onClick={() => jump(body, sliderOf(geostationaryHeight(body)))} />
-          <ActionButton label="Clear graph" onClick={() => setPoints([pointOf(body, slider)])} />
+          <ActionButton label="Launch" onClick={launch} />
+          <ActionButton label="Reset" onClick={() => change({})} />
+          <ActionButton label="Reset view" onClick={() => setView(DEFAULT_VIEW)} />
+          <ActionButton label="Clear graph" onClick={() => setPoints([])} />
         </ButtonRow>
-        <MechReadout lines={readoutLines(body, slider)} />
+        <MechReadout lines={readout} />
+        <WorkingSteps steps={orbitWorking(setup)} />
       </ControlBar>
     </div>
   );
