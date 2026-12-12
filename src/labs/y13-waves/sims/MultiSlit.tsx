@@ -147,7 +147,7 @@ const APERTURES: readonly (readonly [Aperture, string])[] = [
   [0, 'Diffraction grating'],
 ];
 const APERTURE_OPTIONS = APERTURES.map(([value, name]) => [String(value), name] as const);
-const PRESET_OPTIONS = [100, 200, 300, 600].map((value) => [String(value), `${value} lines/mm${value === 200 ? ' (2024 exam)' : ''}`] as const);
+const PRESET_OPTIONS = [100, 200, 300, 600].map((value) => [String(value), `${value} lines/mm`] as const);
 
 const drawWhite = ({ context, width, height }: CanvasFrame, aperture: Aperture, density: number) => {
   context.fillStyle = '#05070f';
