@@ -9,7 +9,8 @@ import { SimulationCanvas } from '../../../simulation/SimulationCanvas';
 import { fixed, sci } from '../../../simulation/format';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { JOULES_PER_MEV, MASS_UNITS, massText, type MassUnit } from './nuclides';
-import { REACTIONS, chargeTotal, grouped, massTotal, nucleonTotal, reactionEnergy, type Particle } from './reactions';
+import { REACTIONS, chargeTotal, grouped, massTotal, nucleonTotal, reactionEnergy, reactionWorking, type Particle } from './reactions';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
 
 const CONVERGE_SECONDS = 1;
 const FLY_SECONDS = 1.4;
@@ -84,6 +85,7 @@ export const ReactionEnergySim = () => {
           <br />
           <MathText>{`$\\Delta m$ = ${massText(massDefect, massUnit, 6)} = ${sci(kilograms)} kg; $E$ = ${fixed(megaElectronvolts, 2)} MeV = ${sci(megaElectronvolts * JOULES_PER_MEV)} J.`}</MathText>
         </Readout>
+        <WorkingSteps steps={reactionWorking(reaction)} />
       </ControlBar>
     </div>
   );
