@@ -3,12 +3,14 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import TextField from '@mui/material/TextField';
 import { useRef, useState } from 'react';
 import { MathText } from '../../../components/content/MathText';
-import { ControlBar, Readout, SelectControl, SliderControl } from '../../../simulation/controls';
+import Box from '@mui/material/Box';
+import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { clear, line } from '../../../simulation/drawing';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { dot, bracket, clamp, polyline } from './canvasKit';
-import { EXPLANATIONS, RESONATOR_LABEL, WAVE_SPEED, envelopeAt, frequencyOf, harmonicName, harmonicNumber, positionsOf, wavelengthOf, type Resonator } from './harmonicsMaths';
+import { EXPLANATIONS, RESONATOR_LABEL, WAVE_SPEED, allowedHarmonics, envelopeAt, frequencyOf, fundamentalsOf, harmonicName, harmonicNumber, positionsOf, travellingWaves, wavelengthOf, type Resonator } from './harmonicsMaths';
 
 type Context = CanvasFrame['context'];
 
@@ -23,11 +25,23 @@ const MAX_LENGTH = 2;
 const AIR_COUNT = 46;
 const WAVE_RATE = 3;
 
-const KIND_OPTIONS = [
-  { value: 'string', label: 'String (fixed ends)' },
-  { value: 'open', label: 'Pipe (both ends open)' },
-  { value: 'closed', label: 'Pipe (one end closed)' },
+type View = 'standing' | 'travelling';
+
+const INCIDENT_COLOR = '#ffb27a';
+const REFLECTED_COLOR = '#8dc9fa';
+
+const KIND_OPTIONS: readonly (readonly [Resonator, string])[] = [
+  ['string', 'String'],
+  ['open', 'Open pipe'],
+  ['closed', 'Closed pipe'],
 ];
+
+const VIEW_OPTIONS: readonly (readonly [View, string])[] = [
+  ['standing', 'Standing wave'],
+  ['travelling', 'Incident + reflected'],
+];
+
+const harmonicTerm = (n: number) => (n === 1 ? 'f₁' : `${n}f₁`);
 
 const drawPipe = (context: Context, x0: number, x1: number, top: number, bottom: number, isClosed: boolean) => {
   context.fillStyle = 'rgba(124,153,191,.075)';
@@ -78,7 +92,7 @@ const drawDimension = (context: Context, xa: number, xb: number, y: number, labe
   drawRichText(context, label, (xa + xb) / 2, y - 6, color, 12, 'center');
 };
 
-const drawStanding = ({ context, width, height }: CanvasFrame, kind: Resonator, step: number, length: number, showsAir: boolean, seconds: number) => {
+const drawStanding = ({ context, width, height }: CanvasFrame, kind: Resonator, step: number, length: number, showsAir: boolean, view: View, seconds: number) => {
   clear(context, width, height);
   const x0 = 38;
   const x1 = width - 32;
@@ -103,6 +117,13 @@ const drawStanding = ({ context, width, height }: CanvasFrame, kind: Resonator, 
     const points = samples.slice(start, Math.min(samples.length, i + 1)).map((u, k) => [xAt(u), mid - (shape[start + k] ?? 0) * Math.cos(seconds * WAVE_RATE)] as const);
     polyline(context, points, isUp(start) ? LOOP_UP : LOOP_DOWN, 3);
     start = i;
+  }
+
+  if (view === 'travelling') {
+    const phase = seconds * WAVE_RATE;
+    const waves = samples.map((u) => travellingWaves(kind, harmonic, u, phase));
+    polyline(context, samples.map((u, i) => [xAt(u), mid - amplitude * (waves[i]?.incident ?? 0)]), INCIDENT_COLOR, 1.2);
+    polyline(context, samples.map((u, i) => [xAt(u), mid - amplitude * (waves[i]?.reflected ?? 0)]), REFLECTED_COLOR, 1.2);
   }
 
   if (kind !== 'string' && showsAir) drawAir(context, kind, harmonic, x0, x1, mid, amplitude, seconds);
@@ -130,10 +151,9 @@ const drawStanding = ({ context, width, height }: CanvasFrame, kind: Resonator, 
     break;
   }
 
-  drawRichText(context, RESONATOR_LABEL[kind], x0, 24, '#bdcce1', 12, 'left');
+  drawRichText(context, RESONATOR_LABEL[kind], x1, height - 18, '#bdcce1', 12, 'right');
   drawRichText(context, `L = ${length.toFixed(2)} m`, x0, height - 18, '#bdcce1', 12, 'left');
   drawRichText(context, `n = ${harmonic}`, Math.max(x0 + 100, (x0 + x1) / 2 - 18), height - 18, '#bdcce1', 12, 'left');
-  drawRichText(context, harmonicName(kind, harmonic), Math.max(x0 + 5, (x0 + x1) / 2 - harmonicName(kind, harmonic).length * 2.9), height - 34, '#ffd1a6', 12, 'left');
 };
 
 export const Harmonics = () => {
@@ -141,6 +161,7 @@ export const Harmonics = () => {
   const [step, setStep] = useState(1);
   const [lengthText, setLengthText] = useState('1.00');
   const [showsAir, setShowsAir] = useState(false);
+  const [view, setView] = useState<View>('standing');
   const seconds = useRef(0);
   const parsed = Number.parseFloat(lengthText);
   const length = Number.isFinite(parsed) ? clamp(parsed, MIN_LENGTH, MAX_LENGTH) : 1;
@@ -150,6 +171,8 @@ export const Harmonics = () => {
   const nodeWord = nodes.length === 1 ? 'node' : 'nodes';
   const antinodeWord = antinodes.length === 1 ? 'antinode' : 'antinodes';
   const denominator = kind === 'closed' ? 4 : 2;
+  const allowed = allowedHarmonics(kind);
+  const fundamentals = fundamentalsOf(length, WAVE_SPEED);
 
   return (
     <div>
@@ -160,19 +183,22 @@ export const Harmonics = () => {
         label="Animated displacement standing wave displaying nodes and antinodes"
         height={{ wide: 300, narrow: 280 }}
         onAdvance={(delta) => (seconds.current += delta)}
-        onDraw={(frame) => drawStanding(frame, kind, step, length, showsAir, seconds.current)}
+        onDraw={(frame) => drawStanding(frame, kind, step, length, showsAir, view, seconds.current)}
       />
       <ControlBar>
-        <SelectControl
-          label="Resonator type"
-          value={kind}
-          options={KIND_OPTIONS}
-          onChange={(value) => {
-            setKind(value as Resonator);
-            setStep(1);
-          }}
-        />
-        <SliderControl label="Harmonic number" value={step} text={`n = ${harmonic}`} min={1} max={5} step={1} onChange={setStep} />
+        <Box sx={{ gridColumn: '1 / -1', display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
+          <SegmentedControl
+            label="Resonator type"
+            value={kind}
+            options={KIND_OPTIONS}
+            onChange={(next) => {
+              setKind(next);
+              setStep(1);
+            }}
+          />
+          <SegmentedControl label="Show" value={view} options={VIEW_OPTIONS} onChange={setView} />
+        </Box>
+        <SliderControl label="Harmonic number" value={step} text={`n = ${harmonic}`} min={1} max={allowed.length} step={1} onChange={setStep} />
         <TextField
           size="small"
           type="number"
@@ -192,6 +218,16 @@ export const Harmonics = () => {
           <MathText>{`$f_n = \\frac{nv}{${denominator}L} = ${frequencyOf(kind, length, WAVE_SPEED, harmonic).toFixed(1)}\\,\\mathrm{Hz}$`}</MathText>
           <br />
           <MathText>{`$n\\lambda = ${denominator}L \\quad \\Rightarrow \\; \\lambda = \\frac{${denominator}L}{n} = ${wavelength.toFixed(2)}\\,\\mathrm{m}$`}</MathText>
+          <br />
+          Allowed: {allowed.map((n, i) => (
+            <span key={n}>
+              {i > 0 && ', '}
+              {n === harmonic ? <strong>{harmonicTerm(n)}</strong> : harmonicTerm(n)}
+            </span>
+          ))}
+          {kind === 'closed' && <small> (no even harmonics: a closed end must be a node and an open end an antinode, so L must be an odd number of quarter wavelengths)</small>}
+          <br />
+          Same L and v: closed pipe f₁ = v/4L = {fundamentals.closed.toFixed(1)} Hz, open pipe f₁ = v/2L = {fundamentals.open.toFixed(1)} Hz (closed is half of open)
           <br />
           {nodes.length} {nodeWord} · {antinodes.length} {antinodeWord}
           <br />

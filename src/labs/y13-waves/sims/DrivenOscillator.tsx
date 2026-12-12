@@ -3,7 +3,7 @@ import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
 import { clear, line } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
-import { drawRichText } from '../../../simulation/richText';
+import { drawRichText, drawRichTextOnBackdrop } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { clamp, dot, pointerOnCanvas, polyline } from './canvasKit';
 import { dampingWord, driven, drivenMessage, drivenPhase } from './resonanceMaths';
@@ -17,6 +17,10 @@ const WHEEL = '#8a96b4';
 const OTHER_DAMPING = [0.6, 0.25];
 const MIN_DRIVING = 0.2;
 const DRIVING_STEP = 0.05;
+/** Room under the plot for the tick numbers and the axis title. */
+const AXIS_LABEL_SPACE = 36;
+/** The "support" label needs this much room left of the spring centre. */
+const SUPPORT_LABEL_ROOM = 90;
 
 const graphLeft = (width: number) => SIDE_MARGIN + Math.min(150, width * 0.27) + 40;
 
@@ -46,7 +50,7 @@ const drawOscillator = ({ context, width, height }: CanvasFrame, driving: number
   line(context, wheelX, wheelY, crankX, crankY, palette.yellow, 2);
   dot(context, crankX, crankY, 3.5, palette.yellow);
   line(context, crankX, crankY, centre + 22, supportY - 4, '#c9d3e6', 2);
-  drawRichText(context, 'motor', wheelX - SUPPORT_SWING - 8, wheelY + 4, palette.muted, 11, 'right');
+  drawRichText(context, 'motor', wheelX - SUPPORT_SWING - 8, wheelY + 4, palette.muted, 12, 'right');
 
   // Guide rails, support, amplitude band and equilibrium line.
   line(context, centre - 36, SUPPORT_TOP - SUPPORT_SWING - 6, centre - 36, SUPPORT_TOP + SUPPORT_SWING + 6, '#2c3654', 1);
@@ -63,14 +67,14 @@ const drawOscillator = ({ context, width, height }: CanvasFrame, driving: number
   polyline(context, springPoints, palette.ink, 1.5);
   context.fillStyle = palette.orange;
   context.fillRect(centre - 18, massY, 36, 32);
-  drawRichText(context, 'support', centre - 40, SUPPORT_TOP + 2, palette.muted, 11, 'right');
+  if (centre >= SUPPORT_LABEL_ROOM) drawRichText(context, 'support', centre - 40, SUPPORT_TOP + 2, palette.muted, 12, 'right');
   const isOffScale = travel >= maxTravel;
-  drawRichText(context, isOffScale ? 'amplitude off the scale!' : 'dashed: amplitude range', centre, height - 6, isOffScale ? palette.red : palette.muted, 11, 'center');
+  drawRichText(context, isOffScale ? 'amplitude off the scale!' : 'dashed: amplitude range', SIDE_MARGIN, height - 6, isOffScale ? palette.red : palette.muted, 12, 'left');
 
   // Resonance curve.
   const left = graphLeft(width);
   const right = width - SIDE_MARGIN;
-  const bottom = height - 28;
+  const bottom = height - AXIS_LABEL_SPACE;
   const top = 16;
   const xAt = (frequency: number) => left + (frequency / MAX_FREQUENCY) * (right - left);
   const yAt = (amplitude: number) => bottom - (Math.min(amplitude, MAX_AMPLITUDE) / MAX_AMPLITUDE) * (bottom - top);
@@ -81,12 +85,12 @@ const drawOscillator = ({ context, width, height }: CanvasFrame, driving: number
   });
 
   polyline(context, [[left, top], [left, bottom], [right, bottom]], palette.grid, 1);
-  drawRichText(context, 'driving frequency (Hz)', (left + right) / 2, height - 6, palette.ink, 11, 'center');
+  drawRichText(context, 'driving frequency (Hz)', (left + right) / 2, height - 6, palette.ink, 12, 'center');
   for (let f = 0; f <= MAX_FREQUENCY; f++) drawRichText(context, String(f), xAt(f), bottom + 13, palette.muted, 11, 'center');
   context.save();
   context.translate(left - 14, (bottom + top) / 2);
   context.rotate(-Math.PI / 2);
-  drawRichText(context, 'amplitude', 0, 0, palette.ink, 11, 'center');
+  drawRichText(context, 'amplitude', 0, 0, palette.ink, 12, 'center');
   context.restore();
 
   for (const level of OTHER_DAMPING) {
@@ -97,9 +101,9 @@ const drawOscillator = ({ context, width, height }: CanvasFrame, driving: number
   }
   polyline(context, curve(damping, 400), palette.orange, 2.5);
   line(context, xAt(natural), top, xAt(natural), bottom, palette.yellow, 1, [2, 4]);
-  drawRichText(context, 'f₀', xAt(natural), top + 2, palette.yellow, 11, 'center');
+  drawRichText(context, 'f₀', xAt(natural), top + 2, palette.yellow, 12, 'center');
   dot(context, xAt(driving), yAt(response), 6, '#ffffff');
-  drawRichText(context, 'dashed: other damping levels', left + 8, top + 14, palette.muted, 11, 'left');
+  drawRichTextOnBackdrop(context, 'dashed: other damping levels', left + 8, top + 28, palette.muted, 12, palette.background);
 };
 
 export const DrivenOscillator = () => {

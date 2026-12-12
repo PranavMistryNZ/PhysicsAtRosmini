@@ -1,4 +1,5 @@
 import { Grating } from '../../sims/Grating';
+import { GratingScreen } from '../../sims/GratingScreen';
 
 <SectionIdentity number="01 ·" title="WAVE SYSTEMS & INTERFERENCE">Multiple slits · diffraction grating · bright orders</SectionIdentity>
 
@@ -29,6 +30,34 @@ The **grating equation** is provided in the NZQA examination resource. Use it wi
 </Note>
 
 Far-field intensity versus angle, from −90° to +90°. Cyan peaks are principal maxima. The idealised model uses six equally spaced slits, monochromatic coherent light and normal incidence; it omits the single-slit diffraction envelope.
+
+## What you see on a screen
+
+<GratingScreen />
+
+The picture is a top view. The dashed line is θ = 90°, along the grating. On a **flat screen** a spot sits at $x = L\tan\theta$, so spots at large angles run off the edge (the arrows). A **curved screen**, centred on the grating, catches every order that exists. Switch to **White light** to see each order spread into a spectrum with violet nearest the centre.
+
+<WorkedExample title="Worked example · how many spots?">
+
+A laser of wavelength 650 nm shines through a grating with 400 lines per mm. How many bright spots form on a very wide curved screen?
+
+$d = 1/400\,000 = 2.50\times10^{-6}$ m. Then $d/\lambda = 2.50\times10^{-6} / 650\times10^{-9} = 3.85$. Round **down**: the highest order is $n = 3$. Spots: 3 + 3 + 1 = **7**.
+
+Check: for $n = 4$, $\sin\theta = 4\times650\times10^{-9}/2.50\times10^{-6} = 1.04$. That is more than 1, so there is no fourth order.
+
+</WorkedExample>
+
+<ModelAnswer title="Explain it like an Excellence answer">
+
+The highest order comes from $\sin\theta = n\lambda/d$. Since $\sin\theta$ can never be bigger than 1, $n$ cannot be bigger than $d/\lambda$. You cannot have part of an order, so you round **down**. If $d/\lambda$ is a whole number, that order is at exactly 90° and never lands on a screen.
+
+At the centre ($n = 0$) the path difference is zero for every wavelength, so every colour is in phase there and the spot is white.
+
+For other orders $\sin\theta = n\lambda/d$, so a longer wavelength gives a larger angle. Red has the longest visible wavelength, so it is deflected most and sits on the outside of each spectrum. Violet is deflected least.
+
+With the same $d$, a double slit and a grating put their maxima at the same angles. The grating has many more slits, so away from an exact maximum the waves from the slits cancel across the whole grating. The maxima are very narrow, and because more light adds in phase, each is much brighter.
+
+</ModelAnswer>
 
 ### Why do multiple slits give sharp maxima?
 

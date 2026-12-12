@@ -67,7 +67,7 @@ export const drivenMessage = (ratio: number) => {
 
 /** Resonance tube closed by water. */
 export const TUBE_SOUND_SPEED = 343;
-const TUBE_END_CORRECTION = 0.012;
+export const TUBE_END_CORRECTION = 0.012;
 const TUBE_PEAK_WIDTH = 0.006;
 
 export const tubeLoudness = (fork: number, lengthCm: number) => {

@@ -108,15 +108,15 @@ const drawResonancePipe = ({ context, width, height }: CanvasFrame, length: numb
   if (isClosed) {
     context.fillStyle = PIPE_WALL;
     context.fillRect(left - 8, top - 2, 8, PIPE_HEIGHT + 4);
-    drawRichText(context, 'closed', left - 4, top + PIPE_HEIGHT + 16, '#8a96b4', 11, 'center');
+    drawRichText(context, 'closed', left - 4, top + PIPE_HEIGHT + 16, '#8a96b4', 12, 'center');
   } else {
-    drawRichText(context, 'open', left, top + PIPE_HEIGHT + 16, '#8a96b4', 11, 'center');
+    drawRichText(context, 'open', left, top + PIPE_HEIGHT + 16, '#8a96b4', 12, 'center');
   }
-  drawRichText(context, 'open', right, top + PIPE_HEIGHT + 16, '#8a96b4', 11, 'center');
+  drawRichText(context, 'open', right, top + PIPE_HEIGHT + 16, '#8a96b4', 12, 'center');
 
   drawSpeaker(context, right, seconds, isNoise);
   if (width - speakerBase > 70) {
-    drawRichText(context, 'speaker', speakerBase + 26, PIPE_CENTRE_Y - 4, LABEL, 11, 'left');
+    drawRichText(context, 'speaker', speakerBase + 26, PIPE_CENTRE_Y - 4, LABEL, 12, 'left');
     drawRichText(context, isNoise ? 'noise' : `${driving} Hz`, speakerBase + 26, PIPE_CENTRE_Y + 11, '#ffd27a', 12, 'left');
   }
 
@@ -169,13 +169,13 @@ const drawResonancePipe = ({ context, width, height }: CanvasFrame, length: numb
 
   for (let f = 0; f <= PIPE_MAX_FREQUENCY; f += 250) {
     line(context, xAt(f), bounds.bottom, xAt(f), bounds.bottom + 4, '#3a4560', 1);
-    if (f % 500 === 0) drawRichText(context, String(f), xAt(f), bounds.bottom + 16, LABEL, 10, 'center');
+    if (f % 500 === 0) drawRichText(context, String(f), xAt(f), bounds.bottom + 16, LABEL, 11, 'center');
   }
-  drawRichText(context, isNoise ? 'frequency (Hz)' : 'driving frequency (Hz) · click or drag here to choose', bounds.right, height - 4, LABEL, 11, 'right');
+  drawRichText(context, isNoise ? 'frequency (Hz)' : 'driving frequency (Hz) · click or drag here to choose', bounds.right, height - 4, LABEL, 12, 'right');
   context.save();
   context.translate(14, (bounds.top + bounds.bottom) / 2);
   context.rotate(-Math.PI / 2);
-  drawRichText(context, isNoise ? 'loudness out' : 'response', 0, 0, '#d6eff9', 10, 'center');
+  drawRichText(context, isNoise ? 'loudness out' : 'response', 0, 0, '#d6eff9', 12, 'center');
   context.restore();
 
   const curve = () => {
@@ -209,7 +209,7 @@ const drawResonancePipe = ({ context, width, height }: CanvasFrame, length: numb
 
   for (const mode of inRange) {
     line(context, xAt(mode.frequency), bounds.top, xAt(mode.frequency), bounds.bottom, 'rgba(251,183,129,.4)', 1, [3, 4]);
-    drawRichText(context, `f${subscript(mode.n)}`, xAt(mode.frequency), bounds.top - 4, '#ffcd9c', 11, 'center');
+    drawRichText(context, `f${subscript(mode.n)}`, xAt(mode.frequency), bounds.top - 4, '#ffcd9c', 12, 'center');
   }
 
   if (!isNoise) {

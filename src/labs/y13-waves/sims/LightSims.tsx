@@ -78,8 +78,8 @@ const drawPhase = ({ context, width, height }: CanvasFrame, degrees: number, sec
   const crest = left + span * ((0.125 + seconds * PHASE_SPEED / (4 * Math.PI)) % 0.5);
   const shifted = crest + (degrees / 360) * (span / 2);
   [crest, shifted].forEach((x) => line(context, x, (rows[0] ?? 0) - amplitude - 10, x, (rows[1] ?? 0) + amplitude + 10, 'rgba(255,255,255,.25)', 1, [3, 4]));
-  drawRichText(context, 'phase shift', Math.min(left + span - 70, (crest + shifted) / 2 - 24), (rows[1] ?? 0) - amplitude - 18, palette.ink, 11);
-  drawRichText(context, 'position →', Math.max(left, left + span - 62), height - 10, palette.ink, 11);
+  drawRichText(context, 'phase shift', Math.min(left + span - 70, (crest + shifted) / 2 - 24), (rows[1] ?? 0) - amplitude - 18, palette.ink, 12);
+  drawRichText(context, 'position →', Math.max(left, left + span - 62), height - 10, palette.ink, 12);
 };
 
 export const PhaseSuperposition = () => {

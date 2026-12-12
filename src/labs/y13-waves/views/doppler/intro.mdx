@@ -1,5 +1,6 @@
 import { CircularSource, MachPanels, SpectrumShift } from '../../figures/DopplerFigures';
 import { MovingWavefronts, StationaryWavefronts } from '../../sims/DopplerIntro';
+import { RedShiftSim } from '../../sims/RedShiftSim';
 
 ## Doppler effect foundations
 
@@ -163,18 +164,41 @@ The equation $f' = f\,v_w/(v_w - v_s)$ only works for sources slower than sound.
 
 </IntroStep>
 
-<IntroStep title="3.1.11 · Red shift and blue shift (extension)">
+<IntroStep title="3.1.11 · Red shift and blue shift">
 
 Light is also Doppler shifted when its source moves towards or away from us. Astronomers measure the shift using the dark lines in a spectrum, which sit at known wavelengths when the source is at rest.
 
 <SpectrumShift />
+
+Move the slider to send a star away from us or towards us. The same dark lines appear in both bars, but in the lower bar they have moved.
+
+<RedShiftSim />
+
+**The reasoning chain to give in an answer:**
+
+1. The observed wavelength is **longer** than the emitted wavelength, so the light is **red shifted**.
+2. A red shift means the source is **moving away** from us (a shorter observed wavelength would mean it is moving towards us).
+3. The speed of light does not change, so by $v = f\lambda$ a longer wavelength means a **lower** observed frequency.
+4. A Doppler shift is only noticeable when the source speed is a fair fraction of the wave speed. Sound moves slowly enough that a car is a fair fraction of it, so we hear the pitch change. Light is so fast that everyday objects are a tiny fraction of it, so we need stars or galaxies moving extremely fast to see a shift.
+
+<WorkedExample title="Worked example · a star seen through a telescope">
+
+A dark line from hydrogen sits at 656.3 nm when measured in a laboratory. In the light from a distant star the same line is found at 669.2 nm. Take $c = 3.00\times10^{8}\ \text{m s}^{-1}$.
+
+The line has moved to a longer wavelength, so the star is **moving away** from us.
+
+Shift: $669.2 - 656.3 = 12.9\ \text{nm}$.
+
+At low speeds, $\frac{\lambda'-\lambda}{\lambda}=\frac{v}{c}$, so $v = 3.00\times10^{8}\times\frac{12.9}{656.3} =$ **$5.9\times10^{6}\ \text{m s}^{-1}$ away from us**.
+
+</WorkedExample>
 
 - **Red shift:** the source is moving away, so the waves reaching us are stretched. Every spectral line appears at a longer wavelength, towards the red end.
 - **Blue shift:** the source is approaching, so the waves are compressed. Every line appears at a shorter wavelength, towards the blue end. The Andromeda galaxy is a well-known example.
 - Almost all galaxies are red shifted, and the more distant the galaxy, the larger its red shift. This is key evidence that the universe is expanding.
 - A star in orbit around another object is alternately red shifted and blue shifted as it moves away from us and then towards us, in the same way as a sound source moving in a circle.
 
-AS91523 assesses the Doppler effect for mechanical waves (such as sound) with a stationary observer. Red shift is a useful application to know about, but the equation in the resource booklet is not used to calculate it for light.
+The shift formula used here, $\lambda'=\lambda\left(1+\frac{v}{c}\right)$, is only the low-speed approximation. It is not the sound equation from the resource booklet, and it fails for speeds close to the speed of light.
 
 </IntroStep>
 

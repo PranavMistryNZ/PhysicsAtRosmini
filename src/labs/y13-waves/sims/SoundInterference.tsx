@@ -8,41 +8,53 @@ import { SimulationCanvas, type CanvasFrame } from '../../../simulation/Simulati
 import { clamp, dot, pointerOnCanvas } from './canvasKit';
 import { MAP_WIDTH_M, MAX_LISTENER_X, MIN_LISTENER_Y, SPEAKER_ROW_M, SOUND_SPEED, averageLoudness, soundReading } from './soundMaths';
 
-const GRID_WIDTH = 200;
+/** The map is computed on cells this many CSS pixels wide, then scaled up smoothly. */
+const CELL_PX = 3;
 const WAVE_RATE = 2 * Math.PI * 0.9;
+const BYTES_PER_PIXEL = 4;
+const OPAQUE = 255;
 
-const mapGeometry = (width: number, height: number) => {
-  const scale = width / MAP_WIDTH_M;
-  const gridHeight = Math.round((GRID_WIDTH * height) / width);
-
-  return { scale, gridHeight, heightM: height / scale };
-};
+const mapBuffer = document.createElement('canvas');
 
 const drawMap = ({ context, width, height }: CanvasFrame, hertz: number, separation: number, listenerX: number, listenerY: number, isAntiphase: boolean, isAverage: boolean, seconds: number) => {
-  const { scale, gridHeight, heightM } = mapGeometry(width, height);
+  const scale = width / MAP_WIDTH_M;
+  const columns = Math.ceil(width / CELL_PX);
+  const rows = Math.ceil(height / CELL_PX);
   const wavelength = SOUND_SPEED / hertz;
   const phaseShift = isAntiphase ? Math.PI : 0;
   const k = (2 * Math.PI) / wavelength;
-  const cellX = width / GRID_WIDTH;
-  const cellY = height / gridHeight;
+  const bufferContext = mapBuffer.getContext('2d');
+  if (!bufferContext) throw new Error('draw sound map: the 2d canvas context is unavailable');
 
-  for (let j = 0; j < gridHeight; j++) {
-    const metresY = ((j + 0.5) / gridHeight) * heightM - SPEAKER_ROW_M;
-    for (let i = 0; i < GRID_WIDTH; i++) {
-      const metresX = ((i + 0.5) / GRID_WIDTH) * MAP_WIDTH_M - MAP_WIDTH_M / 2;
+  mapBuffer.width = columns;
+  mapBuffer.height = rows;
+  const image = bufferContext.createImageData(columns, rows);
+
+  for (let j = 0; j < rows; j++) {
+    const metresY = ((j + 0.5) * CELL_PX) / scale - SPEAKER_ROW_M;
+    for (let i = 0; i < columns; i++) {
+      const metresX = ((i + 0.5) * CELL_PX) / scale - MAP_WIDTH_M / 2;
       const first = Math.hypot(metresX + separation / 2, metresY);
       const second = Math.hypot(metresX - separation / 2, metresY);
       let level = 0;
       if (metresY > 0) {
         level = isAverage
           ? averageLoudness(first - second, wavelength, isAntiphase)
-          : (Math.cos(k * first - seconds * WAVE_RATE) + Math.cos(k * second - seconds * WAVE_RATE + phaseShift)) / 2 / 2 + 0.5;
+          : (Math.cos(k * first - seconds * WAVE_RATE) + Math.cos(k * second - seconds * WAVE_RATE + phaseShift)) / 4 + 0.5;
       }
 
-      context.fillStyle = isAverage ? `rgb(${Math.round(20 + 100 * level)},${Math.round(30 + 190 * level)},${Math.round(60 + 190 * level)})` : `rgb(${Math.round(18 + 110 * level)},${Math.round(26 + 200 * level)},${Math.round(55 + 200 * level)})`;
-      context.fillRect(i * cellX, j * cellY, cellX + 1, cellY + 1);
+      const offset = (j * columns + i) * BYTES_PER_PIXEL;
+      image.data[offset] = isAverage ? 20 + 100 * level : 18 + 110 * level;
+      image.data[offset + 1] = isAverage ? 30 + 190 * level : 26 + 200 * level;
+      image.data[offset + 2] = isAverage ? 60 + 190 * level : 55 + 200 * level;
+      image.data[offset + 3] = OPAQUE;
     }
   }
+
+  bufferContext.putImageData(image, 0, 0);
+  context.imageSmoothingEnabled = true;
+  context.imageSmoothingQuality = 'high';
+  context.drawImage(mapBuffer, 0, 0, columns * CELL_PX, rows * CELL_PX);
 
   const toX = (metres: number) => (metres + MAP_WIDTH_M / 2) * scale;
   const toY = (metres: number) => (metres + SPEAKER_ROW_M) * scale;
