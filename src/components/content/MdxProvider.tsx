@@ -17,6 +17,7 @@ import { Formula } from './Formula';
 import { Handwritten } from './Handwritten';
 import { MdxLink } from './MdxLink';
 import { Note } from './Note';
+import { PlainWords } from './PlainWords';
 import { SectionIdentity } from './SectionIdentity';
 import { SectionLink } from './SectionLink';
 
@@ -51,6 +52,8 @@ const components = {
   Fact,
   WorkedExample: Disclosure,
   ModelAnswer: Disclosure,
+  Hint: Disclosure,
+  PlainWords,
   SectionLink,
 };
 
