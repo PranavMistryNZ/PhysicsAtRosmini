@@ -2,19 +2,39 @@ import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import { useRef, useState, type PointerEvent } from 'react';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
+import { line } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { clamp, dot, pointerOnCanvas } from './canvasKit';
-import { MAP_WIDTH_M, MAX_LISTENER_X, MIN_LISTENER_Y, SPEAKER_ROW_M, SOUND_SPEED, averageLoudness, soundReading } from './soundMaths';
+import { MAP_WIDTH_M, MAX_LISTENER_X, MIN_LISTENER_Y, SPEAKER_ROW_M, SOUND_SPEED, averageLoudness, soundReading, soundWorking } from './soundMaths';
 
 /** The map is computed on cells this many CSS pixels wide, then scaled up smoothly. */
 const CELL_PX = 3;
 const WAVE_RATE = 2 * Math.PI * 0.9;
 const BYTES_PER_PIXEL = 4;
 const OPAQUE = 255;
+/** Room for the "scale: 1 m" label when one metre is narrower than the text. */
+const SCALE_LABEL_PX = 64;
 
 const mapBuffer = document.createElement('canvas');
+
+/** Top view of a loudspeaker: magnet at the back, cone opening into the room below `frontY`; the name sits on the outer side. */
+const drawSpeaker = (context: CanvasRenderingContext2D, x: number, frontY: number, name: string, align: 'left' | 'right') => {
+  context.fillStyle = palette.orange;
+  context.fillRect(x - 5, frontY - 16, 10, 7);
+  context.beginPath();
+  context.moveTo(x - 5, frontY - 9);
+  context.lineTo(x + 5, frontY - 9);
+  context.lineTo(x + 11, frontY);
+  context.lineTo(x - 11, frontY);
+  context.closePath();
+  context.fill();
+
+  const labelX = align === 'right' ? x - 15 : x + 15;
+  drawRichText(context, name, labelX, frontY - 5, '#ffffff', 12, align);
+};
 
 const drawMap = ({ context, width, height }: CanvasFrame, hertz: number, separation: number, listenerX: number, listenerY: number, isAntiphase: boolean, isAverage: boolean, seconds: number) => {
   const scale = width / MAP_WIDTH_M;
@@ -68,24 +88,25 @@ const drawMap = ({ context, width, height }: CanvasFrame, hertz: number, separat
   context.lineTo(toX(listenerX), toY(listenerY));
   context.stroke();
   context.setLineDash([]);
-  [-separation / 2, separation / 2].forEach((x, index) => {
-    context.fillStyle = palette.orange;
-    context.fillRect(toX(x) - 9, toY(0) - 16, 18, 16);
-    drawRichText(context, `S${index + 1}`, toX(x), toY(0) - 4, '#111111', 10, 'center');
-  });
+  drawSpeaker(context, toX(-separation / 2), toY(0), 'speaker S₁', 'right');
+  drawSpeaker(context, toX(separation / 2), toY(0), 'speaker S₂', 'left');
   dot(context, toX(listenerX), toY(listenerY), 8, '#ff5c7a');
   context.strokeStyle = '#ffffff';
   context.lineWidth = 2;
   context.stroke();
   drawRichText(context, 'listener P', toX(listenerX) + 12, toY(listenerY) + 4, '#ffffff', 12, 'left');
+
+  const boxWidth = Math.max(scale, SCALE_LABEL_PX) + 16;
+  const boxCentre = width - 6 - boxWidth / 2;
+  const barLeft = boxCentre - scale / 2;
+  const barRight = boxCentre + scale / 2;
+  const barY = height - 10;
   context.fillStyle = 'rgba(0,0,0,.55)';
-  context.fillRect(width - 112, height - 26, 104, 20);
-  drawRichText(context, '← 1 m →', width - 100, height - 11, '#ffffff', 12, 'left');
-  context.strokeStyle = '#ffffff';
-  context.beginPath();
-  context.moveTo(width - 50, height - 15);
-  context.lineTo(width - 50 + scale, height - 15);
-  context.stroke();
+  context.fillRect(boxCentre - boxWidth / 2, height - 34, boxWidth, 30);
+  line(context, barLeft, barY, barRight, barY, '#ffffff', 2);
+  line(context, barLeft, barY - 5, barLeft, barY + 3, '#ffffff', 2);
+  line(context, barRight, barY - 5, barRight, barY + 3, '#ffffff', 2);
+  drawRichText(context, 'scale: 1 m', boxCentre, barY - 9, '#ffffff', 12, 'center');
 };
 
 export const SoundInterference = () => {
@@ -146,6 +167,7 @@ export const SoundInterference = () => {
             </>
           )}
         </Readout>
+        <WorkingSteps steps={soundWorking(hertz, separation, x, y, isAntiphase)} />
       </ControlBar>
     </div>
   );

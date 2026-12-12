@@ -24,7 +24,10 @@ const SHIFT_TEXT: Record<ShiftKind, string> = {
   none: 'no shift: not moving along the line of sight',
 };
 
-const drawSpectrum = (context: CanvasRenderingContext2D, left: number, right: number, top: number, linesNm: readonly number[]) => {
+/** The speed of light is fixed, so a longer wavelength means a lower frequency. */
+const FREQUENCY_CHANGE: Record<ShiftKind, string> = { red: 'lower', blue: 'higher', none: 'unchanged' };
+
+const drawSpectrum =(context: CanvasRenderingContext2D, left: number, right: number, top: number, linesNm: readonly number[]) => {
   const nmToX = (nm: number) => left + ((nm - MIN_NM) / (MAX_NM - MIN_NM)) * (right - left);
 
   for (let x = left; x < right; x++) {
@@ -66,7 +69,7 @@ export const RedShiftSim = () => {
   const seenNm = observedWavelength(READOUT_LINE_NM, fraction);
   const restFrequency = frequencyOf(READOUT_LINE_NM);
   const seenFrequency = frequencyOf(seenNm);
-  const frequencyChange = seenFrequency < restFrequency ? 'lower' : seenFrequency > restFrequency ? 'higher' : 'unchanged';
+  const frequencyChange = FREQUENCY_CHANGE[shiftKind];
   const sign = percent > 0 ? '+' : '';
 
   return (

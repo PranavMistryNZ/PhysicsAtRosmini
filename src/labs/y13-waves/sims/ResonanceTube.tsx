@@ -7,7 +7,8 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { clamp, dot, pointerOnCanvas } from './canvasKit';
-import { TUBE_END_CORRECTION, TUBE_MAX_RECORDS, TUBE_SOUND_SPEED, TUBE_SPEED_TOLERANCE, tubeLoudness, tubeSpeed } from './resonanceMaths';
+import { TUBE_END_CORRECTION, TUBE_MAX_RECORDS, TUBE_SOUND_SPEED, TUBE_SPEED_TOLERANCE, tubeLoudness, tubeSpeed, tubeWorking } from './resonanceMaths';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
 
 const FORKS = [256, 384, 512];
 const TUBE_WIDTH = 46;
@@ -233,6 +234,7 @@ export const ResonanceTube = () => {
             </>
           )}
         </Readout>
+        <WorkingSteps steps={tubeWorking(fork)} />
       </ControlBar>
       <p>
         <small>

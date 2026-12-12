@@ -6,6 +6,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText, drawRichTextOnBackdrop } from '../../../simulation/richText';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { clamp, dot, pointerOnCanvas } from './canvasKit';
 import {
   AHEAD_LABEL,
@@ -17,6 +18,7 @@ import {
   circlePoint,
   circleVelocity,
   directionFromClick,
+  dopplerWorking,
   emitPeriod,
   heardFrequency,
   speedTowards,
@@ -297,6 +299,7 @@ export const DopplerSim = () => {
         <Readout aria-live="polite">
           <DopplerReadout emitted={frequency} soundSpeed={soundSpeed} sourceSpeed={sourceSpeed} isMoving={shown.isMoving} heard={shown.heard} />
         </Readout>
+        <WorkingSteps steps={dopplerWorking(frequency, soundSpeed, sourceSpeed, shown.heard[0]?.towards ?? 0)} />
       </ControlBar>
       <p>
         <small>

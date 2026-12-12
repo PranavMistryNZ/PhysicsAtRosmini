@@ -33,6 +33,17 @@ describe('quiz questions', () => {
       }
     }
   });
+
+  it('write their maths as $...$, the only form the quiz renders', () => {
+    for (const questions of Object.values(QUESTION_POOL)) {
+      for (const { id, prompt, options, explanation } of questions) {
+        for (const text of [prompt, ...options, explanation]) {
+          expect(text, id).not.toMatch(/\\[()[\]]/);
+          expect(text.split('$').length % 2, id).toBe(1);
+        }
+      }
+    }
+  });
 });
 
 describe('snapshot', () => {

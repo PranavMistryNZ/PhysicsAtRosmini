@@ -9,8 +9,9 @@ import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { clear, line } from '../../../simulation/drawing';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { dot, bracket, clamp, polyline } from './canvasKit';
-import { EXPLANATIONS, RESONATOR_LABEL, WAVE_SPEED, allowedHarmonics, envelopeAt, frequencyOf, fundamentalsOf, harmonicName, harmonicNumber, positionsOf, travellingWaves, wavelengthOf, type Resonator } from './harmonicsMaths';
+import { EXPLANATIONS, RESONATOR_LABEL, WAVE_SPEED, allowedHarmonics, envelopeAt, frequencyOf, fundamentalsOf, harmonicName, harmonicNumber, harmonicsWorking, positionsOf, travellingWaves, wavelengthOf, type Resonator } from './harmonicsMaths';
 
 type Context = CanvasFrame['context'];
 
@@ -235,6 +236,7 @@ export const Harmonics = () => {
           <br />
           <MathText>{`Node to antinode: $\\lambda/4 = ${(wavelength / 4).toFixed(3)}\\,\\mathrm{m}$`}</MathText>
         </Readout>
+        <WorkingSteps steps={harmonicsWorking(kind, length, WAVE_SPEED, harmonic)} />
       </ControlBar>
       <p>
         <small>

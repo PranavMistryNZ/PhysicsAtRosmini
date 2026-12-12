@@ -21,6 +21,8 @@ const DRIVING_STEP = 0.05;
 const AXIS_LABEL_SPACE = 36;
 /** The "support" label needs this much room left of the spring centre. */
 const SUPPORT_LABEL_ROOM = 90;
+/** Below this canvas width the "max" caption would run into the graph's axis title. */
+const CAPTION_MIN_WIDTH = 600;
 
 const graphLeft = (width: number) => SIDE_MARGIN + Math.min(150, width * 0.27) + 40;
 
@@ -57,7 +59,10 @@ const drawOscillator = ({ context, width, height }: CanvasFrame, driving: number
   line(context, centre + 36, SUPPORT_TOP - SUPPORT_SWING - 6, centre + 36, SUPPORT_TOP + SUPPORT_SWING + 6, '#2c3654', 1);
   context.fillStyle = '#a9b6d0';
   context.fillRect(centre - 32, supportY - 8, 64, 8);
-  for (const y of [rest - travel, rest + travel]) line(context, centre - 34, y + 16, centre + 34, y + 16, 'rgba(242,209,107,.35)', 1, [3, 4]);
+  for (const y of [rest - travel, rest + travel]) {
+    line(context, centre - 34, y + 16, centre + 34, y + 16, palette.yellow, 1.5, [5, 4]);
+    drawRichText(context, 'max', centre - 38, y + 20, palette.yellow, 12, 'right');
+  }
   line(context, SIDE_MARGIN, rest + 16, SIDE_MARGIN + springWidth, rest + 16, 'rgba(255,255,255,.18)', 1, [3, 4]);
 
   const coils = 12;
@@ -69,7 +74,8 @@ const drawOscillator = ({ context, width, height }: CanvasFrame, driving: number
   context.fillRect(centre - 18, massY, 36, 32);
   if (centre >= SUPPORT_LABEL_ROOM) drawRichText(context, 'support', centre - 40, SUPPORT_TOP + 2, palette.muted, 12, 'right');
   const isOffScale = travel >= maxTravel;
-  drawRichText(context, isOffScale ? 'amplitude off the scale!' : 'dashed: amplitude range', SIDE_MARGIN, height - 6, isOffScale ? palette.red : palette.muted, 12, 'left');
+  if (isOffScale) drawRichText(context, 'amplitude off the scale!', SIDE_MARGIN, height - 6, palette.red, 12, 'left');
+  else if (width >= CAPTION_MIN_WIDTH) drawRichText(context, 'max: maximum displacement', SIDE_MARGIN, height - 6, palette.muted, 12, 'left');
 
   // Resonance curve.
   const left = graphLeft(width);

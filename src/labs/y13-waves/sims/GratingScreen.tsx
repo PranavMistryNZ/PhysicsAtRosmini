@@ -5,9 +5,10 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { dot } from './canvasKit';
 import { gratingAngle, gratingSpacing, plainWavelengthRgb } from './gratingMaths';
-import { completeSpectra, flatScreenPosition, screenCount, smallAngleErrorPercent, smallAnglePosition, spectraOverlap } from './gratingScreenMaths';
+import { completeSpectra, flatScreenPosition, flatScreenSpots, gratingScreenWorking, screenCount, smallAngleErrorPercent, smallAnglePosition, spectraOverlap } from './gratingScreenMaths';
 import { toCss } from './multiSlitMaths';
 
 const SCREEN_HALF_WIDTH_M = 1;
@@ -107,7 +108,8 @@ export const GratingScreen = () => {
   const [density, setDensity] = useState(500);
   const [distance, setDistance] = useState(0.8);
   const spacing = gratingSpacing(density);
-  const { maxOrder, isMaxOrderAtNinety, spots } = screenCount(spacing, nm);
+  const { maxOrder, isMaxOrderAtNinety, lastOrderOnScreen, spots } = screenCount(spacing, nm);
+  const flatSpots = flatScreenSpots(spacing, nm, distance, SCREEN_HALF_WIDTH_M);
   const firstTheta = gratingAngle(spacing, nm, 1);
   const errorPercent = smallAngleErrorPercent(distance, spacing, nm, 1);
   const exactMm = firstTheta === null ? null : flatScreenPosition(distance, firstTheta) * 1000;
@@ -130,7 +132,8 @@ export const GratingScreen = () => {
         <Readout>
           {light === 'one' ? (
             <>
-              Highest order: n<sub>max</sub> = floor(d / λ) = <strong>{maxOrder}</strong>. Spots on the screen: <strong>{spots}</strong> (2 × {isMaxOrderAtNinety ? maxOrder - 1 : maxOrder} + 1).
+              Highest order: n<sub>max</sub> = floor(d / λ) = <strong>{maxOrder}</strong>. Spots that exist: <strong>{spots}</strong> (2 × {lastOrderOnScreen} + 1).
+              {shape === 'flat' && <> This flat screen catches <strong>{flatSpots}</strong> of them.</>}
               {isMaxOrderAtNinety && (
                 <>
                   <br />
@@ -150,6 +153,7 @@ export const GratingScreen = () => {
             </>
           )}
         </Readout>
+        <WorkingSteps steps={gratingScreenWorking({ linesPerMm: density, nm, distance, isFlat: shape === 'flat', isWhite: light === 'white', halfWidth: SCREEN_HALF_WIDTH_M })} />
       </ControlBar>
     </div>
   );

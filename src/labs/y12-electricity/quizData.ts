@@ -39,7 +39,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "0.18 V m⁻¹"
       ],
       "answerIndex": 2,
-      "explanation": "\\(E = \\frac{V}{d} = \\frac{60}{3.0 \\times 10^{-3}} = 2.0 \\times 10^{4}\\,\\mathrm{V\\,m^{-1}}\\). Convert mm to m first."
+      "explanation": "$E = \\frac{V}{d} = \\frac{60}{3.0 \\times 10^{-3}} = 2.0 \\times 10^{4}\\,\\mathrm{V\\,m^{-1}}$. Convert mm to m first."
     },
     {
       "id": "field-4",
@@ -51,7 +51,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "8.0 × 10⁻²³ N"
       ],
       "answerIndex": 0,
-      "explanation": "\\(F = Eq = 5000 \\times 1.60 \\times 10^{-19} = 8.0 \\times 10^{-16}\\,\\mathrm{N}\\)."
+      "explanation": "$F = Eq = 5000 \\times 1.60 \\times 10^{-19} = 8.0 \\times 10^{-16}\\,\\mathrm{N}$."
     },
     {
       "id": "field-5",
@@ -75,7 +75,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "halves"
       ],
       "answerIndex": 2,
-      "explanation": "\\(E = \\frac{V}{d}\\): doubling V doubles E and halving d doubles it again, so four times."
+      "explanation": "$E = \\frac{V}{d}$: doubling V doubles E and halving d doubles it again, so four times."
     },
     {
       "id": "field-7",
@@ -87,7 +87,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "1.6 × 10⁻¹⁹ J"
       ],
       "answerIndex": 0,
-      "explanation": "\\(\\Delta E_{p} = Eqd = 2.0 \\times 10^{4} \\times 1.60 \\times 10^{-19} \\times 0.010 = 3.2 \\times 10^{-17}\\,\\mathrm{J}\\)."
+      "explanation": "$\\Delta E_{p} = Eqd = 2.0 \\times 10^{4} \\times 1.60 \\times 10^{-19} \\times 0.010 = 3.2 \\times 10^{-17}\\,\\mathrm{J}$."
     },
     {
       "id": "field-8",
@@ -111,7 +111,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "V A⁻¹"
       ],
       "answerIndex": 0,
-      "explanation": "\\(E = \\frac{F}{q}\\) gives N C⁻¹; \\(E = \\frac{V}{d}\\) gives V m⁻¹. They are the same unit."
+      "explanation": "$E = \\frac{F}{q}$ gives N C⁻¹; $E = \\frac{V}{d}$ gives V m⁻¹. They are the same unit."
     },
     {
       "id": "field-10",
@@ -123,7 +123,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "6.25 × 10²⁰ J"
       ],
       "answerIndex": 1,
-      "explanation": "Across the whole gap \\(Eqd = qV = 1.60 \\times 10^{-19} \\times 100 = 1.6 \\times 10^{-17}\\,\\mathrm{J}\\)."
+      "explanation": "Across the whole gap $Eqd = qV = 1.60 \\times 10^{-19} \\times 100 = 1.6 \\times 10^{-17}\\,\\mathrm{J}$."
     }
   ],
   "dc": [
@@ -137,7 +137,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "480 C"
       ],
       "answerIndex": 1,
-      "explanation": "\\(q = \\mathrm{I}t = 0.25 \\times 120 = 30\\,\\mathrm{C}\\). Convert minutes to seconds."
+      "explanation": "$q = \\mathrm{I}t = 0.25 \\times 120 = 30\\,\\mathrm{C}$. Convert minutes to seconds."
     },
     {
       "id": "dc-2",
@@ -149,7 +149,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "0.30 J"
       ],
       "answerIndex": 2,
-      "explanation": "\\(\\Delta E = qV = 20 \\times 6.0 = 120\\,\\mathrm{J}\\)."
+      "explanation": "$\\Delta E = qV = 20 \\times 6.0 = 120\\,\\mathrm{J}$."
     },
     {
       "id": "dc-3",
@@ -161,7 +161,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "9.3 Ω"
       ],
       "answerIndex": 1,
-      "explanation": "\\(R = \\frac{V}{\\mathrm{I}} = \\frac{9.0}{0.30} = 30\\,\\Omega\\)."
+      "explanation": "$R = \\frac{V}{\\mathrm{I}} = \\frac{9.0}{0.30} = 30\\,\\Omega$."
     },
     {
       "id": "dc-4",
@@ -173,7 +173,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "0.33 Ω"
       ],
       "answerIndex": 2,
-      "explanation": "\\(\\frac{1}{R_{T}} = \\frac{1}{4.0} + \\frac{1}{12} = \\frac{1}{3.0}\\), so \\(R_{T} = 3.0\\,\\Omega\\), less than the smaller resistor."
+      "explanation": "$\\frac{1}{R_{T}} = \\frac{1}{4.0} + \\frac{1}{12} = \\frac{1}{3.0}$, so $R_{T} = 3.0\\,\\Omega$, less than the smaller resistor."
     },
     {
       "id": "dc-5",
@@ -209,7 +209,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "180 A"
       ],
       "answerIndex": 1,
-      "explanation": "\\(\\mathrm{I} = \\frac{P}{V} = \\frac{60}{240} = 0.25\\,\\mathrm{A}\\)."
+      "explanation": "$\\mathrm{I} = \\frac{P}{V} = \\frac{60}{240} = 0.25\\,\\mathrm{A}$."
     },
     {
       "id": "dc-8",
@@ -245,7 +245,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "667 J"
       ],
       "answerIndex": 1,
-      "explanation": "\\(\\Delta E = Pt = 2000 \\times 180 = 3.6 \\times 10^{5}\\,\\mathrm{J}\\)."
+      "explanation": "$\\Delta E = Pt = 2000 \\times 180 = 3.6 \\times 10^{5}\\,\\mathrm{J}$."
     },
     {
       "id": "dc-11",
@@ -295,7 +295,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "0.075 N"
       ],
       "answerIndex": 0,
-      "explanation": "\\(F = BIL = 0.30 \\times 2.0 \\times 0.50 = 0.30\\,\\mathrm{N}\\)."
+      "explanation": "$F = BIL = 0.30 \\times 2.0 \\times 0.50 = 0.30\\,\\mathrm{N}$."
     },
     {
       "id": "mag-3",
@@ -367,7 +367,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "4.8 × 10⁻¹⁴ N"
       ],
       "answerIndex": 0,
-      "explanation": "\\(F = Bqv = 0.20 \\times 1.60 \\times 10^{-19} \\times 3.0 \\times 10^{5} = 9.6 \\times 10^{-15}\\,\\mathrm{N}\\)."
+      "explanation": "$F = Bqv = 0.20 \\times 1.60 \\times 10^{-19} \\times 3.0 \\times 10^{5} = 9.6 \\times 10^{-15}\\,\\mathrm{N}$."
     },
     {
       "id": "mag-9",
@@ -417,7 +417,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "0.020 V"
       ],
       "answerIndex": 0,
-      "explanation": "\\(V = BvL = 0.25 \\times 5.0 \\times 0.40 = 0.50\\,\\mathrm{V}\\)."
+      "explanation": "$V = BvL = 0.25 \\times 5.0 \\times 0.40 = 0.50\\,\\mathrm{V}$."
     },
     {
       "id": "induct-2",
@@ -477,7 +477,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "3.6 A"
       ],
       "answerIndex": 1,
-      "explanation": "\\(\\mathrm{I} = \\frac{V}{R} = \\frac{0.60}{3.0} = 0.20\\,\\mathrm{A}\\)."
+      "explanation": "$\\mathrm{I} = \\frac{V}{R} = \\frac{0.60}{3.0} = 0.20\\,\\mathrm{A}$."
     },
     {
       "id": "induct-7",
@@ -501,7 +501,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "Using a rod with a higher resistance"
       ],
       "answerIndex": 3,
-      "explanation": "\\(V = BvL\\): resistance doesn't appear. A higher resistance only reduces the current."
+      "explanation": "$V = BvL$: resistance doesn't appear. A higher resistance only reduces the current."
     },
     {
       "id": "induct-9",

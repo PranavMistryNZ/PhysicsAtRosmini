@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { circlePoint, circleVelocity, dopplerAhead, dopplerBehind, heardFrequency, shiftOf, speedTowards } from './dopplerMaths';
+import { circlePoint, circleVelocity, dopplerAhead, dopplerBehind, dopplerWorking, heardFrequency, shiftOf, speedTowards } from './dopplerMaths';
 
 const FREQUENCY = 500;
 const WAVE_SPEED = 340;
@@ -52,6 +52,33 @@ describe('source on a circle', () => {
 
     expect(Math.max(...heard)).toBeGreaterThan(FREQUENCY);
     expect(Math.min(...heard)).toBeLessThan(FREQUENCY);
+  });
+});
+
+const workingText = (towards: number) => dopplerWorking(FREQUENCY, WAVE_SPEED, SOURCE_SPEED, towards).map((step) => step.text).join(' ');
+
+describe('exam working for observer A', () => {
+  it('uses v minus vs for an approaching source', () => {
+    const steps = dopplerWorking(FREQUENCY, WAVE_SPEED, SOURCE_SPEED, 90);
+
+    expect(steps.map((step) => step.title)).toEqual(['Emitted wavelength', 'Source speed along the line of sight', 'Apparent wavelength', 'Observed frequency', 'Check with the formula', 'Sense check']);
+    expect(steps[0]?.text).toContain('observer A');
+    expect(workingText(90)).toContain('0.68');
+    expect(workingText(90)).toContain('0.5');
+    expect(workingText(90)).toContain('680');
+    expect(workingText(90)).toContain('approaching');
+  });
+
+  it('uses v plus vs for a receding source', () => {
+    expect(workingText(-90)).toContain('0.86');
+    expect(workingText(-90)).toContain('395.3');
+    expect(workingText(-90)).toContain('receding');
+  });
+
+  it('keeps the true frequency when the motion is across the line of sight', () => {
+    expect(workingText(0.5)).toContain('v_s \\approx 0');
+    expect(workingText(0.5)).toContain('500');
+    expect(workingText(0.5)).not.toContain('approaching');
   });
 });
 

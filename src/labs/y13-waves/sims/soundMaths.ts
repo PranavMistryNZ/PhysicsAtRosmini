@@ -1,3 +1,6 @@
+import { texNumber } from '../../../simulation/texNumber';
+import type { WorkingStep } from '../../../simulation/WorkingSteps';
+
 export const SOUND_SPEED = 340;
 export const MAP_WIDTH_M = 10;
 /** Speakers sit this far below the top of the map. */
@@ -34,6 +37,30 @@ export const soundReading = (hertz: number, separation: number, x: number, y: nu
     wavelengths: pathDifference / wavelength,
     verdict: loudness > LOUD_ABOVE ? 'loud' : loudness < QUIET_BELOW ? 'quiet' : 'between',
   };
+};
+
+const FIGURES = 3;
+
+/** Exam working for the two-speaker sim, from the same reading the map and readout use. */
+export const soundWorking = (hertz: number, separation: number, x: number, y: number, isAntiphase: boolean): WorkingStep[] => {
+  const { wavelength, firstDistance, secondDistance, pathDifference, wavelengths, verdict } = soundReading(hertz, separation, x, y, isAntiphase);
+  const half = separation / 2;
+  const result = { loud: '**loud**', quiet: '**quiet**', between: '**in between**, because it is neither a whole nor a half number' }[verdict];
+  const rule = isAntiphase
+    ? 'The speakers are in antiphase, so the rule swaps: a whole number of wavelengths gives **quiet** and a half number gives **loud**.'
+    : 'The speakers are in phase: a whole number of wavelengths gives **loud** (constructive) and a half number gives **quiet** (destructive).';
+
+  return [
+    { title: 'Wavelength', text: `$\\lambda = \\dfrac{v}{f} = \\dfrac{${SOUND_SPEED}}{${hertz}} = ${texNumber(wavelength, FIGURES)}\\ \\text{m}$` },
+    {
+      title: 'Distances to the listener',
+      text: `Put the speakers at $S_1(${texNumber(-half, FIGURES)}, 0)$ and $S_2(${texNumber(half, FIGURES)}, 0)$ and the listener at $P(${texNumber(x, FIGURES)}, ${texNumber(y, FIGURES)})$. Pythagoras: $S_1P = \\sqrt{(${texNumber(x, FIGURES)} +${texNumber(half, FIGURES)})^2 + ${texNumber(y, FIGURES)}^2} = ${texNumber(firstDistance, FIGURES)}\\ \\text{m}$ and $S_2P = \\sqrt{(${texNumber(x, FIGURES)} - ${texNumber(half, FIGURES)})^2 + ${texNumber(y, FIGURES)}^2} = ${texNumber(secondDistance, FIGURES)}\\ \\text{m}$.`,
+    },
+    { title: 'Path difference', text: `$\\Delta L = |S_1P - S_2P| = |${texNumber(firstDistance, FIGURES)} - ${texNumber(secondDistance, FIGURES)}| = ${texNumber(pathDifference, FIGURES)}\\ \\text{m}$` },
+    { title: 'In wavelengths', text: `$\\dfrac{\\Delta L}{\\lambda} = \\dfrac{${texNumber(pathDifference, FIGURES)}}{${texNumber(wavelength, FIGURES)}} = ${texNumber(wavelengths, FIGURES)}$` },
+    { title: 'Loud or quiet', text: `${rule} With $${texNumber(wavelengths, FIGURES)}$ wavelengths, the result is ${result}.` },
+    { title: 'Sense check', text: 'The exam trap is the antiphase case: the path difference is the same, but loud and quiet swap. Whole and half numbers are only exact for ideal points, so allow a little either side.' },
+  ];
 };
 
 export type OrderRow = {

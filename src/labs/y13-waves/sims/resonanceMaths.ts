@@ -1,3 +1,6 @@
+import { texNumber } from '../../../simulation/texNumber';
+import type { WorkingStep } from '../../../simulation/WorkingSteps';
+
 /** Resonance in a pipe driven by a loudspeaker. */
 export const PIPE_SOUND_SPEED = 343;
 export const PIPE_MAX_FREQUENCY = 2000;
@@ -92,3 +95,27 @@ export const tubeSpeed = (fork: number, recordedCm: readonly number[]) => {
 };
 
 export const TUBE_SPEED_TOLERANCE = 15;
+
+const CM_PER_METRE = 100;
+
+/** Exam working for the two-resonance method with the current fork, from the same loudness maths the tube uses. */
+export const tubeWorking = (fork: number): readonly WorkingStep[] => {
+  const { wavelength: trueWavelength } = tubeLoudness(fork, 0);
+  const firstCm = (trueWavelength / 4 - TUBE_END_CORRECTION) * CM_PER_METRE;
+  const secondCm = ((3 * trueWavelength) / 4 - TUBE_END_CORRECTION) * CM_PER_METRE;
+  const halfCm = secondCm - firstCm;
+  const wavelength = (2 * halfCm) / CM_PER_METRE;
+  const speed = fork * wavelength;
+  const quarterCm = (wavelength / 4) * CM_PER_METRE;
+  const endCorrectionCm = quarterCm - firstCm;
+
+  return [
+    { title: 'First resonance', text: `Closed at the water, open at the top: $L_1 + e = \\frac{\\lambda}{4}$. With $f = ${fork}\\,\\mathrm{Hz}$ the first loud position is at $L_1 = ${texNumber(firstCm, 3)}\\,\\mathrm{cm}$.` },
+    { title: 'Second resonance', text: `The next loud position is $L_2 + e = \\frac{3\\lambda}{4}$, at $L_2 = ${texNumber(secondCm, 3)}\\,\\mathrm{cm}$.` },
+    { title: 'Half wavelength', text: `$\\frac{\\lambda}{2} = L_2 - L_1 = ${texNumber(secondCm, 3)} - ${texNumber(firstCm, 3)} = ${texNumber(halfCm, 3)}\\,\\mathrm{cm}$. The end correction $e$ is in both lengths, so it cancels in the difference.` },
+    { title: 'Wavelength', text: `$\\lambda = 2(L_2 - L_1) = 2 \\times ${texNumber(halfCm / CM_PER_METRE, 3)} = ${texNumber(wavelength, 3)}\\,\\mathrm{m}$.` },
+    { title: 'Speed of sound', text: `$v = f\\lambda = ${fork} \\times ${texNumber(wavelength, 3)} = ${texNumber(speed, 3)}\\,\\mathrm{m\\,s^{-1}}$.` },
+    { title: 'End correction', text: `$e = \\frac{\\lambda}{4} - L_1 = ${texNumber(quarterCm, 3)} - ${texNumber(firstCm, 3)} = ${texNumber(endCorrectionCm, 2)}\\,\\mathrm{cm}$, the same as $\\frac{L_2 - 3L_1}{2}$. The antinode sits just above the open end of the tube.` },
+    { title: 'Sense check', text: `$v$ should be near $${TUBE_SOUND_SPEED}\\,\\mathrm{m\\,s^{-1}}$ for air at room temperature. Trap: using $L_1 = \\frac{\\lambda}{4}$ alone leaves $e$ in the answer and gives a speed that is too low.` },
+  ];
+};

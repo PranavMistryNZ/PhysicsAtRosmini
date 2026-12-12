@@ -5,9 +5,10 @@ import { drawGrip } from '../../../simulation/grip';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { bracket, clamp, polyline } from './canvasKit';
 import { BEAT_PHASE_RATE, DISPLAY_CARRIER, DISPLAY_WINDOW, displayFrequencies } from './beatsMaths';
-import { LINEAR_DENSITY, MAX_FRET, OPEN_LENGTH, STRING_REFERENCE, fundamental, lengthForFrequency, tensionForFrequency, tuningAdvice, waveSpeed } from './stringTunerMaths';
+import { LINEAR_DENSITY, MAX_FRET, OPEN_LENGTH, STRING_REFERENCE, fundamental, isLengthReachable, lengthForFrequency, tensionForFrequency, tuningAdvice, tuningWorking, waveSpeed } from './stringTunerMaths';
 
 const SIDE = 18;
 const SAMPLES = 400;
@@ -68,6 +69,11 @@ export const StringTuner = () => {
   const speed = waveSpeed(tension, LINEAR_DENSITY);
   const f1 = fundamental(speed, length);
   const advice = tuningAdvice(f1, STRING_REFERENCE);
+  const neededTension = tensionForFrequency(STRING_REFERENCE, length, LINEAR_DENSITY);
+  const neededLength = lengthForFrequency(speed, STRING_REFERENCE);
+  const canChangeLength = isLengthReachable(neededLength);
+  const lengthFix = canChangeLength ? `, or L = ${neededLength.toFixed(3)} m` : ' (the finger stop cannot reach the length needed)';
+  const noBeats = `For no beats use T = ${neededTension.toFixed(1)} N${lengthFix}.`;
 
   const moveFret = (event: PointerEvent<HTMLCanvasElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -112,9 +118,10 @@ export const StringTuner = () => {
           Beat frequency = <strong>{Math.abs(f1 - STRING_REFERENCE).toFixed(1)} Hz</strong>
           <br />
           {advice === 'in tune' && <strong>In tune: no beats.</strong>}
-          {advice === 'sharp' && <>String is too high: loosen it, or lengthen the vibrating part. For no beats use T = {tensionForFrequency(STRING_REFERENCE, length, LINEAR_DENSITY).toFixed(1)} N, or L = {lengthForFrequency(speed, STRING_REFERENCE).toFixed(3)} m.</>}
-          {advice === 'flat' && <>String is too low: tighten it, or shorten the vibrating part. For no beats use T = {tensionForFrequency(STRING_REFERENCE, length, LINEAR_DENSITY).toFixed(1)} N, or L = {lengthForFrequency(speed, STRING_REFERENCE).toFixed(3)} m.</>}
+          {advice === 'sharp' && <>String is too high: loosen it{canChangeLength && ', or lengthen the vibrating part'}. {noBeats}</>}
+          {advice === 'flat' && <>String is too low: tighten it{canChangeLength && ', or shorten the vibrating part'}. {noBeats}</>}
         </Readout>
+        <WorkingSteps steps={tuningWorking(tension, fret)} />
       </ControlBar>
       <p>
         <small>The orange string vibrates in its fundamental (slowed). The white trace is the string and the 330 Hz reference added together, with its dashed beat envelope, also slowed for display.</small>

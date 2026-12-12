@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { gratingSpacing } from './gratingMaths';
-import { completeSpectra, flatScreenPosition, screenCount, smallAngleErrorPercent, smallAnglePosition, spectraOverlap } from './gratingScreenMaths';
+import { completeSpectra, flatScreenPosition, flatScreenSpots, gratingScreenWorking, screenCount, smallAngleErrorPercent, smallAnglePosition, spectraOverlap } from './gratingScreenMaths';
 
 describe('grating screen maths', () => {
   test('order count rounds down, never up', () => {
@@ -22,6 +22,14 @@ describe('grating screen maths', () => {
     expect(screenCount(gratingSpacing(1500), 700).spots).toBe(1);
   });
 
+  test('a flat screen catches fewer spots than exist once high orders pass its edge', () => {
+    const spacing = gratingSpacing(500);
+
+    expect(screenCount(spacing, 600).spots).toBe(7);
+    expect(flatScreenSpots(spacing, 600, 0.8, 1)).toBe(5);
+    expect(flatScreenSpots(spacing, 600, 0.3, 1)).toBe(7);
+  });
+
   test('small-angle estimate matches tan at small angles and falls short at large ones', () => {
     const spacing = gratingSpacing(100);
 
@@ -39,5 +47,41 @@ describe('grating screen maths', () => {
   test('orders overlap only once the third violet exists', () => {
     expect(spectraOverlap(gratingSpacing(1000))).toBe(false);
     expect(spectraOverlap(gratingSpacing(300))).toBe(true);
+  });
+
+  describe('exam working', () => {
+    const base = { linesPerMm: 500, nm: 600, distance: 0.8, isFlat: true, isWhite: false, halfWidth: 1 };
+
+    test('flat screen working gives spacing, orders, angle, position and the small-angle warning', () => {
+      const steps = gratingScreenWorking(base);
+
+      expect(steps.map((step) => step.title)).toEqual(['Slit spacing', 'Highest order', 'Spots that exist', 'First-order angle', 'Position on a flat screen', 'Spots on this screen', 'Small-angle estimate', 'Sense check']);
+      expect(steps[0]?.text).toContain('2.00 \\times 10^{-6}');
+      expect(steps[1]?.text).toContain('= 3$');
+      expect(steps[2]?.text).toContain('= 7$');
+      expect(steps[3]?.text).toContain('17.5');
+      expect(steps[5]?.text).toContain('**5** of the 7');
+    });
+
+    test('an order exactly at 90 degrees is explained as never reaching the screen', () => {
+      const steps = gratingScreenWorking({ ...base, nm: 500 });
+
+      expect(steps[1]?.text).toContain('exactly $90^\\circ$');
+    });
+
+    test('a curved screen uses arc length instead of tan', () => {
+      const titles = gratingScreenWorking({ ...base, isFlat: false }).map((step) => step.title);
+
+      expect(titles).toContain('Position on a curved screen');
+      expect(titles).not.toContain('Position on a flat screen');
+    });
+
+    test('white light counts complete spectra with floor of d over 700 nm and says orders overlap', () => {
+      const steps = gratingScreenWorking({ ...base, linesPerMm: 300, isWhite: true });
+
+      expect(steps.map((step) => step.title)).toEqual(['Slit spacing', 'Complete spectra', 'Why orders overlap', 'Sense check']);
+      expect(steps[1]?.text).toContain('= 4$');
+      expect(steps[2]?.text).toContain('the spectra overlap');
+    });
   });
 });
