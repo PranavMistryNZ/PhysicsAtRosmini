@@ -1,6 +1,7 @@
 import { line } from '../../../simulation/drawing';
 import { fixed } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
+import { drawRichText } from '../../../simulation/richText';
 import { approachAt, BEND_RADII, EXIT_RADII, FLAT_RADII, loopLength, MAX_DROP_RATIO, RAMP_ANGLE, type LoopParams } from './loop';
 import { G0, isNarrow, plain, TAU } from './mechCommon';
 
@@ -29,7 +30,8 @@ const NARROW_TEXT_DROP = 76;
 
 export type Scene = { readonly scale: number; readonly cx: number; readonly gy: number; readonly radius: number; readonly isNarrow: boolean; readonly width: number };
 export type Spot = { readonly x: number; readonly y: number; readonly tilt: number; readonly nx: number; readonly ny: number };
-export type SceneLine = { readonly text: string; readonly color: string };
+/** A line of side text. `isMaths` typesets it: single letters in italics, `_N` as a subscript. */
+export type SceneLine = { readonly text: string; readonly color: string; readonly isMaths?: boolean };
 
 export const sceneOf = (width: number, height: number, p: LoopParams): Scene => {
   const narrow = isNarrow(width);
@@ -124,6 +126,6 @@ export const drawSideText = (context: CanvasRenderingContext2D, scene: Scene, he
   const { cx, gy, radius } = scene;
   const textX = scene.isNarrow ? MARGIN : cx + radius + TEXT_GAP;
   const textY = scene.isNarrow ? gy + NARROW_TEXT_DROP : 44;
-  lines.forEach(({ text, color }, index) => plain(context, text, textX, textY + index * LINE_GAP, color, 12, 'left'));
+  lines.forEach(({ text, color, isMaths }, index) => (isMaths ? drawRichText : plain)(context, text, textX, textY + index * LINE_GAP, color, isMaths ? 13 : 12, 'left'));
   if (hint) plain(context, hint, textX, scene.isNarrow ? textY + lines.length * LINE_GAP : height - 14, palette.muted, 10, 'left');
 };

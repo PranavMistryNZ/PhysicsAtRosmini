@@ -20,17 +20,13 @@ const COMPONENT_DASH = [4, 3];
 /** The largest force, the support force at the bottom, reaches this share of the way to the centre. */
 const LONGEST_ARROW_SHARE = 0.7;
 
-const RADIAL_EQUATION: Record<LoopPlace, string> = {
-  bottom: 'FN - mg = mv²/r',
-  side: 'FN = mv²/r',
-  top: 'FN + mg = mv²/r',
-  between: 'FN - mg cos θ = mv²/r',
+/** Toward the centre as positive: how the forces add along the radius, then that solved for the support force. */
+const RADIAL_ALGEBRA: Record<LoopPlace, { readonly balance: string; readonly solved?: string }> = {
+  bottom: { balance: 'F_N - mg = mv²/r', solved: 'F_N = mv²/r + mg' },
+  side: { balance: 'F_N = mv²/r' },
+  top: { balance: 'F_N + mg = mv²/r', solved: 'F_N = mv²/r - mg' },
+  between: { balance: 'F_N - mg cos θ = mv²/r', solved: 'F_N = mv²/r + mg cos θ' },
 };
-
-const REACH_NOTE = {
-  left: 'The car left the track before here',
-  short: 'The car never gets this high',
-} as const;
 
 const dashedArrow = (context: CanvasRenderingContext2D, x: number, y: number, dx: number, dy: number, label: string) => {
   context.setLineDash(COMPONENT_DASH);
@@ -87,19 +83,50 @@ const drawAngle = (context: CanvasRenderingContext2D, { cx, gy, radius }: Scene,
   plain(context, 'θ', cx + labelRadius * Math.cos(middle), centreY + labelRadius * Math.sin(middle), palette.muted, 11, 'center', 'middle');
 };
 
-const sideLines = (point: LoopPoint): SceneLine[] => {
-  const angle = { text: `θ = ${degreesOf(point.theta)}° from the bottom`, color: palette.muted };
-  const weight = { text: `Fw = mg = ${kilonewtons(point.weight)}`, color: palette.red };
-  if (point.reach !== 'on') return [angle, weight, { text: REACH_NOTE[point.reach], color: palette.red }];
+const maths = (text: string, color: string): SceneLine => ({ text, color, isMaths: true });
 
-  return [
+/** The numbers put into the solved support force equation. */
+const substituted = (place: LoopPlace, { centripetal, weight, theta }: LoopPoint) => {
+  const resultant = kilonewtons(centripetal);
+  const mg = kilonewtons(weight);
+  if (place === 'bottom') return `= ${resultant} + ${mg}`;
+  if (place === 'top') return `= ${resultant} - ${mg}`;
+
+  return `= ${resultant} + ${mg} × (${fixed(Math.cos(theta), 2)})`;
+};
+
+const alongTrackLine = (place: LoopPlace, theta: number) => {
+  if (place === 'bottom' || place === 'top') return 'Along the track: no force, speed steady here';
+
+  return `Along the track: mg sin θ ${theta < Math.PI ? 'slows the car' : 'speeds the car up'}`;
+};
+
+/** The working for the forces at this point, step by step, as drawn beside the loop. */
+const sideLines = (point: LoopPoint): SceneLine[] => {
+  const { theta, reach } = point;
+  const place = placeOf(theta);
+  const angle = maths(`θ = ${degreesOf(theta)}° from the bottom`, palette.muted);
+  const energy = maths('v² = 2g(h - r(1 - cos θ))', palette.yellow);
+  if (reach === 'short') return [angle, energy, { text: 'v² comes out negative: the car never gets this high', color: palette.red }];
+
+  const { balance, solved } = RADIAL_ALGEBRA[place];
+  const forces = [
     angle,
-    { text: `speed v = ${fixed(point.speed, 1)} m s⁻¹`, color: palette.yellow },
-    { text: `FN = ${kilonewtons(point.normal)} = ${fixed(point.normal / point.weight, 2)} mg`, color: palette.cyan },
-    weight,
-    { text: `net toward centre = mv²/r = ${kilonewtons(point.centripetal)}`, color: NET_COLOUR },
-    { text: `toward centre: ${RADIAL_EQUATION[placeOf(point.theta)]}`, color: palette.ink },
+    energy,
+    maths(`v = ${fixed(point.speed, 1)} m s⁻¹`, palette.yellow),
+    maths(`mg = ${kilonewtons(point.weight)}`, palette.red),
+    maths(`mv²/r = ${kilonewtons(point.centripetal)}`, NET_COLOUR),
+    { text: 'Toward the centre as positive:', color: palette.muted },
+    maths(balance, palette.ink),
+    ...(solved ? [maths(solved, palette.cyan), maths(substituted(place, point), palette.cyan)] : []),
   ];
+  if (reach === 'left') {
+    const leftNote = point.normal < 0 ? 'F_N < 0, but the track cannot pull: the car has left it' : 'F_N fell below zero before here: the car has left the track';
+
+    return [...forces, maths(`F_N = ${kilonewtons(point.normal)}`, palette.cyan), maths(leftNote, palette.red)];
+  }
+
+  return [...forces, maths(`F_N = ${kilonewtons(point.normal)} = ${fixed(point.normal / point.weight, 2)} mg`, palette.cyan), maths(alongTrackLine(place, theta), palette.muted)];
 };
 
 /** The car held at angle `theta` round the loop, with every force on it and how they add toward the centre. */

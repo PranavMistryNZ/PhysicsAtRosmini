@@ -30,11 +30,15 @@ const LEGEND = [
   { color: palette.cyan, label: 'Normal force from the track, FN' },
 ];
 const INSPECT_LEGEND = [...LEGEND, { color: palette.red, label: 'Parts of the weight along the radius and along the track (dashed)' }, { color: NET_COLOUR, label: 'Resultant toward the centre, mv²/r' }];
+/** Angles in degrees, as text so the angle now can be the pressed choice. */
 const PLACES = [
-  ['Bottom', 0],
-  ['Side', 90],
-  ['Top', 180],
+  ['0', 'Bottom'],
+  ['90', 'Side'],
+  ['180', 'Top'],
 ] as const;
+const RUN_HEIGHT = { wide: 400, narrow: 560 };
+/** On a narrow canvas the working runs under the loop, so it needs more room. */
+const INSPECT_HEIGHT = { wide: 400, narrow: 660 };
 const GRAB_PIXELS = 34;
 const SNAP = 0.1;
 const ANGLE_SNAP_DEGREES = 5;
@@ -226,13 +230,8 @@ export const LoopSim = () => {
   );
   const inspectControls = (
     <>
-      <SliderControl label="Angle round the loop from the bottom, θ" value={angleDegrees} text={`${angleDegrees}°`} min={0} max={LAST_ANGLE_DEGREES} step={ANGLE_SNAP_DEGREES} onChange={setAngleDegrees} />
-      <ButtonRow>
-        {PLACES.map(([label, degrees]) => (
-          <ActionButton key={label} label={label} onClick={() => setAngleDegrees(degrees)} />
-        ))}
-      </ButtonRow>
-      <WorkingSteps key="inspect" steps={pointWorking(p, theta)} />
+      <SegmentedControl label="Jump to" value={String(angleDegrees)} options={PLACES} onChange={(degrees) => setAngleDegrees(Number(degrees))} />
+      <SliderControl label="Angle from the bottom, θ" value={angleDegrees} text={`${angleDegrees}°`} min={0} max={LAST_ANGLE_DEGREES} step={ANGLE_SNAP_DEGREES} onChange={setAngleDegrees} />
     </>
   );
 
@@ -244,7 +243,7 @@ export const LoopSim = () => {
             ? 'A car held at a point of a vertical loop, dragged round the loop, with its weight, the parts of the weight along the radius and along the track, the normal force and the resultant toward the centre'
             : 'A car on a ramp that is dragged up to set the drop height, then released into a vertical loop, with weight and normal force arrows on the car'
         }
-        height={{ wide: 400, narrow: 560 }}
+        height={isInspecting ? INSPECT_HEIGHT : RUN_HEIGHT}
         onAdvance={isInspecting ? undefined : (seconds) => advance(run.current, p, seconds)}
         onReadout={recordResult}
         onDraw={(frame) => (isInspecting ? drawInspect(frame, p, theta, scene) : draw(frame, run.current, p, scene))}
@@ -264,10 +263,11 @@ export const LoopSim = () => {
             restart(p);
           }}
         />
+        {isInspecting && inspectControls}
         <SliderControl label="Drop height, h" value={p.h} text={`${fixed(p.h, 1)} m`} min={MIN_DROP} max={MAX_DROP_RATIO * p.r} step={SNAP} onChange={(h) => change({ h })} />
         <SliderControl label="Loop radius, r" value={p.r} text={`${fixed(p.r, 1)} m`} min={3} max={12} step={0.5} onChange={(r) => change({ r })} />
         <SliderControl label="Mass of car and riders, m" value={p.m} text={`${p.m} kg`} min={200} max={1000} step={50} onChange={(m) => change({ m })} />
-        {isInspecting ? inspectControls : runControls}
+        {isInspecting ? <WorkingSteps key="inspect" steps={pointWorking(p, theta)} /> : runControls}
       </ControlBar>
     </div>
   );
