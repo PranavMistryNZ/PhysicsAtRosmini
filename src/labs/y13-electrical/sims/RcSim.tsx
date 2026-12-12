@@ -2,22 +2,32 @@ import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Typography from '@mui/material/Typography';
-import { useRef, useSyncExternalStore, type PointerEvent } from 'react';
+import { useRef, useState, useSyncExternalStore, type PointerEvent } from 'react';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
 import { clear, line, path, plotFrame } from '../../../simulation/drawing';
 import { eng, nice } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
-import { CORAL, ROSE, WIRE, energyDots, resistorH } from './circuitDrawing';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
+import { CORAL, ROSE, WIRE, circle, dot, energyDots, resistorH } from './circuitDrawing';
 import { Lines } from './Lines';
 import { rcCircuit } from './RcCircuit';
-import { TAU_ROWS, type SwitchPosition } from './rcMaths';
+import { TAU_ROWS, dischargeTimeConstant, rcEnergies, rcWorking, timeConstant, type SwitchPosition } from './rcMaths';
 
+/** The time constants an exam sketch marks on the axis. */
+const MARKED_TAUS = [1, 2, 3, 5] as const;
+const BULB_RADIUS = 9;
 const YELLOW = '#ffd76a';
 const ORANGE = '#f0a66a';
 const CYAN = '#78d9f7';
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
+
+type Plot = 'V' | 'Q';
+
+const PLOT_OPTIONS = [['V', 'Plot V_C and V_R'], ['Q', 'Plot charge Q']] as const;
+const PATH_OPTIONS = [['R', 'S2 discharges through R'], ['bulb', 'S2 discharges through R + bulb']] as const;
 
 type SwitchGeometry = { ax: number; byB: number; pvx: number; top: number; tip: readonly [number, number]; cyC: number };
 
@@ -30,10 +40,13 @@ export const useRcCircuit = () => {
 export const RcSim = () => {
   const circuit = useRcCircuit();
   const geometry = useRef<SwitchGeometry | undefined>(undefined);
-  const { emf, kiloOhms, microFarads, pos, started, hasMarkers } = circuit;
+  const [plot, setPlot] = useState<Plot>('V');
+  const { emf, kiloOhms, microFarads, bulbKiloOhms, hasBulb, pos, started, hasMarkers } = circuit;
   const { tau, volts, current } = circuit;
-  const { ohms, farads } = circuit.parts;
+  const { parts } = circuit;
+  const { ohms, farads } = parts;
   const maxCurrent = emf / ohms;
+  const energies = rcEnergies(circuit.phase, parts);
 
   const draw = ({ context: c, width: W, height: H }: CanvasFrame) => {
     clear(c, W, H);
@@ -62,6 +75,16 @@ export const RcSim = () => {
     const cyC = T0 - 30;
     line(c, bx, T0, ax, T0, WIRE, 2);
     line(c, ax, byB, ax, B0, WIRE, 2);
+    if (k.hasBulb) {
+      const bulbY = (byB + B0) / 2;
+      const cross = BULB_RADIUS * Math.SQRT1_2;
+      c.fillStyle = palette.background;
+      c.fillRect(ax - BULB_RADIUS, bulbY - BULB_RADIUS, 2 * BULB_RADIUS, 2 * BULB_RADIUS);
+      circle(c, ax, bulbY, BULB_RADIUS, YELLOW);
+      line(c, ax - cross, bulbY - cross, ax + cross, bulbY + cross, YELLOW, 2);
+      line(c, ax + cross, bulbY - cross, ax - cross, bulbY + cross, YELLOW, 2);
+      drawRichText(c, 'bulb', ax - BULB_RADIUS - 4, bulbY, YELLOW, 10, 'right', 'middle');
+    }
     c.fillStyle = palette.ink;
     for (const [x, y] of [[ax, T0], [ax, byB], [pvx, T0], [ax, cyC]] as const) {
       c.beginPath();
@@ -111,16 +134,21 @@ export const RcSim = () => {
     c.fillStyle = palette.background;
     c.fillRect(rx, T0 - 8, 40, 16);
     resistorH(c, rx, T0, 40, '', palette.ink);
-    drawRichText(c, `${isCharging ? 'A: charging' : k.pos === 'B' ? 'B: discharging through R' : 'C: switch open'}  ·  click A, B or C on the switch`, (L0 + R0) / 2, isNarrow ? ch - 6 : B0 + 34, palette.muted, 11, 'center');
+    drawRichText(c, `${isCharging ? 'A: charging' : k.pos === 'B' ? (k.hasBulb ? 'B: through R + bulb' : 'B: discharging through R') : 'C: switch open'}  ·  click A, B or C on the switch`, (L0 + R0) / 2, isNarrow ? ch - 6 : B0 + 34, palette.muted, 11, 'center');
 
     const gx = isNarrow ? 54 : cw + 56;
     const gw = W - gx - 14;
     const gy = isNarrow ? ch + 14 : 22;
     const gh = (H - gy - 46) / 2;
     const tMax = 6 * k.tau;
-    const voltsMax = nice(k.emf * 1.02);
+    const isCharge = plot === 'Q';
+    const scale = isCharge ? k.parts.farads : 1;
+    const unit = isCharge ? 'C' : 'V';
+    const topMax = nice(k.emf * scale * 1.02);
     const currentMax = nice((k.emf / k.parts.ohms) * 1.02);
-    const top = plotFrame(c, { x: gx, y: gy, width: gw, height: gh }, { xMin: 0, xMax: tMax, yMin: -voltsMax, yMax: voltsMax }, { y: 'voltage', formatY: (value) => eng(value, 'V', 2) });
+    const top = plotFrame(c, { x: gx, y: gy, width: gw, height: gh }, { xMin: 0, xMax: tMax, yMin: -topMax, yMax: topMax }, { y: isCharge ? 'charge Q' : 'voltage', formatY: (value) => eng(value, unit, 2) });
+    drawRichText(c, isCharge ? 'Q = C V_C' : 'V_C', gx + gw - 8, gy + 14, ROSE, 12, 'right');
+    if (!isCharge) drawRichText(c, 'V_R = ε − V_C', gx + gw - 8, gy + 30, ORANGE, 12, 'right');
     const bottom = plotFrame(c, { x: gx, y: gy + gh + 26, width: gw, height: gh }, { xMin: 0, xMax: tMax, yMin: -currentMax, yMax: currentMax }, { y: 'current I (signed)', x: 'time', formatY: (value) => eng(value, 'A', 2) });
     if (k.started) {
       const t0 = Math.max(0, k.elapsed - tMax);
@@ -132,26 +160,32 @@ export const RcSim = () => {
         line(c, x, gy, x, gy + 2 * gh + 26, 'rgba(255,255,255,.22)', 1, [2, 4]);
         drawRichText(c, label === 'none' ? 'open' : label, x + 4, gy + gh + 20, palette.muted, 10);
       }
-      for (let n = 1; n <= 6; n++) {
-        const time = k.startedAt + n * k.tau;
+      const seg = k.segment;
+      for (const n of MARKED_TAUS) {
+        const time = (seg?.start ?? k.startedAt) + n * (seg?.tau ?? k.tau);
         if (time >= t0 && time <= t0 + tMax) drawRichText(c, `${n}τ`, bottom.toX(time - t0), gy + 2 * gh + 40, palette.muted, 10, 'center');
       }
-      path(c, visible.map(([time, volts]) => [time, volts]), shift(top.toX), top.toY, ROSE, 2.6);
-      path(c, visible.map(([time, , volts]) => [time, volts]), shift(top.toX), top.toY, ORANGE, 2.2);
+      path(c, visible.map(([time, volts]) => [time, volts * scale]), shift(top.toX), top.toY, ROSE, 2.6);
+      if (!isCharge) path(c, visible.map(([time, , volts]) => [time, volts]), shift(top.toX), top.toY, ORANGE, 2.2);
       path(c, visible.map(([time, , , amps]) => [time, amps]), shift(bottom.toX), bottom.toY, CYAN, 2.6);
 
-      const seg = k.segment;
-      if (k.hasMarkers && seg && seg.start + seg.tau >= t0 - 1e-9 * seg.tau) {
+      if (k.hasMarkers && seg) {
         const charging = seg.pos === 'A';
-        const target = charging ? seg.emf + (seg.startVolts - seg.emf) * Math.exp(-1) : seg.startVolts * Math.exp(-1);
         const xs = top.toX(Math.max(seg.start, t0) - t0);
-        const xt = top.toX(seg.start + seg.tau - t0);
-        if (k.elapsed >= seg.start + seg.tau - 1e-9 * seg.tau) {
-          line(c, xs, top.toY(target), xt, top.toY(target), YELLOW, 1.2, [5, 4]);
-          line(c, xt, top.toY(target), xt, top.toY(0), YELLOW, 1.2, [5, 4]);
-          drawRichText(c, charging ? '63%' : '37%', xt + 4, top.toY(target) - 4, YELLOW, 11);
+        for (const n of MARKED_TAUS) {
+          const time = seg.start + n * seg.tau;
+          if (time < t0 || time > t0 + tMax || k.elapsed < time) continue;
+
+          const value = (charging ? seg.emf + (seg.startVolts - seg.emf) * Math.exp(-n) : seg.startVolts * Math.exp(-n)) * scale;
+          const x = top.toX(time - t0);
+          const y = top.toY(value);
+          const isFirstFromZero = n === 1 && (!charging || seg.startVolts === 0);
+          line(c, gx, y, x, y, YELLOW, 1.2, [3, 4]);
+          line(c, x, y, x, top.toY(0), YELLOW, 1.2, [3, 4]);
+          dot(c, x, y, 3.5, YELLOW);
+          drawRichText(c, `${isFirstFromZero ? (charging ? '63% ' : '37% ') : ''}${eng(value, unit, 2)}`, x + 5, y - 6, YELLOW, 11);
         }
-        if (charging && k.pos === 'A') line(c, xs, top.toY(k.emf), gx + gw, top.toY(k.emf), 'rgba(255,158,181,.6)', 1, [3, 4]);
+        if (charging && k.pos === 'A') line(c, xs, top.toY(k.emf * scale), gx + gw, top.toY(k.emf * scale), 'rgba(255,158,181,.6)', 1, [3, 4]);
       }
     } else drawRichText(c, 'Click A on the switch to charge the capacitor', gx + gw / 2, gy + gh / 2, palette.muted, 13, 'center', 'middle');
   };
@@ -199,6 +233,9 @@ export const RcSim = () => {
         <SliderControl label="Battery emf, ε" value={emf} text={`${emf} V`} min={1.5} max={24} step={0.5} onChange={(value) => circuit.setPart('emf', value)} />
         <SliderControl label="Resistance, R" value={kiloOhms} text={`${kiloOhms} kΩ`} min={1} max={100} step={1} onChange={(value) => circuit.setPart('kiloOhms', value)} />
         <SliderControl label="Capacitance, C" value={microFarads} text={`${microFarads} µF`} min={10} max={2200} step={10} onChange={(value) => circuit.setPart('microFarads', value)} />
+        <SegmentedControl label="Graph" value={plot} options={PLOT_OPTIONS} onChange={setPlot} />
+        <SegmentedControl label="Discharge path" value={hasBulb ? 'bulb' : 'R'} options={PATH_OPTIONS} onChange={(path) => circuit.setBulb(path === 'bulb')} />
+        {hasBulb && <SliderControl label="Bulb resistance" value={bulbKiloOhms} text={`${bulbKiloOhms} kΩ`} min={1} max={100} step={1} onChange={(value) => circuit.setPart('bulbKiloOhms', value)} />}
         <Typography component="span">Switch:</Typography>
         <Button variant="outlined" aria-pressed={pos === 'A'} onClick={() => circuit.switchTo('A')}>
           A · charge
@@ -216,17 +253,19 @@ export const RcSim = () => {
         <Readout>
           <Lines
             lines={[
-              `Time constant: $\\tau = RC$ = ${eng(tau, 's', 3)} (max current $\\varepsilon /R$ = ${eng(maxCurrent, 'A', 3)})`,
+              `Time constant: $\\tau = RC$ = ${eng(timeConstant(parts), 's', 3)}${hasBulb ? `, discharge $\\tau' = (R + R_{bulb})C$ = ${eng(dischargeTimeConstant(parts), 's', 3)}` : ''}`,
+              `Initial current: $\\mathrm{I}_{0} = \\varepsilon /R$ = ${eng(maxCurrent, 'A', 3)} · maximum charge: $Q_{max} = C\\varepsilon$ = ${eng(farads * emf, 'C', 3)}`,
               `Time since switching: $t$ = ${eng(circuit.t, 's', 3)} (${(circuit.t / tau).toFixed(2)}$\\tau$)`,
               `Capacitor: $V_{C}$ = ${eng(volts, 'V', 3)}, $Q = CV_{C}$ = ${eng(farads * volts, 'C', 3)}`,
               `Resistor: $V_{R}$ = ${eng(current * ohms, 'V', 3)}, $\\mathrm{I}$ = ${eng(current, 'A', 3)}`,
-              `Energy stored: $\\tfrac{1}{2}CV_{C}^{2}$ = ${eng(0.5 * farads * volts * volts, 'J', 3)}`,
+              `Energy stored: $\\tfrac{1}{2}CV_{C}^{2}$ = ${eng(energies.stored, 'J', 3)} · supplied by the cell $QV$ = ${eng(energies.supplied, 'J', 3)} · lost in $R$ = ${eng(energies.lostInR, 'J', 3)}${hasBulb ? ` · lost in the bulb = ${eng(energies.lostInBulb, 'J', 3)}` : ''}`,
             ]}
           />
         </Readout>
         <Readout>
           <Lines lines={[note()]} />
         </Readout>
+        <WorkingSteps steps={rcWorking(parts)} />
       </ControlBar>
     </div>
   );
@@ -235,10 +274,12 @@ export const RcSim = () => {
 /** The charging and discharging table: the row nearest the current time is marked. */
 export const RcTable = () => {
   const circuit = useRcCircuit();
-  const { tau } = circuit;
-  const { emf, ohms } = circuit.parts;
+  const tau = timeConstant(circuit.parts);
+  const dischargeTau = dischargeTimeConstant(circuit.parts);
+  const { emf, ohms, bulbOhms } = circuit.parts;
   const maxCurrent = emf / ohms;
-  const nowRow = circuit.pos === 'none' ? -1 : Math.round(circuit.t / tau);
+  const maxDischargeCurrent = emf / (ohms + bulbOhms);
+  const nowRow = circuit.pos === 'none' ? -1 : Math.round(circuit.t / circuit.tau);
   const percent = (value: number) => `${Math.round(value * 1000) / 10}%`;
 
   return (
@@ -274,8 +315,11 @@ export const RcTable = () => {
                 </td>
                 <td>{eng(emf * (1 - decay), 'V', 3)}</td>
                 <td>{eng(maxCurrent * decay, 'A', 3)}</td>
-                <td>{eng(emf * decay, 'V', 3)}</td>
-                <td>−{eng(maxCurrent * decay, 'A', 3)}</td>
+                <td>
+                  {eng(emf * decay, 'V', 3)}
+                  {circuit.hasBulb && <small> at {eng(n * dischargeTau, 's', 2)}</small>}
+                </td>
+                <td>−{eng(maxDischargeCurrent * decay, 'A', 3)}</td>
               </tr>
             );
           })}

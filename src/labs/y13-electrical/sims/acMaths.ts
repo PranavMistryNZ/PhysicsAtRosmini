@@ -1,3 +1,6 @@
+import { texNumber } from '../../../simulation/texNumber';
+import type { WorkingStep } from '../../../simulation/WorkingSteps';
+
 export type Component = 'R' | 'C' | 'L';
 
 export const SUPPLY_VOLTS = 10;
@@ -9,6 +12,21 @@ export const rmsValues = (rmsVolts: number, ohms: number) => {
   const averagePower = (rmsVolts * rmsVolts) / ohms;
 
   return { peakVolts, averagePower, peakPower: 2 * averagePower, rmsAmps: rmsVolts / ohms, peakAmps: peakVolts / ohms };
+};
+
+/** Exam working for an AC supply across a lamp of known resistance. */
+export const rmsWorking = (rmsVolts: number, ohms: number): WorkingStep[] => {
+  const { peakVolts, averagePower, peakPower, rmsAmps, peakAmps } = rmsValues(rmsVolts, ohms);
+  const volts = texNumber(rmsVolts, 3);
+  const resistance = texNumber(ohms, 3);
+
+  return [
+    { title: 'What rms means', text: `The rms voltage is the DC voltage that gives the **same power** in the same lamp. The AC voltage is sometimes above and sometimes below it, but the average power matches ${volts} V DC.` },
+    { title: 'Peak voltage', text: `$V_{\\text{max}} = \\sqrt{2}\\,V_{\\text{rms}} = 1.414 \\times ${volts} = ${texNumber(peakVolts, 3)}$ V.` },
+    { title: 'rms current', text: `$\\mathrm{I}_{\\text{rms}} = \\frac{V_{\\text{rms}}}{R} = \\frac{${volts}}{${resistance}} = ${texNumber(rmsAmps, 3)}$ A, so $\\mathrm{I}_{\\text{max}} = \\sqrt{2} \\times ${texNumber(rmsAmps, 3)} = ${texNumber(peakAmps, 3)}$ A.` },
+    { title: 'Average power', text: `$P = V_{\\text{rms}}\\mathrm{I}_{\\text{rms}} = ${volts} \\times ${texNumber(rmsAmps, 3)} = ${texNumber(averagePower, 3)}$ W (also $\\frac{V_{\\text{rms}}^{2}}{R}$).` },
+    { title: 'Sense check', text: `The peak power is $V_{\\text{max}}\\mathrm{I}_{\\text{max}} = ${texNumber(peakPower, 3)}$ W, twice the average, because $\\sin^{2}$ averages to one half. Exam trap: using $V_{\\text{max}}$ in $P = V^{2}/R$ gives double the real power.` },
+  ];
 };
 
 /** Opposition to current of one component at a frequency, in ohms. */

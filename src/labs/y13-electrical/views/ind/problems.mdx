@@ -197,3 +197,51 @@ A hydro station sends <strong>150 MW</strong> along transmission lines with a to
 </ModelAnswer>
 
 </ExamQuestion>
+
+### More practice
+
+<ExamQuestion title="QUESTION FOUR" subject="Lamp and coil · switch-on">
+
+A 9.0 V battery with negligible internal resistance, a lamp of resistance <strong>12 Ω</strong>, a switch and a coil are connected in series. The coil has inductance <strong>1.5 H</strong> and resistance <strong>3.0 Ω</strong>. The switch is closed.
+
+<strong>(a)</strong> Calculate the maximum current and the time constant of the circuit. <Level>Achievement</Level>
+
+<strong>(b)</strong> Use the 63% method to find the current 2 time constants after the switch is closed, and calculate the energy stored in the coil when the current is steady. <Level>Merit</Level>
+
+<strong>(c)</strong> The lamp lights up slowly and, when steady, is dimmer than it would be if the coil were replaced by a thick copper wire of negligible resistance. Explain both observations, and support the second with a calculation of the lamp's power in each case. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Four">
+
+<strong>(a)</strong> $R_{\text{total}} = 12 + 3.0 = 15 \,\mathrm{\Omega};\qquad \mathrm{I}_{\text{max}} = 9.0/15 = 0.60 \,\mathrm{A};\qquad \tau = L/R_{\text{total}} = 1.5/15 = 0.10 \,\mathrm{s}$
+
+<strong>(b)</strong> Each time constant the current covers 63% of the gap to $\mathrm{I}_{\text{max}}$. After $1\tau$: $\mathrm{I}_{1} = 0.63 \times 0.60 = 0.378 \,\mathrm{A}$. After $2\tau$: $\mathrm{I}_{2} = 0.378 + 0.63 \times (0.60 - 0.378) = 0.52 \,\mathrm{A}$. Steady energy: $E = \tfrac{1}{2}L\mathrm{I}^{2} = \tfrac{1}{2} \times 1.5 \times 0.60^{2} = 0.27 \,\mathrm{J}$.
+
+<strong>(c)</strong> When the switch closes the current increases, so the flux in the coil increases. By Faraday's law an emf is induced, and by Lenz's law it opposes the increase in current. This back emf takes most of the battery's emf at first, so the current starts near zero and rises gradually, and the lamp brightens slowly. Once the current is steady the flux is constant, so there is no back emf and only the resistance limits the current.
+
+The coil's own 3.0 Ω is in series with the lamp, so the total resistance is 15 Ω instead of 12 Ω and the steady current is smaller. With the coil: $P = \mathrm{I}^{2}R = 0.60^{2} \times 12 = 4.3 \,\mathrm{W}$. With a wire of no resistance: $\mathrm{I} = 9.0/12 = 0.75 \,\mathrm{A}$, so $P = 0.75^{2} \times 12 = 6.8 \,\mathrm{W}$. The lamp is dimmer with the coil because the coil's resistance takes part of the supply voltage (the lamp gets $0.60 \times 12 = 7.2 \,\mathrm{V}$, not 9.0 V), not because of the back emf, which is zero once the current is steady.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION FIVE" subject="Model railway transformer · efficiency">
+
+A model railway controller contains a transformer. Its primary coil has <strong>1150 turns</strong> and is connected to 230 V mains. The secondary supplies <strong>12 V</strong> to the track, and the track draws a current of <strong>1.5 A</strong>. The transformer is <strong>80%</strong> efficient.
+
+<strong>(a)</strong> Calculate the number of turns on the secondary coil. <Level>Achievement</Level>
+
+<strong>(b)</strong> Calculate the output power, the input power and the current in the primary coil. <Level>Merit</Level>
+
+<strong>(c)</strong> Explain where the lost power goes, and describe one design feature that reduces each of the two main causes of loss. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Five">
+
+<strong>(a)</strong> $N_{s} = N_{p} \times V_{s}/V_{p} = 1150 \times 12/230 = 60 \text{ turns }$
+
+<strong>(b)</strong> $P_{\text{out}} = V_{s}\mathrm{I}_{s} = 12 \times 1.5 = 18 \,\mathrm{W}$. $P_{\text{in}} = P_{\text{out}}/\text{efficiency} = 18/0.80 = 22.5 \,\mathrm{W}$. $\mathrm{I}_{p} = P_{\text{in}}/V_{p} = 22.5/230 = 0.098 \,\mathrm{A}$.
+
+<strong>(c)</strong> The lost power is $22.5 - 18 = 4.5 \,\mathrm{W}$, and it ends up as heat. Two main causes: (1) the coils have resistance, so $\mathrm{I}^{2}R$ heating occurs in the wire; thicker wire (or copper of lower resistance) reduces it. (2) The changing flux induces emfs in the iron core itself, which drive eddy currents that heat the core; building the core from thin insulated laminations makes the eddy current paths high resistance and so reduces them.
+
+</ModelAnswer>
+
+</ExamQuestion>

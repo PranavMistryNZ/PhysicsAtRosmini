@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { lineLoss, lossPercent, percentLabel } from './gridMaths';
-import { inductorCurrent, maxCurrent, timeConstant } from './lrMaths';
+import { inductorCurrent, lrWorking, maxCurrent, timeConstant } from './lrMaths';
 import { LAMP_VOLTS, closedCurrent, collapseEmf, collapseSeconds, diodeCurrent, isLit, steadyCurrent } from './offMaths';
-import { dcTrace, fluxFraction, transformerOutputs, transformerType, turnsDrawn, type TxParams } from './txMaths';
+import { dcTrace, fluxFraction, transformerOutputs, transformerType, turnsDrawn, txWorking, type TxParams } from './txMaths';
 
 const lr = { emf: 12, henries: 2, ohms: 15, innerOhms: 5 };
 const off = { emf: 3, henries: 5, ohms: 20 };
@@ -20,6 +20,19 @@ describe('LR circuit maths', () => {
     const amps = inductorCurrent({ pos: 'B', t: timeConstant(lr), startAmps: 0.6 }, lr);
 
     expect(amps).toBeCloseTo(0.6 * Math.exp(-1), 6);
+  });
+});
+
+describe('LR working', () => {
+  it('uses the total resistance for tau and the 63% method for the currents', () => {
+    const text = lrWorking(lr).map((step) => step.text).join('\n');
+
+    expect(text).toContain('= 0.1$ s');
+    expect(text).toContain('= 0.6$ A');
+    expect(text).toContain('0.378');
+    expect(text).toContain('0.518');
+    expect(text).toContain('0.57');
+    expect(text).toContain('= 0.36$ J');
   });
 });
 
@@ -66,6 +79,21 @@ describe('transformer maths', () => {
     expect(dcTrace(tx, 0).secondary).toBeCloseTo(11.5, 6);
     expect(turnsDrawn(10)).toBe(3);
     expect(turnsDrawn(4000)).toBe(14);
+  });
+});
+
+describe('transformer working', () => {
+  it('takes the primary current from the input power at 80% efficiency', () => {
+    const text = txWorking({ ...tx, efficiency: 0.8 }).map((step) => step.text).join('\n');
+
+    expect(text).toContain('= 11.5$ V');
+    expect(text).toContain('= 13.2$ W');
+    expect(text).toContain('16.5');
+    expect(text).toContain('eddy currents');
+  });
+
+  it('says an ideal transformer has no loss', () => {
+    expect(txWorking(tx).at(-1)?.text).toContain('An ideal transformer');
   });
 });
 
