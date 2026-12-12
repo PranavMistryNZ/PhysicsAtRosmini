@@ -10,7 +10,8 @@ import { SimulationCanvas, type CanvasFrame } from '../../../simulation/Simulati
 import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { pointerPoint } from './canvasPointer';
 import { ActionButton, ButtonRow, MechReadout } from './MechControls';
-import { isNarrow, plain, TAU } from './mechCommon';
+import { isNarrow, plain } from './mechCommon';
+import { drawRacer } from './RollSim.racer';
 import { advance, bottomSpeed, finishTime, MAX_HEIGHT, MIN_HEIGHT, newRun, progressAt, RAMP_ANGLE, rollWorking, SHAPES, winnerOf, type Racer, type RollRun, type Shape, type Winner } from './roll';
 
 const LEGEND = [
@@ -48,35 +49,7 @@ const layoutOf = (width: number, height: number): Layout => {
   return { narrow, lane, pixelsPerMetre, floors: [MARGIN / 2 + lane - 12, MARGIN / 2 + 2 * lane - 12], left: MARGIN, right: panel - MARGIN };
 };
 
-const racerPixels = (radius: number) => 6 + ((radius - MIN_RADIUS) / (MAX_RADIUS - MIN_RADIUS)) * 8;
-
-const drawRacer = (context: CanvasRenderingContext2D, x: number, y: number, shape: Shape, pixels: number, turn: number) => {
-  context.save();
-  context.translate(x, y);
-  if (shape.k === 0) {
-    context.rotate(-RAMP_ANGLE);
-    context.fillStyle = shape.color;
-    context.fillRect(-pixels, -pixels, 2 * pixels, 2 * pixels);
-  } else {
-    const isHollow = shape.id === 'ring' || shape.id === 'hollow-sphere';
-    context.rotate(turn);
-    context.fillStyle = shape.color;
-    context.strokeStyle = shape.color;
-    context.lineWidth = shape.id === 'ring' ? 4 : 2;
-    context.beginPath();
-    context.arc(0, 0, pixels, 0, TAU);
-    if (!isHollow) context.fill();
-    context.stroke();
-    if (shape.id === 'hollow-sphere') {
-      context.fillStyle = BAR_BACK;
-      context.beginPath();
-      context.arc(0, 0, pixels - 4, 0, TAU);
-      context.fill();
-    }
-    line(context, 0, 0, pixels, 0, '#0b1020', 2);
-  }
-  context.restore();
-};
+const racerPixels = (radius: number) => 9 + ((radius - MIN_RADIUS) / (MAX_RADIUS - MIN_RADIUS)) * 9;
 
 const drawLane = (context: CanvasRenderingContext2D, layout: Layout, index: number, racer: Racer, height: number, seconds: number, label: string, place: string) => {
   const { pixelsPerMetre: s, left, right } = layout;

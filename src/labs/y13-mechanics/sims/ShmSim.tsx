@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { ControlBar, SelectControl, SliderControl } from '../../../simulation/controls';
-import { clear, line, path, plotFrame, type Point } from '../../../simulation/drawing';
+import { box3d, clear, coil, line, path, plotFrame, type Point } from '../../../simulation/drawing';
 import { fixed } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { SimLegend } from '../../../simulation/SimLegend';
@@ -80,16 +80,8 @@ const drawSpring = (context: CanvasRenderingContext2D, width: number, d: ShmDeri
 
   const top = 8;
   line(context, ox - 30, top, ox + 30, top, '#6c7894', 4);
-  const coils = 12;
-  context.strokeStyle = '#9aa6bd';
-  context.lineWidth = 2;
-  context.beginPath();
-  context.moveTo(ox, top);
-  for (let i = 0; i <= coils; i++) context.lineTo(ox + (i > 0 && i < coils ? (i % 2 ? 10 : -10) : 0), top + 6 + ((my - 18 - top - 12) * i) / coils);
-  context.lineTo(ox, my - 16);
-  context.stroke();
-  context.fillStyle = palette.violet;
-  context.fillRect(ox - 17, my - 16, 34, 32);
+  coil(context, [ox, top], [ox, my - 16], '#9aa6bd');
+  box3d(context, ox, my, 34, 32, palette.violet);
 
   context.strokeStyle = '#3a4560';
   context.lineWidth = 1.5;

@@ -1,7 +1,7 @@
 import { useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
-import { clear, line } from '../../../simulation/drawing';
+import { box3d, clear, coil, line } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
 import { drawRichText, drawRichTextOnBackdrop } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
@@ -65,13 +65,8 @@ const drawOscillator = ({ context, width, height }: CanvasFrame, driving: number
   }
   line(context, SIDE_MARGIN, rest + 16, SIDE_MARGIN + springWidth, rest + 16, 'rgba(255,255,255,.18)', 1, [3, 4]);
 
-  const coils = 12;
-  const springPoints: (readonly [number, number])[] = [[centre, supportY]];
-  for (let i = 1; i < coils * 2; i++) springPoints.push([centre + (i % 2 ? 10 : -10), supportY + ((massY - supportY) * i) / (coils * 2)]);
-  springPoints.push([centre, massY]);
-  polyline(context, springPoints, palette.ink, 1.5);
-  context.fillStyle = palette.orange;
-  context.fillRect(centre - 18, massY, 36, 32);
+  coil(context, [centre, supportY], [centre, massY], palette.ink);
+  box3d(context, centre, massY + 16, 36, 32, palette.orange);
   if (centre >= SUPPORT_LABEL_ROOM) drawRichText(context, 'support', centre - 40, SUPPORT_TOP + 2, palette.muted, 12, 'right');
   const isOffScale = travel >= maxTravel;
   if (isOffScale) drawRichText(context, 'amplitude off the scale!', SIDE_MARGIN, height - 6, palette.red, 12, 'left');
