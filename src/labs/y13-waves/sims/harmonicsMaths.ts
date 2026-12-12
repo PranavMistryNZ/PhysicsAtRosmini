@@ -1,3 +1,6 @@
+import { texNumber } from '../../../simulation/texNumber';
+import type { WorkingStep } from '../../../simulation/WorkingSteps';
+
 export type Resonator = 'string' | 'open' | 'closed';
 
 export const WAVE_SPEED = 340;
@@ -11,6 +14,22 @@ export const envelopeAt = (kind: Resonator, harmonic: number, u: number) => {
 
   return kind === 'open' ? Math.cos(harmonic * Math.PI * u) : Math.sin(harmonic * Math.PI * u);
 };
+
+const SHOWN_HARMONICS = 7;
+
+/** Every harmonic number the resonator can hold, up to the one shown last: a closed pipe has only the odd ones. */
+export const allowedHarmonics = (kind: Resonator) => Array.from({ length: kind === 'closed' ? (SHOWN_HARMONICS + 1) / 2 : SHOWN_HARMONICS }, (_, step) => harmonicNumber(kind, step + 1));
+
+/** The two travelling waves, as shares of the standing wave's peak, that add up to the standing wave at u and time angle `phase`. */
+export const travellingWaves = (kind: Resonator, harmonic: number, u: number, phase: number) => {
+  const angle = kind === 'closed' ? (harmonic * Math.PI * u) / 2 : harmonic * Math.PI * u;
+  const wave = kind === 'open' ? Math.cos : Math.sin;
+
+  return { incident: 0.5 * wave(angle - phase), reflected: 0.5 * wave(angle + phase) };
+};
+
+/** First harmonic of a pipe closed at one end and of one open at both ends, for the same length and wave speed. */
+export const fundamentalsOf = (length: number, speed: number) => ({ closed: frequencyOf('closed', length, speed, 1), open: frequencyOf('open', length, speed, 1) });
 
 export const wavelengthOf = (kind: Resonator, length: number, harmonic: number) => ((kind === 'closed' ? 4 : 2) * length) / harmonic;
 
@@ -72,6 +91,36 @@ export const newPuzzle = (random: () => number): Puzzle => {
   const speed = kind === 'string' ? 60 + 10 * Math.floor(random() * 30) : WAVE_SPEED;
 
   return { kind, harmonic, length, speed, frequency: frequencyOf(kind, length, speed, harmonic) };
+};
+
+const ENDS: Readonly<Record<Resonator, string>> = {
+  string: 'Both ends are fixed, so both are **nodes** (N-N).',
+  open: 'Both ends are open, so both are **antinodes** (A-A).',
+  closed: 'The closed end is a **node** and the open end is an **antinode** (N-A).',
+};
+
+/** Exam working for the resonator, length and harmonic on screen, from the same wavelength and frequency functions. */
+export const harmonicsWorking = (kind: Resonator, length: number, speed: number, harmonic: number): readonly WorkingStep[] => {
+  const isClosed = kind === 'closed';
+  const denominator = isClosed ? 4 : 2;
+  const wavelength = wavelengthOf(kind, length, harmonic);
+  const frequency = frequencyOf(kind, length, speed, harmonic);
+  const fundamental = frequencyOf(kind, length, speed, 1);
+  const lengthTex = texNumber(length, 3);
+  const speedTex = `${texNumber(speed, 3)}\\,\\mathrm{m\\,s^{-1}}`;
+  const lengthRule = isClosed
+    ? `A node and the next antinode are $\\frac{\\lambda}{4}$ apart, so $L = \\frac{n\\lambda}{4}$ with $n$ odd.`
+    : `Neighbouring nodes (or antinodes) are $\\frac{\\lambda}{2}$ apart, so $L = \\frac{n\\lambda}{2}$.`;
+  const closedTrap = isClosed ? ` Even $n$ cannot occur: it would put a node or an antinode at the wrong end, so $L$ must be an odd number of quarter wavelengths.` : '';
+
+  return [
+    { title: 'Boundary conditions', text: ENDS[kind] },
+    { title: 'Length rule', text: `${lengthRule} Here $n = ${harmonic}$.` },
+    { title: 'Wavelength', text: `$\\lambda = \\frac{${denominator}L}{n} = \\frac{${denominator} \\times ${lengthTex}}{${harmonic}} = ${texNumber(wavelength, 3)}\\,\\mathrm{m}$.` },
+    { title: 'Frequency', text: `$f = \\frac{v}{\\lambda} = \\frac{${speedTex}}{${texNumber(wavelength, 3)}\\,\\mathrm{m}} = ${texNumber(frequency, 3)}\\,\\mathrm{Hz}$.` },
+    { title: 'Fundamental', text: `$f_1 = \\frac{v}{${denominator}L} = ${texNumber(fundamental, 3)}\\,\\mathrm{Hz}$, and $f_n = nf_1 = ${harmonic} \\times ${texNumber(fundamental, 3)} = ${texNumber(frequency, 3)}\\,\\mathrm{Hz}$.` },
+    { title: 'Sense check', text: `Higher $n$ means a shorter $\\lambda$ and a higher $f$; the product $f\\lambda$ must come back to $v$.${closedTrap}` },
+  ];
 };
 
 export const FREQUENCY_TOLERANCE = 0.02;

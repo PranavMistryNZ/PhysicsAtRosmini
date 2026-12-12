@@ -1,6 +1,6 @@
 import { arrow, clear, line, wavelengthColor, wavy } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
-import { drawRichText } from '../../../simulation/richText';
+import { drawRichText, plain } from '../../../simulation/richText';
 import { ELEMENTARY_CHARGE, LIGHT_SPEED, NANOMETRES_PER_METRE } from './constants';
 import { IONISED, LEVELS, levelEnergy, lowerLevel, seriesOf, transitionWavelength, type Jump } from './hydrogen';
 type Context = CanvasRenderingContext2D;
@@ -33,16 +33,26 @@ export type EnergyLevelScene = {
 export type DiagramGeometry = { readonly toY: (energy: number) => number; readonly right: number };
 
 export const ANIMATION_SECONDS = 1.4;
+/** How long the electron takes to move between levels, at the start of a jump. */
+export const ELECTRON_MOVE_SECONDS = 0.5;
+/** How long the photon takes to leave or arrive. */
+export const PHOTON_SECONDS = 1.2;
+
+/** The jump one frame later, or undefined once it has finished. */
+export const advanceJump = (running: JumpAnimation | undefined, seconds: number) => {
+  if (!running) return undefined;
+
+  const elapsed = running.seconds + seconds;
+  return elapsed > ANIMATION_SECONDS ? undefined : { ...running, seconds: elapsed };
+};
 /** Jumps kept as arrows on the diagram. */
 export const HISTORY_LENGTH = 9;
 /** Distance in pixels within which a click picks a level. */
 export const PICK_DISTANCE = 9;
 
-const ZERO_WIDTH = '​';
-const plain = (text: string) => `${ZERO_WIDTH}${text}`;
 const ENERGY_RANGE = 13.9;
-const LEVEL_LINE = '#56657f';
-const FAN_LINE = '#3a4560';
+export const LEVEL_LINE = '#56657f';
+export const FAN_LINE = '#3a4560';
 const SPECTRUM_MIN_NM = 80;
 const SPECTRUM_MAX_NM = 2000;
 const VISIBLE_MIN_NM = 380;
@@ -158,10 +168,10 @@ const drawElectron = (context: Context, left: number, right: number, toY: (energ
   if (animation) {
     const fromY = toY(levelEnergy(animation.from));
     const toTarget = toY(levelEnergy(animation.to));
-    y = fromY + (toTarget - fromY) * Math.min(1, animation.seconds / 0.5);
+    y = fromY + (toTarget - fromY) * Math.min(1, animation.seconds / ELECTRON_MOVE_SECONDS);
 
     const colour = wavelengthColor(transitionWavelength(animation.from, animation.to) * NANOMETRES_PER_METRE);
-    const progress = Math.min(1, animation.seconds / 1.2);
+    const progress = Math.min(1, animation.seconds / PHOTON_SECONDS);
     const span = right - left;
     if (animation.to < animation.from) {
       wavy(context, x + 10, y, x + 10 + progress * span * 0.5, y - 20 - progress * 20, colour);

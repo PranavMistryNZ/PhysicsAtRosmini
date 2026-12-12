@@ -18,14 +18,14 @@ const drawBeats = ({ context, width, height }: CanvasFrame, f1: number, f2: numb
   clear(context, width, height);
   const right = width - SIDE;
   const span = right - SIDE;
-  const rows = { first: height * 0.19, second: height * 0.4, result: height * 0.75 };
+  const rows = { first: height * 0.17, second: height * 0.4, result: height * 0.76 };
   const { beat, first, second } = displayFrequencies(f1, f2);
   const phase = seconds * BEAT_PHASE_RATE;
 
   for (const y of Object.values(rows)) line(context, SIDE, y, right, y, GUIDE, 1, [4, 4]);
-  drawRichText(context, 'wave 1', SIDE, rows.first - 27, palette.orange, 11, 'left');
-  drawRichText(context, 'wave 2', SIDE, rows.second - 27, palette.blue, 11, 'left');
-  drawRichText(context, 'resultant + envelope', SIDE, rows.result - 48, palette.ink, 11, 'left');
+  drawRichText(context, 'wave 1', SIDE, rows.first - 27, palette.orange, 12, 'left');
+  drawRichText(context, 'wave 2', SIDE, rows.second - 27, palette.blue, 12, 'left');
+  drawRichText(context, 'resultant', SIDE, rows.result - 48, palette.ink, 12, 'left');
 
   const samples = Array.from({ length: SAMPLES + 1 }, (_, i) => {
     const u = i / SAMPLES;
@@ -45,10 +45,8 @@ const drawBeats = ({ context, width, height }: CanvasFrame, f1: number, f2: numb
   context.setLineDash([5, 4]);
   for (const sign of [1, -1]) polyline(context, trace((s) => rows.result - sign * AMPLITUDE * 0.9 * s.envelope), ENVELOPE, 1.4);
   context.setLineDash([]);
-  drawRichText(context, 'envelope', right - 62, rows.result - AMPLITUDE * 1.15, ENVELOPE, 11, 'left');
-  drawRichText(context, 'loud', right - 38, rows.result - AMPLITUDE * 1.75, palette.green, 10, 'left');
-  drawRichText(context, 'quiet', right - 40, rows.result - 2, palette.green, 10, 'left');
-  drawRichText(context, 'time →', right - 42, height - 10, palette.muted, 11, 'left');
+  drawRichText(context, 'envelope', right, rows.result - 48, ENVELOPE, 12, 'right');
+  drawRichText(context, 'time →', right, height - 10, palette.muted, 12, 'right');
 };
 
 export const BeatsLab = () => {
@@ -60,7 +58,7 @@ export const BeatsLab = () => {
     <div>
       <SimulationCanvas
         label="Animated beats graph showing two component waves, the resultant wave, and the envelope"
-        height={{ wide: 260, narrow: 260 }}
+        height={{ wide: 300, narrow: 300 }}
         onAdvance={(delta) => (seconds.current += delta)}
         onDraw={(frame) => drawBeats(frame, f1, f2, seconds.current)}
       />
@@ -75,7 +73,7 @@ export const BeatsLab = () => {
       </ControlBar>
       <p>
         <small>
-          Top two traces: component waves with frequencies <MathText>$f_1$</MathText> and <MathText>$f_2$</MathText>. Bottom trace: their sum. The dashed curves show the beat envelope. This visual uses slowed component waves so the beat pattern is easy to see.
+          Top two traces: component waves with frequencies <MathText>$f_1$</MathText> and <MathText>$f_2$</MathText>. Bottom trace: their sum. The dashed green curves show the beat envelope: where it is tall the sound is loud, and where it pinches to zero the sound is quiet. This visual uses slowed component waves so the beat pattern is easy to see.
         </small>
       </p>
     </div>

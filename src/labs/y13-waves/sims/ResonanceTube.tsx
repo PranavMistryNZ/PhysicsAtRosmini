@@ -1,12 +1,14 @@
 import Button from '@mui/material/Button';
 import { useRef, useState, type PointerEvent } from 'react';
-import { ControlBar, Readout, SelectControl, SliderControl } from '../../../simulation/controls';
+import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { clear } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
-import { clamp, pointerOnCanvas } from './canvasKit';
-import { TUBE_MAX_RECORDS, TUBE_SOUND_SPEED, TUBE_SPEED_TOLERANCE, tubeLoudness, tubeSpeed } from './resonanceMaths';
+import { clamp, dot, pointerOnCanvas } from './canvasKit';
+import { TUBE_END_CORRECTION, TUBE_MAX_RECORDS, TUBE_SOUND_SPEED, TUBE_SPEED_TOLERANCE, tubeLoudness, tubeSpeed, tubeWorking } from './resonanceMaths';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
 
 const FORKS = [256, 384, 512];
 const TUBE_WIDTH = 46;
@@ -85,6 +87,7 @@ const drawTube = ({ context, width, height }: CanvasFrame, fork: number, lengthC
   }
 
   if (loudness > 0.15) {
+    context.globalAlpha = loudness;
     const wavenumber = (2 * Math.PI) / wavelength;
     const displacementAt = (i: number) => {
       const y = TUBE_TOP + (i / 80) * (waterY - TUBE_TOP);
@@ -107,6 +110,14 @@ const drawTube = ({ context, width, height }: CanvasFrame, fork: number, lengthC
 
     for (const sign of [1, -1]) trace(sign, 1, 'rgba(243,164,108,.35)', 1.2, [3, 3]);
     trace(1, Math.cos(seconds * 4), palette.orange, 2.4, []);
+
+    // The air column ends a little above the open top, so the antinode sits there.
+    const antinodeY = TUBE_TOP - TUBE_END_CORRECTION * scale;
+    dot(context, centre, antinodeY, 3.5, palette.orange);
+    dot(context, centre, waterY, 3.5, palette.ink);
+    drawRichText(context, 'A', left - 6, TUBE_TOP - 10, palette.orange, 12, 'right');
+    drawRichText(context, 'N', left + TUBE_WIDTH + 10, waterY - 4, palette.ink, 12, 'left');
+    context.globalAlpha = 1;
   }
 
   for (let ring = 0; ring < 3; ring++) {
@@ -118,7 +129,7 @@ const drawTube = ({ context, width, height }: CanvasFrame, fork: number, lengthC
     context.stroke();
   }
 
-  drawRichText(context, `L = ${lengthCm.toFixed(1)} cm`, left + TUBE_WIDTH + 10, (TUBE_TOP + waterY) / 2, palette.ink, 12, 'left');
+  drawRichText(context, `L = ${lengthCm.toFixed(1)} cm`, left + TUBE_WIDTH + 10, (TUBE_TOP + waterY) / 2 - 8, palette.ink, 12, 'left');
   drawRichText(context, 'water', left + TUBE_WIDTH + 10, Math.min(bottom - 6, waterY + 16), palette.ink, 12, 'left');
 
   const meterX = width * 0.72;
@@ -178,10 +189,10 @@ export const ResonanceTube = () => {
         onPointerCancel={() => (isDragging.current = false)}
       />
       <ControlBar>
-        <SelectControl
+        <SegmentedControl
           label="Tuning fork"
           value={String(fork)}
-          options={FORKS.map((hertz) => ({ value: String(hertz), label: `${hertz} Hz` }))}
+          options={FORKS.map((hertz) => [String(hertz), `${hertz} Hz`] as const)}
           onChange={(value) => {
             setFork(Number(value));
             setRecords([]);
@@ -223,6 +234,7 @@ export const ResonanceTube = () => {
             </>
           )}
         </Readout>
+        <WorkingSteps steps={tubeWorking(fork)} />
       </ControlBar>
       <p>
         <small>

@@ -6,9 +6,10 @@ import { ControlBar, Readout, SelectControl } from '../../../simulation/controls
 import { NARROW_WIDTH_PX, SimulationCanvas } from '../../../simulation/SimulationCanvas';
 import { fixed, sci } from '../../../simulation/format';
 import { ELEMENTARY_CHARGE, PLANCK } from './constants';
+import { ORBIT_RADIANS_PER_SECOND, drawBohrAtom } from './bohrDrawing';
 import {
-  ANIMATION_SECONDS,
   HISTORY_LENGTH,
+  advanceJump,
   PICK_DISTANCE,
   drawEnergyLevels,
   type DiagramGeometry,
@@ -123,6 +124,9 @@ export const EnergyLevelsSim = () => {
   /** The level asked to be both the start and the end of a jump. */
   const [stayedAt, setStayedAt] = useState<number | undefined>(undefined);
   const animation = useRef<JumpAnimation | undefined>(undefined);
+  /** The same jump for the atom, which runs on its own canvas clock so it finishes even when the diagram is scrolled away. */
+  const atomJump = useRef<JumpAnimation | undefined>(undefined);
+  const orbitAngle = useRef(0);
   const geometry = useRef<DiagramGeometry | undefined>(undefined);
   const preview = useRef<JumpPreview | undefined>(undefined);
   /** The jump being dragged out, once it leaves its start level; the pointer position stays in the preview ref. */
@@ -140,6 +144,7 @@ export const EnergyLevelsSim = () => {
     setHistory((existing) => [...existing, made].slice(-HISTORY_LENGTH));
     setLines((existing) => withLine(existing, made));
     animation.current = { ...made, seconds: 0 };
+    atomJump.current = animation.current;
     setLevel(jumpTo);
     setFrom(jumpTo);
     setTo(otherLevel(jumpTo));
@@ -203,8 +208,7 @@ export const EnergyLevelsSim = () => {
         label="Hydrogen energy level diagram with the electron's current level and photon arrows, above a spectrum strip from ultraviolet to infrared"
         height={{ wide: 640, narrow: 760 }}
         onAdvance={(seconds) => {
-          const running = animation.current;
-          if (running) animation.current = running.seconds + seconds > ANIMATION_SECONDS ? undefined : { ...running, seconds: running.seconds + seconds };
+          animation.current = advanceJump(animation.current, seconds);
         }}
         onPointerDown={startDrag}
         onPointerMove={moveDrag}
@@ -220,6 +224,20 @@ export const EnergyLevelsSim = () => {
         <RydbergWorkingPanel jump={draggedJump ?? last} />
       </Box>
       <SimLegend items={LEGEND} />
+      <Box sx={{ mt: 2 }}>
+        <SimulationCanvas
+          label="Bohr's model of hydrogen: orbits n = 1 to 4 drawn to scale under a graph of energy against orbit radius, with the electron in its current orbit"
+          height={{ wide: 560, narrow: 600 }}
+          onAdvance={(seconds) => {
+            atomJump.current = advanceJump(atomJump.current, seconds);
+            orbitAngle.current += ORBIT_RADIANS_PER_SECOND * seconds;
+          }}
+          onDraw={({ context, width, height }) => drawBohrAtom(context, width, height, { level, jump: atomJump.current, angle: orbitAngle.current })}
+        />
+        <Box sx={{ mt: 1, color: 'text.secondary' }}>
+          <MathText>{"Bohr's model: $r = n^{2}r_1$ and $E = -13.6/n^{2}$ eV. Each step up in $n$ moves the orbit much further out but raises the energy less, so the orbits spread out while the levels crowd together."}</MathText>
+        </Box>
+      </Box>
       <ControlBar>
         <SelectControl label="Spectrum" value={mode} options={MODE_OPTIONS} onChange={(value) => setMode(value as SpectrumMode)} />
         <SelectControl label="Spectrum axis" value={axis} options={AXIS_OPTIONS} onChange={(value) => setAxis(value as SpectrumAxis)} />

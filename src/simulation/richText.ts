@@ -111,6 +111,9 @@ const measureTokens = (context: CanvasRenderingContext2D, text: string, size: nu
   return { tokens, widths, total: widths.reduce((sum, width) => sum + width, 0) };
 };
 
+/** Marks a label to be drawn as it is, without typesetting. */
+export const plain = (text: string) => `${ZERO_WIDTH_SPACE}${text}`;
+
 /** Draws a label. A text starting with a zero-width space is drawn as it is, without typesetting. */
 export const drawRichText = (
   context: CanvasRenderingContext2D,

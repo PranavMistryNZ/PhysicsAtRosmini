@@ -1,5 +1,7 @@
 import { BeatGame } from '../../sims/BeatGame';
+import { BeatCandidates } from '../../sims/BeatCandidates';
 import { BeatsLab } from '../../sims/BeatsLab';
+import { StringTuner } from '../../sims/StringTuner';
 
 ## Beats lab
 
@@ -24,6 +26,10 @@ $$f_{\text{beat}}=\lvert f_{1}-f_{2}\rvert$$
 
 <BeatsLab />
 
+A beat frequency alone cannot say whether the unknown note is higher or lower than the reference. Choose a beat rate, then press reveal to see which of the two candidates it was.
+
+<BeatCandidates />
+
 **What do you hear?** To humans, beats sound like one underlying tone with frequency $f_{\text{note}}=\frac{f_1+f_2}{2}$, whose loudness becomes louder and quieter at a rate equal to $f_{\text{beat}}$.
 
 For distinct beats to be heard clearly, $\lvert f_1-f_2\rvert$ usually needs to be less than about **10 Hz**. At larger differences, the ear tends to hear roughness or two separate notes rather than clear beats.
@@ -33,6 +39,30 @@ For distinct beats to be heard clearly, $\lvert f_1-f_2\rvert$ usually needs to 
 <Note>A 440 Hz reference fork and a guitar string sound together. Count the beat rate, decide whether the string is sharp (too high) or flat (too low), then tighten or loosen it until the beats stop. Fewest moves wins. Use **Listen** to hear it (headphones help).</Note>
 
 <BeatGame />
+
+#### Tune a string against a reference tone
+
+<Note>A string of length L, tension T and linear density μ has wave speed $v=\sqrt{T/\mu}$ and fundamental $f_1=\frac{v}{2L}$. Compare it with a 330 Hz reference. Change the tension, or press a finger on the string (drag the handle or use the slider) to shorten the vibrating length, until the beats stop. The **Exam working** panel follows your settings.</Note>
+
+<StringTuner />
+
+<ContentCard title="Explain it like an Excellence answer">
+
+"The two sounds have slightly different frequencies, so their waves drift in and out of phase. When the crests line up, the waves interfere constructively and the sound is loud. Half a cycle later a crest meets a trough, they interfere destructively and the sound is quiet. One loud-quiet cycle happens each time one wave gains a full cycle on the other, so the beat frequency equals the difference between the two frequencies. That means the unknown note could be the reference plus the beat frequency or minus it. A second test decides: tighten the string, or put a little mass on the fork, and see whether the beats speed up or slow down."
+
+</ContentCard>
+
+<WorkedExample title="Worked example · which way is the guitar string out?">
+
+A guitar string and a 392 Hz tuning fork are sounded together and 4 beats per second are heard. The string is tightened slightly and the beat rate rises to 6 per second. The string has tension 64.0 N and its length cannot change.
+
+Possible frequencies: 392 ± 4 = 388 Hz or 396 Hz. Tightening raises the string's frequency. The beats sped up, so the gap grew, so the string was above the fork: the original frequency was **396 Hz**.
+
+For $f=392$ Hz, $f\propto\sqrt{T}$ with $L$ and $\mu$ fixed, so $\frac{T_{\text{new}}}{T_{\text{old}}}=\left(\frac{392}{396}\right)^2=0.9799$.
+
+$T_{\text{new}}=64.0\times0.9799=62.7$ N, so loosen it by about **1.3 N**. (Keeping the tension, the length would need to rise by the factor $396/392$, about 1.0%.)
+
+</WorkedExample>
 
 <ContentCard title="Deciding between two answers">
 

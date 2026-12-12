@@ -15,7 +15,7 @@ const MARGIN = 24;
 const drawTravel = (context: Context, right: number, width: number) => {
   const length = width < NARROW_CANVAS_PX ? 44 : 120;
   arrow(context, right - length, 22, right - 6, 22, palette.yellow, 2);
-  drawRichText(context, width < NARROW_CANVAS_PX ? 'wave' : 'wave travels', right - length - 6, 26, palette.yellow, 11, 'right');
+  drawRichText(context, width < NARROW_CANVAS_PX ? 'wave' : 'wave travels', right - length - 6, 26, palette.yellow, 12, 'right');
 };
 
 const drawTransverse = ({ context, width, height }: CanvasFrame, seconds: number) => {
@@ -43,7 +43,7 @@ const drawTransverse = ({ context, width, height }: CanvasFrame, seconds: number
   const markerX = xAt(marked) - 16;
   arrow(context, markerX, mid, markerX, mid - amplitude, palette.orange, ARROW_WIDTH, HEADS);
   arrow(context, markerX, mid, markerX, mid + amplitude, palette.orange, ARROW_WIDTH, HEADS);
-  drawRichText(context, 'particle moves up and down', xAt(marked) - 24, mid + amplitude + 22, palette.orange, 11, 'left');
+  drawRichText(context, 'particle moves up and down', xAt(marked) - 24, mid + amplitude + 22, palette.orange, 12, 'left');
   drawTravel(context, right, width);
 };
 
@@ -74,7 +74,7 @@ const drawLongitudinal = ({ context, width, height }: CanvasFrame, seconds: numb
   const markedX = left + (marked / count) * span;
   arrow(context, markedX, 128, markedX - shiftMax, 128, palette.orange, ARROW_WIDTH, HEADS);
   arrow(context, markedX, 128, markedX + shiftMax, 128, palette.orange, ARROW_WIDTH, HEADS);
-  drawRichText(context, 'particle moves back and forth', Math.min(markedX - shiftMax, width - 210), 145, palette.orange, 11, 'left');
+  drawRichText(context, 'particle moves back and forth', Math.min(markedX - shiftMax, width - 210), 145, palette.orange, 12, 'left');
   drawTravel(context, right, width);
 
   // A guide from each compression down to its crest, and from each rarefaction to its trough, labelled on the graph so the label travels with it.

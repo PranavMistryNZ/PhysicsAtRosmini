@@ -1,6 +1,42 @@
 import { describe, expect, it } from 'vitest';
-import { NUCLIDES, findNuclide, massText, summarise } from './nuclides';
-import { REACTIONS, chargeTotal, grouped, nucleonTotal, reactionEnergy } from './reactions';
+import { NUCLIDES, bindingWorking, findNuclide, massText, summarise } from './nuclides';
+import { REACTIONS, chargeTotal, grouped, nucleonTotal, reactionEnergy, reactionWorking } from './reactions';
+
+const allText = (steps: readonly { title: string; text: string }[]) => steps.map(({ text }) => text).join(' ');
+
+describe('reactionWorking', () => {
+  it('sets out fusion working with 17.6 MeV and no beta note', () => {
+    const steps = reactionWorking(REACTIONS[0]);
+    const text = allText(steps);
+
+    expect(steps.map(({ title }) => title)).toEqual(['Balance', 'Mass before and after', 'Mass defect', 'Convert to kg', 'Energy in joules', 'Energy in MeV', 'Sense check']);
+    expect(text).toContain('2 + 3 = 5');
+    expect(text).toContain('17.59');
+    expect(text).not.toContain('atomic masses');
+  });
+
+  it('notes that atomic masses already include the electron in beta decay', () => {
+    const text = allText(reactionWorking(REACTIONS.find(({ name }) => name.startsWith('Beta-minus'))!));
+
+    expect(text).toContain('atomic masses');
+    expect(text).toContain('0.156');
+  });
+});
+
+describe('bindingWorking', () => {
+  it('sends a light nuclide to fusion', () => {
+    const text = allText(bindingWorking(findNuclide('He-4')));
+
+    expect(text).toContain('N = A - Z = 4 - 2 = 2');
+    expect(text).toContain('28.3');
+    expect(text).toContain('fusion');
+  });
+
+  it('sends a heavy nuclide to fission and gives iron-56 its 492.2 MeV', () => {
+    expect(allText(bindingWorking(findNuclide('U-235')))).toContain('fission');
+    expect(allText(bindingWorking(findNuclide('Fe-56')))).toContain('492.2');
+  });
+});
 
 const reaction = (name: string) => REACTIONS.find((candidate) => candidate.name.startsWith(name))!;
 

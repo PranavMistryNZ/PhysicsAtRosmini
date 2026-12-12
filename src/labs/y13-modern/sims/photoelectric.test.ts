@@ -17,6 +17,7 @@ import {
   fitLine,
   maxKineticEnergy,
   photocurrent,
+  photoelectricWorking,
   stoppingVoltage,
 } from './photoelectric';
 
@@ -120,6 +121,33 @@ describe('fitLine', () => {
   it('needs two points at different frequencies', () => {
     expect(fitLine([{ frequency: 5e14, kinetic: 1 }])).toBeUndefined();
     expect(fitLine([{ frequency: 5e14, kinetic: 1 }, { frequency: 5e14, kinetic: 1.1 }])).toBeUndefined();
+  });
+});
+
+describe('photoelectricWorking', () => {
+  const SODIUM = 2.28;
+
+  it('works through to the stopping voltage when hf is above the work function', () => {
+    const steps = photoelectricWorking(7.5e14, SODIUM);
+    const kinetic = maxKineticEnergy(7.5e14, SODIUM).toPrecision(3);
+
+    expect(steps.map((step) => step.title)).toEqual([
+      'Photon energy',
+      'Work function and threshold',
+      'Compare hf with the work function',
+      'Maximum kinetic energy',
+      'Stopping voltage',
+      'Sense check',
+    ]);
+    expect(steps[3]?.text).toContain(kinetic);
+    expect(steps[4]?.text).toContain(`${kinetic}\\,\\mathrm{V}`);
+  });
+
+  it('stops at the comparison when hf is below the work function', () => {
+    const steps = photoelectricWorking(3e14, SODIUM);
+
+    expect(steps.map((step) => step.title)).toEqual(['Photon energy', 'Work function and threshold', 'Compare hf with the work function']);
+    expect(steps[2]?.text).toContain('no electrons are emitted');
   });
 });
 

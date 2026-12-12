@@ -26,6 +26,7 @@ import {
   dragVoltage,
   maxKineticEnergy,
   photocurrent,
+  photoelectricWorking,
   photonEnergy,
   stoppingVoltage,
   thresholdFrequency,
@@ -44,6 +45,7 @@ import {
   type YAxisQuantity,
 } from './photoelectricDrawing';
 import { SimLegend } from '../../../simulation/SimLegend';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
 
 const DEFAULT_FREQUENCY_UNITS = 7.5;
 const DEFAULT_INTENSITY = 60;
@@ -382,6 +384,7 @@ export const PhotoelectricSim = () => {
             </>
           )}
         </Readout>
+        <WorkingSteps steps={photoelectricWorking(frequency, workFunction)} />
         {graphMode === 'frequency' && (
           <Readout sx={{ borderLeftColor: palette.yellow }}>
             <FitReadout points={points} workFunction={workFunction} yAxis={yAxis} />
