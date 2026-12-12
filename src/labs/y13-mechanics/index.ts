@@ -46,7 +46,7 @@ const lab: LabDefinition = {
       view('check', "Quick Check", lazy(() => import('./views/rot/check.mdx'))),
       view('problems', "Problems", lazy(() => import('./views/rot/problems.mdx'))),
       view('apps', "Applications", lazy(() => import('./views/rot/apps.mdx'))),
-      view('jump', "Roundabout Lab", lazy(() => import('./views/rot/jump.mdx'))),
+      view('jump', "Space Station Lab", lazy(() => import('./views/rot/jump.mdx'))),
     ]),
     topic('osc', "OSCILLATING SYSTEMS", "Oscillating systems", { dark: '#c5a2ff', light: '#68409a' }, [
       view('intro', "Introduction", lazy(() => import('./views/osc/intro.mdx'))),

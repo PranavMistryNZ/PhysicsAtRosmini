@@ -1,3 +1,5 @@
+import { texNumber as n } from '../../../simulation/texNumber';
+import type { WorkingStep } from '../../../simulation/WorkingSteps';
 import { G0 } from './mechCommon';
 
 export const ARC_ANGLE = (22 * Math.PI) / 180;
@@ -46,6 +48,38 @@ const pathOfX = (p: RiseParams, x: number) => {
 export const middleForce = (p: RiseParams) => p.m * (G0 + (p.dip ? 1 : -1) * ((p.v * p.v) / p.r));
 
 export const leavesRoad = (p: RiseParams) => !p.dip && p.v * p.v >= G0 * p.r;
+
+const supportStep = (p: RiseParams): WorkingStep => {
+  const weight = p.m * G0;
+  const centripetal = (p.m * p.v * p.v) / p.r;
+  if (p.dip) return { title: 'Support force', text: `$N = mg + \\frac{mv^{2}}{r} = ${n(weight)} + ${n(centripetal)} = ${n(weight + centripetal)}\\ \\text{N}$.` };
+  if (leavesRoad(p)) return { title: 'Support force', text: `$N = mg - \\frac{mv^{2}}{r} = ${n(weight)} - ${n(centripetal)} = ${n(weight - centripetal)}\\ \\text{N}$. This is not positive, so the road cannot push: **the car leaves the road**, $N = 0$.` };
+
+  return { title: 'Support force', text: `$N = mg - \\frac{mv^{2}}{r} = ${n(weight)} - ${n(centripetal)} = ${n(weight - centripetal)}\\ \\text{N}$, so the car stays on the road.` };
+};
+
+const limitStep = (p: RiseParams): WorkingStep => {
+  const vMax = Math.sqrt(G0 * p.r);
+
+  if (p.dip) return { title: 'Speed limit', text: 'In a dip the support force is always bigger than the weight, so the car never leaves the road. Faster means heavier: the road pushes harder.' };
+
+  return { title: 'Speed limit', text: `The car just leaves the road when $N = 0$: $mg = \\frac{mv^{2}}{r}$, so $v_{\\text{max}} = \\sqrt{gr} = \\sqrt{${n(G0)} \\times ${n(p.r)}} = ${n(vMax)}\\ \\text{m s}^{-1}$. Your $v = ${n(p.v)}\\ \\text{m s}^{-1}$ is ${p.v >= vMax ? '**faster**, so the car leaves the road.' : 'slower, so it stays on.'}` };
+};
+
+/** Exam working for a car over a rise or through a dip, from the road shape, speed, radius and mass. */
+export const riseWorking = (p: RiseParams): WorkingStep[] => {
+  const weight = p.m * G0;
+  const felt = Math.max(0, middleForce(p)) / weight;
+
+  return [
+    { title: 'Direction of the net force', text: p.dip ? 'At the bottom of a dip the centre of the circle is **above** the car, so the net force is **upwards**: $N - mg = \\frac{mv^{2}}{r}$.' : 'At the top of a rise the centre of the circle is **below** the car, so the net force is **downwards**: $mg - N = \\frac{mv^{2}}{r}$.' },
+    { title: 'Weight and centripetal force', text: `$mg = ${n(p.m)} \\times ${n(G0)} = ${n(weight)}\\ \\text{N}$. $\\frac{mv^{2}}{r} = \\frac{${n(p.m)} \\times ${n(p.v)}^{2}}{${n(p.r)}} = ${n((p.m * p.v * p.v) / p.r)}\\ \\text{N}$.` },
+    supportStep(p),
+    { title: 'How heavy you feel', text: `$\\frac{N}{mg} = ${n(felt)}$: the passengers feel ${felt > 1 ? 'heavier' : felt > 0 ? 'lighter' : 'weightless'} than normal.` },
+    limitStep(p),
+    { title: 'Mass cancels', text: 'Every term has $m$, so $\\frac{N}{mg} = 1 \\pm \\frac{v^{2}}{rg}$ does not depend on the mass of the car.' },
+  ];
+};
 
 export const advance = (run: RiseRun, p: RiseParams, seconds: number) => {
   const dt = seconds * TIME_SCALE;

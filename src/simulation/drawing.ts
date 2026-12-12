@@ -5,15 +5,33 @@ type Context = CanvasRenderingContext2D;
 
 export type Point = readonly [number, number];
 export type PlotArea = { readonly x: number; readonly y: number; readonly width: number; readonly height: number };
-export type PlotRange = { readonly xMin: number; readonly xMax: number; readonly yMin: number; readonly yMax: number };
+export type PlotRange = {
+  readonly xMin: number;
+  readonly xMax: number;
+  readonly yMin: number;
+  readonly yMax: number;
+  /** Data units between vertical grid lines, counted from xMin. Absent to split the width into quarters. */
+  readonly xStep?: number;
+};
 export type PlotLabels = {
   readonly y: string;
   readonly x?: string;
   /** Formats the numbers shown at the top and bottom of the y axis. Absent for no numbers. */
   readonly formatY?: (value: number) => string;
+  /** Formats the numbers shown at the two ends of the x axis, below it. Absent for no numbers. */
+  readonly formatX?: (value: number) => string;
 };
 
+/** Major grid lines across each axis, ends included. */
 const GRID_LINES = 5;
+const PAPER_MINOR = 'rgba(140,160,210,.09)';
+const PAPER_MAJOR = 'rgba(140,160,210,.24)';
+/** Minor squares per major square, most first; the first that keeps minor lines this far apart is used. */
+const MINOR_SPLITS = [5, 2];
+const SMALLEST_MINOR_PX = 6;
+const STEP_TOLERANCE = 1e-9;
+/** From the bottom of the plot to the baseline of the x axis numbers, in pixels. */
+const X_NUMBER_GAP = 13;
 const DEFAULT_LINE_WIDTH = 1;
 const AXIS_LINE_WIDTH = 1.3;
 const DEFAULT_PATH_WIDTH = 2.4;
@@ -39,17 +57,26 @@ export const line = (context: Context, x1: number, y1: number, x2: number, y2: n
   context.setLineDash([]);
 };
 
-/** Draws the grid, axes and labels of a graph and returns the maps from data to canvas positions. */
+/** Values from `min` to `max`, inclusive, `step` apart and counted from `min`. */
+const stepsFrom = (min: number, max: number, step: number) => Array.from({ length: Math.floor((max - min) / step + STEP_TOLERANCE) + 1 }, (_, index) => min + index * step);
+
+const minorSplit = (majorPixels: number) => MINOR_SPLITS.find((split) => majorPixels / split >= SMALLEST_MINOR_PX) ?? 1;
+
+/** Draws graph paper (major and minor squares), axes and labels of a graph and returns the maps from data to canvas positions. */
 export const plotFrame = (context: Context, area: PlotArea, range: PlotRange, labels: PlotLabels) => {
   const { x, y, width, height } = area;
   const { xMin, xMax, yMin, yMax } = range;
   const toX = (value: number) => x + ((value - xMin) / (xMax - xMin)) * width;
   const toY = (value: number) => y + ((yMax - value) / (yMax - yMin)) * height;
 
-  for (let i = 0; i < GRID_LINES; i++) {
-    const gridY = y + (height * i) / (GRID_LINES - 1);
-    line(context, x, gridY, x + width, gridY, palette.grid, DEFAULT_LINE_WIDTH);
-  }
+  const xStep = range.xStep ?? (xMax - xMin) / (GRID_LINES - 1);
+  const yStep = (yMax - yMin) / (GRID_LINES - 1);
+  const drawGrid = (xGap: number, yGap: number, color: string) => {
+    stepsFrom(xMin, xMax, xGap).forEach((value) => line(context, toX(value), y, toX(value), y + height, color));
+    stepsFrom(yMin, yMax, yGap).forEach((value) => line(context, x, toY(value), x + width, toY(value), color));
+  };
+  drawGrid(xStep / minorSplit(toX(xMin + xStep) - x), yStep / minorSplit(height / (GRID_LINES - 1)), PAPER_MINOR);
+  drawGrid(xStep, yStep, PAPER_MAJOR);
 
   const crossesZero = yMin < 0 && yMax > 0;
   const axisY = crossesZero ? toY(0) : y + height;
@@ -62,6 +89,10 @@ export const plotFrame = (context: Context, area: PlotArea, range: PlotRange, la
     drawRichText(context, labels.formatY(yMin), x - 4, y + height, palette.muted, 10, 'right', 'middle');
   }
   if (labels.x) drawRichText(context, labels.x, x + width - 3, y + height - 5, palette.muted, 10, 'right');
+  if (labels.formatX) {
+    drawRichText(context, labels.formatX(xMin), x, y + height + X_NUMBER_GAP, palette.muted, 10, 'center');
+    drawRichText(context, labels.formatX(xMax), x + width, y + height + X_NUMBER_GAP, palette.muted, 10, 'center');
+  }
 
   return { toX, toY };
 };
@@ -69,9 +100,6 @@ export const plotFrame = (context: Context, area: PlotArea, range: PlotRange, la
 /** Squares of graph paper: major lines every `xStep` and `yStep` data units, each square split into `minorPerStep` minor squares. */
 export type PaperGrid = { readonly xStep: number; readonly yStep: number; readonly minorPerStep: number };
 
-const PAPER_MINOR = 'rgba(140,160,210,.09)';
-const PAPER_MAJOR = 'rgba(140,160,210,.24)';
-const STEP_TOLERANCE = 1e-9;
 const AXIS_HEAD = 8;
 
 /** Whole multiples of `step` from `min` to `max`, inclusive. */

@@ -47,11 +47,8 @@ export const GraphSim = () => {
     const h = (H - 80) / 2;
     const y2 = PLOT_TOP + h + 38;
     layout.current = { x, width: w, height: h };
-    const g1 = plotFrame(c, { x, y: PLOT_TOP, width: w, height: h }, { xMin: 0, xMax: GRAPH_SECONDS, yMin: -FLUX_RANGE, yMax: FLUX_RANGE }, { y: 'Φ (mWb)', formatY: (value) => `${value} mWb` });
-    for (let t = 0; t <= GRAPH_SECONDS; t++) {
-      drawRichText(c, `${t} s`, g1.toX(t), PLOT_TOP + h + 13, palette.muted, 10, 'center');
-      line(c, g1.toX(t), PLOT_TOP, g1.toX(t), PLOT_TOP + h, palette.grid, 1);
-    }
+    const g1 = plotFrame(c, { x, y: PLOT_TOP, width: w, height: h }, { xMin: 0, xMax: GRAPH_SECONDS, yMin: -FLUX_RANGE, yMax: FLUX_RANGE, xStep: 1 }, { y: 'Φ (mWb)', formatY: (value) => `${value} mWb` });
+    for (let t = 0; t <= GRAPH_SECONDS; t++) drawRichText(c, `${t} s`, g1.toX(t), PLOT_TOP + h + 13, palette.muted, 10, 'center');
 
     const flux: [number, number][] = [];
     for (let t = 0; t <= GRAPH_SECONDS + 0.0001; t += 0.02) flux.push([t, fluxAt(t, preset, values.current)]);
@@ -71,8 +68,7 @@ export const GraphSim = () => {
     let peak = 0;
     for (let t = 0; t < GRAPH_SECONDS; t += 0.01) peak = Math.max(peak, Math.abs(emfAt(t, turns, preset, values.current)));
     const scale = nice(Math.max(peak * 1.15, 0.01));
-    const g2 = plotFrame(c, { x, y: y2, width: w, height: h }, { xMin: 0, xMax: GRAPH_SECONDS, yMin: -scale, yMax: scale }, { y: 'ε (V)', x: 'time / s', formatY: (value) => eng(value, 'V', 2) });
-    for (let t = 0; t <= GRAPH_SECONDS; t++) line(c, g2.toX(t), y2, g2.toX(t), y2 + h, palette.grid, 1);
+    const g2 = plotFrame(c, { x, y: y2, width: w, height: h }, { xMin: 0, xMax: GRAPH_SECONDS, yMin: -scale, yMax: scale, xStep: 1 }, { y: 'ε (V)', x: 'time / s', formatY: (value) => eng(value, 'V', 2) });
     if (isHidden) {
       c.fillStyle = 'rgba(20,28,48,.92)';
       c.fillRect(x + 1, y2 + 1, w - 2, h - 2);

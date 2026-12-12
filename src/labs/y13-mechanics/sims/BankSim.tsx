@@ -3,22 +3,30 @@ import { ControlBar, SliderControl } from '../../../simulation/controls';
 import { arrow, clear } from '../../../simulation/drawing';
 import { fixed } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
-import { drawRichText } from '../../../simulation/richText';
+import { drawRichText, drawRichTextOnBackdrop, plain as plainText } from '../../../simulation/richText';
 import { SimLegend } from '../../../simulation/SimLegend';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
-import { bankForces, CAR_MASS, designSpeed, MAX_SPEED, radiansOf, type BankParams } from './bank';
-import { ActionButton, ButtonRow, MechReadout } from './MechControls';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
+import { bankForces, bankWorking, CAR_MASS, designSpeed, FRICTION_THRESHOLD, MAX_SPEED, radiansOf, type BankParams } from './bank';
+import { ActionButton, ButtonRow, MechReadout, ToggleBox } from './MechControls';
 import { G0, isNarrow, panel, plain } from './mechCommon';
 
 const DEFAULTS: BankParams = { degrees: 20, v: 18, r: 90 };
 const NET_COLOUR = '#8fd694';
-const LEGEND = [
+const NET_WIDTH = 4.5;
+const NET_HEAD = 13;
+const NET_OUTLINE = 5;
+/** Half the car's drawn width plus a margin, in pixels. */
+const CAR_CLEARANCE = 42;
+/** Road depth below its centre on a narrow screen: below the low edge of the steepest bank. */
+const NARROW_ROAD_DEPTH = 125;
+const PANEL_GAP = 12;
+const EXAM_LEGEND = [
   { color: palette.red, label: 'Weight' },
   { color: palette.cyan, label: 'Support force' },
-  { color: palette.pink, label: 'Friction needed' },
   { color: NET_COLOUR, label: 'Net force (horizontal)' },
 ];
-const FRICTION_THRESHOLD = CAR_MASS * 0.05;
+const FRICTION_LEGEND = [...EXAM_LEGEND, { color: palette.pink, label: 'Friction needed' }];
 
 const readoutLines = (p: BankParams) => {
   const { centripetal, support, friction } = bankForces(p);
@@ -44,12 +52,14 @@ const draw = ({ context, width, height }: CanvasFrame, p: BankParams) => {
   const len = lw * 0.8;
   const dx = (Math.cos(theta) * len) / 2;
   const dy = (Math.sin(theta) * len) / 2;
+  // On a narrow screen the vector diagram sits below the road, so the road stops above it.
+  const roadBottom = narrow ? base + NARROW_ROAD_DEPTH : height;
   context.fillStyle = '#2a3348';
   context.beginPath();
   context.moveTo(cx - dx, base + dy);
   context.lineTo(cx + dx, base - dy);
-  context.lineTo(cx + dx, height);
-  context.lineTo(cx - dx, height);
+  context.lineTo(cx + dx, roadBottom);
+  context.lineTo(cx - dx, roadBottom);
   context.closePath();
   context.fill();
   context.strokeStyle = '#8a96b0';
@@ -94,15 +104,22 @@ const draw = ({ context, width, height }: CanvasFrame, p: BankParams) => {
     plain(context, 'friction', carX + fdx + (fdx < 0 ? -52 : 6), carY + fdy + 16, palette.pink, 12);
   }
   if (centripetal > 0.01) {
-    arrow(context, carX, carY, carX - CAR_MASS * centripetal * fs, carY, NET_COLOUR, 3.4);
-    plain(context, 'net force', carX - CAR_MASS * centripetal * fs, carY - 8, NET_COLOUR, 12, 'left');
+    const netTipX = carX - CAR_MASS * centripetal * fs;
+    // Drawn over the car body, so a dark outline keeps it visible against the paint.
+    arrow(context, carX, carY, netTipX, carY, palette.background, NET_WIDTH + NET_OUTLINE, NET_HEAD + NET_OUTLINE);
+    arrow(context, carX, carY, netTipX, carY, NET_COLOUR, NET_WIDTH, NET_HEAD);
+    // Beyond the tip and clear of the car body, so a short arrow does not put the label on the car.
+    const labelX = Math.min(netTipX, carX - CAR_CLEARANCE) - 6;
+    drawRichTextOnBackdrop(context, plainText('net force'), labelX, carY + 4, NET_COLOUR, 12, palette.background, 'right');
   }
 
+  const panelLeft = narrow ? 10 : lw + 10;
+  const panelTop = narrow ? roadBottom + PANEL_GAP : 20;
   const vx0 = narrow ? width / 2 + 40 : lw + (width - lw) * 0.62;
-  const vy0 = narrow ? base + 70 : 70;
+  const vy0 = panelTop + 50;
   const fs2 = narrow ? fs : Math.min(((height - 150) / weight) * 0.9, fs * 1.6);
-  if (!narrow) panel(context, lw + 10, 20, width - lw - 20, height - 40);
-  plain(context, 'Vector sum (nose to tail)', narrow ? 20 : lw + 22, narrow ? base + 60 : 40, palette.ink, 12);
+  panel(context, panelLeft, panelTop, width - panelLeft - 10, height - panelTop - 10);
+  plain(context, 'Vector sum (nose to tail)', panelLeft + 12, panelTop + 20, palette.ink, 12);
   let x = vx0;
   let y = vy0;
   arrow(context, x, y, x, y + weight * fs2, palette.red, 2.6);
@@ -117,35 +134,45 @@ const draw = ({ context, width, height }: CanvasFrame, p: BankParams) => {
   }
   arrow(context, vx0, vy0, x, y, NET_COLOUR, 3.2);
   drawRichText(context, 'mg', vx0 + 6, vy0 + (weight * fs2) / 2, palette.red, 12);
-  plain(context, 'resultant = net force', Math.min(vx0, x), vy0 + 18, NET_COLOUR, 11, 'left');
+  plain(context, 'resultant = net force', (vx0 + x) / 2, vy0 - 10, NET_COLOUR, 11, 'center');
 };
 
 export const BankSim = () => {
   const [p, setP] = useState(DEFAULTS);
   const [vStep, setVStep] = useState(1);
+  // The exam only asks about the design speed, so other speeds and friction are an opt-in extension.
+  const [isBeyondExam, setIsBeyondExam] = useState(false);
+  const shown = isBeyondExam ? p : { ...p, v: designSpeed(p.r, p.degrees) };
+  const goAtDesignSpeed = () => {
+    setVStep(0.1);
+    setP({ ...p, v: Math.min(MAX_SPEED, designSpeed(p.r, p.degrees)) });
+  };
 
   return (
     <div>
       <SimulationCanvas
-        label="Rear view of a car on a banked road with weight, support force and friction, and a vector diagram showing the horizontal net force"
+        label="Rear view of a car on a banked road with weight, support force and any friction needed, and a vector diagram showing the horizontal net force"
         height={{ wide: 360, narrow: 520 }}
-        onDraw={(frame) => draw(frame, p)}
+        onDraw={(frame) => draw(frame, shown)}
       />
-      <SimLegend items={LEGEND} />
+      <SimLegend items={isBeyondExam ? FRICTION_LEGEND : EXAM_LEGEND} />
       <ControlBar>
         <SliderControl label="Bank angle, θ" value={p.degrees} text={`${p.degrees}°`} min={0} max={45} step={1} onChange={(degrees) => setP({ ...p, degrees })} />
-        <SliderControl label="Speed, v" value={p.v} text={`${p.v} m s⁻¹`} min={0} max={MAX_SPEED} step={vStep} onChange={(v) => setP({ ...p, v })} />
         <SliderControl label="Radius of the curve, r" value={p.r} text={`${p.r} m`} min={20} max={200} step={5} onChange={(r) => setP({ ...p, r })} />
+        {isBeyondExam && <SliderControl label="Speed, v" value={p.v} text={`${p.v} m s⁻¹`} min={0} max={MAX_SPEED} step={vStep} onChange={(v) => setP({ ...p, v })} />}
         <ButtonRow>
-          <ActionButton
-            label="Go at the design speed"
-            onClick={() => {
-              setVStep(0.1);
-              setP({ ...p, v: Math.min(MAX_SPEED, designSpeed(p.r, p.degrees)) });
+          <ToggleBox
+            label="Beyond the exam: other speeds, with friction"
+            checked={isBeyondExam}
+            onChange={(checked) => {
+              setIsBeyondExam(checked);
+              if (checked) goAtDesignSpeed();
             }}
           />
+          {isBeyondExam && <ActionButton label="Go at the design speed" onClick={goAtDesignSpeed} />}
         </ButtonRow>
-        <MechReadout lines={readoutLines(p)} />
+        <MechReadout lines={readoutLines(shown)} />
+        <WorkingSteps steps={bankWorking(shown)} />
       </ControlBar>
     </div>
   );

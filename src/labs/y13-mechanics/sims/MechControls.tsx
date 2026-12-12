@@ -24,8 +24,10 @@ export const MechReadout = ({ lines }: { readonly lines: readonly string[] }) =>
 
 export const ButtonRow = ({ children }: { readonly children: ReactNode }) => <Box sx={{ gridColumn: '1 / -1', display: 'flex', flexWrap: 'wrap', gap: 1 }}>{children}</Box>;
 
-export const ActionButton = ({ label, onClick }: { readonly label: string; readonly onClick: () => void }) => (
-  <Button variant="outlined" size="small" onClick={onClick}>
+type ActionButtonProps = { readonly label: string; readonly onClick: () => void; readonly isDisabled?: boolean };
+
+export const ActionButton = ({ label, onClick, isDisabled = false }: ActionButtonProps) => (
+  <Button variant="outlined" size="small" onClick={onClick} disabled={isDisabled}>
     {label}
   </Button>
 );

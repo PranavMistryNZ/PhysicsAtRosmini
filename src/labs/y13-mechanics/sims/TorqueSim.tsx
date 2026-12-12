@@ -5,9 +5,10 @@ import { fixed, nice } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { SimLegend } from '../../../simulation/SimLegend';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { ActionButton, ButtonRow, MechReadout, ToggleBox } from './MechControls';
 import { circle, G0, isNarrow, plain, TAU } from './mechCommon';
-import { accelerationOf, advance, DROP, inertia, newRun, toMetres, WHEEL_INERTIA, type TorquePoint, type TorqueRun } from './torque';
+import { accelerationOf, advance, DROP, inertia, newRun, toMetres, torqueWorking, WHEEL_INERTIA, type TorquePoint, type TorqueRun } from './torque';
 
 const DEFAULTS = { m: 0.5, r: 4, d: 20, friction: false };
 const MAX_PREVIOUS_RUNS = 4;
@@ -150,6 +151,7 @@ export const TorqueSim = () => {
         </ButtonRow>
         <ToggleBox label="Include friction at the axle (0.02 N m)" checked={params.friction} onChange={(friction) => change({ friction })} />
         <MechReadout lines={readoutLines(run.current, p)} />
+        <WorkingSteps steps={torqueWorking(p)} />
       </ControlBar>
     </div>
   );

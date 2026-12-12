@@ -1,16 +1,17 @@
 import { SpinSim } from '../../sims/SpinSim';
 
-<SectionIdentity number="3.3" title="Angular momentum">A spinning skater pulls in her arms: $L$ stays the same, $\omega$ and $E_{k}$ do not.</SectionIdentity>
+<SectionIdentity number="3.3" title="Angular momentum">A turntable: motor torque, friction counter-torque, and $L$ staying the same when the mass changes.</SectionIdentity>
 
-## Angular momentum lab
+## Turntable lab
 
-Seen from above, a skater spins on smooth ice holding a 2.0 kg mass in each hand. Drag the slider (or press <strong>Pull in</strong> and <strong>Push out</strong>) to move her hands. No external torque acts, so her angular momentum stays the same. Watch the angular velocity and the kinetic energy.
+Seen from above, a motor spins up a turntable disc (mass 2.0 kg, radius 0.15 m). Pick a speed (33, 45 or 78 rpm) and press <strong>Start motor</strong>: it spins the disc up in the time you choose. Drag the needle onto the disc to add a friction counter-torque, and drag the small mass onto the disc. Press <strong>Motor off</strong> and then move the mass to see $\omega$ change while $L$ stays the same. Every slider has a matching drag on the canvas.
 
 <SpinSim />
 
 ### Look for these ideas
 
-- <strong>$L = I\omega$ stays constant</strong> (the green bar) when the ice is smooth. Pull the masses in, $I$ drops and $\omega$ rises in proportion.
-- <strong>Kinetic energy rises</strong> when she pulls in: $E_{k} = L^{2}/2I$. The extra energy comes from the work her arms do pulling the masses inwards against their tendency to fly outwards.
-- Push out again and she slows down; the kinetic energy goes back into her muscles (as heat).
-- Tick <strong>friction</strong>: now there is an external torque, so $L$ slowly falls. Conservation of angular momentum only holds with no external torque.
+- <strong>Convert rpm first:</strong> $\omega = \text{rpm} \times 2\pi / 60$. The disc has $I = \tfrac{1}{2}MR^{2}$, and $E_{k} = \tfrac{1}{2}I\omega^{2}$.
+- <strong>Spin-up:</strong> $\omega_f = \alpha t$ from rest, so $\alpha = \omega_f/t$, and the motor gives $\tau = I\alpha$. The turns made are $\theta = \tfrac{1}{2}\alpha t^{2}$ divided by $2\pi$.
+- <strong>The needle's counter-torque is $F r$.</strong> The same friction force at a larger radius is a larger torque, so the motor must work harder (see the two torque bars).
+- <strong>Motor off:</strong> with no external torque $L = I\omega$ is constant. A mass dragged outwards adds $mr^{2}$ to $I$, so $\omega$ falls. Pull it in and $\omega$ rises.
+- With the needle down and the motor off, friction is an external torque, so $L$ slowly falls.

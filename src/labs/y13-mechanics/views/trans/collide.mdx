@@ -1,16 +1,19 @@
-import { CollisionSim } from '../../sims/CollisionSim';
+import { CollisionViews } from '../../sims/CollisionViews';
 
-<SectionIdentity number="1.2" title="Collision lab">Two pucks on an air table: watch momentum add as vectors while the centre of mass glides on.</SectionIdentity>
+<SectionIdentity number="1.2" title="Collision lab">Build momentum vector diagrams by hand, then watch two pucks on an air table add momentum as vectors.</SectionIdentity>
 
 ## Collision lab
 
-Puck 1 slides towards puck 2. Change the masses, the speed, how off-centre the hit is and how bouncy the collision is, then press <strong>Run</strong>. In <strong>Explosion</strong> mode one puck splits into two. Tick the boxes to see the momentum vectors and the centre of mass (✚).
+Two tabs. <strong>Vector builder</strong>: drag the arrows to build the diagram the way an exam answer does. Grab an arrow's <strong>tail</strong> (or its body) to move it, and its <strong>head</strong> to resize and turn it. Press <strong>Check</strong> and the lab says what is wrong. <strong>Collision lab</strong>: puck 1 slides towards puck 2. Change the masses, the speed, how off-centre the hit is and how bouncy the collision is, then press <strong>Run</strong>. In <strong>Explosion</strong> mode one puck splits into two.
 
-<CollisionSim />
+<CollisionViews />
 
 ### Look for these ideas
 
-- <strong>The green total never changes.</strong> Before, during and after the collision, the momentum vectors of the two pucks add to the same total. The panel on the right draws the "after" vectors nose to tail so you can see the triangle close.
+- <strong>Change in momentum:</strong> $\Delta p = p_{f} - p_{i} = p_{f} + (-p_{i})$. Reverse $p_{i}$, then draw $p_{f}$ nose to tail. The arrow that closes the triangle is $\Delta p$. For perpendicular arrows use Pythagoras, and state the angle with a reference such as "north of east".
+- <strong>Impulse:</strong> $F\Delta t = \Delta p$, so $\Delta t = \Delta p / F$. A speed that stays the same can still be a big change of momentum, because the direction changed.
+- <strong>2D collision:</strong> with no external force the total momentum is conserved, so $p_{A}' + p_{B}'$ equals the total before. Draw the triangle, close it to find $p_{B}'$, then $v_{B} = p_{B}'/m_{B}$.
+- <strong>The green total never changes</strong> in the collision lab. Before, during and after, the momentum vectors of the two pucks add to the same total.
 - <strong>The centre of mass ignores the collision.</strong> Its path is a straight line at steady speed, through the collision and even through an explosion.
 - Set equal masses, bounciness 1 and any off-centre hit: the pucks always leave at <strong>90°</strong> to each other.
 - Set bounciness 0: the pucks stick together. Momentum is still conserved, but kinetic energy is lost.
