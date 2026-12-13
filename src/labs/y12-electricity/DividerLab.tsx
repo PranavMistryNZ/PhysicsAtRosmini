@@ -2,14 +2,16 @@ import Typography from '@mui/material/Typography';
 import { useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../components/content/MathText';
 import { ControlBar, Readout, SelectControl, SliderControl } from '../../simulation/controls';
-import { CELL_LONG_PLATE_OFFSET_PX, CELL_SHORT_PLATE_OFFSET_PX, WIRE, cellV, resistorV } from '../../simulation/circuitDrawing';
-import { arrow, clear, line } from '../../simulation/drawing';
+import { arrow, clear } from '../../simulation/drawing';
 import { fmt } from '../../simulation/format';
 import { drawGrip } from '../../simulation/grip';
 import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { texNumber } from '../../simulation/texNumber';
+import { RESISTOR_LENGTH_PX, TEACHING_ARROW_COLOR } from './circuitStyle';
+import { drawResistor, drawSupply, junction, strokeWire, voltageArrowAcross } from './meterDrawing';
+import { TeachingToggle } from './TeachingToggle';
 import { DIVIDER_STEP_OHMS, LOAD_OPTIONS, MAX_DIVIDER_OHMS, MAX_SUPPLY_VOLTS, MIN_DIVIDER_OHMS, MIN_SUPPLY_VOLTS, dividerReadings, splitTotal } from './voltageDivider';
 
 const MIN_BAR_FRACTION = 0.05;
@@ -23,6 +25,7 @@ export const DividerLab = () => {
   const [supplyVolts, setSupplyVolts] = useState(12);
   const [r1, setR1] = useState(600);
   const [r2, setR2] = useState(300);
+  const [isTeaching, setIsTeaching] = useState(true);
   const bar = useRef<Bar>({ x: 0, handleY: 0, top: 0, bottom: 1 });
   const isDragging = useRef(false);
 
@@ -32,65 +35,51 @@ export const DividerLab = () => {
   const draw = ({ context, width, height }: CanvasFrame) => {
     clear(context, width, height);
     const isNarrow = width < NARROW_WIDTH_PX;
-    const x0 = isNarrow ? 52 : width * 0.1;
+    const x0 = isNarrow ? 70 : width * 0.1;
     const x1 = isNarrow ? width * 0.42 : width * 0.34;
     const yTop = 50;
     const yBottom = height - 60;
     const yMiddle = (yTop + yBottom) / 2;
 
-    context.strokeStyle = WIRE;
-    context.lineWidth = 2;
-    context.beginPath();
-    context.moveTo(x0, yMiddle - CELL_LONG_PLATE_OFFSET_PX);
-    context.lineTo(x0, yTop);
-    context.lineTo(x1, yTop);
-    context.lineTo(x1, yBottom);
-    context.lineTo(x0, yBottom);
-    context.lineTo(x0, yMiddle + CELL_SHORT_PLATE_OFFSET_PX);
-    context.stroke();
-    cellV(context, x0, yMiddle, '');
-    drawRichText(context, `${supplyVolts} V`, x0 - 18, yMiddle + 4, palette.muted, 11, 'right');
+    drawSupply(context, x0, yTop, yBottom, isTeaching, `${supplyVolts} V`);
+    strokeWire(context, [[x0, yTop], [x1, yTop], [x1, yBottom], [x0, yBottom]]);
 
     const resistor = (y: number, name: string, ohms: number, volts: number, color: string) => {
-      context.fillStyle = palette.background;
-      context.fillRect(x1 - 8, y - 26, 16, 52);
-      resistorV(context, x1, y - 26, 52, '');
-      drawRichText(context, `${name} = ${ohms} Ω`, x1 - 16, y - 2, palette.muted, 10, 'right');
-      drawRichText(context, `${fmt(volts, 3)} V`, x1 - 16, y + 12, color, 11, 'right');
+      drawResistor(context, x1, y, RESISTOR_LENGTH_PX, true);
+      drawRichText(context, `${name} = ${ohms} Ω`, x1 - 16, y - 2, palette.ink, 11, 'right');
+      drawRichText(context, `${fmt(volts, 3)} V`, x1 - 16, y + 12, isTeaching ? color : palette.ink, 11, 'right');
     };
     resistor(yTop + (yMiddle - yTop) / 2, 'R₁', r1, topVolts, palette.violet);
     resistor(yMiddle + (yBottom - yMiddle) / 2, 'R₂', r2, outputVolts, palette.orange);
 
     const outputX = x1 + (isNarrow ? 40 : 70);
     const outputMiddle = (yMiddle + yBottom) / 2;
-    line(context, x1, yMiddle, outputX, yMiddle, palette.orange, 2);
-    line(context, x1, yBottom, outputX, yBottom, palette.orange, 2);
-    context.fillStyle = palette.orange;
-    for (const y of [yMiddle, yBottom]) {
-      context.beginPath();
-      context.arc(outputX, y, 4, 0, Math.PI * 2);
-      context.fill();
-    }
-    drawRichText(context, 'V out', outputX + 8, outputMiddle - 4, palette.orange, 11);
-    drawRichText(context, `${fmt(outputVolts, 3)} V`, outputX + 8, outputMiddle + 12, palette.orange, 13);
+    strokeWire(context, [[x1, yMiddle], [outputX, yMiddle]]);
+    strokeWire(context, [[x1, yBottom], [outputX, yBottom]]);
+    junction(context, x1, yMiddle);
 
     if (load) {
       const loadX = outputX - 22;
-      context.fillStyle = palette.background;
-      context.fillRect(loadX - 8, outputMiddle - 20, 16, 40);
-      resistorV(context, loadX, outputMiddle - 20, 40, '', palette.cyan);
-      context.beginPath();
-      context.moveTo(loadX, yMiddle);
-      context.lineTo(loadX, outputMiddle - 20);
-      context.moveTo(loadX, outputMiddle + 20);
-      context.lineTo(loadX, yBottom);
-      context.stroke();
-      drawRichText(context, 'load', loadX, yBottom + 14, palette.cyan, 9, 'center');
+      const halfLoad = RESISTOR_LENGTH_PX / 2;
+
+      drawResistor(context, loadX, outputMiddle, RESISTOR_LENGTH_PX, true);
+      strokeWire(context, [[loadX, yMiddle], [loadX, outputMiddle - halfLoad]]);
+      strokeWire(context, [[loadX, outputMiddle + halfLoad], [loadX, yBottom]]);
+      junction(context, loadX, yMiddle);
+      junction(context, loadX, yBottom);
+      drawRichText(context, 'load', loadX, yBottom + 14, palette.ink, 10, 'center');
+    }
+
+    if (isTeaching) {
+      junction(context, outputX, yMiddle, TEACHING_ARROW_COLOR);
+      junction(context, outputX, yBottom, TEACHING_ARROW_COLOR);
+      voltageArrowAcross(context, [outputX, yBottom], [outputX, yMiddle], [1, 0], isNarrow ? 'V out' : `V out = ${fmt(outputVolts, 3)} V`);
     }
 
     const middleX = (x0 + x1) / 2;
-    arrow(context, middleX - 16, yTop - 10, middleX + 16, yTop - 10, palette.cyan, 2.5, 8);
-    drawRichText(context, `I = ${fmt(current * 1000, 3)} mA`, middleX, yTop - 18, palette.cyan, 10, 'center');
+    const currentColor = isTeaching ? palette.cyan : palette.ink;
+    arrow(context, middleX - 16, yTop - 10, middleX + 16, yTop - 10, currentColor, 2.5, 8);
+    drawRichText(context, `I = ${fmt(current * 1000, 3)} mA`, middleX, yTop - 18, currentColor, 10, 'center');
 
     // Voltage ladder: a bar that shares the supply voltage between the two resistors.
     const barX = isNarrow ? width * 0.82 : width * 0.66;
@@ -157,6 +146,7 @@ export const DividerLab = () => {
         <SliderControl label="Supply voltage" value={supplyVolts} text={`${supplyVolts} V`} min={MIN_SUPPLY_VOLTS} max={MAX_SUPPLY_VOLTS} step={1} onChange={setSupplyVolts} />
         <SliderControl label="R₁ (top)" value={r1} text={`${r1} Ω`} min={MIN_DIVIDER_OHMS} max={MAX_DIVIDER_OHMS} step={DIVIDER_STEP_OHMS} onChange={setR1} />
         <SliderControl label="R₂ (bottom)" value={r2} text={`${r2} Ω`} min={MIN_DIVIDER_OHMS} max={MAX_DIVIDER_OHMS} step={DIVIDER_STEP_OHMS} onChange={setR2} />
+        <TeachingToggle isOn={isTeaching} onChange={setIsTeaching} />
         <Readout>
           Output voltage (across R₂) <strong>{fmt(outputVolts, 3)} V</strong> · Voltage across R₁ <strong>{fmt(topVolts, 3)} V</strong> · Current from the supply <strong>{fmt(current * 1000, 3)} mA</strong> · Total
           resistance <strong>{fmt(totalOhms, 3)} Ω</strong>

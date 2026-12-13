@@ -8,21 +8,22 @@ import Typography from '@mui/material/Typography';
 import { useRef, useState } from 'react';
 import { MathText } from '../../components/content/MathText';
 import { ControlBar, Readout, SelectControl, SliderControl } from '../../simulation/controls';
-import { CELL_LONG_PLATE_OFFSET_PX, CELL_SHORT_PLATE_OFFSET_PX, WIRE, cellV, meter, resistorH, resistorV } from '../../simulation/circuitDrawing';
-import { clear, line, type Point } from '../../simulation/drawing';
+import { clear, type Point } from '../../simulation/drawing';
 import { fmt } from '../../simulation/format';
 import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { texNumber } from '../../simulation/texNumber';
+import { resistorThicknessPx } from './circuitStyle';
 import { flowDots } from './flowDots';
+import { drawAmmeterSlot, drawResistor, drawSupply, junction, labelResistor, resistorLengthPx, strokeWire } from './meterDrawing';
+import { TeachingToggle } from './TeachingToggle';
 import { CIRCUIT_LAYOUT_OPTIONS, MAX_RESISTANCE_OHMS, MAX_SUPPLY_VOLTS, MIN_RESISTANCE_OHMS, MIN_SUPPLY_VOLTS, isCircuitLayout, solveCircuit, withResistance, type CircuitLayout, type Resistances } from './circuits';
 
 const DEFAULT_VOLTS = 12;
 const DEFAULT_RESISTANCES: Resistances = [4, 6, 12];
 const DOT_SPEED_PX_PER_S_PER_A = 60;
-const WIRE_WIDTH = 2.5;
-const RESISTOR_THICKNESS_PX = 16;
+const WIRE_BOTTOM_FRACTION = 0.85;
 
 type Wire = { readonly points: readonly Point[]; readonly current: number };
 type Part = { readonly x: number; readonly y: number; readonly isVertical: boolean };
@@ -31,6 +32,7 @@ export const CircuitLab = () => {
   const [layout, setLayout] = useState<CircuitLayout>('series');
   const [volts, setVolts] = useState(DEFAULT_VOLTS);
   const [resistances, setResistances] = useState<Resistances>(DEFAULT_RESISTANCES);
+  const [isTeaching, setIsTeaching] = useState(true);
   const [, setTick] = useState(0);
   const seconds = useRef(0);
 
@@ -46,6 +48,7 @@ export const CircuitLab = () => {
     const [, current2 = 0, current3 = 0] = currents;
     let wires: Wire[];
     let parts: Part[];
+    let tees: Point[] = [];
 
     if (layout === 'series') {
       wires = [{ points: [at(0.1, 0.38), at(0.1, 0.15), at(0.9, 0.15), at(0.9, 0.85), at(0.1, 0.85), at(0.1, 0.62)], current }];
@@ -66,6 +69,7 @@ export const CircuitLab = () => {
         { points: [at(0.4, 0.85), at(0.1, 0.85), at(0.1, 0.62)], current },
       ];
       parts = branches.map((x) => ({ x, y: 0.5, isVertical: true }));
+      tees = branches.slice(0, 2).map((x): Point => [x, 0.15]);
     } else {
       wires = [
         { points: [at(0.1, 0.38), at(0.1, 0.15), at(0.62, 0.15)], current },
@@ -80,63 +84,44 @@ export const CircuitLab = () => {
         { x: 0.62, y: 0.5, isVertical: true },
         { x: 0.86, y: 0.5, isVertical: true },
       ];
+      tees = [[0.62, 0.15]];
     }
 
-    context.strokeStyle = WIRE;
-    context.lineWidth = WIRE_WIDTH;
-    context.lineJoin = 'round';
-    for (const { points } of wires) {
-      context.beginPath();
-      points.forEach(([x, y], index) => (index ? context.lineTo(x, y) : context.moveTo(x, y)));
-      context.stroke();
-    }
+    for (const { points } of wires) strokeWire(context, points);
     for (const wire of wires) flowDots(context, wire.points, seconds.current * DOT_SPEED_PX_PER_S_PER_A * wire.current);
+    for (const [x, y] of tees) {
+      junction(context, toX(x), toY(y));
+      junction(context, toX(x), toY(WIRE_BOTTOM_FRACTION));
+    }
 
     // The supply: the long plate is the + side.
-    const batteryX = toX(0.1);
-    const batteryY = toY(0.5);
-    line(context, batteryX, toY(0.38), batteryX, batteryY - CELL_LONG_PLATE_OFFSET_PX, WIRE, WIRE_WIDTH);
-    line(context, batteryX, batteryY + CELL_SHORT_PLATE_OFFSET_PX, batteryX, toY(0.62), WIRE, WIRE_WIDTH);
-    cellV(context, batteryX, batteryY, '');
-    drawRichText(context, '+', batteryX + 24, batteryY - 10, palette.red, 14);
-    drawRichText(context, '−', batteryX + 24, batteryY + 16, palette.blue, 14);
-    drawRichText(context, `${volts} V`, isNarrow ? batteryX + 24 : batteryX - 26, isNarrow ? batteryY + 36 : batteryY + 4, palette.ink, 13, isNarrow ? 'left' : 'right');
+    drawSupply(context, toX(0.1), toY(0.38), toY(0.62), isTeaching, isNarrow ? '' : `${volts} V`);
 
     // The ammeter in the main line.
-    const ammeterX = toX(0.28);
-    const ammeterY = toY(0.85);
-    meter(context, ammeterX, ammeterY, 'A');
-    drawRichText(context, `${fmt(current)} A`, ammeterX, ammeterY + 30, palette.ink, 12, 'center');
+    drawAmmeterSlot(context, toX(0.28), toY(WIRE_BOTTOM_FRACTION), false, 'A', isTeaching, `${fmt(current)} A`);
 
     // Resistors glow with their power.
     const maxPower = Math.max(...powers, 1e-9);
-    const length = Math.min(toX(0.12), 90);
-    const thickness = RESISTOR_THICKNESS_PX;
+    const length = resistorLengthPx(width);
+    const thickness = resistorThicknessPx(length);
     parts.forEach(({ x, y, isVertical }, index) => {
       const centerX = toX(x);
       const centerY = toY(y);
       const boxWidth = isVertical ? thickness : length;
       const boxHeight = isVertical ? length : thickness;
-      context.fillStyle = palette.background;
-      context.fillRect(centerX - boxWidth / 2, centerY - boxHeight / 2, boxWidth, boxHeight);
+      drawResistor(context, centerX, centerY, length, isVertical);
       context.fillStyle = palette.red;
       context.globalAlpha = 0.12 + 0.6 * ((powers[index] ?? 0) / maxPower);
       context.fillRect(centerX - boxWidth / 2, centerY - boxHeight / 2, boxWidth, boxHeight);
       context.globalAlpha = 1;
-      if (isVertical) resistorV(context, centerX, centerY - boxHeight / 2, boxHeight, '');
-      else resistorH(context, centerX - boxWidth / 2, centerY, boxWidth, '');
 
-      const name = `R${index + 1}`;
-      if (isNarrow) {
-        drawRichText(context, name, isVertical ? centerX + 14 : centerX, isVertical ? centerY + 4 : centerY - 16, palette.ink, 12, isVertical ? 'left' : 'center');
-        return;
-      }
+      const name = isNarrow ? `R${index + 1}` : `R${index + 1} = ${resistances[index]} Ω`;
+      labelResistor(context, name, centerX, centerY, length, isVertical, false);
+      if (isNarrow) return;
 
-      const labelX = isVertical ? centerX + 16 : centerX;
-      const labelY = isVertical ? centerY - 10 : centerY - 22;
-      const align = isVertical ? 'left' : 'center';
-      drawRichText(context, `${name} = ${resistances[index]} Ω`, labelX, labelY, palette.ink, 12, align);
-      drawRichText(context, `${fmt(currents[index] ?? 0)} A · ${fmt(voltages[index] ?? 0)} V`, labelX, labelY + (isVertical ? 16 : 42 + thickness / 2), palette.cyan, 11, align);
+      const readingX = isVertical ? centerX - thickness / 2 - 6 : centerX;
+      const readingY = isVertical ? centerY + 16 : centerY + thickness / 2 + 20;
+      drawRichText(context, `${fmt(currents[index] ?? 0)} A · ${fmt(voltages[index] ?? 0)} V`, readingX, readingY, isTeaching ? palette.cyan : palette.ink, 11, isVertical ? 'right' : 'center');
     });
     if (!isNarrow) drawRichText(context, 'dots: conventional current, + to −', width - 10, height - 8, palette.muted, 10, 'right');
   };
@@ -180,6 +165,7 @@ export const CircuitLab = () => {
             onChange={(next) => setResistances((all) => withResistance(all, index, next))}
           />
         ))}
+        <TeachingToggle isOn={isTeaching} onChange={setIsTeaching} />
         <Readout>
           Total resistance <strong>{fmt(totalResistance)} Ω</strong> · Supply current <strong>{fmt(current)} A</strong> · Total power <strong>{fmt(volts * current)} W</strong>
         </Readout>
