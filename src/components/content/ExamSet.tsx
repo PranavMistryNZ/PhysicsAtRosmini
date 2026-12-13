@@ -167,7 +167,7 @@ const Attempt = <Topic extends string>({ run, topicNames, lastKey, historyKey, o
         <ExamQuestion key={question.name} title={`QUESTION ${questionIndex + 1}`} subject={`${topicNames[question.topic]} · ${question.name}`}>
           <Typography>{question.context}</Typography>
           {question.parts.map((part, partIndex) => {
-            const letter = 'abc'[partIndex];
+            const letter = 'abcd'[partIndex];
 
             return (
               <Box key={part.question} sx={{ mt: 1.5 }}>
