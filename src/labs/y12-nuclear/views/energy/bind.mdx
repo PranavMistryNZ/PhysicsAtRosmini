@@ -1,4 +1,9 @@
+import { PracticeQuiz } from '../../../../components/content/PracticeQuiz';
+import { SpotMistake } from '../../../../components/content/SpotMistake';
 import { BindingEnergyLab } from '../../BindingEnergyLab';
+import { CalculatorKeys, EstimateFirst, PowerLadder } from '../../PowerOfTenTools';
+import { MASS_ENERGY_SLIPS, POWER_QUIZ_SIZE, createPowerQuestions } from '../../powersOfTen';
+import { SPOT_POWERS_KEY, bestScoreKey } from '../../storage';
 import { TopicFooter } from '../../TopicFooter';
 
 ## Phase 3.4 · Binding energy lab
@@ -18,5 +23,42 @@ $$E = \Delta m\,c^{2}$$
 Fusion needs very high temperatures to overcome the repulsion between nuclei, so it is hard to control.
 
 </ContentCard>
+
+### Big and small numbers
+
+The mass lost and the energy are tiny numbers with big negative powers, so keep track of the exponents. Work in kg and J, with $c^{2} = 9.00 \times 10^{16}$.
+
+#### Estimate first
+
+Pick the power of ten before you use the calculator, then check the answer against it.
+
+<EstimateFirst />
+
+#### Power-of-ten ladder
+
+Move the decimal point and watch the power change. The value never changes.
+
+<PowerLadder />
+
+#### Calculator keys
+
+These are the key presses for $E = 3.135 \times 10^{-29} \times 9.00 \times 10^{16}$.
+
+<CalculatorKeys />
+
+- Use the ×10ˣ or EXP key, not `× 10 ^`, because `1 ÷ 2 × 10 ^ 3` gives 500, not $5 \times 10^{-4}$.
+- Use the (−) key for a negative power, not the subtract key.
+
+#### Power drill
+
+Six questions on the power of ten of the answer.
+
+<PracticeQuiz storageKey={bestScoreKey('powers')} size={POWER_QUIZ_SIZE} createQuestions={() => createPowerQuestions(Math.random)} />
+
+#### Spot the mistake
+
+Each working has one wrong line. Click it.
+
+<SpotMistake storageKey={SPOT_POWERS_KEY} questions={MASS_ENERGY_SLIPS} />
 
 <TopicFooter topic="energy" view="bind" />

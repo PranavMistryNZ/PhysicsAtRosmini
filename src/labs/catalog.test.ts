@@ -55,6 +55,8 @@ const owned: readonly (readonly [LabId, string])[] = [
   ['y12nuc', 'y12nuc-best-mixed'],
   ['y12nuc', 'y12nuc-best-radio'],
   ['y12nuc', 'y12nuc-best-energy'],
+  ['y12nuc', 'y12nuc-best-powers'],
+  ['y12nuc', 'y12nuc-spot-powers'],
   ['y12nuc', 'y12nuc-ex-decay'],
   ['y12nuc', 'y12nuc-exm-decay'],
   ['y12elec', 'y12elec-ratings'],
