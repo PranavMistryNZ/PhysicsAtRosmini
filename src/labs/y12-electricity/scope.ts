@@ -76,10 +76,10 @@ const TIPS: Readonly<Record<string, string>> = {
   'dc/clinic': "Excellence circuit answers follow a chain: total resistance → supply current → voltage share → brightness. Don't skip a link.",
   'dc/problems': 'Brightness means power. Compare the power before and after with a calculation, not just the current or the voltage.',
   'mag/intro': "Do the direction rule for a positive charge first, then reverse it for an electron. Say that you've done this.",
-  'mag/force': "State the rule you used ('right-hand slap rule: fingers B, thumb I, palm F') so the marker can follow your direction.",
+  'mag/force': "State the rule you used ('right-hand slap rule: fingers B, thumb movement of positive charge (I), palm F') so the marker can follow your direction.",
   'mag/problems': 'For circular motion in a field, link: force at 90° to velocity → no work → constant speed → constant-size centripetal force → circle.',
   'induct/intro': 'Always explain an induced current with Lenz\'s law and energy: the current opposes the motion, so work must be done.',
-  'induct/rails': 'Find the direction of the current with the slap rule (thumb = velocity), then check the force on the rod opposes the motion.',
+  'induct/rails': 'Find the direction of the current with the slap rule (thumb = movement of positive charge, the velocity of the rod), then check the force on the rod opposes the motion.',
   'induct/problems': "Show that the mechanical power $Fv$ equals the electrical power $V\\mathrm{I}$. It's the cleanest way to prove energy is conserved.",
 };
 

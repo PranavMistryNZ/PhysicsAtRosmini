@@ -149,7 +149,7 @@ export const examQuestions: readonly ExamSetQuestion<ExamTopic>[] = [
       },
       {
         question: 'State the direction of this force and show how you found it.',
-        model: 'Right-hand slap rule: fingers along the field (into the page), thumb along the current (to the right), and the palm faces up. The force is **up the page**.',
+        model: 'Right-hand slap rule: fingers along the field (into the page), thumb along the movement of positive charge (conventional current, to the right), and the palm faces up. The force is **up the page**.',
       },
       {
         question: 'The current is now reversed and increased to 3.0 A. State the size and direction of the force.',
@@ -165,7 +165,7 @@ export const examQuestions: readonly ExamSetQuestion<ExamTopic>[] = [
       { level: 'A', text: '(b) Force is up the page' },
       { level: 'A', text: '(d) States that the current reverses, so the force reverses' },
       { level: 'M', text: '(a) 0.042 N' },
-      { level: 'M', text: '(b) Slap rule shown: fingers into the page, thumb to the right, palm up' },
+      { level: 'M', text: '(b) Slap rule shown: fingers into the page, thumb along the movement of positive charge (conventional current, to the right), palm up' },
       { level: 'M', text: '(c) 0.084 N, directed down the page' },
       { level: 'M', text: '(d) The force pushes the coil and cone back and forth, so the cone vibrates' },
       { level: 'E', text: '(d) Links F = BIL: a bigger current gives a bigger force and larger movement, so a louder sound, at the frequency of the current' },
@@ -182,11 +182,11 @@ export const examQuestions: readonly ExamSetQuestion<ExamTopic>[] = [
       },
       {
         question: 'State which end of the rod is positive, and the direction of the current in the rod.',
-        model: 'Slap rule for a positive charge: fingers out of the page, thumb to the right (its velocity), palm faces down. Positive charge is pushed to the **bottom end**, which is positive. The rod is the source in this circuit, so the current in the rod flows **down** it, towards its positive end.',
+        model: 'Slap rule for a positive charge: fingers out of the page, thumb along the movement of positive charge (the velocity of the + charge, to the right), palm faces down. Positive charge is pushed to the **bottom end**, which is positive. The rod is the source in this circuit, so the current in the rod flows **down** it, towards its positive end.',
       },
       {
         question: 'Calculate the current in the resistor, and the magnetic force on the rod. State the direction of the force.',
-        model: '$I = \\frac{V}{R} = \\frac{0.24}{0.80} = \\mathbf{0.30}$ A. $F = BIL = 0.15 \\times 0.30 \\times 0.40 = \\mathbf{0.018}$ N. Slap rule: fingers out of the page, thumb down (the current), palm faces left. The force is **to the left**, opposite to the motion.',
+        model: '$I = \\frac{V}{R} = \\frac{0.24}{0.80} = \\mathbf{0.30}$ A. $F = BIL = 0.15 \\times 0.30 \\times 0.40 = \\mathbf{0.018}$ N. Slap rule: fingers out of the page, thumb along the movement of positive charge (conventional current, down), palm faces left. The force is **to the left**, opposite to the motion.',
       },
       {
         question: 'Explain why a steady push is needed to keep the rod moving at constant speed, and show that the power of the push equals the electrical power.',
