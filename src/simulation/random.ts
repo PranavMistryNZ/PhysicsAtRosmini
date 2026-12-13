@@ -15,3 +15,12 @@ export const poisson = (mean: number, random: Random = Math.random) => {
 };
 
 const LARGE_MEAN = 30;
+
+/** A small seeded generator (mulberry32), so a test draws the same values every run. */
+export const seeded = (seed: number): Random => () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let mixed = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+
+  return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+};

@@ -122,11 +122,16 @@ export type DetectorSetup = { readonly type: RadiationType; readonly halfLife: H
 
 export type DetectorReading = { readonly current: number; readonly isAlarm: boolean; readonly isSafe: boolean };
 
+/** Share of the starting activity left after `years`. */
+export const sourceActivity = ({ halfLife, years }: DetectorSetup) => 0.5 ** (years / DETECTOR_HALF_LIFE_YEARS[halfLife]);
+
+/** Share of the ions that smoke particles take up before they reach a plate. */
+export const capturedShare = ({ smoke }: DetectorSetup) => SMOKE_EFFECT * smoke;
+
 /** The dial reading: ionisation across the gap, less what decay has taken from the source and what smoke removes. */
-export const detectorReading = ({ type, halfLife, years, smoke }: DetectorSetup): DetectorReading => {
-  const { ionPairsPerCm, isStoppedByCase } = RADIATION_FACTS[type];
-  const activity = 0.5 ** (years / DETECTOR_HALF_LIFE_YEARS[halfLife]);
-  const current = ionPairsPerCm * GAP_CM * DIAL_PER_ION_PAIR * activity * (1 - SMOKE_EFFECT * smoke);
+export const detectorReading = (setup: DetectorSetup): DetectorReading => {
+  const { ionPairsPerCm, isStoppedByCase } = RADIATION_FACTS[setup.type];
+  const current = ionPairsPerCm * GAP_CM * DIAL_PER_ION_PAIR * sourceActivity(setup) * (1 - capturedShare(setup));
 
   return { current, isAlarm: current < ALARM_LEVEL, isSafe: isStoppedByCase };
 };

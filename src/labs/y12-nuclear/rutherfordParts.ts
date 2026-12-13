@@ -39,7 +39,7 @@ export const PARTS: readonly [ApparatusPart, ...ApparatusPart[]] = [
     id: 'foil',
     name: 'Thin gold foil',
     purpose:
-      'Gold can be beaten into a very thin layer, so an alpha particle is deflected by at most one nucleus on its way through. Gold nuclei are heavy and carry a large positive charge, so they deflect the alpha particles strongly.',
+      'Gold can be beaten into a layer only a few atoms thick, so an alpha particle is deflected by at most one nucleus on its way through. Gold nuclei are heavy and carry a large positive charge, so they deflect the alpha particles strongly.',
     without:
       'A thick foil makes each alpha particle pass many nuclei and be deflected many times (multiple scattering). The small deflections add up and blur the result, so one large deflection can no longer be tied to a single nucleus.',
     fault: 'thick-foil',
@@ -68,7 +68,7 @@ export const PARTS: readonly [ApparatusPart, ...ApparatusPart[]] = [
 ];
 
 const CORRECT_SETUP_TEXT =
-  'Correct set-up: a vacuum, a lead-shielded source, a narrow beam and a very thin foil. The count is highest straight through, falls as the angle grows, and is very small for back-scattering.';
+  'Correct set-up: a vacuum, a lead-shielded source, a narrow beam and a foil only a few atoms thick. The count is highest straight through, falls as the angle grows, and is very small for back-scattering.';
 
 /** The explanation for the chosen set-up: the part's consequence, or the success text. */
 export const setupText = (fault: Fault) => (fault === 'none' ? CORRECT_SETUP_TEXT : (PARTS.find((part) => part.fault === fault)?.without ?? CORRECT_SETUP_TEXT));

@@ -1,20 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import type { Random } from '../../simulation/random';
+import { seeded } from '../../simulation/random';
 import { layoutApparatus } from './apparatusLayout';
 import { emitParticles, sampleDeflection, stepParticle, type Particle } from './apparatusParticles';
 import type { Fault } from './rutherfordParts';
 
 const SIZE = { width: 900, height: 420 };
 const FRAME = 1 / 60;
-
-/** A small seeded generator (mulberry32), so every run draws the same values. */
-const seeded = (seed: number): Random => () => {
-  seed = (seed + 0x6d2b79f5) | 0;
-  let mixed = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-  mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
-
-  return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
-};
 
 const meanAbsolute = (values: readonly number[]) => values.reduce((total, value) => total + Math.abs(value), 0) / values.length;
 
