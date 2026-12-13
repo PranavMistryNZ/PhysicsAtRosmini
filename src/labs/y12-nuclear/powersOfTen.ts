@@ -115,7 +115,7 @@ const divide: Builder = (random) => {
   const answer = tidy(untidy);
 
   return {
-    prompt: `A reaction releases $E = ${fixedFront(a)} \\times 10^{${p}}\\,\\mathrm{J}$ and $c^{2} = 9.00 \\times 10^{16}$. Find $\\Delta m = E \\div c^{2}$. What is the power of ten in standard form?`,
+    prompt: `A reaction releases $E = ${fixedFront(a)} \\times 10^{${p}}\\,\\mathrm{J}$ and $c^{2} = 9.00 \\times 10^{16}\\,\\mathrm{m^{2}\\,s^{-2}}$. Find $\\Delta m = E \\div c^{2}$. What is the power of ten in standard form?`,
     answer,
     exact: (a * 10 ** p) / C_SQUARED,
     slips: [untidy.power, p + C_SQUARED_POWER, C_SQUARED_POWER - p, -untidy.power, p * C_SQUARED_POWER],
@@ -191,12 +191,12 @@ export const MASS_ENERGY_SLIPS: readonly SpotQuestion[] = [
       'E = mc = 3.1 × 10⁻²⁹ × 3.00 × 10⁸ = 9.3 × 10⁻²¹ J',
     ],
     bad: 3,
-    fix: 'The speed of light must be **squared**: $E = \\Delta m c^{2}$, with $c^{2} = 9.00 \\times 10^{16}$. So $E = 3.1 \\times 10^{-29} \\times 9.00 \\times 10^{16} = 2.8 \\times 10^{-12}\\,\\mathrm{J}$.',
+    fix: 'The speed of light must be **squared**: $E = \\Delta m c^{2}$, with $c^{2} = 9.00 \\times 10^{16}\\,\\mathrm{m^{2}\\,s^{-2}}$. So $E = 3.1 \\times 10^{-29} \\times 9.00 \\times 10^{16} = 2.8 \\times 10^{-12}\\,\\mathrm{J}$.',
   },
   {
     question: 'The products of a fission reaction have 3.1 × 10⁻²⁵ g less mass than the reactants. Find the energy released.',
     answer: [
-      'The formula E = Δm c² has c² = 9.00 × 10¹⁶.',
+      'The formula E = Δm c² has c² = 9.00 × 10¹⁶ m² s⁻².',
       'Δm = 3.1 × 10⁻²⁵, and I leave it in grams because it is already in standard form.',
       'E = 3.1 × 10⁻²⁵ × 9.00 × 10¹⁶ = 27.9 × 10⁻⁹ = 2.79 × 10⁻⁸ J',
     ],
@@ -206,7 +206,7 @@ export const MASS_ENERGY_SLIPS: readonly SpotQuestion[] = [
   {
     question: 'A fusion reaction loses 3.135 × 10⁻²⁹ kg. Find the energy released, using a calculator.',
     answer: [
-      'Δm = 3.135 × 10⁻²⁹ kg and c² = 9.00 × 10¹⁶.',
+      'Δm = 3.135 × 10⁻²⁹ kg and c² = 9.00 × 10¹⁶ m² s⁻².',
       'I typed 3.135 ×10ˣ 29 × 9 ×10ˣ 16 =',
       'The calculator shows 2.82 × 10⁴⁶.',
       'So E = 2.82 × 10⁴⁶ J.',
@@ -271,7 +271,7 @@ export const ESTIMATES: readonly Estimate[] = [
     question: 'In D + T fusion, roughly what power of ten is the energy released, E?',
     options: [option(ENERGY_POWER + 2, 'J'), option(ENERGY_POWER, 'J'), option(ENERGY_POWER - 2, 'J')],
     answerPower: ENERGY_POWER,
-    reason: 'Multiplying by $c^{2} = 9.00 \\times 10^{16}$ adds 16 to the power: $10^{-29} \\times 10^{16} = 10^{-13}$. The front numbers give $3.1 \\times 9.00 = 28$, which has two digits, so tidying takes the power up one more, to $10^{-12}$.',
+    reason: 'Multiplying by $c^{2} = 9.00 \\times 10^{16}\\,\\mathrm{m^{2}\\,s^{-2}}$ adds 16 to the power: $10^{-29} \\times 10^{16} = 10^{-13}$. The front numbers give $3.1 \\times 9.00 = 28$, which has two digits, so tidying takes the power up one more, to $10^{-12}$.',
   },
 ];
 
