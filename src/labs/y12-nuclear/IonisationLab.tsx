@@ -1,16 +1,18 @@
 import { useRef, useState } from 'react';
 import { ControlBar, Readout } from '../../simulation/controls';
-import { clear } from '../../simulation/drawing';
+import { ball, clear } from '../../simulation/drawing';
 import { sci } from '../../simulation/format';
 import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { SegmentedControl } from '../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
-import { RADIATION_FACTS, RADIATION_NAMES, makeTrack, type RadiationType, type Track } from './radiation';
+import { PATH_STEP_CM, RADIATION_FACTS, RADIATION_NAMES, headAfter, makeTrack, type RadiationType, type Track } from './radiation';
 
 const CHAMBER_CM = 20;
-const SECONDS_BETWEEN_TRACKS = 0.4;
-const TRACK_LIFE_SECONDS = 2.5;
+const SECONDS_BETWEEN_TRACKS = 1.2;
+const TRACK_LIFE_SECONDS = 3.5;
+const FADE_SECONDS = 1;
+const fadeAt = (age: number) => Math.min(1, (TRACK_LIFE_SECONDS - age) / FADE_SECONDS);
 const MAX_ANGLE = 0.5;
 const RANGE_MARK_CM = 5;
 const MARGIN_RATIO = 0.04;
@@ -55,21 +57,34 @@ export const IonisationLab = () => {
     context.arc(left, middle, 6, 0, Math.PI * 2);
     context.fill();
 
-    for (const { track, age } of sim.current.tracks) {
-      const fade = Math.max(0, 1 - age / TRACK_LIFE_SECONDS);
+    const newest = sim.current.tracks.at(-1);
+
+    for (const live of sim.current.tracks) {
+      const { track, age } = live;
+      const head = headAfter(type, age);
+      const reached = track.path.slice(0, Math.floor(head.cm / PATH_STEP_CM) + 1);
+      const tip = reached.at(-1) ?? { x: 0, y: 0 };
+      const isInChamber = reached.length < track.path.length || head.energyLeft === 0;
+
       context.strokeStyle = COLOURS[type];
       context.fillStyle = COLOURS[type];
       context.lineWidth = LINE_WIDTH[type];
-      context.globalAlpha = fade * PATH_OPACITY[type];
+      context.globalAlpha = fadeAt(age) * PATH_OPACITY[type];
       context.beginPath();
-      track.path.forEach(({ x, y }, step) => (step === 0 ? context.moveTo(left, middle) : context.lineTo(left + x * scale, middle + y * scale)));
+      reached.forEach(({ x, y }, step) => (step === 0 ? context.moveTo(left, middle) : context.lineTo(left + x * scale, middle + y * scale)));
       context.stroke();
 
-      context.globalAlpha = fade;
-      for (const { x, y } of track.ions) {
+      context.globalAlpha = fadeAt(age);
+      for (const { x, y } of track.ions.filter((ion) => ion.cm <= head.cm)) {
         context.beginPath();
         context.arc(left + x * scale, middle + y * scale, 2, 0, Math.PI * 2);
         context.fill();
+      }
+
+      if (isInChamber) ball(context, left + tip.x * scale, middle + tip.y * scale, 4, COLOURS[type]);
+      if (isInChamber && live === newest) {
+        const text = head.energyLeft === 0 ? 'stopped: no kinetic energy left' : `${Math.round(head.energyLeft * 100)}% of its kinetic energy left`;
+        drawRichText(context, text, left + tip.x * scale, middle + tip.y * scale - 14, palette.ink, 11, 'center');
       }
     }
     context.globalAlpha = 1;
@@ -91,6 +106,8 @@ export const IonisationLab = () => {
       <SimulationCanvas label={`Tracks of ${RADIATION_NAMES[type]} radiation through air, each dot an ion pair`} height={{ wide: 280, narrow: 220 }} onDraw={draw} onAdvance={advance} />
       <ControlBar>
         <Readout>
+          Each ion pair takes some of the kinetic energy, so the particle slows as it goes.
+          <br />
           Ion pairs per cm of air <strong>{sci(ionPairsPerCm)}</strong> · Range in air <strong>{rangeText}</strong> · Charge <strong>{charge}</strong> · Mass <strong>{massText}</strong>
         </Readout>
       </ControlBar>

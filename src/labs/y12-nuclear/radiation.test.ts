@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BADGE_WINDOWS, RADIATION_FACTS, badgeDarkness, correctedCount, detectorReading, expectedCountPerMinute, makeTrack, readingLabel, recordReading, revealText, type RadiationType } from './radiation';
+import { BADGE_WINDOWS, RADIATION_FACTS, badgeDarkness, correctedCount, detectorReading, expectedCountPerMinute, headAfter, makeTrack, readingLabel, recordReading, revealText, type RadiationType } from './radiation';
 
 const steady = () => 0.5;
 
@@ -30,6 +30,19 @@ describe('ionisation tracks', () => {
 
   it('stops a beta track at the chamber wall', () => {
     expect(makeTrack('b', 0, 10, steady).path.at(-1)?.x).toBeGreaterThanOrEqual(10);
+  });
+
+  it('slows the head of an alpha track as it ionises, until it stops at its range with no energy left', () => {
+    const [first, second] = [headAfter('a', 0.5).cm, headAfter('a', 1).cm - headAfter('a', 0.5).cm];
+
+    expect(second).toBeLessThan(first);
+    expect(headAfter('a', 10)).toEqual({ cm: RADIATION_FACTS.a.rangeCm, energyLeft: 0 });
+  });
+
+  it('marks each ion with how far along the track it was made', () => {
+    const { ions } = makeTrack('a', 0, 20, steady);
+
+    expect(ions.every(({ x, cm }) => Math.abs(x - cm) < 1e-9)).toBe(true);
   });
 });
 

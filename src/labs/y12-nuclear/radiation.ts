@@ -52,11 +52,30 @@ export const RADIATION_FACTS: Readonly<Record<RadiationType, RadiationFacts>> = 
 
 export type Point = { readonly x: number; readonly y: number };
 
-export type Track = { readonly path: readonly Point[]; readonly ions: readonly Point[] };
+/** An ion pair, `cm` along the track from the source. */
+export type Ion = Point & { readonly cm: number };
+
+/** Points of `path` are PATH_STEP_CM apart along the track. */
+export type Track = { readonly path: readonly Point[]; readonly ions: readonly Ion[] };
+
+/** Starting speed of a track's head on screen, in cm per second. Alpha is drawn slow so that its slowing down can be seen. */
+const HEAD_SPEED_CM_PER_S: Readonly<Record<RadiationType, number>> = { a: 6, b: 30, g: 60 };
+
+/**
+ * How far the head of a track has got after `seconds`, and the share of its kinetic energy it still has.
+ * Each ionisation takes about the same energy, so the energy falls steadily with distance and is gone at the range.
+ */
+export const headAfter = (type: RadiationType, seconds: number) => {
+  const { rangeCm } = RADIATION_FACTS[type];
+  const speedShare = Math.max(0, 1 - (HEAD_SPEED_CM_PER_S[type] * seconds) / (2 * rangeCm));
+  const energyLeft = speedShare ** 2;
+
+  return { cm: rangeCm * (1 - energyLeft), energyLeft };
+};
 
 /** Ions drawn per cm: the real figures differ by factors too big to draw, so only their order is kept. */
 const DRAWN_IONS_PER_CM: Readonly<Record<RadiationType, number>> = { a: 24, b: 5, g: 0.4 };
-const PATH_STEP_CM = 0.25;
+export const PATH_STEP_CM = 0.25;
 /** Most a beta particle turns in one step, in radians: it is light, so it is knocked about. */
 const BETA_MAX_TURN = 0.3;
 
@@ -77,7 +96,12 @@ export const makeTrack = (type: RadiationType, angle: number, chamberCm: number,
   }
 
   const ionsPerStep = DRAWN_IONS_PER_CM[type] * PATH_STEP_CM;
-  const ions = path.slice(1).flatMap((point) => Array.from({ length: Math.floor(ionsPerStep) + (random() < ionsPerStep % 1 ? 1 : 0) }, () => point));
+  const ionsAt = (point: Point, step: number) => {
+    const count = Math.floor(ionsPerStep) + (random() < ionsPerStep % 1 ? 1 : 0);
+
+    return Array.from({ length: count }, () => ({ ...point, cm: (step + 1) * PATH_STEP_CM }));
+  };
+  const ions = path.slice(1).flatMap(ionsAt);
 
   return { path, ions };
 };
