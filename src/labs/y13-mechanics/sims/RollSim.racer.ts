@@ -1,4 +1,5 @@
-import { box3d, line } from '../../../simulation/drawing';
+import { ball, box3d, line, roundLight } from '../../../simulation/drawing';
+import { palette } from '../../../simulation/palette';
 import { TAU } from './mechCommon';
 import { RAMP_ANGLE, type Shape } from './roll';
 
@@ -6,8 +7,10 @@ import { RAMP_ANGLE, type Shape } from './roll';
 const DEPTH = { x: 0.5, y: -0.4 };
 const MARKER = '#0b1020';
 const DARK_FACE = 'rgba(0, 0, 0, 0.4)';
-const FAR_RIM_ALPHA = 0.45;
-const HOLLOW_FILL_ALPHA = 0.3;
+const INNER_WALL = 'rgba(0, 0, 0, 0.55)';
+const HOLLOW_FILL_ALPHA = 0.45;
+/** Radius of the hole in a hollow cylinder, as a fraction of its outer radius. */
+const HOLE = 0.72;
 
 const circle = (context: CanvasRenderingContext2D, x: number, y: number, radius: number) => {
   context.beginPath();
@@ -20,65 +23,66 @@ const polygon = (context: CanvasRenderingContext2D, points: readonly (readonly [
   context.closePath();
 };
 
-const fillFace = (context: CanvasRenderingContext2D, color: string, tint?: string) => {
+const fillFace = (context: CanvasRenderingContext2D, color: string | CanvasGradient, tint?: string, rule: CanvasFillRule = 'nonzero') => {
   context.fillStyle = color;
-  context.fill();
+  context.fill(rule);
   if (tint == null) return;
 
   context.fillStyle = tint;
-  context.fill();
+  context.fill(rule);
 };
 
-/** A cylinder or ring with its axis into the screen: far rim, the side between the rims, then the near face. */
-const drawWheel = (context: CanvasRenderingContext2D, pixels: number, color: string, isRing: boolean, turn: number) => {
+/** The hole through a hollow cylinder: its shaded inner wall, with the far opening showing the background. */
+const drawHole = (context: CanvasRenderingContext2D, inner: number, dx: number, dy: number, color: string) => {
+  context.save();
+  circle(context, 0, 0, inner);
+  context.clip();
+  fillFace(context, color, INNER_WALL);
+  circle(context, dx, dy, inner);
+  fillFace(context, palette.background);
+  context.restore();
+};
+
+/** A solid or hollow cylinder with its axis into the screen: far face, the side between the rims, then the lit near face. */
+const drawCylinder = (context: CanvasRenderingContext2D, pixels: number, color: string, isHollow: boolean, turn: number) => {
   const dx = DEPTH.x * pixels;
   const dy = DEPTH.y * pixels;
   const depth = Math.hypot(dx, dy);
   const nx = (-dy / depth) * pixels;
   const ny = (dx / depth) * pixels;
   const side: [number, number][] = [[nx, ny], [nx + dx, ny + dy], [-nx + dx, -ny + dy], [-nx, -ny]];
+  const inner = isHollow ? HOLE * pixels : 0;
 
-  context.strokeStyle = color;
-  if (isRing) {
-    context.globalAlpha = FAR_RIM_ALPHA;
-    context.lineWidth = 3;
-    circle(context, dx, dy, pixels);
-    context.stroke();
-    line(context, nx, ny, nx + dx, ny + dy, color, 3);
-    line(context, -nx, -ny, -nx + dx, -ny + dy, color, 3);
-    context.globalAlpha = 1;
-    context.lineWidth = 4;
-    circle(context, 0, 0, pixels);
-    context.stroke();
-  } else {
-    circle(context, dx, dy, pixels);
-    fillFace(context, color, DARK_FACE);
-    polygon(context, side);
-    fillFace(context, color, DARK_FACE);
-    circle(context, 0, 0, pixels);
-    fillFace(context, color);
+  circle(context, dx, dy, pixels);
+  fillFace(context, color, DARK_FACE);
+  polygon(context, side);
+  fillFace(context, color, DARK_FACE);
+
+  context.beginPath();
+  context.arc(0, 0, pixels, 0, TAU);
+  if (isHollow) {
+    context.moveTo(inner, 0);
+    context.arc(0, 0, inner, 0, TAU);
   }
+  fillFace(context, color, undefined, 'evenodd');
+  fillFace(context, roundLight(context, 0, 0, pixels), undefined, 'evenodd');
+  if (isHollow) drawHole(context, inner, dx, dy, color);
+
   context.rotate(turn);
-  line(context, 0, 0, pixels, 0, isRing ? color : MARKER, 2);
+  line(context, inner, 0, pixels, 0, MARKER, 2);
 };
 
 /** Light from the upper left; a hollow sphere is see-through with a solid shell. */
 const drawSphere = (context: CanvasRenderingContext2D, pixels: number, color: string, isHollow: boolean, turn: number) => {
-  const light = context.createRadialGradient(-0.35 * pixels, -0.4 * pixels, 0.1 * pixels, 0, 0, pixels);
-  light.addColorStop(0, 'rgba(255, 255, 255, 0.6)');
-  light.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
-  light.addColorStop(1, 'rgba(0, 0, 0, 0.45)');
-
-  circle(context, 0, 0, pixels);
   context.globalAlpha = isHollow ? HOLLOW_FILL_ALPHA : 1;
-  context.fillStyle = color;
-  context.fill();
+  ball(context, 0, 0, pixels, color);
   context.globalAlpha = 1;
-  context.fillStyle = light;
-  context.fill();
-  context.strokeStyle = color;
-  context.lineWidth = isHollow ? 2.5 : 1;
-  context.stroke();
+  if (isHollow) {
+    circle(context, 0, 0, pixels);
+    context.strokeStyle = color;
+    context.lineWidth = 2.5;
+    context.stroke();
+  }
   context.rotate(turn);
   line(context, 0, 0, pixels, 0, isHollow ? color : MARKER, 2);
 };
@@ -94,7 +98,7 @@ export const drawRacer = (context: CanvasRenderingContext2D, x: number, y: numbe
       break;
     case 'ring':
     case 'solid-cylinder':
-      drawWheel(context, pixels, shape.color, shape.id === 'ring', turn);
+      drawCylinder(context, pixels, shape.color, shape.id === 'ring', turn);
       break;
     default:
       drawSphere(context, pixels, shape.color, shape.id === 'hollow-sphere', turn);

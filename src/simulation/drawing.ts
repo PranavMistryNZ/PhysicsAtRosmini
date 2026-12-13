@@ -224,6 +224,26 @@ export const box3d = (context: Context, cx: number, cy: number, width: number, h
   fillFace(context, [[left, top], [right, top], [right, bottom], [left, bottom]], color);
 };
 
+/** A see-through overlay for a round shape centred on (x, y), lit from the upper left: a bright spot fading to a dark edge. */
+export const roundLight = (context: Context, x: number, y: number, radius: number) => {
+  const light = context.createRadialGradient(x - 0.35 * radius, y - 0.4 * radius, 0.1 * radius, x, y, radius);
+  light.addColorStop(0, 'rgba(255,255,255,.6)');
+  light.addColorStop(0.5, 'rgba(255,255,255,0)');
+  light.addColorStop(1, 'rgba(0,0,0,.45)');
+
+  return light;
+};
+
+/** A shaded sphere lit from the upper left. */
+export const ball = (context: Context, x: number, y: number, radius: number, color: string) => {
+  context.beginPath();
+  context.arc(x, y, radius, 0, 2 * Math.PI);
+  context.fillStyle = color;
+  context.fill();
+  context.fillStyle = roundLight(context, x, y, radius);
+  context.fill();
+};
+
 const COIL_TURNS = 9;
 const COIL_RADIUS = 8;
 const COIL_POINTS_PER_TURN = 16;

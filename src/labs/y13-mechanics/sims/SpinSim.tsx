@@ -4,207 +4,172 @@ import { clear, line } from '../../../simulation/drawing';
 import { fixed } from '../../../simulation/format';
 import { drawGrip } from '../../../simulation/grip';
 import { palette } from '../../../simulation/palette';
-import { SimLegend } from '../../../simulation/SimLegend';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { pointerPoint } from './canvasPointer';
 import { ActionButton, ButtonRow, MechReadout } from './MechControls';
-import { bar, circle, isNarrow, plain, TAU } from './mechCommon';
-import { advance, DISC_RADIUS, frictionTorque, inertiaOf, motorTorque, newRun, omegaNow, omegaOfRpm, RPM_PRESETS, startMotor, stopMotor, turntableWorking, type TurntableParams, type TurntableRun } from './spin';
+import { bar, isNarrow, plain, TAU } from './mechCommon';
+import { drawSkater, handHeight, VIEW_TILT, VIEW_UPRIGHT } from './SpinSim.skater';
+import { advance, angularMomentumOf, inertiaAt, kineticAt, MAX_REACH, MIN_REACH, newRun, omegaAt, skaterWorking, type SkaterParams, type SkaterRun } from './spin';
 
-const DEFAULTS = { rpm: 33, spinUpSeconds: 2, needleForce: 0.5, massKg: 0.2 };
-const MIN_NEEDLE_RADIUS = 0.02;
-const GRAB_PX = 16;
-const TORQUE_BAR_MAX = 0.4;
-const PARKED_MASS_OFFSET = 1.35;
-const MASS_PIXELS = 9;
-const NEEDLE_UP = -Math.PI / 2;
-const LEGEND = [
-  { color: palette.cyan, label: 'Motor torque' },
-  { color: palette.red, label: 'Friction counter-torque F r (needle)' },
-  { color: palette.violet, label: 'Added mass m' },
-];
+const DEFAULTS: SkaterParams = { startRevs: 1, hasWeights: false };
+const WEIGHT_OPTIONS = [
+  ['empty', 'Empty hands'],
+  ['weights', 'Holding 2 kg weights'],
+] as const;
+const SKATER_HEIGHT = 1.8;
+const ICE = '#1b2740';
+const ICE_EDGE = '#3a4a6c';
+const GRAB_PX = 18;
 
-type Geometry = { cx: number; cy: number; s: number };
-type Item = 'needle' | 'mass';
-type Placement = { needleRadius: number | undefined; massRadius: number | undefined; massAngle: number };
+type Geometry = { cx: number; railY: number; s: number };
 
-const readoutLines = (run: TurntableRun, p: TurntableParams) => {
-  const inertia = inertiaOf(p);
-  const omega = omegaNow(run, p);
+const readoutLines = (run: SkaterRun, p: SkaterParams) => {
+  const omega = omegaAt(run.reach, p);
 
   return [
-    `$\\omega$ = **${fixed(omega, 2)} rad s⁻¹** = ${fixed((omega * 60) / TAU, 1)} rpm (target ${fixed(omegaOfRpm(p.rpm), 2)} rad s⁻¹).`,
-    `$I$ = **${fixed(inertia, 4)} kg m²**, $E_{k}$ = $\\tfrac{1}{2}I\\omega^{2}$ = **${fixed(0.5 * inertia * omega * omega, 3)} J**, $L = I\\omega$ = **${fixed(inertia * omega, 4)} kg m² s⁻¹**.`,
-    run.phase === 'off' ? 'Motor off: no motor torque, so $L$ only changes through the needle friction. Move the mass and watch $\\omega$.' : `Motor ${run.phase === 'spinup' ? 'spinning up' : 'holding the speed'}: $\\tau_{\\text{motor}}$ = **${fixed(motorTorque(run, p), 3)} N m**.`,
+    `Hands **${fixed(run.reach, 2)} m** from the axis: $I$ = **${fixed(inertiaAt(run.reach, p), 2)} kg m²**, $\\omega$ = **${fixed(omega, 2)} rad s⁻¹** = ${fixed(omega / TAU, 2)} turns per second.`,
+    `$L = I\\omega$ = **${fixed(angularMomentumOf(p), 2)} kg m² s⁻¹** (the same at every reach), $E_{k}$ = $\\tfrac{1}{2}I\\omega^{2}$ = **${fixed(kineticAt(run.reach, p), 1)} J** (${fixed(kineticAt(MAX_REACH, p), 1)} J with the arms out).`,
   ];
 };
 
-const drawTorqueBars = (context: CanvasRenderingContext2D, frame: CanvasFrame, run: TurntableRun, p: TurntableParams) => {
-  const narrow = isNarrow(frame.width);
-  const bx = narrow ? 30 : frame.width * 0.55;
-  const by = narrow ? 300 : 50;
-  const bw = narrow ? 80 : 90;
-  const bh = narrow ? frame.height - by - 50 : frame.height - 130;
-  const items = [
-    { label: 'Motor', value: motorTorque(run, p), color: palette.cyan },
-    { label: 'Friction', value: frictionTorque(p), color: palette.red },
-  ];
-  items.forEach((item, k) => bar(context, bx + k * (bw + 30), by, bw, bh, item.value / TORQUE_BAR_MAX, item.color, item.label, `${fixed(item.value, 3)} N m`));
-};
+const drawScene = (context: CanvasRenderingContext2D, cx: number, iceY: number, s: number, run: SkaterRun, p: SkaterParams) => {
+  const iceRadius = (MAX_REACH + 0.15) * s;
+  context.beginPath();
+  context.ellipse(cx, iceY, iceRadius, iceRadius * VIEW_TILT, 0, 0, TAU);
+  context.fillStyle = ICE;
+  context.fill();
+  context.strokeStyle = ICE_EDGE;
+  context.lineWidth = 1.5;
+  context.stroke();
+  line(context, cx, iceY + 8, cx, iceY - (SKATER_HEIGHT + 0.12) * s, palette.muted, 1, [3, 4]);
 
-/** A slider at its minimum means the item is off the disc. */
-const radiusOrOff = (radius: number) => (radius < MIN_NEEDLE_RADIUS ? undefined : radius);
-
-/** Canvas points of the grips. Items off the disc wait just outside the rim. */
-const itemPoints = ({ cx, cy, s }: Geometry, run: TurntableRun, placement: Placement) => {
-  const parked = DISC_RADIUS * PARKED_MASS_OFFSET;
-  const massAngle = placement.massRadius === undefined ? 0 : run.th + placement.massAngle;
-  const massRadius = placement.massRadius ?? parked;
-  const needleRadius = placement.needleRadius ?? parked;
-
-  return {
-    mass: [cx + Math.cos(massAngle) * massRadius * s, cy + Math.sin(massAngle) * massRadius * s] as const,
-    needle: [cx + Math.cos(NEEDLE_UP) * needleRadius * s, cy + Math.sin(NEEDLE_UP) * needleRadius * s] as const,
+  // The circle the hands sweep, split so its near half is drawn over the skater.
+  const handY = iceY - handHeight(run.reach) * s * VIEW_UPRIGHT;
+  const sweep = (start: number, end: number) => {
+    context.beginPath();
+    context.ellipse(cx, handY, run.reach * s, run.reach * s * VIEW_TILT, 0, start, end);
+    context.strokeStyle = palette.muted;
+    context.lineWidth = 1;
+    context.setLineDash([4, 5]);
+    context.stroke();
+    context.setLineDash([]);
   };
+  sweep(Math.PI, TAU);
+  drawSkater(context, cx, iceY, s, run.turn, run.reach, p.hasWeights);
+  sweep(0, Math.PI);
 };
 
-const draw = (frame: CanvasFrame, run: TurntableRun, p: TurntableParams, placement: Placement): Geometry => {
+/** The reach rail under the ice: its grip sits at the hands' target distance from the axis. */
+const drawRail = (context: CanvasRenderingContext2D, { cx, railY, s }: Geometry, run: SkaterRun) => {
+  line(context, cx + MIN_REACH * s, railY, cx + MAX_REACH * s, railY, ICE_EDGE, 4);
+  plain(context, 'in', cx + MIN_REACH * s, railY + 18, palette.muted, 11, 'center');
+  plain(context, 'out', cx + MAX_REACH * s, railY + 18, palette.muted, 11, 'center');
+  plain(context, 'hands from the axis (drag)', cx + MIN_REACH * s - 12, railY + 4, palette.muted, 11, 'right');
+  drawGrip(context, cx + run.target * s, railY);
+};
+
+const drawBars = (context: CanvasRenderingContext2D, frame: CanvasFrame, run: SkaterRun, p: SkaterParams, sceneWidth: number) => {
+  const { width, height } = frame;
+  const narrow = isNarrow(width);
+  const bx = narrow ? 20 : sceneWidth + 20;
+  const by = narrow ? 360 : 50;
+  const bw = narrow ? (width - 40) / 4 - 14 : Math.min(56, (width - sceneWidth - 40) / 4 - 14);
+  const bh = narrow ? height - by - 40 : height - 120;
+  const most = { inertia: inertiaAt(MAX_REACH, p), omega: omegaAt(MIN_REACH, p), kinetic: kineticAt(MIN_REACH, p) };
+  const ratio = (now: number, out: number) => `${fixed(now / out, 2)}×`;
+  const inertia = inertiaAt(run.reach, p);
+  const omega = omegaAt(run.reach, p);
+  const kinetic = kineticAt(run.reach, p);
+  const items = [
+    { label: '​I', fraction: inertia / most.inertia, value: ratio(inertia, most.inertia), color: palette.cyan },
+    { label: 'ω', fraction: omega / most.omega, value: ratio(omega, omegaAt(MAX_REACH, p)), color: palette.yellow },
+    { label: 'L', fraction: 1, value: '1×', color: palette.green },
+    { label: 'E_k', fraction: kinetic / most.kinetic, value: ratio(kinetic, kineticAt(MAX_REACH, p)), color: palette.red },
+  ];
+  items.forEach((item, k) => bar(context, bx + k * (bw + 14), by, bw, bh, item.fraction, item.color, item.label, item.value));
+  plain(context, 'compared with arms out', bx, by - 24, palette.muted, 11);
+};
+
+const draw = (frame: CanvasFrame, run: SkaterRun, p: SkaterParams): Geometry => {
   const { context, width, height } = frame;
   clear(context, width, height);
   const narrow = isNarrow(width);
-  const lw = narrow ? width : width * 0.5;
-  const cx = lw / 2;
-  const cy = narrow ? 150 : height / 2;
-  const s = (narrow ? 110 : Math.min(lw, height) / 2 - 40) / DISC_RADIUS / PARKED_MASS_OFFSET;
+  const sceneWidth = narrow ? width : width * 0.55;
+  const sceneHeight = narrow ? 320 : height;
+  const s = Math.min((sceneWidth / 2 - 30) / (MAX_REACH + 0.15), (sceneHeight - 90) / SKATER_HEIGHT);
+  const cx = sceneWidth / 2;
+  const iceY = sceneHeight - 60;
+  const geometry = { cx, railY: iceY + 38, s };
 
-  context.fillStyle = '#1b2740';
-  context.beginPath();
-  context.arc(cx, cy, DISC_RADIUS * s, 0, TAU);
-  context.fill();
-  context.strokeStyle = '#6c7894';
-  context.lineWidth = 3;
-  context.stroke();
-  line(context, cx, cy, cx + Math.cos(run.th) * DISC_RADIUS * s, cy + Math.sin(run.th) * DISC_RADIUS * s, palette.yellow, 2);
-  circle(context, cx, cy, 4, '#8a96b0');
+  drawScene(context, cx, iceY, s, run, p);
+  drawRail(context, geometry, run);
+  plain(context, 'ice friction ignored: no external torque', 10, 18, palette.muted, 11);
+  drawBars(context, frame, run, p, sceneWidth);
 
-  const { mass, needle } = itemPoints({ cx, cy, s }, run, placement);
-  const [mx, my] = mass;
-  const [nx, ny] = needle;
-  const armColor = placement.needleRadius === undefined ? palette.grey : palette.red;
-  const pivotX = cx + DISC_RADIUS * s * PARKED_MASS_OFFSET;
-  const pivotY = cy - DISC_RADIUS * s * PARKED_MASS_OFFSET;
-  line(context, pivotX, pivotY, nx, ny, armColor, 5);
-  circle(context, pivotX, pivotY, 6, '#8a96b0');
-  drawGrip(context, nx, ny);
-  plain(context, 'needle', nx - 14, ny - 12, armColor, 12, 'right');
-
-  context.fillStyle = palette.violet;
-  context.fillRect(mx - MASS_PIXELS, my - MASS_PIXELS, MASS_PIXELS * 2, MASS_PIXELS * 2);
-  drawGrip(context, mx, my);
-  plain(context, 'mass', mx + 14, my + 22, palette.violet, 12);
-  plain(context, placement.needleRadius === undefined ? 'needle lifted: drag it onto the disc' : `needle at r = ${fixed(placement.needleRadius, 3)} m`, 10, 18, palette.muted, 11);
-  plain(context, 'view from above', 10, height - 10, palette.muted, 11);
-  drawTorqueBars(context, frame, run, p);
-
-  return { cx, cy, s };
+  return geometry;
 };
 
 export const SpinSim = () => {
   const [params, setParams] = useState(DEFAULTS);
-  const [placement, setPlacement] = useState<Placement>({ needleRadius: undefined, massRadius: undefined, massAngle: 0 });
   const run = useRef(newRun());
-  const geometry = useRef<Geometry>({ cx: 0, cy: 0, s: 1 });
-  const dragging = useRef<Item | undefined>(undefined);
+  const geometry = useRef<Geometry>({ cx: 0, railY: 0, s: 1 });
+  const isDragging = useRef(false);
   const [, setTick] = useState(0);
   const refresh = () => setTick((n) => n + 1);
-  const p: TurntableParams = { ...params, needleRadius: placement.needleRadius, massRadius: placement.massRadius };
 
-  const change = (patch: Partial<typeof DEFAULTS>) => setParams({ ...params, ...patch });
+  const reachTo = (target: number) => {
+    run.current.target = Math.min(MAX_REACH, Math.max(MIN_REACH, target));
+    refresh();
+  };
+  const reachAt = (event: PointerEvent<HTMLCanvasElement>) => {
+    const [x] = pointerPoint(event);
+    const { cx, s } = geometry.current;
+
+    return (x - cx) / s;
+  };
   const startDrag = (event: PointerEvent<HTMLCanvasElement>) => {
     const [x, y] = pointerPoint(event);
-    const { mass, needle } = itemPoints(geometry.current, run.current, placement);
-    const toMass = Math.hypot(x - mass[0], y - mass[1]);
-    const toNeedle = Math.hypot(x - needle[0], y - needle[1]);
-    if (Math.min(toMass, toNeedle) > GRAB_PX) return;
+    const { cx, railY, s } = geometry.current;
+    if (Math.hypot(x - (cx + run.current.target * s), y - railY) > GRAB_PX) return;
 
-    dragging.current = toMass < toNeedle ? 'mass' : 'needle';
+    isDragging.current = true;
     event.currentTarget.setPointerCapture(event.pointerId);
   };
   const moveDrag = (event: PointerEvent<HTMLCanvasElement>) => {
-    if (!dragging.current) return;
-
-    const [x, y] = pointerPoint(event);
-    const { cx, cy, s } = geometry.current;
-    const radius = Math.hypot(x - cx, y - cy) / s;
-    const onDisc = radius <= DISC_RADIUS;
-    if (dragging.current === 'needle') {
-      setPlacement({ ...placement, needleRadius: onDisc ? Math.max(MIN_NEEDLE_RADIUS, radius) : undefined });
-      return;
-    }
-
-    setPlacement({ ...placement, massRadius: onDisc ? radius : undefined, massAngle: Math.atan2(y - cy, x - cx) - run.current.th });
+    if (isDragging.current) reachTo(reachAt(event));
   };
   const endDrag = () => {
-    dragging.current = undefined;
+    isDragging.current = false;
   };
 
   return (
     <div>
       <SimulationCanvas
-        label="Top view of a turntable disc with a draggable friction needle, a draggable small mass and bars for the motor torque and the friction counter-torque"
-        height={{ wide: 380, narrow: 520 }}
-        onAdvance={(seconds) => advance(run.current, p, seconds)}
+        label="A skater spinning on the ice with arms that move in and out, a handle to set how far the hands are from the axis, and bars comparing I, omega, L and kinetic energy with the arms out"
+        height={{ wide: 380, narrow: 620 }}
+        onAdvance={(seconds) => advance(run.current, params, seconds)}
         onReadout={refresh}
         onDraw={(frame) => {
-          geometry.current = draw(frame, run.current, p, placement);
+          geometry.current = draw(frame, run.current, params);
         }}
         onPointerDown={startDrag}
         onPointerMove={moveDrag}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
       />
-      <SimLegend items={LEGEND} />
       <ControlBar>
         <ButtonRow>
-          {RPM_PRESETS.map((rpm) => (
-            <ActionButton key={rpm} label={`${rpm} rpm`} onClick={() => change({ rpm })} />
-          ))}
+          <ActionButton label="Arms out" onClick={() => reachTo(MAX_REACH)} />
+          <ActionButton label="Arms in" onClick={() => reachTo(MIN_REACH)} />
         </ButtonRow>
-        <SliderControl label="Target speed" value={params.rpm} text={`${params.rpm} rpm`} min={10} max={100} step={1} onChange={(rpm) => change({ rpm })} />
-        <SliderControl label="Time to reach full speed" value={params.spinUpSeconds} text={`${fixed(params.spinUpSeconds, 1)} s`} min={0.5} max={5} step={0.5} onChange={(spinUpSeconds) => change({ spinUpSeconds })} />
-        <SliderControl label="Needle friction force, F" value={params.needleForce} text={`${fixed(params.needleForce, 2)} N`} min={0} max={1} step={0.05} onChange={(needleForce) => change({ needleForce })} />
-        <SliderControl label="Needle radius, r (drag the needle or use this)" value={placement.needleRadius ?? 0} text={placement.needleRadius === undefined ? 'lifted' : `${fixed(placement.needleRadius, 3)} m`} min={0} max={DISC_RADIUS} step={0.005} onChange={(r) => setPlacement({ ...placement, needleRadius: radiusOrOff(r) })} />
-        <SliderControl label="Small mass, m" value={params.massKg} text={`${fixed(params.massKg, 2)} kg`} min={0.05} max={0.5} step={0.05} onChange={(massKg) => change({ massKg })} />
-        <SliderControl label="Mass radius, r (drag the mass or use this)" value={placement.massRadius ?? 0} text={placement.massRadius === undefined ? 'off the disc' : `${fixed(placement.massRadius, 3)} m`} min={0} max={DISC_RADIUS} step={0.005} onChange={(r) => setPlacement({ ...placement, massRadius: radiusOrOff(r) })} />
-        <ButtonRow>
-          <ActionButton
-            label="Start motor"
-            onClick={() => {
-              startMotor(run.current);
-              refresh();
-            }}
-          />
-          <ActionButton
-            label="Motor off"
-            onClick={() => {
-              stopMotor(run.current, p);
-              refresh();
-            }}
-          />
-          <ActionButton
-            label="Reset"
-            onClick={() => {
-              run.current = newRun();
-              setPlacement({ needleRadius: undefined, massRadius: undefined, massAngle: 0 });
-              setParams(DEFAULTS);
-            }}
-          />
-        </ButtonRow>
-        <MechReadout lines={readoutLines(run.current, p)} />
-        <WorkingSteps steps={turntableWorking(p)} />
+        <SliderControl label="Hands from the axis, r" value={run.current.target} text={`${fixed(run.current.target, 2)} m`} min={MIN_REACH} max={MAX_REACH} step={0.01} onChange={reachTo} />
+        <SliderControl label="Spin with the arms out" value={params.startRevs} text={`${fixed(params.startRevs, 1)} turns per second`} min={0.5} max={2} step={0.1} onChange={(startRevs) => setParams({ ...params, startRevs })} />
+        <SegmentedControl label="Hands" value={params.hasWeights ? 'weights' : 'empty'} options={WEIGHT_OPTIONS} onChange={(choice) => setParams({ ...params, hasWeights: choice === 'weights' })} />
+        <MechReadout lines={readoutLines(run.current, params)} />
+        <WorkingSteps steps={skaterWorking(run.current.reach, params)} />
       </ControlBar>
     </div>
   );
 };
-
