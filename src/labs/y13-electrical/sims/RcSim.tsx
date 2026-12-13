@@ -11,7 +11,7 @@ import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { WorkingSteps } from '../../../simulation/WorkingSteps';
-import { CORAL, ROSE, WIRE, circle, dot, energyDots, resistorH } from './circuitDrawing';
+import { CORAL, ROSE, WIRE, circle, dot, energyDots, resistorH } from '../../../simulation/circuitDrawing';
 import { Lines } from '../../../components/content/Lines';
 import { rcCircuit } from './RcCircuit';
 import { TAU_ROWS, dischargeTimeConstant, rcEnergies, rcWorking, timeConstant, type SwitchPosition } from './rcMaths';

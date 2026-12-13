@@ -10,7 +10,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { WorkingSteps } from '../../../simulation/WorkingSteps';
-import { ROSE, WIRE, coilSymbolV, energyDots } from './circuitDrawing';
+import { ROSE, WIRE, coilSymbolV, energyDots } from '../../../simulation/circuitDrawing';
 import { Lines } from '../../../components/content/Lines';
 import { lrCircuit } from './LrCircuit';
 import { lrWorking } from './lrMaths';

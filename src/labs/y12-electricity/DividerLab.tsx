@@ -2,6 +2,7 @@ import Typography from '@mui/material/Typography';
 import { useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../components/content/MathText';
 import { ControlBar, Readout, SelectControl, SliderControl } from '../../simulation/controls';
+import { CELL_LONG_PLATE_OFFSET_PX, CELL_SHORT_PLATE_OFFSET_PX, WIRE, cellV, resistorV } from '../../simulation/circuitDrawing';
 import { arrow, clear, line } from '../../simulation/drawing';
 import { fmt } from '../../simulation/format';
 import { drawGrip } from '../../simulation/grip';
@@ -15,7 +16,6 @@ const MIN_BAR_FRACTION = 0.05;
 const MAX_BAR_FRACTION = 0.95;
 const GRAB_HALF_WIDTH_PX = 46;
 const GRAB_HALF_HEIGHT_PX = 20;
-
 type Bar = { readonly x: number; readonly handleY: number; readonly top: number; readonly bottom: number };
 
 export const DividerLab = () => {
@@ -38,26 +38,23 @@ export const DividerLab = () => {
     const yBottom = height - 60;
     const yMiddle = (yTop + yBottom) / 2;
 
-    context.strokeStyle = palette.muted;
+    context.strokeStyle = WIRE;
     context.lineWidth = 2;
     context.beginPath();
-    context.moveTo(x0, yMiddle - 14);
+    context.moveTo(x0, yMiddle - CELL_LONG_PLATE_OFFSET_PX);
     context.lineTo(x0, yTop);
     context.lineTo(x1, yTop);
     context.lineTo(x1, yBottom);
     context.lineTo(x0, yBottom);
-    context.lineTo(x0, yMiddle + 14);
+    context.lineTo(x0, yMiddle + CELL_SHORT_PLATE_OFFSET_PX);
     context.stroke();
-    line(context, x0 - 14, yMiddle - 6, x0 + 14, yMiddle - 6, palette.ink, 3);
-    line(context, x0 - 7, yMiddle + 6, x0 + 7, yMiddle + 6, palette.ink, 5);
+    cellV(context, x0, yMiddle, '');
     drawRichText(context, `${supplyVolts} V`, x0 - 18, yMiddle + 4, palette.muted, 11, 'right');
 
     const resistor = (y: number, name: string, ohms: number, volts: number, color: string) => {
       context.fillStyle = palette.background;
-      context.strokeStyle = palette.ink;
-      context.lineWidth = 2;
-      context.fillRect(x1 - 10, y - 26, 20, 52);
-      context.strokeRect(x1 - 10, y - 26, 20, 52);
+      context.fillRect(x1 - 8, y - 26, 16, 52);
+      resistorV(context, x1, y - 26, 52, '');
       drawRichText(context, `${name} = ${ohms} Ω`, x1 - 16, y - 2, palette.muted, 10, 'right');
       drawRichText(context, `${fmt(volts, 3)} V`, x1 - 16, y + 12, color, 11, 'right');
     };
@@ -80,10 +77,8 @@ export const DividerLab = () => {
     if (load) {
       const loadX = outputX - 22;
       context.fillStyle = palette.background;
-      context.strokeStyle = palette.cyan;
-      context.lineWidth = 2;
       context.fillRect(loadX - 8, outputMiddle - 20, 16, 40);
-      context.strokeRect(loadX - 8, outputMiddle - 20, 16, 40);
+      resistorV(context, loadX, outputMiddle - 20, 40, '', palette.cyan);
       context.beginPath();
       context.moveTo(loadX, yMiddle);
       context.lineTo(loadX, outputMiddle - 20);

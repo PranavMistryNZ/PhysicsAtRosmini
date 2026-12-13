@@ -8,7 +8,8 @@ import Typography from '@mui/material/Typography';
 import { useRef, useState } from 'react';
 import { MathText } from '../../components/content/MathText';
 import { ControlBar, Readout, SelectControl, SliderControl } from '../../simulation/controls';
-import { clear, type Point } from '../../simulation/drawing';
+import { CELL_LONG_PLATE_OFFSET_PX, CELL_SHORT_PLATE_OFFSET_PX, WIRE, cellV, meter, resistorH, resistorV } from '../../simulation/circuitDrawing';
+import { clear, line, type Point } from '../../simulation/drawing';
 import { fmt } from '../../simulation/format';
 import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
@@ -20,6 +21,8 @@ import { CIRCUIT_LAYOUT_OPTIONS, MAX_RESISTANCE_OHMS, MAX_SUPPLY_VOLTS, MIN_RESI
 const DEFAULT_VOLTS = 12;
 const DEFAULT_RESISTANCES: Resistances = [4, 6, 12];
 const DOT_SPEED_PX_PER_S_PER_A = 60;
+const WIRE_WIDTH = 2.5;
+const RESISTOR_THICKNESS_PX = 16;
 
 type Wire = { readonly points: readonly Point[]; readonly current: number };
 type Part = { readonly x: number; readonly y: number; readonly isVertical: boolean };
@@ -79,8 +82,8 @@ export const CircuitLab = () => {
       ];
     }
 
-    context.strokeStyle = palette.muted;
-    context.lineWidth = 2.5;
+    context.strokeStyle = WIRE;
+    context.lineWidth = WIRE_WIDTH;
     context.lineJoin = 'round';
     for (const { points } of wires) {
       context.beginPath();
@@ -92,26 +95,9 @@ export const CircuitLab = () => {
     // The supply: the long plate is the + side.
     const batteryX = toX(0.1);
     const batteryY = toY(0.5);
-    context.fillStyle = palette.background;
-    context.fillRect(batteryX - 22, toY(0.38), 44, toY(0.62) - toY(0.38));
-    context.strokeStyle = palette.ink;
-    context.lineWidth = 3;
-    context.beginPath();
-    context.moveTo(batteryX - 20, batteryY - 8);
-    context.lineTo(batteryX + 20, batteryY - 8);
-    context.stroke();
-    context.lineWidth = 6;
-    context.beginPath();
-    context.moveTo(batteryX - 10, batteryY + 8);
-    context.lineTo(batteryX + 10, batteryY + 8);
-    context.stroke();
-    context.lineWidth = 2.5;
-    context.beginPath();
-    context.moveTo(batteryX, toY(0.38));
-    context.lineTo(batteryX, batteryY - 8);
-    context.moveTo(batteryX, batteryY + 8);
-    context.lineTo(batteryX, toY(0.62));
-    context.stroke();
+    line(context, batteryX, toY(0.38), batteryX, batteryY - CELL_LONG_PLATE_OFFSET_PX, WIRE, WIRE_WIDTH);
+    line(context, batteryX, batteryY + CELL_SHORT_PLATE_OFFSET_PX, batteryX, toY(0.62), WIRE, WIRE_WIDTH);
+    cellV(context, batteryX, batteryY, '');
     drawRichText(context, '+', batteryX + 24, batteryY - 10, palette.red, 14);
     drawRichText(context, '−', batteryX + 24, batteryY + 16, palette.blue, 14);
     drawRichText(context, `${volts} V`, isNarrow ? batteryX + 24 : batteryX - 26, isNarrow ? batteryY + 36 : batteryY + 4, palette.ink, 13, isNarrow ? 'left' : 'right');
@@ -119,20 +105,13 @@ export const CircuitLab = () => {
     // The ammeter in the main line.
     const ammeterX = toX(0.28);
     const ammeterY = toY(0.85);
-    context.fillStyle = palette.background;
-    context.strokeStyle = palette.ink;
-    context.lineWidth = 2;
-    context.beginPath();
-    context.arc(ammeterX, ammeterY, 13, 0, Math.PI * 2);
-    context.fill();
-    context.stroke();
-    drawRichText(context, 'A', ammeterX, ammeterY + 5, palette.ink, 13, 'center');
+    meter(context, ammeterX, ammeterY, 'A');
     drawRichText(context, `${fmt(current)} A`, ammeterX, ammeterY + 30, palette.ink, 12, 'center');
 
     // Resistors glow with their power.
     const maxPower = Math.max(...powers, 1e-9);
     const length = Math.min(toX(0.12), 90);
-    const thickness = 18;
+    const thickness = RESISTOR_THICKNESS_PX;
     parts.forEach(({ x, y, isVertical }, index) => {
       const centerX = toX(x);
       const centerY = toY(y);
@@ -144,9 +123,8 @@ export const CircuitLab = () => {
       context.globalAlpha = 0.12 + 0.6 * ((powers[index] ?? 0) / maxPower);
       context.fillRect(centerX - boxWidth / 2, centerY - boxHeight / 2, boxWidth, boxHeight);
       context.globalAlpha = 1;
-      context.strokeStyle = palette.ink;
-      context.lineWidth = 2;
-      context.strokeRect(centerX - boxWidth / 2, centerY - boxHeight / 2, boxWidth, boxHeight);
+      if (isVertical) resistorV(context, centerX, centerY - boxHeight / 2, boxHeight, '');
+      else resistorH(context, centerX - boxWidth / 2, centerY, boxWidth, '');
 
       const name = `R${index + 1}`;
       if (isNarrow) {

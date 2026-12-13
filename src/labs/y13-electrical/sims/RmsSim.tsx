@@ -9,7 +9,7 @@ import { SimLegend } from '../../../simulation/SimLegend';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { rmsValues, rmsWorking } from './acMaths';
-import { GREEN, dot } from './circuitDrawing';
+import { GREEN, dot } from '../../../simulation/circuitDrawing';
 import { Lines } from '../../../components/content/Lines';
 
 const LEGEND = [

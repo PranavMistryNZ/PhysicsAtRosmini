@@ -1,6 +1,6 @@
-import { line } from '../../../simulation/drawing';
-import { palette } from '../../../simulation/palette';
-import { drawRichText } from '../../../simulation/richText';
+import { line } from './drawing';
+import { palette } from './palette';
+import { drawRichText } from './richText';
 
 type Context = CanvasRenderingContext2D;
 type Point = readonly [number, number];
@@ -39,11 +39,33 @@ export const resistorV = (context: Context, x: number, y: number, height: number
   if (label) drawRichText(context, label, x + 14, y + height / 2, color, 12, 'left', 'middle');
 };
 
+/** Where the plates of `cellV` sit relative to its y, so wires can end on them. */
+export const CELL_LONG_PLATE_OFFSET_PX = 5;
+export const CELL_SHORT_PLATE_OFFSET_PX = 6;
+
 /** A cell with its positive plate on top. */
 export const cellV = (context: Context, x: number, y: number, label: string) => {
-  line(context, x - 14, y - 5, x + 14, y - 5, palette.ink, 2.5);
-  line(context, x - 7, y + 6, x + 7, y + 6, palette.ink, 4);
+  line(context, x - 14, y - CELL_LONG_PLATE_OFFSET_PX, x + 14, y - CELL_LONG_PLATE_OFFSET_PX, palette.ink, 2.5);
+  line(context, x - 7, y + CELL_SHORT_PLATE_OFFSET_PX, x + 7, y + CELL_SHORT_PLATE_OFFSET_PX, palette.ink, 4);
   if (label) drawRichText(context, label, x + 18, y + 4, palette.ink, 12);
+};
+
+/** A cell lying along a horizontal wire with its positive plate on the left. */
+export const cellH = (context: Context, x: number, y: number) => {
+  line(context, x - CELL_LONG_PLATE_OFFSET_PX, y - 14, x - CELL_LONG_PLATE_OFFSET_PX, y + 14, palette.ink, 2.5);
+  line(context, x + CELL_SHORT_PLATE_OFFSET_PX, y - 7, x + CELL_SHORT_PLATE_OFFSET_PX, y + 7, palette.ink, 4);
+};
+
+const METER_RADIUS = 14;
+
+/** An ammeter or voltmeter: a circle holding its letter. The background fill lets it sit on a wire. */
+export const meter = (context: Context, x: number, y: number, letter: string, color: string = palette.ink) => {
+  context.fillStyle = palette.background;
+  context.beginPath();
+  context.arc(x, y, METER_RADIUS, 0, Math.PI * 2);
+  context.fill();
+  circle(context, x, y, METER_RADIUS, color);
+  drawRichText(context, letter, x, y, color, 13, 'center', 'middle');
 };
 
 export const arrowHead = (context: Context, x: number, y: number, angle: number, color: string, size = 8) => {

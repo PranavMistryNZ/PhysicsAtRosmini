@@ -2,6 +2,7 @@ import Typography from '@mui/material/Typography';
 import { useRef, useState } from 'react';
 import { MathText } from '../../components/content/MathText';
 import { ControlBar, Readout, SelectControl, SliderControl } from '../../simulation/controls';
+import { WIRE, resistorV } from '../../simulation/circuitDrawing';
 import { arrow, clear, line, type Point } from '../../simulation/drawing';
 import { fmt } from '../../simulation/format';
 import { palette } from '../../simulation/palette';
@@ -65,16 +66,14 @@ export const SlidingRodLab = () => {
     fieldSymbols(context, fieldLeft, 8, fieldRight, height - 8, isFieldIntoPage, Math.max(34, width / 24));
     drawRichText(context, `B = ${fieldT.toFixed(2)} T ${isFieldIntoPage ? '⊗ into the page' : '⊙ out of the page'}`, fieldRight - 6, height - 14, palette.ink, 12, 'right');
 
-    line(context, resistorX, top, railEnd, top, palette.muted, 4);
-    line(context, resistorX, bottom, railEnd, bottom, palette.muted, 4);
-    line(context, resistorX, top, resistorX, bottom, palette.muted, 4);
+    line(context, resistorX, top, railEnd, top, WIRE, 4);
+    line(context, resistorX, bottom, railEnd, bottom, WIRE, 4);
+    line(context, resistorX, top, resistorX, bottom, WIRE, 4);
     context.fillStyle = palette.orange;
     context.globalAlpha = 0.15 + Math.min(0.6, power * 0.6);
-    context.fillRect(resistorX - 10, middleY - 30, 20, 60);
+    context.fillRect(resistorX - 8, middleY - 30, 16, 60);
     context.globalAlpha = 1;
-    context.strokeStyle = palette.orange;
-    context.lineWidth = 2;
-    context.strokeRect(resistorX - 10, middleY - 30, 20, 60);
+    resistorV(context, resistorX, middleY - 30, 60, '', palette.orange);
     drawRichText(context, 'R', resistorX + 16, middleY + 4, palette.orange, 13);
 
     // Conventional current runs round the loop: up or down the rod, back through the resistor.

@@ -8,7 +8,7 @@ import { drawRichText } from '../../../simulation/richText';
 import { SimLegend } from '../../../simulation/SimLegend';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { SUPPLY_VOLTS, currentPhase, opposition, type Component } from './acMaths';
-import { GREEN, ROSE, dot } from './circuitDrawing';
+import { GREEN, ROSE, dot } from '../../../simulation/circuitDrawing';
 import { Lines } from '../../../components/content/Lines';
 import { logFrame } from './logFrame';
 
