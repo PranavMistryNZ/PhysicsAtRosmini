@@ -1,51 +1,37 @@
 import { describe, expect, it } from 'vitest';
-import { advance, discInertia, frictionTorque, inertiaOf, newRun, omegaNow, omegaOfRpm, startMotor, stopMotor, type TurntableParams } from './spin';
+import { advance, angularMomentumOf, BODY_INERTIA, inertiaAt, kineticAt, MAX_REACH, MIN_REACH, newRun, omegaAt, type SkaterParams } from './spin';
 
-const BARE: TurntableParams = { rpm: 45, spinUpSeconds: 3, needleForce: 0.4, massKg: 0.3, needleRadius: undefined, massRadius: undefined };
+const EMPTY: SkaterParams = { startRevs: 1, hasWeights: false };
 const FRAME_SECONDS = 0.01;
 
-const runFor = (seconds: number, p: TurntableParams, run = newRun()) => {
-  for (let t = 0; t < seconds; t += FRAME_SECONDS) advance(run, p, FRAME_SECONDS);
-
-  return run;
-};
-
-describe('turntable', () => {
-  it('turns 45 rpm into radians per second', () => {
-    expect(omegaOfRpm(45)).toBeCloseTo(4.712, 3);
+describe('spinning skater', () => {
+  it('adds two arms of m r squared to the body inertia', () => {
+    expect(inertiaAt(0.5, EMPTY)).toBeCloseTo(BODY_INERTIA + 2 * 2.5 * 0.25, 10);
   });
 
-  it('adds m r squared to the disc inertia when the mass is on the disc', () => {
-    expect(inertiaOf({ ...BARE, massRadius: 0.12 })).toBeCloseTo(discInertia + 0.3 * 0.12 * 0.12, 10);
+  it('spins at the chosen rate with the arms out', () => {
+    expect(omegaAt(MAX_REACH, EMPTY)).toBeCloseTo(2 * Math.PI, 10);
   });
 
-  it('gives a friction torque that grows with the needle radius', () => {
-    const near = frictionTorque({ ...BARE, needleRadius: 0.05 });
-    const far = frictionTorque({ ...BARE, needleRadius: 0.12 });
-
-    expect(far / near).toBeCloseTo(0.12 / 0.05, 10);
+  it('keeps L the same at every reach', () => {
+    [MIN_REACH, 0.4, MAX_REACH].forEach((reach) => expect(inertiaAt(reach, EMPTY) * omegaAt(reach, EMPTY)).toBeCloseTo(angularMomentumOf(EMPTY), 10));
   });
 
-  it('reaches the target speed after the spin-up time', () => {
-    const run = startMotor(newRun());
-    runFor(3.1, BARE, run);
-
-    expect(omegaNow(run, BARE)).toBeCloseTo(omegaOfRpm(45), 6);
+  it('spins faster and gains kinetic energy when the arms come in', () => {
+    expect(omegaAt(MIN_REACH, EMPTY)).toBeGreaterThan(omegaAt(MAX_REACH, EMPTY));
+    expect(kineticAt(MIN_REACH, EMPTY) / kineticAt(MAX_REACH, EMPTY)).toBeCloseTo(inertiaAt(MAX_REACH, EMPTY) / inertiaAt(MIN_REACH, EMPTY), 10);
   });
 
-  it('turns through half alpha t squared while spinning up', () => {
-    const run = startMotor(newRun());
-    runFor(3, BARE, run);
+  it('speeds up more when the hands hold weights', () => {
+    const weights = { ...EMPTY, hasWeights: true };
 
-    expect(run.th / (2 * Math.PI)).toBeCloseTo(1.125, 1);
+    expect(omegaAt(MIN_REACH, weights)).toBeGreaterThan(omegaAt(MIN_REACH, EMPTY));
   });
 
-  it('slows when a mass is added with the motor off because L is conserved', () => {
-    const run = startMotor(newRun());
-    runFor(3.5, BARE, run);
-    stopMotor(run, BARE);
-    const loaded = { ...BARE, massRadius: 0.12 };
+  it('moves the hands to the target and stops there', () => {
+    const run = { ...newRun(), target: MIN_REACH };
+    for (let t = 0; t < 2; t += FRAME_SECONDS) advance(run, EMPTY, FRAME_SECONDS);
 
-    expect((omegaNow(run, loaded) * 60) / (2 * Math.PI)).toBeCloseTo(37.75, 1);
+    expect(run.reach).toBeCloseTo(MIN_REACH, 10);
   });
 });

@@ -35,6 +35,12 @@ const ROTATION_PER_METRE = 10;
 const BAR_BACK = '#141c30';
 const MARGIN = 20;
 const BAR_WIDTH = 46;
+/** Flat top of the ramp at height h, where the racers wait before the release. */
+const LEDGE = 44;
+/** Offset of the back edge of the ramp, so its top surface shows. */
+const RAMP_DEPTH = { x: 10, y: -8 };
+const RAMP_FRONT = '#1e2840';
+const RAMP_SURFACE = '#2c3858';
 
 type Layout = { readonly narrow: boolean; readonly lane: number; readonly pixelsPerMetre: number; readonly floors: readonly number[]; readonly left: number; readonly right: number };
 
@@ -44,14 +50,22 @@ const layoutOf = (width: number, height: number): Layout => {
   const narrow = isNarrow(width);
   const lane = (height - MARGIN) / 2;
   const panel = narrow ? width : width * 0.66;
-  const pixelsPerMetre = Math.min((panel - 2 * MARGIN) / (MAX_HEIGHT / Math.tan(RAMP_ANGLE)), (lane - 45) / MAX_HEIGHT);
+  const pixelsPerMetre = Math.min((panel - 2 * MARGIN - LEDGE) /(MAX_HEIGHT / Math.tan(RAMP_ANGLE)), (lane - 45) / MAX_HEIGHT);
 
   return { narrow, lane, pixelsPerMetre, floors: [MARGIN / 2 + lane - 12, MARGIN / 2 + 2 * lane - 12], left: MARGIN, right: panel - MARGIN };
 };
 
 const racerPixels = (radius: number) => 9 + ((radius - MIN_RADIUS) / (MAX_RADIUS - MIN_RADIUS)) * 9;
 
-const drawLane = (context: CanvasRenderingContext2D, layout: Layout, index: number, racer: Racer, height: number, seconds: number, label: string, place: string) => {
+const fillPolygon = (context: CanvasRenderingContext2D, points: readonly (readonly [number, number])[], color: string) => {
+  context.fillStyle = color;
+  context.beginPath();
+  points.forEach(([x, y]) => context.lineTo(x, y));
+  context.closePath();
+  context.fill();
+};
+
+const drawLane =(context: CanvasRenderingContext2D, layout: Layout, index: number, racer: Racer, height: number, seconds: number, label: string, place: string) => {
   const { pixelsPerMetre: s, left, right } = layout;
   const floor = layout.floors[index] ?? 0;
   const rise = height * s;
@@ -59,13 +73,11 @@ const drawLane = (context: CanvasRenderingContext2D, layout: Layout, index: numb
   const x1 = right;
   const x0 = x1 - run;
   const top = floor - rise;
-  context.fillStyle = '#1e2840';
-  context.beginPath();
-  context.moveTo(x0, top);
-  context.lineTo(x1, floor);
-  context.lineTo(x0, floor);
-  context.closePath();
-  context.fill();
+  const back = x0 - LEDGE;
+  const { x: dx, y: dy } = RAMP_DEPTH;
+  fillPolygon(context, [[back, top], [x0, top], [x1, floor], [x1 + dx, floor + dy], [x0 + dx, top + dy], [back + dx, top + dy]], RAMP_SURFACE);
+  fillPolygon(context, [[back, top], [x0, top], [x1, floor], [back, floor]], RAMP_FRONT);
+  line(context, back, top, x0, top, '#5a6886', 2);
   line(context, x0, top, x1, floor, '#5a6886', 2);
   line(context, left, floor, x1, floor, '#4a5878', 1.5);
 
@@ -77,7 +89,7 @@ const drawLane = (context: CanvasRenderingContext2D, layout: Layout, index: numb
   drawRacer(context, px, py, racer.shape, pixels, (travelled * ROTATION_PER_METRE) / (pixels / 10));
   plain(context, `${label}: ${racer.shape.name}${place}`, left, floor - layout.lane + 28, racer.shape.color, 12);
 
-  return { x: x0, y: top };
+  return { x: back, y: top };
 };
 
 const drawBars = (context: CanvasRenderingContext2D, layout: Layout, racers: readonly Racer[], height: number, seconds: number) => {
@@ -115,7 +127,7 @@ const draw = ({ context, width, height }: CanvasFrame, run: RollRun, racers: rea
   const [first] = tops;
   if (first) {
     drawGrip(context, first.x, first.y);
-    plain(context, `h = ${fixed(rampHeight, 2)} m (drag)`, first.x + 14, first.y + 4, palette.muted, 11);
+    plain(context, `h = ${fixed(rampHeight, 2)} m (drag the orange handle)`, layout.right, (layout.floors[0] ?? 0) + 16, palette.muted, 11, 'right');
   }
   drawBars(context, layout, racers, rampHeight, run.t);
   if (result) plain(context, result, width / 2, height - 6, palette.ink, 12, 'center');
@@ -167,7 +179,7 @@ export const RollSim = () => {
     const [x, y] = pointerPoint(event);
     const { right, floors, pixelsPerMetre } = layout.current;
     const topY = (floors[0] ?? 0) - height * pixelsPerMetre;
-    const topX = right - (height * pixelsPerMetre) / Math.tan(RAMP_ANGLE);
+    const topX = right - (height * pixelsPerMetre) / Math.tan(RAMP_ANGLE) - LEDGE;
     if (Math.hypot(x - topX, y - topY) > GRAB_PX) return;
 
     isDragging.current = true;

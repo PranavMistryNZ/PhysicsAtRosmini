@@ -15,7 +15,7 @@ export const SHAPES = [
   { id: 'solid-sphere', name: 'Solid sphere', k: 2 / 5, kTex: '\\tfrac{2}{5}', color: '#8fd694' },
   { id: 'hollow-sphere', name: 'Hollow sphere', k: 2 / 3, kTex: '\\tfrac{2}{3}', color: '#b79cff' },
   { id: 'solid-cylinder', name: 'Solid cylinder', k: 1 / 2, kTex: '\\tfrac{1}{2}', color: '#78d9f7' },
-  { id: 'ring', name: 'Ring', k: 1, kTex: '1', color: '#ff9eb5' },
+  { id: 'ring', name: 'Hollow cylinder', k: 1, kTex: '1', color: '#ff9eb5' },
   { id: 'block', name: 'Sliding block (no friction)', k: 0, kTex: '0', color: '#ffd76a' },
 ] as const satisfies readonly Shape[];
 

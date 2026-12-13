@@ -37,7 +37,7 @@ export const bar = (context: CanvasRenderingContext2D, x: number, y: number, wid
   if (value) plain(context, value, x + width / 2, y - 6, palette.muted, 10, 'center');
 };
 
-export const circle = (context: CanvasRenderingContext2D, x: number, y: number, radius: number, color: string) => {
+export const circle = (context: CanvasRenderingContext2D, x: number, y: number, radius: number, color: string | CanvasGradient) => {
   context.fillStyle = color;
   context.beginPath();
   context.arc(x, y, radius, 0, TAU);

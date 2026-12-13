@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { ControlBar, SliderControl } from '../../../simulation/controls';
-import { arrow, clear, line, path, plotFrame } from '../../../simulation/drawing';
+import { arrow, ball, box3d, clear, line, path, plotFrame } from '../../../simulation/drawing';
 import { fixed, nice } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { SimLegend } from '../../../simulation/SimLegend';
@@ -40,38 +40,59 @@ const readoutLines = (run: TorqueRun, p: ReturnType<typeof toMetres>) => {
   return lines;
 };
 
-const drawApparatus = (context: CanvasRenderingContext2D, lw: number, height: number, narrow: boolean, run: TorqueRun, p: ReturnType<typeof toMetres>) => {
+/** How far the back face of the wheel sits from the front, as a fraction of its radius, up and to the right like `box3d`. */
+const WHEEL_DEPTH = { x: 0.14, y: -0.11 };
+const WHEEL_SIDE_STEPS = 10;
+
+/** A thick flywheel seen slightly from the side: a dark rim band behind a lit front face with four spokes. */
+const drawWheel = (context: CanvasRenderingContext2D, cx: number, cy: number, radius: number, turn: number) => {
+  for (let i = WHEEL_SIDE_STEPS; i > 0; i--) {
+    const depth = i / WHEEL_SIDE_STEPS;
+    circle(context, cx + WHEEL_DEPTH.x * radius * depth, cy + WHEEL_DEPTH.y * radius * depth, radius, '#2a3450');
+    if (i < WHEEL_SIDE_STEPS) continue;
+
+    context.strokeStyle = '#56648a';
+    context.lineWidth = 1.5;
+    context.stroke();
+  }
+
+  const face = context.createRadialGradient(cx - 0.3 * radius, cy - 0.35 * radius, 0.1 * radius, cx, cy, radius);
+  face.addColorStop(0, '#2c3a5c');
+  face.addColorStop(1, '#141d33');
+  circle(context, cx, cy, radius, face);
+  context.strokeStyle = '#7c88a6';
+  context.lineWidth = 4;
+  context.stroke();
+  context.beginPath();
+  context.arc(cx, cy, radius - 1, Math.PI * 0.9, Math.PI * 1.45);
+  context.strokeStyle = 'rgba(255,255,255,.35)';
+  context.lineWidth = 2;
+  context.stroke();
+
+  for (let i = 0; i < 4; i++) {
+    const a = turn + (i * Math.PI) / 2;
+    line(context, cx, cy, cx + Math.cos(a) * radius, cy + Math.sin(a) * radius, '#56648a', 4);
+  }
+};
+
+const drawApparatus =(context: CanvasRenderingContext2D, lw: number, height: number, narrow: boolean, run: TorqueRun, p: ReturnType<typeof toMetres>) => {
   const cx = lw * 0.42;
   const cy = narrow ? 120 : 110;
   const wheelRadius = narrow ? 80 : Math.min(95, lw * 0.3);
   const s = wheelRadius / 0.32;
   const floorY = narrow ? 300 : height - 30;
-  context.fillStyle = '#1b2740';
-  context.beginPath();
-  context.arc(cx, cy, wheelRadius, 0, TAU);
-  context.fill();
-  context.strokeStyle = '#6c7894';
-  context.lineWidth = 4;
-  context.stroke();
-  for (let i = 0; i < 4; i++) {
-    const a = run.th + (i * Math.PI) / 2;
-    line(context, cx, cy, cx + Math.cos(a) * wheelRadius, cy + Math.sin(a) * wheelRadius, '#4a5878', 3);
-  }
+  drawWheel(context, cx, cy, wheelRadius, run.th);
   for (const offset of [0, Math.PI]) {
     const a = run.th + offset;
-    circle(context, cx + Math.cos(a) * p.d * s, cy + Math.sin(a) * p.d * s, 9, '#d4a24a');
-    context.strokeStyle = '#8a6a2a';
-    context.lineWidth = 2;
-    context.stroke();
+    ball(context, cx + Math.cos(a) * p.d * s, cy + Math.sin(a) * p.d * s, 9, '#d4a24a');
   }
   const axleRadius = Math.max(5, p.r * s);
-  circle(context, cx, cy, axleRadius, '#8a96b0');
+  ball(context, cx, cy, axleRadius, '#8a96b0');
   const sx = cx + axleRadius;
   const my = cy + 30 + (run.y / DROP) * (floorY - cy - 60);
   if (run.y < DROP) line(context, sx, cy, sx, my, palette.ink, 1.5);
-  context.fillStyle = palette.violet;
-  context.fillRect(sx - 12, my, 24, 22);
-  plain(context, `${fixed(p.m, 2)} kg`, sx + 16, my + 14, palette.muted, 10);
+  box3d(context, sx, my + 11, 24, 22, palette.violet);
+  plain(context, `${fixed(p.m, 2)} kg`, sx + 22, my + 14, palette.muted, 10);
   line(context, cx - wheelRadius * 1.2, floorY, lw - 10, floorY, '#4a5878', 2);
   plain(context, 'floor (drop = 1.5 m)', lw - 12, floorY + 14, palette.muted, 10, 'right');
   if (run.y < DROP) {

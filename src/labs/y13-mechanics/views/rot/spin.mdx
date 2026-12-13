@@ -1,17 +1,17 @@
 import { SpinSim } from '../../sims/SpinSim';
 
-<SectionIdentity number="3.3" title="Angular momentum">A turntable: motor torque, friction counter-torque, and $L$ staying the same when the mass changes.</SectionIdentity>
+<SectionIdentity number="3.3" title="Angular momentum">A spinning skater: pulling the arms in lowers $I$, so $\omega$ rises while $L$ stays the same.</SectionIdentity>
 
-## Turntable lab
+## Spinning skater
 
-Seen from above, a motor spins up a turntable disc (mass 2.0 kg, radius 0.15 m). Pick a speed (33, 45 or 78 rpm) and press <strong>Start motor</strong>: it spins the disc up in the time you choose. Drag the needle onto the disc to add a friction counter-torque, and drag the small mass onto the disc. Press <strong>Motor off</strong> and then move the mass to see $\omega$ change while $L$ stays the same. Every slider has a matching drag on the canvas.
+A skater spins on the ice with their arms out. Press <strong>Arms in</strong> or <strong>Arms out</strong>, or drag the orange handle under the ice, to move their hands closer to or further from the spin axis. Set how fast they spin with the arms out, and give them weights to hold. The bars compare $I$, $\omega$, $L$ and $E_k$ with their arms-out values.
 
 <SpinSim />
 
 ### Look for these ideas
 
-- <strong>Convert rpm first:</strong> $\omega = \text{rpm} \times 2\pi / 60$. The disc has $I = \tfrac{1}{2}MR^{2}$, and $E_{k} = \tfrac{1}{2}I\omega^{2}$.
-- <strong>Spin-up:</strong> $\omega_f = \alpha t$ from rest, so $\alpha = \omega_f/t$, and the motor gives $\tau = I\alpha$. The turns made are $\theta = \tfrac{1}{2}\alpha t^{2}$ divided by $2\pi$.
-- <strong>The needle's counter-torque is $F r$.</strong> The same friction force at a larger radius is a larger torque, so the motor must work harder (see the two torque bars).
-- <strong>Motor off:</strong> with no external torque $L = I\omega$ is constant. A mass dragged outwards adds $mr^{2}$ to $I$, so $\omega$ falls. Pull it in and $\omega$ rises.
-- With the needle down and the motor off, friction is an external torque, so $L$ slowly falls.
+- <strong>Convert first:</strong> $\omega = 2\pi f$, with $f$ in turns per second (or $\omega = \text{rpm} \times 2\pi / 60$).
+- <strong>Rotational inertia depends on where the mass is:</strong> each arm adds $mr^{2}$, so the hands far out give a large $I$. Holding weights makes $m$ bigger, so moving the arms changes $I$ more.
+- <strong>No external torque:</strong> the ice is almost frictionless, so $L = I\omega$ is conserved. Arms in, $I$ falls, so $\omega$ rises: $I_1\omega_1 = I_2\omega_2$.
+- <strong>Kinetic energy is not conserved:</strong> $E_k = \tfrac{1}{2}I\omega^{2} = \dfrac{L^{2}}{2I}$, so it rises when $I$ falls. The extra energy is the work the skater's muscles do pulling the arms in. Putting the arms out again gives that energy back.
+- Halving the hand distance does not halve $I$: the body's own inertia stays, so the spin rate rises by less than four times.
