@@ -21,6 +21,8 @@ import {
   ABSORBER_NAMES,
   BACKGROUND_PER_MINUTE,
   MYSTERY_MIXES,
+  RADIATION_FACTS,
+  RADIATION_NAMES,
   STOPPED,
   correctedCount,
   expectedCountPerMinute,
@@ -256,6 +258,27 @@ export const RadiationLab = () => {
         </Button>
       </Box>
       {isRevealed && <Alert severity="info">{revealText(mystery)}</Alert>}
+      <Typography component="h3" sx={{ fontSize: 17, fontWeight: 700, color: 'var(--topic)', mt: 2, mb: 1 }}>
+        What each radiation is
+      </Typography>
+      <Table size="small" aria-label="Charge and mass of each radiation">
+        <TableHead>
+          <TableRow>
+            <TableCell>Radiation</TableCell>
+            <TableCell align="right">Charge</TableCell>
+            <TableCell align="right">Mass</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {(Object.keys(RADIATION_FACTS) as RadiationType[]).map((type) => (
+            <TableRow key={type}>
+              <TableCell>{RADIATION_NAMES[type]}</TableCell>
+              <TableCell align="right">{RADIATION_FACTS[type].charge}</TableCell>
+              <TableCell align="right">{RADIATION_FACTS[type].massText}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
     </div>
   );
 };

@@ -23,7 +23,7 @@ export const SCOPE: Readonly<Record<ScopeTopic, readonly ScopeStatement[]>> = {
     { statement: 'Identify radiation from absorber and field experiments, allowing for background', to: 'radio/pen' },
     { statement: 'Write balanced alpha and beta decay equations', to: 'radio/equations' },
     { statement: 'Use half-life to find the amount or activity left, or the time taken', to: 'radio/halflife' },
-    { statement: 'Link the properties and half-life of a radioisotope to its use and its safety', to: 'radio/problems' },
+    { statement: 'Link the properties and half-life of a radioisotope to its use and its safety', to: 'radio/uses' },
   ],
   energy: [
     { statement: 'Describe fission and fusion and write balanced equations for them', to: 'energy/intro' },
@@ -63,12 +63,13 @@ const TIPS: Readonly<Record<string, string>> = {
     "Excellence answers connect the experiment to the model: what Thomson's model predicts, what was seen, and why only a tiny nucleus explains it.",
   'radio/intro': "Never just say 'alpha is the most dangerous'. Say when: inside the body (most ionising) or outside it (stopped by skin).",
   'radio/pen': 'Subtract the background, then look for the absorber that makes the biggest drop. That tells you which radiation was stopped.',
+  'radio/uses': 'Why this source? Link its type (how ionising, what stops it) to its half-life (how long the activity stays useful) and to safety.',
   'radio/equations': 'Check both rows of numbers balance before you write the element. The new Z decides the element, not the new A.',
   'radio/halflife': 'Use a table: time, number of half-lives, amount left. It avoids most half-life mistakes.',
   'radio/problems': 'For a use of radiation, link three things: the type (what it can pass through), how ionising it is, and its half-life.',
   'energy/intro': 'Fission splits, fusion joins. In both, the energy comes from mass lost, $E = mc^{2}$.',
   'energy/chain': 'Control rods absorb neutrons; the moderator slows them. Mixing these up is the most common reactor mistake.',
-  'energy/clinic': 'Mass in kg, time in seconds, energy in joules. Convert MeV with 1 MeV = 1.60 × 10⁻¹³ J.',
+  'energy/clinic': 'Mass in kg, time in seconds, energy in joules. Find the mass lost first, then use $E = mc^{2}$.',
   'energy/problems': "Show the mass lost before using $E = mc^{2}$, and say it's the mass lost, not the mass of the fuel.",
 };
 

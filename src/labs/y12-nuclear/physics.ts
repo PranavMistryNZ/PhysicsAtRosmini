@@ -1,8 +1,6 @@
 /** Joules per kg of mass lost, the c squared the course uses. */
 export const C_SQUARED = 9e16;
 export const JOULES_PER_MEV = 1.602e-13;
-/** Joules per MeV as the clinic and the worked answers print it. */
-export const JOULES_PER_MEV_SHEET = 1.6e-13;
 export const KG_PER_U = 1.661e-27;
 
 /** D + T -> He-4 + n, from the masses (3.34358 + 5.00736 - 6.64466 - 1.67493) x 10^-27 kg. */
@@ -20,6 +18,11 @@ export const URANIUM_235_NUCLEUS_KG = 390.3e-27;
 export const SECONDS_PER_DAY = 86400;
 
 export const energyFromMassLost = (massLostKg: number) => massLostKg * C_SQUARED;
+
+/** How close a typed half-life answer must be to the exact value, as a share of it. */
+const ANSWER_TOLERANCE = 0.03;
+
+export const isCloseEnough = (answer: number, exact: number) => Math.abs(answer - exact) <= ANSWER_TOLERANCE * exact;
 
 export const halfLivesElapsed = (time: number, halfLife: number) => time / halfLife;
 

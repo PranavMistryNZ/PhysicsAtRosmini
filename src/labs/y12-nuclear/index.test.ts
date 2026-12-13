@@ -8,7 +8,7 @@ describe('Y12 Nuclear lab definition', () => {
     expect(ids).toEqual([
       ['map', ['summary', 'scope', 'skills', 'formulas', 'terms', 'challenge']],
       ['atom', ['intro', 'foil', 'isotopes', 'check', 'problems']],
-      ['radio', ['intro', 'pen', 'equations', 'halflife', 'graph', 'check', 'problems']],
+      ['radio', ['intro', 'pen', 'uses', 'equations', 'halflife', 'graph', 'check', 'problems']],
       ['energy', ['intro', 'chain', 'clinic', 'bind', 'station', 'check', 'problems']],
     ]);
   });

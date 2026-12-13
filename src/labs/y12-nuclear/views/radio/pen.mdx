@@ -1,3 +1,4 @@
+import { IonisationLab } from '../../IonisationLab';
 import { RadiationLab } from '../../RadiationLab';
 import { TopicFooter } from '../../TopicFooter';
 
@@ -6,5 +7,15 @@ import { TopicFooter } from '../../TopicFooter';
 A source sends radiation towards a Geiger–Müller tube. Put different absorbers in the way, or switch on a magnetic field, and work out what the source emits. Remember to subtract the background count.
 
 <RadiationLab />
+
+### Ionisation and range in air
+
+Each dot is an ion pair: the radiation has knocked an electron off an air atom. Every ionisation uses up some of the radiation's energy, so the more ionising a radiation is, the sooner it runs out of energy and the shorter its range. Switch between the three and compare the number of dots per centimetre with how far each track gets.
+
+<IonisationLab />
+
+**Link it up (Merit).** Alpha makes about 10 000 ion pairs per cm and stops in about 5 cm of air. Gamma makes very few, so it loses energy slowly and goes much further. Explain why this makes alpha the least penetrating and gamma the most penetrating.
+
+<SectionLink to="radio/uses">Next: uses and detection of radiation →</SectionLink>
 
 <TopicFooter topic="radio" view="pen" />

@@ -1,3 +1,5 @@
+import type { Random } from '../../simulation/random';
+
 export type RadiationType = 'a' | 'b' | 'g';
 
 export type SourceChoice = RadiationType | 'x';
@@ -26,7 +28,98 @@ export const ABSORBER_NAMES: Readonly<Record<Absorber, string>> = { none: 'No ab
 
 export const RADIATION_NAMES: Readonly<Record<RadiationType, string>> = { a: 'alpha', b: 'beta', g: 'gamma' };
 
-export const typesEmitted = (source: SourceChoice, mystery: readonly RadiationType[]): readonly RadiationType[] => (source === 'x' ? mystery : [source]);
+export type RadiationFacts = {
+  readonly charge: string;
+  /** Mass in kg. Gamma is a wave, so it has none. */
+  readonly massKg: number;
+  readonly massText: string;
+  /** Ion pairs made per cm of air. */
+  readonly ionPairsPerCm: number;
+  /** How far it goes in air before it has lost all its energy. */
+  readonly rangeCm: number;
+  readonly rangeText: string;
+  /** Whether a sealed detector case stops it. */
+  readonly isStoppedByCase: boolean;
+};
+
+export const RADIATION_FACTS: Readonly<Record<RadiationType, RadiationFacts>> = {
+  a: { charge: '+2e', massKg: 6.64e-27, massText: '6.64 × 10⁻²⁷ kg', ionPairsPerCm: 10000, rangeCm: 5, rangeText: 'about 5 cm', isStoppedByCase: true },
+  b: { charge: '−e', massKg: 9.11e-31, massText: '9.11 × 10⁻³¹ kg', ionPairsPerCm: 100, rangeCm: 100, rangeText: 'about 1 m', isStoppedByCase: false },
+  g: { charge: '0', massKg: 0, massText: '0', ionPairsPerCm: 1, rangeCm: 1000, rangeText: 'many metres', isStoppedByCase: false },
+};
+
+export type Point = { readonly x: number; readonly y: number };
+
+export type Track = { readonly path: readonly Point[]; readonly ions: readonly Point[] };
+
+/** Ions drawn per cm: the real figures differ by factors too big to draw, so only their order is kept. */
+const DRAWN_IONS_PER_CM: Readonly<Record<RadiationType, number>> = { a: 24, b: 5, g: 0.4 };
+const PATH_STEP_CM = 0.25;
+/** Most a beta particle turns in one step, in radians: it is light, so it is knocked about. */
+const BETA_MAX_TURN = 0.3;
+
+/**
+ * One track from the origin, in cm, ending at the radiation's range or the far edge of a chamber `chamberCm` long.
+ * Alpha is heavy and goes straight, beta wanders, gamma leaves only the odd ion along its line.
+ */
+export const makeTrack = (type: RadiationType, angle: number, chamberCm: number, random: Random = Math.random): Track => {
+  const { rangeCm } = RADIATION_FACTS[type];
+  const path: Point[] = [{ x: 0, y: 0 }];
+  let tip = path[0] ?? { x: 0, y: 0 };
+  let heading = angle;
+
+  for (let travelled = 0; travelled < rangeCm && tip.x < chamberCm; travelled += PATH_STEP_CM) {
+    if (type === 'b') heading += (random() - 0.5) * 2 * BETA_MAX_TURN;
+    tip = { x: tip.x + Math.cos(heading) * PATH_STEP_CM, y: tip.y + Math.sin(heading) * PATH_STEP_CM };
+    path.push(tip);
+  }
+
+  const ionsPerStep = DRAWN_IONS_PER_CM[type] * PATH_STEP_CM;
+  const ions = path.slice(1).flatMap((point) => Array.from({ length: Math.floor(ionsPerStep) + (random() < ionsPerStep % 1 ? 1 : 0) }, () => point));
+
+  return { path, ions };
+};
+
+export type HalfLifeChoice = 'short' | 'long';
+
+/** Half-lives in years. Short is about a month; long is that of americium-241. */
+export const DETECTOR_HALF_LIFE_YEARS: Readonly<Record<HalfLifeChoice, number>> = { short: 1 / 12, long: 432 };
+
+/** A new detector with a clean alpha source reads 100 on the dial; the alarm sounds below this. */
+export const ALARM_LEVEL = 70;
+const GAP_CM = 1;
+/** Fraction of the ionisation that full smoke removes. */
+const SMOKE_EFFECT = 0.5;
+const DIAL_PER_ION_PAIR = 100 / (RADIATION_FACTS.a.ionPairsPerCm * GAP_CM);
+
+export type DetectorSetup = { readonly type: RadiationType; readonly halfLife: HalfLifeChoice; readonly years: number; readonly smoke: number };
+
+export type DetectorReading = { readonly current: number; readonly isAlarm: boolean; readonly isSafe: boolean };
+
+/** The dial reading: ionisation across the gap, less what decay has taken from the source and what smoke removes. */
+export const detectorReading = ({ type, halfLife, years, smoke }: DetectorSetup): DetectorReading => {
+  const { ionPairsPerCm, isStoppedByCase } = RADIATION_FACTS[type];
+  const activity = 0.5 ** (years / DETECTOR_HALF_LIFE_YEARS[halfLife]);
+  const current = ionPairsPerCm * GAP_CM * DIAL_PER_ION_PAIR * activity * (1 - SMOKE_EFFECT * smoke);
+
+  return { current, isAlarm: current < ALARM_LEVEL, isSafe: isStoppedByCase };
+};
+
+export const BADGE_WINDOWS: readonly (readonly [Absorber, string])[] = [
+  ['none', 'Open window'],
+  ['paper', 'Thin plastic'],
+  ['al', 'Aluminium'],
+  ['pb', 'Lead'],
+];
+
+/** Low enough that a window reached by two radiations is clearly darker than one reached by a single radiation. */
+const DARKENING_GAIN = 1.2;
+
+/** How dark one badge window goes, 0 clear to 1 black. Radiation a window stops cannot reach the film. */
+export const badgeDarkness = (received: readonly RadiationType[], window: Absorber) =>
+  1 - Math.exp(-DARKENING_GAIN * received.reduce((sum, type) => sum + 1 - STOPPED[window][type], 0));
+
+export const typesEmitted =(source: SourceChoice, mystery: readonly RadiationType[]): readonly RadiationType[] => (source === 'x' ? mystery : [source]);
 
 /** The mean count per minute at the counter, background included. */
 export const expectedCountPerMinute = (types: readonly RadiationType[], absorber: Absorber, hasField: boolean) =>

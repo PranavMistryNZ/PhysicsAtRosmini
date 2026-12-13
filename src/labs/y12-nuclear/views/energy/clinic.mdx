@@ -3,17 +3,23 @@ import { TopicFooter } from '../../TopicFooter';
 
 ## Phase 3.3 · Calculation clinic: mass and energy
 
-Nuclear energy calculations follow the same chain every time: mass lost → energy → power.
+Nuclear energy calculations follow the same chain every time: mass lost → energy → power. All masses here are in kg (written as a number × 10⁻²⁷ kg) and all energies in J.
 
 <FactGrid>
-<Fact label="Mass lost">Total mass before − total mass after, in kg.</Fact>
-<Fact label="Energy">$E = mc^{2}$ with $c^{2} = 9.00 \times 10^{16}$.</Fact>
+<Fact label="Mass lost">$\Delta m = m_{\mathrm{before}} - m_{\mathrm{after}}$, the total mass of the reactants minus the total mass of the products, in kg.</Fact>
+<Fact label="Energy">$E = mc^{2}$ with $c^{2} = 9.00 \times 10^{16}$. Put in $m$ in kg to get $E$ in J.</Fact>
 <Fact label="Per second">Number of reactions per second × energy per reaction = power.</Fact>
 <Fact label="Power">$P = \frac{E}{t}$, with t in seconds.</Fact>
-<Fact label="Check">MeV? × 1.60 × 10⁻¹³ for J. Grams? ÷ 1000.</Fact>
+<Fact label="Check">Grams? ÷ 1000 to get kg. Hours? × 3600 to get s. Answer to the sig figs of the data.</Fact>
 </FactGrid>
 
-### Mass–energy calculator
+### Mass and energy calculator
+
+Choose a calculation, then type your own answer for each step. It is checked to the number of significant figures the data allows. Use **Show working** if you are stuck.
+
+- **Mass lost:** pick a reaction (or type your own masses) and work from the masses to the energy released.
+- **Power:** from the power of a reactor or star, find the energy in a time, the reactions each second, the mass converted and the efficiency. This is an Excellence-style calculation.
+- **Missing mass:** you are given the energy and every mass but one, so rearrange $E = mc^{2}$ and use conservation of mass to find the last one. One question has energy supplied instead of released: explain what happens to the mass.
 
 <EnergyCalculator />
 

@@ -20,6 +20,7 @@ const AtomProblems = lazy(() => import('./views/atom/problems.mdx'));
 
 const RadioIntro = lazy(() => import('./views/radio/intro.mdx'));
 const RadioPen = lazy(() => import('./views/radio/pen.mdx'));
+const RadioUses = lazy(() => import('./views/radio/uses.mdx'));
 const RadioEquations = lazy(() => import('./views/radio/equations.mdx'));
 const RadioHalfLife = lazy(() => import('./views/radio/halflife.mdx'));
 const RadioGraph = lazy(() => import('./views/radio/graph.mdx'));
@@ -73,6 +74,7 @@ const definition: LabDefinition = {
       views: [
         { id: 'intro', title: 'Foundations', Content: RadioIntro },
         { id: 'pen', title: 'Radiation lab', Content: RadioPen },
+        { id: 'uses', title: 'Uses and detection', Content: RadioUses },
         { id: 'equations', title: 'Decay equations', Content: RadioEquations },
         { id: 'halflife', title: 'Half-life lab', Content: RadioHalfLife },
         { id: 'graph', title: 'Half-life graph reader', Content: RadioGraph },

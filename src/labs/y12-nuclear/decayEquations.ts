@@ -55,7 +55,7 @@ export const daughterOf = ({ mass, protons, decay }: Isotope): Isotope => ({
 
 export const isotopeLabel = ({ mass, protons, decay }: Isotope) => `${capitalised(nameOf(protons))}-${mass} (${decay} emitter)`;
 
-const nuclideTeX = (mass: number, protons: number, symbol: string) => `{}^{${mass}}_{${protons}}\\mathrm{${symbol}}`;
+export const nuclideTeX = (mass: number, protons: number, symbol: string) => `{}^{${mass}}_{${protons}}\\mathrm{${symbol}}`;
 
 const UNKNOWN_DAUGHTER_TEX = '{}^{\\,?}_{\\,?}\\mathrm{?}';
 const BETA_PARTICLE_TEX = '{}^{\\;\\,0}_{-1}e';
@@ -77,12 +77,17 @@ export const answerVerdict = (isotope: Isotope): Verdict => {
   return { tone: 'info', text: `The daughter is ${daughterName(daughter)}: A = ${daughter.mass}, Z = ${daughter.protons}, symbol ${symbolOf(daughter.protons)}.` };
 };
 
+/** Which parts of a typed nucleus match the real one. */
+export const matchesNucleus = ({ mass, protons }: { readonly mass: number; readonly protons: number }, guess: Guess) => ({
+  isMassRight: Number.parseInt(guess.mass, 10) === mass,
+  isProtonsRight: Number.parseInt(guess.protons, 10) === protons,
+  isSymbolRight: guess.symbol.trim().toLowerCase() === symbolOf(protons).toLowerCase(),
+});
+
 export const checkGuess = (isotope: Isotope, guess: Guess): Verdict => {
   const daughter = daughterOf(isotope);
   const isAlpha = isotope.decay === 'alpha';
-  const isMassRight = Number.parseInt(guess.mass, 10) === daughter.mass;
-  const isProtonsRight = Number.parseInt(guess.protons, 10) === daughter.protons;
-  const isSymbolRight = guess.symbol.trim().toLowerCase() === symbolOf(daughter.protons).toLowerCase();
+  const { isMassRight, isProtonsRight, isSymbolRight } = matchesNucleus(daughter, guess);
 
   if (isMassRight && isProtonsRight && isSymbolRight) {
     const topLoss = isAlpha ? ALPHA_MASS_LOSS : 0;
