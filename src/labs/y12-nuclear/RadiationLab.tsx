@@ -261,10 +261,11 @@ export const RadiationLab = () => {
       <Typography component="h3" sx={{ fontSize: 17, fontWeight: 700, color: 'var(--topic)', mt: 2, mb: 1 }}>
         What each radiation is
       </Typography>
-      <Table size="small" aria-label="Charge and mass of each radiation">
+      <Table size="small" aria-label="What each radiation is, its charge and its mass">
         <TableHead>
           <TableRow>
             <TableCell>Radiation</TableCell>
+            <TableCell>What it is</TableCell>
             <TableCell align="right">Charge</TableCell>
             <TableCell align="right">Mass</TableCell>
           </TableRow>
@@ -273,6 +274,7 @@ export const RadiationLab = () => {
           {(Object.keys(RADIATION_FACTS) as RadiationType[]).map((type) => (
             <TableRow key={type}>
               <TableCell>{RADIATION_NAMES[type]}</TableCell>
+              <TableCell>{RADIATION_FACTS[type].nature}</TableCell>
               <TableCell align="right">{RADIATION_FACTS[type].charge}</TableCell>
               <TableCell align="right">{RADIATION_FACTS[type].massText}</TableCell>
             </TableRow>

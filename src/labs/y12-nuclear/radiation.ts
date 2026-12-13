@@ -29,6 +29,8 @@ export const ABSORBER_NAMES: Readonly<Record<Absorber, string>> = { none: 'No ab
 export const RADIATION_NAMES: Readonly<Record<RadiationType, string>> = { a: 'alpha', b: 'beta', g: 'gamma' };
 
 export type RadiationFacts = {
+  /** What the radiation is made of. */
+  readonly nature: string;
   readonly charge: string;
   /** Mass in kg. Gamma is a wave, so it has none. */
   readonly massKg: number;
@@ -43,9 +45,9 @@ export type RadiationFacts = {
 };
 
 export const RADIATION_FACTS: Readonly<Record<RadiationType, RadiationFacts>> = {
-  a: { charge: '+2e', massKg: 6.64e-27, massText: '6.64 × 10⁻²⁷ kg', ionPairsPerCm: 10000, rangeCm: 5, rangeText: 'about 5 cm', isStoppedByCase: true },
-  b: { charge: '−e', massKg: 9.11e-31, massText: '9.11 × 10⁻³¹ kg', ionPairsPerCm: 100, rangeCm: 100, rangeText: 'about 1 m', isStoppedByCase: false },
-  g: { charge: '0', massKg: 0, massText: '0', ionPairsPerCm: 1, rangeCm: 1000, rangeText: 'many metres', isStoppedByCase: false },
+  a: { nature: 'A helium nucleus: 2 protons and 2 neutrons, with no electrons', charge: '+2e', massKg: 6.64e-27, massText: '6.64 × 10⁻²⁷ kg', ionPairsPerCm: 10000, rangeCm: 5, rangeText: 'about 5 cm', isStoppedByCase: true },
+  b: { nature: 'A fast electron, made in the nucleus when a neutron turns into a proton', charge: '−e', massKg: 9.11e-31, massText: '9.11 × 10⁻³¹ kg', ionPairsPerCm: 100, rangeCm: 100, rangeText: 'about 1 m', isStoppedByCase: false },
+  g: { nature: 'A high-energy photon: electromagnetic radiation given out by the nucleus', charge: '0', massKg: 0, massText: '0', ionPairsPerCm: 1, rangeCm: 1000, rangeText: 'many metres', isStoppedByCase: false },
 };
 
 export type Point = { readonly x: number; readonly y: number };
