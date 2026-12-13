@@ -57,7 +57,7 @@ const pump = (context: Context, x: number, y: number) => {
   context.arc(x, y, 8, 0, Math.PI * 2);
   context.fill();
   context.stroke();
-  drawRichText(context, 'pump', x, y + 20, palette.muted, 9, 'center', 'alphabetic');
+  drawRichText(context, 'pump', x, y - 12, palette.muted, 9, 'center', 'alphabetic');
 };
 
 const label = (context: Context, text: string, x: number, y: number, isSelected: boolean) => drawRichText(context, text, x, y, isSelected ? palette.orange : palette.ink, LABEL_SIZE, 'center', 'alphabetic');
@@ -266,8 +266,9 @@ export const drawPowerStation = (context: Context, width: number, height: number
   drawTurbine(context, turbine, seconds, selected === 'turbine');
   drawGenerator(context, gen, shaftY, seconds, selected === 'gen');
   drawCondenser(context, cond, selected === 'cond');
-  pipe(context, coolingLoop, FLOWS.cooling.color, seconds);
   drawTower(context, tower, seconds, selected === 'tower');
+  pipe(context, coolingLoop, FLOWS.cooling.color, seconds);
+  pipe(context, [[tower.x + tower.w * 0.3, sprayY], [tower.x + tower.w * 0.7, sprayY]], FLOWS.cooling.color, seconds);
   pump(context, (vessel.x + vessel.w + steam.x) / 2, returnY);
   pump(context, (steam.x + steam.w + cond.x) / 2, feedY);
 
