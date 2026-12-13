@@ -8,7 +8,7 @@ import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../si
 import { GREEN, ROSE, WIRE } from './circuitDrawing';
 import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { combineCapacitors, combineWorking, type Arrangement } from './combineMaths';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 
 const CYAN = '#78d9f7';
 const COLORS = [ROSE, CYAN, GREEN];

@@ -7,7 +7,7 @@ import { SimulationCanvas, type CanvasFrame } from '../../../simulation/Simulati
 import { SUPPLY_VOLTS, lcrAt, type LcrAt } from './acMaths';
 import { GREEN, ROSE } from './circuitDrawing';
 import type { LcrLab } from './LcrLab';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 
 type Context = CanvasRenderingContext2D;
 type Point = readonly [number, number];

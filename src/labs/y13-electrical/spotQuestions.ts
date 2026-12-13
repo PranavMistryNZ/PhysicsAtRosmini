@@ -1,5 +1,4 @@
-/** A student answer with one wrong sentence. `fix` may hold **bold** and $...$ maths. */
-export type SpotQuestion = { readonly question: string; readonly answer: readonly string[]; readonly bad: number; readonly fix: string };
+import type { SpotQuestion } from '../../components/content/examPractice';
 
 export const spotQuestions: readonly SpotQuestion[] = [
   {

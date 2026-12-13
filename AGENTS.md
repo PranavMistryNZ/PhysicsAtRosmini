@@ -61,6 +61,9 @@ A lab keeps its data and passes it into these. Import them from their path in MD
 - `src/components/content/PracticeQuiz.tsx`, `PracticeQuiz({ storageKey, size, createQuestions })`: fresh random quiz set that saves the best score (`parseBestScore` in `src/progress/bestScore.ts`).
 - `src/components/content/TopicFooter.tsx`, `TopicFooter({ ratingsKey, statements, tip, topic, view })`, `statements = { id, text }[]`: topic checklist and exam tip.
 - `src/components/content/ExamQuestion.tsx`, `ExamQuestion({ title, subject })` and `Level`: a framed exam question and its mark level.
+- `src/components/content/ExamSet.tsx`, `ExamSet({ questions, topics, topicNames, lastKey, historyKey })`: timed or single exam questions with self-marking; types and helpers in `examPractice.ts`.
+- `src/components/content/CeoBuilder.tsx`, `CeoBuilder({ questions, storageKey })`: sort model-answer sentences into C, E, O; saves the best mark per question.
+- `src/components/content/SpotMistake.tsx`, `SpotMistake({ questions, storageKey })`: click the wrong sentence of a student answer; saves the best first-time count.
 - `src/components/content/Misconceptions.tsx`, `Misconceptions`: "Common misconceptions" panel, bulleted list inside.
 - `src/components/content/LabFigure.tsx`, `LabFigure` (same props as `Figure`): SVG figure with the drawing classes.
 - `src/simulation/SimLegend.tsx`, `SimLegend({ items: { color, label }[] })`: colour key under a canvas.

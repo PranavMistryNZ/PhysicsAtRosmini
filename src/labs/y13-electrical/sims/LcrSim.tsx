@@ -14,7 +14,7 @@ import { LcrCurve } from './LcrCurve';
 import { LcrDiagrams } from './LcrDiagrams';
 import { useLcrLab, type LcrLab } from './LcrLab';
 import { LcrSpiral } from './LcrSpiral';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 import { Scene3d, type ViewName } from './Scene3d';
 
 type Mode = 'curve' | 'circuit' | 'spiral';

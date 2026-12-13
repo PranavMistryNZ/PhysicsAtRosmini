@@ -1,4 +1,5 @@
 import { RollSim } from '../../sims/RollSim';
+import { RollPointsSim } from '../../sims/RollPointsSim';
 
 <SectionIdentity number="3.4" title="Rolling race">Linear plus rotational kinetic energy: why a hollow cylinder loses to a ball.</SectionIdentity>
 
@@ -15,3 +16,36 @@ Choose two objects: a solid sphere, hollow sphere, solid cylinder or thin-walled
 - The frictionless block (no rotation) wins overall: all its energy is linear.
 - Two objects of the same shape tie, even if one is heavier or bigger. Change the mass and radius sliders to check.
 - Exam words: more $I$ means more of the same $E_p$ goes into rotational $E_k$, so less is left for linear $E_k$, giving a smaller speed.
+
+## Where is the wheel moving fastest?
+
+A wheel rolling without slipping turns through $\theta = vt/r$ as its centre moves a distance $vt$, so $v = r\omega$. Every point on the wheel has two motions at once: the whole wheel moves forward at $v$, and the point also circles the centre at speed $\omega\rho$ (at right angles to the radius), where $\rho$ is its distance from the centre. The velocity of the point is the vector sum of the two.
+
+- At the bottom the spin points backwards with size $\omega r = v$, so it cancels the forward $v$. The contact point is momentarily at rest, which is why rolling without slipping loses no energy to friction.
+- At the centre there is no spin part, so the speed is $v$.
+- At the top the spin points forwards, so the speed is $v + v = 2v$.
+- In general a point moves at $\omega$ times its distance from the contact point. The rim point traces a cycloid; the inner point traces a shallower curve.
+
+<IntroStep title="Deriving the speed of any point">
+
+The wheel rolls to the right, so it turns clockwise. Measure the angle $\phi$ from the bottom of the wheel, in the direction it turns. A point a distance $\rho$ from the centre sits at $(-\rho\sin\phi,\ -\rho\cos\phi)$ from the centre, with $y$ upwards. As $\phi$ grows at the rate $\omega$, differentiating gives its spin velocity, $\omega\rho(-\cos\phi,\ \sin\phi)$. This has size $\omega\rho$ and is at right angles to the radius. Add the forward $v = \omega r$:
+
+$\vec{v}_P = \left(\omega r - \omega\rho\cos\phi,\ \omega\rho\sin\phi\right)$
+
+$|\vec{v}_P| = \omega\sqrt{r^{2} - 2r\rho\cos\phi + \rho^{2}}$
+
+The square root is the cosine rule for the distance from the point to the contact point, which is a distance $r$ below the centre. So the speed is $\omega$ times the distance from the contact point: the wheel is turning about the contact point at that instant.
+
+For a point on the rim ($\rho = r$), use $1 - \cos\phi = 2\sin^{2}(\phi/2)$:
+
+$|\vec{v}_P| = 2v\sin\left(\dfrac{\phi}{2}\right)$
+
+This gives $0$ at the bottom ($\phi = 0$), $\sqrt{2}\,v$ level with the centre ($\phi = 90^{\circ}$) and $2v$ at the top ($\phi = 180^{\circ}$).
+
+</IntroStep>
+
+<RollPointsSim />
+
+<Note>Pause with the purple point at the front. Is it faster or slower than the centre?</Note>
+
+Based on [Dr Bier's rolling ball Desmos graph](https://www.desmos.com/calculator/p0qeoulea1).

@@ -1,0 +1,10 @@
+import { ExamSet } from '../../../../components/content/ExamSet';
+import { examQuestions } from '../../examQuestions';
+import { EXAM_TOPICS, TOPIC_NAMES } from '../../mapMaths';
+import { EXAM_HISTORY_KEY, EXAM_LAST_KEY } from '../../storage';
+
+## Exam set · timed questions you mark yourself
+
+Exam-style questions with the marking points an examiner looks for. These are shorter than a full exam question, so allow 10 minutes each. Nothing you type is saved or sent anywhere.
+
+<ExamSet questions={examQuestions} topics={EXAM_TOPICS} topicNames={TOPIC_NAMES} lastKey={EXAM_LAST_KEY} historyKey={EXAM_HISTORY_KEY} />

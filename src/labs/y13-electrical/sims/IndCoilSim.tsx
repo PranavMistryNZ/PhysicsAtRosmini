@@ -7,7 +7,7 @@ import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { arrowHead, dot, helix } from './circuitDrawing';
 import { FLUX_LINKAGE_AXIS, MAX_AMPS, airInductance, coreField, effectiveMu, fieldLineCount, graphEnd, inductance, type IndCoil } from './indCoilMaths';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 
 const COPPER = '#e08a4f';
 const CORES = [

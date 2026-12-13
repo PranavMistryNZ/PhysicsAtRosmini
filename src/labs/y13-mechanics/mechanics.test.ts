@@ -11,7 +11,7 @@ import { SCOPE_KEY, snapshot } from './storage';
 describe('Mechanical systems menu', () => {
   it('keeps the topic and view ids and order of the old site', () => {
     expect(lab.topics.map((topic) => [topic.id, topic.views.map((view) => view.id)])).toEqual([
-      ['map', ['scope', 'skills', 'formulas', 'terms']],
+      ['map', ['scope', 'skills', 'formulas', 'terms', 'explain', 'exam']],
       ['trans', ['intro', 'collide', 'check', 'problems', 'apps', 'com']],
       ['circ', ['intro', 'loop', 'bank', 'orbit', 'check', 'problems', 'apps', 'cone', 'rise']],
       ['rot', ['intro', 'torque', 'spin', 'roll', 'check', 'problems', 'apps', 'jump']],
@@ -26,7 +26,7 @@ describe('Mechanical systems saved data', () => {
   it('counts every statement as not rated when nothing is saved', () => {
     const total = scopeGroups.reduce((sum, group) => sum + group.items.length, 0);
 
-    expect(snapshot()).toEqual({ conf: 0, get: 0, not: 0, total, weak: [] });
+    expect(snapshot()).toEqual({ conf: 0, get: 0, not: 0, total, weak: [], hist: [], ceoDone: 0, ceoSum: 0, spot: null });
   });
 
   it('counts an explicit zero as not yet and leaves other keys alone', () => {

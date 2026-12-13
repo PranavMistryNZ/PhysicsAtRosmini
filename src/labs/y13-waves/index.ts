@@ -48,6 +48,7 @@ const lab: LabDefinition = {
       view('clinic', 'Calc Clinic', lazy(() => import('./views/doppler/clinic.mdx'))),
       view('check', 'Quick Check', lazy(() => import('./views/doppler/check.mdx'))),
       view('problems', 'Problems', lazy(() => import('./views/doppler/problems.mdx'))),
+      view('beyond', 'Beyond the Exam', lazy(() => import('./views/doppler/beyond.mdx'))),
     ]),
   ],
   snapshot,

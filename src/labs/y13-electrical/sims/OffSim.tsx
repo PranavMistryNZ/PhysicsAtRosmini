@@ -9,7 +9,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { GREEN, WIRE, coilSymbolV, dot, energyDots } from './circuitDrawing';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 import {
   DIODE_VOLTS,
   FLASH_SECONDS,

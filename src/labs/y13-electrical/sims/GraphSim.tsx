@@ -9,7 +9,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { FLUX_PRESETS, GRAPH_SECONDS, emfAt, fluxAt, sinePeakEmf, type FluxPreset } from './graphMaths';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 
 const BLUE = '#87bbec';
 const PRESETS = [

@@ -8,7 +8,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { arrowHead, helix } from './circuitDrawing';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 import { lrCircuit } from './LrCircuit';
 import { useLrCircuit } from './LrSim';
 

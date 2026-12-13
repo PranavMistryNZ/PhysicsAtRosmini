@@ -8,7 +8,7 @@ import { drawRichText } from '../../../simulation/richText';
 import { SimLegend } from '../../../simulation/SimLegend';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { WorkingSteps } from '../../../simulation/WorkingSteps';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 import { createDomains, drawTransformer } from './txDrawing';
 import { txLab } from './TxLab';
 import { dcTrace, MAINS_HERTZ, peakFlux, secondaryVoltsFor, transformerOutputs, transformerType, txWorking, type TxPreset } from './txMaths';

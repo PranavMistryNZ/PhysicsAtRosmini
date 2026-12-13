@@ -11,7 +11,7 @@ import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { ROSE, WIRE, coilSymbolV, energyDots } from './circuitDrawing';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 import { lrCircuit } from './LrCircuit';
 import { lrWorking } from './lrMaths';
 import { TAU_ROWS, type SwitchPosition } from './rcMaths';

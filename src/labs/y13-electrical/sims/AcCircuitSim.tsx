@@ -10,7 +10,7 @@ import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../si
 import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { acCircuitWorking, seriesCircuit, type SeriesCircuit } from './acCircuitMaths';
 import { GREEN, ROSE, WIRE, dot, resistorH } from './circuitDrawing';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 
 type CircuitType = 'RL' | 'RC' | 'LCR';
 
