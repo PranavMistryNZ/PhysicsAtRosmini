@@ -1,16 +1,18 @@
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import LinearProgress from '@mui/material/LinearProgress';
 import Typography from '@mui/material/Typography';
 import { useRef, useState, type PointerEvent } from 'react';
 import { ControlBar, Readout, SliderControl } from '../../simulation/controls';
 import { arrow, clear, line } from '../../simulation/drawing';
-import { fixed, fmt } from '../../simulation/format';
+import { fixed, fmt, sci } from '../../simulation/format';
 import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { SegmentedControl } from '../../simulation/SegmentedControl';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
-import { MARKED_POINTS, MAX_HEIGHT, MIN_HEIGHT, PARTICLES, chargeOf, fieldStrength, forceOn, weightOf, type ParticleId } from './chargePlacement';
+import { MARKED_POINTS, MAX_HEIGHT, MIN_HEIGHT, PARTICLES, chargeOf, distanceToPlate, energySplit, fieldStrength, forceOn, releaseReadings, weightOf, type ParticleId } from './chargePlacement';
 import { ELECTRON_CHARGE_C } from './plates';
-import { MAX_ELECTRONS, MIN_ELECTRONS } from './millikan';
+import { DEFAULT_DROP_MASS, MAX_ELECTRONS, MIN_ELECTRONS, balanceState, dropReadings, type BalanceState } from './millikan';
 
 const MIN_VOLTS = 100;
 const MAX_VOLTS = 1000;
@@ -35,6 +37,11 @@ const WEIGHT_OFFSET_PX = -24;
 /** The charge stays this far from the sides of the plate area, as a fraction of their width. */
 const EDGE_MARGIN = 0.06;
 const START: Position = { x: 0.65, height: 0.62 };
+/** The real crossing takes nanoseconds, so a release is played back slowed down: longer for a slower crossing, between these limits. */
+const MIN_PLAYBACK_S = 0.6;
+const MAX_PLAYBACK_S = 4;
+const PLAYBACK_SCALE = 1.6;
+const REFERENCE_CROSSING_S = 3e-9;
 
 type Position = { x: number; height: number };
 type Geometry = { left: number; right: number; top: number; bottom: number };
@@ -43,7 +50,24 @@ const clampNumber = (value: number, min: number, max: number) => Math.min(max, M
 const clampAcross = (value: number) => clampNumber(value, EDGE_MARGIN, 1 - EDGE_MARGIN);
 const clampHeight = (value: number) => clampNumber(value, MIN_HEIGHT, MAX_HEIGHT);
 
-const PARTICLE_OPTIONS = Object.values(PARTICLES).map(({ id, label }): [ParticleId, string] => [id, label]);
+const BALANCE_TEXT: Record<BalanceState, string> = { balanced: 'balanced: Eq = mg', rises: 'Eq > mg: rises', falls: 'Eq < mg: falls' };
+
+/** A bar from 0 to 1 of the energy the charge gains in the release. */
+const EnergyBar = ({ label, value, color }: { label: string; value: number; color: string }) => (
+  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+    <Typography sx={{ fontSize: 13, width: 64 }}>
+      {label} {Math.round(value * 100)}%
+    </Typography>
+    <LinearProgress
+      variant="determinate"
+      value={value * 100}
+      sx={{ flex: 1, height: 10, borderRadius: 1, bgcolor: 'divider', '& .MuiLinearProgress-bar': { bgcolor: color } }}
+      aria-label={`${label} as a share of the total energy`}
+    />
+  </Box>
+);
+
+const PARTICLE_OPTIONS =Object.values(PARTICLES).map(({ id, label }): [ParticleId, string] => [id, label]);
 
 export const ChargePlacementLab = () => {
   const [volts, setVolts] = useState(DEFAULT_VOLTS);
@@ -51,8 +75,12 @@ export const ChargePlacementLab = () => {
   const [particleId, setParticleId] = useState<ParticleId>('proton');
   const [electrons, setElectrons] = useState(DEFAULT_ELECTRONS);
   const [position, setPosition] = useState(START);
+  const [isRunning, setIsRunning] = useState(false);
+  const [, setTick] = useState(0);
   const geometry = useRef<Geometry | undefined>(undefined);
   const isGrabbed = useRef(false);
+  const elapsed = useRef(0);
+  const hasStarted = useRef(false);
 
   const gapM = gapMm / MM_PER_M;
   const isDrop = particleId === 'drop';
@@ -60,6 +88,28 @@ export const ChargePlacementLab = () => {
   const charge = chargeOf(particleId, electrons);
   const force = forceOn(particleId, volts, gapM, electrons);
   const weight = weightOf(particleId);
+
+  const travelled = distanceToPlate(particleId, position.height, gapM);
+  const released = releaseReadings(particleId, volts, gapM, travelled);
+  const playbackSeconds = clampNumber(PLAYBACK_SCALE * Math.sqrt(released.seconds / REFERENCE_CROSSING_S), MIN_PLAYBACK_S, MAX_PLAYBACK_S);
+
+  const reset = () => {
+    elapsed.current = 0;
+    hasStarted.current = false;
+    setIsRunning(false);
+    setTick((tick) => tick + 1);
+  };
+
+  const start = () => {
+    elapsed.current = 0;
+    hasStarted.current = true;
+    setIsRunning(true);
+  };
+
+  const advance = (dt: number) => {
+    elapsed.current = Math.min(playbackSeconds, elapsed.current + dt);
+    if (elapsed.current >= playbackSeconds) setIsRunning(false);
+  };
 
   // One scale for every particle, so an alpha arrow is twice a proton arrow: the biggest charge shown is REFERENCE_ARROW_PX long at the default settings.
   const largestCharge = Math.max(2, isDrop ? electrons : 1) * ELECTRON_CHARGE_C;
@@ -109,41 +159,49 @@ export const ChargePlacementLab = () => {
     const isNegative = charge < 0;
     const color = isNegative ? palette.orange : palette.violet;
     const sign = isNegative ? '−' : '+';
-    const drawCharge = (x: number, y: number) => {
+    const drawCharge = (x: number, y: number, hasArrow = true) => {
       context.fillStyle = color;
       context.beginPath();
       context.arc(x, y, CHARGE_RADIUS_PX, 0, Math.PI * 2);
       context.fill();
       drawRichText(context, sign, x, y + 4, palette.background, 13, 'center');
-      arrow(context, x, y + forceSign * CHARGE_RADIUS_PX, x, y + forceSign * (CHARGE_RADIUS_PX + forcePx), palette.green, 3, 9);
+      if (hasArrow) arrow(context, x, y + forceSign * CHARGE_RADIUS_PX, x, y + forceSign * (CHARGE_RADIUS_PX + forcePx), palette.green, 3, 9);
     };
 
-    // Ghost copies at the marked points: the same force at every height.
-    context.globalAlpha = GHOST_ALPHA;
-    for (const { label, x: across, height: fraction } of MARKED_POINTS) {
-      const ghostY = bottom - fraction * gapPx;
-      const ghostX = left + across * (right - left);
-      drawCharge(ghostX, ghostY);
-      drawRichText(context, label, ghostX - 18, ghostY + 4, palette.ink, 12, 'center');
+    // Ghost copies at the marked points: the same force at every height. They are hidden once the charge is released.
+    if (!hasStarted.current) {
+      context.globalAlpha = GHOST_ALPHA;
+      for (const { label, x: across, height: fraction } of MARKED_POINTS) {
+        const ghostY = bottom - fraction * gapPx;
+        const ghostX = left + across * (right - left);
+        drawCharge(ghostX, ghostY);
+        drawRichText(context, label, ghostX - 18, ghostY + 4, palette.ink, 12, 'center');
+      }
+      context.globalAlpha = 1;
     }
-    context.globalAlpha = 1;
 
+    // Constant acceleration from rest: the distance covered grows as the square of the time.
+    const progress = elapsed.current / playbackSeconds;
+    const startY = bottom - position.height * gapPx;
+    const plateY = forceSign > 0 ? bottom - CHARGE_RADIUS_PX : top + CHARGE_RADIUS_PX;
     const chargeX = left + position.x * (right - left);
-    const chargeY = bottom - position.height * gapPx;
-    drawCharge(chargeX, chargeY);
-    drawRichText(context, 'F = Eq', chargeX + 12, chargeY + forceSign * (CHARGE_RADIUS_PX + forcePx / 2) + 4, palette.green, 11);
+    const chargeY = startY + (plateY - startY) * progress * progress;
+    // On the plate the arrow and its label would overlap it, so they go once the charge has landed.
+    const hasLanded = progress >= 1;
+    drawCharge(chargeX, chargeY, !hasLanded);
+    if (!hasLanded) drawRichText(context, 'F = Eq', chargeX + 12, chargeY + forceSign * (CHARGE_RADIUS_PX + forcePx / 2) + 4, palette.green, 11);
     if (isDrop) {
       const weightX = chargeX + WEIGHT_OFFSET_PX;
       arrow(context, weightX, chargeY + CHARGE_RADIUS_PX, weightX, chargeY + CHARGE_RADIUS_PX + weightPx, palette.red, 3, 9);
       drawRichText(context, 'mg', weightX - 6, chargeY + CHARGE_RADIUS_PX + weightPx / 2 + 4, palette.red, 11, 'right');
     }
 
-    drawRichText(context, isNarrow ? 'drag the charge' : 'drag the charge between the plates', (left + right) / 2, height - 8, palette.muted, 10, 'center');
+    if (!hasStarted.current) drawRichText(context, isNarrow ? 'drag the charge' : 'drag the charge between the plates', (left + right) / 2, height - 8, palette.muted, 10, 'center');
   };
 
   const onPointerDown = (event: PointerEvent<HTMLCanvasElement>) => {
     const geo = geometry.current;
-    if (!geo) return;
+    if (!geo || hasStarted.current) return;
 
     const { offsetX: x, offsetY: y } = event.nativeEvent;
     const chargeX = geo.left + position.x * (geo.right - geo.left);
@@ -164,6 +222,9 @@ export const ChargePlacementLab = () => {
 
   const release = () => (isGrabbed.current = false);
 
+  const dropReading = dropReadings(volts, gapMm, electrons, DEFAULT_DROP_MASS);
+  const fractionTravelled = (elapsed.current / playbackSeconds) ** 2;
+  const energy = energySplit(released.energy, fractionTravelled);
   const forceDirection = force > 0 ? 'down, along E' : 'up, against E';
 
   return (
@@ -174,35 +235,83 @@ export const ChargePlacementLab = () => {
         onDraw={draw}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
+        isPaused={!isRunning}
+        onAdvance={advance}
+        onReadout={() => setTick((tick) => tick + 1)}
         onPointerUp={release}
         onPointerCancel={release}
       />
       <ControlBar>
-        <SegmentedControl label="Particle" value={particleId} options={PARTICLE_OPTIONS} onChange={setParticleId} />
+        <SegmentedControl label="Particle" value={particleId} options={PARTICLE_OPTIONS} onChange={(next) => {
+            setParticleId(next);
+            reset();
+          }}
+        />
         {isDrop && (
           <SliderControl label="Extra electrons on the drop, n" value={electrons} text={String(electrons)} min={MIN_ELECTRONS} max={MAX_ELECTRONS} step={1} onChange={setElectrons} />
         )}
-        <SliderControl label="Voltage across the plates, V" value={volts} text={`${volts} V`} min={MIN_VOLTS} max={MAX_VOLTS} step={50} onChange={setVolts} />
-        <SliderControl label="Plate separation, d" value={gapMm} text={`${gapMm} mm`} min={MIN_GAP_MM} max={MAX_GAP_MM} step={1} onChange={setGapMm} />
+        <SliderControl label="Voltage across the plates, V" value={volts} text={`${volts} V`} min={MIN_VOLTS} max={MAX_VOLTS} step={50}
+          onChange={(next) => {
+            setVolts(next);
+            reset();
+          }}
+        />
+        <SliderControl label="Plate separation, d" value={gapMm} text={`${gapMm} mm`} min={MIN_GAP_MM} max={MAX_GAP_MM} step={1}
+          onChange={(next) => {
+            setGapMm(next);
+            reset();
+          }}
+        />
         <div role="group" aria-label="Put the charge at a marked point">
           {MARKED_POINTS.map(({ label, x, height }) => (
-            <Button key={label} size="small" variant="outlined" sx={{ mr: 1 }} onClick={() => setPosition({ x, height })}>
+            <Button key={label} size="small" variant="outlined" sx={{ mr: 1 }} onClick={() => {
+                setPosition({ x, height });
+                reset();
+              }}
+            >
               Put the charge at {label}
             </Button>
           ))}
         </div>
+        <Button size="small" variant="contained" disabled={isDrop} onClick={start}>
+          RELEASE
+        </Button>
+        <Button size="small" variant="outlined" onClick={reset}>
+          Reset
+        </Button>
         <Readout>
           Field, E = V/d <strong>{fmt(field)} V m⁻¹</strong> · Charge, q <strong>{fmt(charge)} C</strong> · Force, F = Eq <strong>{fmt(Math.abs(force))} N</strong> ({forceDirection}) · Distance from the
           bottom plate <strong>{fixed(position.height * gapMm, 1)} mm</strong>
+          {isDrop && (
+            <>
+              {' '}
+              · Forces: <strong>{BALANCE_TEXT[balanceState(dropReading.ratio)]}</strong> · Balancing voltage, V = mgd/(ne) <strong>{fmt(dropReading.balanceVolts)} V</strong>
+            </>
+          )}
+          {hasStarted.current && (
+            <>
+              {' '}
+              · Distance travelled, x <strong>{fixed(travelled * MM_PER_M, 1)} mm</strong> · Loss of Ep = Eqx <strong>{sci(released.energy)} J</strong> = gain in Ek = ½mv² · Final speed{' '}
+              <strong>{fmt(released.speed)} m s⁻¹</strong> · Real crossing time <strong>{sci(released.seconds)} s</strong>
+            </>
+          )}
         </Readout>
+        {hasStarted.current && (
+          <Box sx={{ width: '100%', maxWidth: 360 }}>
+            <EnergyBar label="Ep" value={energy.potential / released.energy} color={palette.blue} />
+            <EnergyBar label="Ek" value={energy.kinetic / released.energy} color={palette.orange} />
+            <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>Ep + Ek: total stays the same</Typography>
+          </Box>
+        )}
       </ControlBar>
       <Typography sx={{ fontSize: 13, mt: 1 }}>
-        Same force everywhere between the plates: the field is uniform, so E = V/d does not depend on where the charge is.
+        Same force everywhere between the plates: the field is uniform, so E = V/d does not depend on where the charge is. Release it and it gains W = Eqx, where x is the distance it travels. The
+        real crossing takes nanoseconds, so the motion is slowed down a lot.
       </Typography>
       <Typography sx={{ fontSize: 13, color: 'text.secondary', mt: 0.5 }}>
         Near the edges of real plates the field is not uniform, so this only holds well inside the gap.{' '}
         {isDrop
-          ? 'The weight mg is drawn for the drop only.'
+          ? 'The weight mg is drawn for the drop only. It cannot be released here: its weight matters too, and Phase 1.4 studies it.'
           : 'For protons, electrons and alpha particles the weight is tiny compared with Eq, so it is ignored.'}
       </Typography>
     </div>

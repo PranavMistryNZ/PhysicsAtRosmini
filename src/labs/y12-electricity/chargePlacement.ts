@@ -40,3 +40,18 @@ export const chargeOf = (id: ParticleId, electrons = 1) => PARTICLES[id].chargeC
 export const forceOn = (id: ParticleId, volts: number, gapM: number, electrons = 1) => chargeOf(id, electrons) * fieldStrength(volts, gapM);
 
 export const weightOf = (id: ParticleId) => PARTICLES[id].massKg * GRAVITY;
+
+/** Energy of a released charge once it has covered this fraction of its distance: Ep falls by exactly as much as Ek rises, so the total stays the same. */
+export const energySplit = (totalEnergyJ: number, fractionTravelled: number) => ({ potential: totalEnergyJ * (1 - fractionTravelled), kinetic: totalEnergyJ * fractionTravelled });
+
+/** How far a charge released at this height travels before it reaches a plate: down for a positive charge, up for a negative one. */
+export const distanceToPlate = (id: ParticleId, height: number, gapM: number) => (chargeOf(id) > 0 ? height : 1 - height) * gapM;
+
+/** From rest, ignoring weight: W = Eqx, then the speed and time follow from constant acceleration. */
+export const releaseReadings = (id: ParticleId, volts: number, gapM: number, distanceM: number) => {
+  const force = Math.abs(forceOn(id, volts, gapM));
+  const { massKg } = PARTICLES[id];
+  const energy = force * distanceM;
+
+  return { energy, speed: Math.sqrt((2 * energy) / massKg), seconds: Math.sqrt((2 * distanceM * massKg) / force) };
+};

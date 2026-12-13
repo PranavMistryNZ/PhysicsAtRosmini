@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { MARKED_POINTS, MAX_HEIGHT, MIN_HEIGHT, chargeOf, fieldStrength, forceOn, weightOf } from './chargePlacement';
+import { MARKED_POINTS, MAX_HEIGHT, MIN_HEIGHT, PARTICLES, chargeOf, distanceToPlate, energySplit, fieldStrength, forceOn, releaseReadings, weightOf } from './chargePlacement';
 import { ELECTRON_CHARGE_C } from './plates';
 
 const VOLTS = 500;
@@ -42,5 +42,38 @@ describe('charge between plates', () => {
 
   test('the drop weighs more than a proton by far', () => {
     expect(weightOf('drop')).toBeGreaterThan(weightOf('proton'));
+  });
+
+  test('a full crossing reaches v = sqrt(2qV/m)', () => {
+    const { speed } = releaseReadings('proton', VOLTS, GAP_M, GAP_M);
+
+    expect(speed / Math.sqrt((2 * ELECTRON_CHARGE_C * VOLTS) / PARTICLES.proton.massKg)).toBeCloseTo(1, 10);
+  });
+
+  test('released halfway across, the charge gains half the energy of a full crossing', () => {
+    const half = releaseReadings('electron', VOLTS, GAP_M, GAP_M / 2).energy;
+    const full = releaseReadings('electron', VOLTS, GAP_M, GAP_M).energy;
+
+    expect(half / full).toBeCloseTo(0.5, 10);
+  });
+
+  test('a doubled gap at the same voltage gains the same energy over a full crossing', () => {
+    const doubled = releaseReadings('electron', VOLTS, 2 * GAP_M, 2 * GAP_M).energy;
+
+    expect(doubled / releaseReadings('electron', VOLTS, GAP_M, GAP_M).energy).toBeCloseTo(1, 10);
+  });
+
+  test('potential energy lost equals kinetic energy gained, and the total stays constant', () => {
+    const { energy, speed } = releaseReadings('electron', VOLTS, GAP_M, GAP_M);
+    const quarter = energySplit(energy, 0.25);
+
+    expect(quarter.potential + quarter.kinetic).toBeCloseTo(energy, 30);
+    expect(energySplit(energy, 1).kinetic / (0.5 * PARTICLES.electron.massKg * speed ** 2)).toBeCloseTo(1, 10);
+    expect(energySplit(energy, 0).potential).toBe(energy);
+  });
+
+  test('a proton travels down to the bottom plate and an electron up to the top plate', () => {
+    expect(distanceToPlate('proton', 0.25, GAP_M)).toBeCloseTo(0.25 * GAP_M);
+    expect(distanceToPlate('electron', 0.25, GAP_M)).toBeCloseTo(0.75 * GAP_M);
   });
 });
