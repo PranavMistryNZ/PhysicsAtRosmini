@@ -11,16 +11,16 @@ export const PARTS: readonly { readonly id: PartId; readonly name: string; reado
   { id: 'tower', name: 'Cooling tower', job: 'Lets the waste heat in the cooling water escape before the water is discharged into the environment.' },
 ];
 
-/** Each part as x, y, width, height, as fractions of the canvas. */
+/** Each part as x, y, width, height, as fractions of the canvas. The drawing fits each part inside its own box. */
 export const PART_RECTS: Readonly<Record<PartId, readonly [number, number, number, number]>> = {
-  reactor: [0.04, 0.22, 0.2, 0.6],
-  rods: [0.162, 0.226, 0.026, 0.27],
-  mod: [0.048, 0.34, 0.184, 0.084],
-  steam: [0.3, 0.26, 0.12, 0.34],
-  turbine: [0.5, 0.36, 0.1, 0.16],
-  gen: [0.66, 0.34, 0.1, 0.2],
-  cond: [0.5, 0.64, 0.1, 0.14],
-  tower: [0.84, 0.14, 0.12, 0.7],
+  reactor: [0.03, 0.2, 0.15, 0.62],
+  rods: [0.06, 0.1, 0.09, 0.3],
+  mod: [0.045, 0.5, 0.12, 0.26],
+  steam: [0.25, 0.18, 0.1, 0.62],
+  turbine: [0.42, 0.2, 0.18, 0.24],
+  gen: [0.65, 0.2, 0.1, 0.24],
+  cond: [0.42, 0.58, 0.18, 0.22],
+  tower: [0.8, 0.16, 0.17, 0.66],
 };
 
 /** Small parts sit on top of the reactor, so they are tested first. */
