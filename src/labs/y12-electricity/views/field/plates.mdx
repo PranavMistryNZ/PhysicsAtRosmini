@@ -1,10 +1,75 @@
+import { PracticeQuiz } from '../../../../components/content/PracticeQuiz';
+import { ChargePlacementLab } from '../../ChargePlacementLab';
 import { PlatesLab } from '../../PlatesLab';
 import { TopicFooter } from '../../TopicFooter';
+import { PlatesFigure } from '../../figures/PlatesFigure';
+import { SCALING_QUIZ_SIZE, createScalingQuestions } from '../../scalingQuestions';
+import { bestScoreKey } from '../../storage';
 
 ## Phase 1.3 · Parallel plates lab
 
 Release a charge from rest next to one plate and watch it accelerate across the gap. The motion is slowed down a lot: the real crossing takes a few nanoseconds.
 
+The force on a charge is $F = Eq$ with $E = \frac{V}{d}$. It points along the field for a positive charge and against it for a negative one.
+
+<PlatesFigure />
+
+### Move the charge
+
+Drag the charge to different places between the plates and watch the force arrow. Try a proton, an electron, an alpha particle and an oil drop.
+
+<ChargePlacementLab />
+
 <PlatesLab />
+
+### What happens if...
+
+<ContentCard title="The algebra">
+
+**a) The force at different places**
+
+$$F = Eq = \frac{V}{d}\,q$$
+
+Nothing in this formula depends on where the charge is, so moving the charge does not change $F$.
+
+Model answer: the field between the plates is uniform, so $E$ is the same everywhere. The charge $q$ does not change. So $F = Eq$ is the same everywhere between the plates.
+
+**b) The speed after crossing the gap from rest**
+
+The work done by the field equals the kinetic energy gained:
+
+$$W = Fd = \frac{V}{d}\,q\,d = qV$$
+
+$$\tfrac{1}{2}mv^{2} = qV \quad\Rightarrow\quad v = \sqrt{\frac{2qV}{m}}$$
+
+- Double $d$, same $V$: $E$ halves, so $F$ halves, but the charge is pushed twice as far. $W = qV$ is unchanged, so $v$ is unchanged. The common wrong answer is "$v$ halves".
+- Double $V$: $W$ doubles, so $v$ increases by a factor of $\sqrt{2}$ (about 1.4), not 2. To double $v$ you need four times the voltage.
+- Different particle, same $V$: $v$ depends on $\frac{q}{m}$. An electron has the same size of charge as a proton but is far lighter, so it ends up much faster than a proton. An alpha particle has $2e$ and about four times the proton mass, so $\frac{q}{m}$ halves and $v_{\alpha} = \frac{v_{p}}{\sqrt{2}}$.
+
+**c) Released partway across**
+
+Moving a distance $x$ (less than $d$) from rest, the work done is
+
+$$W = Eqx = \frac{qVx}{d}$$
+
+so a charge released halfway across gains half of the energy, and its kinetic energy is $\tfrac{1}{2}qV$.
+
+**d) Check the units**
+
+$qV$ is $\mathrm{C} \times \mathrm{V} = \mathrm{J}$, and $\tfrac{1}{2}mv^{2}$ is $\mathrm{kg\,m^{2}\,s^{-2}} = \mathrm{J}$, so the two sides match.
+
+| Change | $E$ | $F$ | Work done, $W = qV$ | Final speed, $v$ |
+| --- | --- | --- | --- | --- |
+| Move the charge | same | same | depends on the distance moved ($W = Eqx$) | depends on the distance moved |
+| Double $V$ | $\times 2$ | $\times 2$ | $\times 2$ | $\times\sqrt{2}$ |
+| Double $d$ (same $V$) | $\times\frac{1}{2}$ | $\times\frac{1}{2}$ | same | same |
+| Double $q$ | same | $\times 2$ | $\times 2$ | $\times\sqrt{2}$ |
+| Double $m$ | same | same | same | $\times\frac{1}{\sqrt{2}}$ |
+
+</ContentCard>
+
+#### What changes? drill
+
+<PracticeQuiz storageKey={bestScoreKey('scaling')} size={SCALING_QUIZ_SIZE} createQuestions={() => createScalingQuestions(Math.random)} />
 
 <TopicFooter topic="field" view="plates" />

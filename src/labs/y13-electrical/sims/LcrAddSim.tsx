@@ -7,7 +7,7 @@ import { drawRichText, type TextAlign } from '../../../simulation/richText';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { NARROW_WIDTH_PX,SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { phasorSum, type AddMode } from './acMaths';
-import { GREEN, ROSE } from './circuitDrawing';
+import { GREEN, ROSE } from '../../../simulation/circuitDrawing';
 import { useLcrLab } from './LcrLab';
 import { Lines } from '../../../components/content/Lines';
 

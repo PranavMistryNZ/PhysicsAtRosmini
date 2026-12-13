@@ -3,6 +3,7 @@ import Typography from '@mui/material/Typography';
 import { useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../components/content/MathText';
 import { ControlBar, Readout, SelectControl, SliderControl } from '../../simulation/controls';
+import { WIRE, cellH, meter, resistorH } from '../../simulation/circuitDrawing';
 import { arrow, clear, line, plotFrame, type Point } from '../../simulation/drawing';
 import { fmt } from '../../simulation/format';
 import { drawGrip } from '../../simulation/grip';
@@ -64,7 +65,7 @@ export const VoltageCurrentLab = () => {
     const middleY = (top + bottom) / 2;
 
     // Circuit loop with supply, ammeter, component and voltmeter.
-    context.strokeStyle = palette.muted;
+    context.strokeStyle = WIRE;
     context.lineWidth = 2;
     context.setLineDash([]);
     context.strokeRect(left + 20, top, circuitWidth - 40, bottom - top);
@@ -73,30 +74,21 @@ export const VoltageCurrentLab = () => {
       context.fillRect(x - boxWidth / 2, y - boxHeight / 2, boxWidth, boxHeight);
     };
     blank(middleX, bottom, 40, 24);
-    line(context, middleX - 6, bottom - 14, middleX - 6, bottom + 14, palette.ink, 3);
-    line(context, middleX + 6, bottom - 7, middleX + 6, bottom + 7, palette.ink, 5);
+    cellH(context, middleX, bottom);
     drawRichText(context, `supply ${volts.toFixed(1)} V`, middleX, bottom + 30, palette.muted, 10, 'center');
 
-    const meter = (x: number, y: number, letter: string, reading: string, color: string) => {
-      context.fillStyle = palette.background;
-      context.strokeStyle = color;
-      context.lineWidth = 2;
-      context.beginPath();
-      context.arc(x, y, 15, 0, Math.PI * 2);
-      context.fill();
-      context.stroke();
-      drawRichText(context, letter, x, y + 5, color, 13, 'center');
+    const readMeter = (x: number, y: number, letter: string, reading: string, color: string) => {
+      meter(context, x, y, letter, color);
       drawRichText(context, reading, x, y - 21, color, 10, 'center');
     };
-    meter(left + 20, middleY, 'A', `${fmt(amps, 3)} A`, palette.cyan);
+    readMeter(left + 20, middleY, 'A', `${fmt(amps, 3)} A`, palette.cyan);
 
     blank(middleX, top, 64, 30);
     context.lineWidth = 2;
     if (component === 'resistor') {
       context.fillStyle = palette.background;
-      context.strokeStyle = palette.ink;
-      context.fillRect(middleX - 28, top - 9, 56, 18);
-      context.strokeRect(middleX - 28, top - 9, 56, 18);
+      context.fillRect(middleX - 28, top - 8, 56, 16);
+      resistorH(context, middleX - 28, top, 56, '');
     } else if (component === 'lamp') {
       const glow = Math.min(1, Math.max(0, Math.abs(power) / LAMP_GLOW_WATTS));
       if (glow > 0.02) {
@@ -117,10 +109,10 @@ export const VoltageCurrentLab = () => {
       context.moveTo(middleX + 10, top - 10);
       context.lineTo(middleX - 10, top + 10);
       context.stroke();
-      line(context, middleX - 32, top, middleX - 14, top, palette.muted, 2);
-      line(context, middleX + 14, top, middleX + 32, top, palette.muted, 2);
+      line(context, middleX - 32, top, middleX - 14, top, WIRE, 2);
+      line(context, middleX + 14, top, middleX + 32, top, WIRE, 2);
     } else {
-      line(context, middleX - 32, top, middleX + 32, top, palette.muted, 2);
+      line(context, middleX - 32, top, middleX + 32, top, WIRE, 2);
       context.fillStyle = palette.ink;
       context.beginPath();
       context.moveTo(middleX + 10, top - 12);
@@ -140,7 +132,7 @@ export const VoltageCurrentLab = () => {
     context.lineTo(middleX + 44, top - 26);
     context.lineTo(middleX + 44, top);
     context.stroke();
-    meter(middleX, top - 26, 'V', '', palette.orange);
+    meter(context, middleX, top - 26, 'V', palette.orange);
     drawRichText(context, `${volts.toFixed(1)} V`, middleX + 22, top - 30, palette.orange, 10);
 
     if (Math.abs(amps) > 0.002) {

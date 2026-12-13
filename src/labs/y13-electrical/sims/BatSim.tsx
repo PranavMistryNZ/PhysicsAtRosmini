@@ -10,7 +10,7 @@ import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { COMPARE_CELLS, batteryReadings, batteryWorking, dotSpeed, fitLine, mysteryCell, parallelResistance, type Point } from './batteryMaths';
-import { CORAL, GREEN, WIRE, arrowHead, cellV, chevron, dot, energyDots, resistorV } from './circuitDrawing';
+import { CORAL, GREEN, WIRE, arrowHead, cellV, chevron, dot, energyDots, meter, resistorV } from '../../../simulation/circuitDrawing';
 
 const YELLOW = '#ffd76a';
 const DOT_GAP_PX = 24;
@@ -95,12 +95,7 @@ export const BatSim = () => {
     // ammeter
     const ax = (L0 + R0) / 2 + 10;
     line(c, bx, T0, ax - 14, T0, WIRE, 2);
-    c.strokeStyle = palette.ink;
-    c.lineWidth = 2;
-    c.beginPath();
-    c.arc(ax, T0, 14, 0, Math.PI * 2);
-    c.stroke();
-    drawRichText(c, 'A', ax, T0, palette.ink, 13, 'center', 'middle');
+    meter(c, ax, T0, 'A');
     line(c, ax + 14, T0, R0, T0, WIRE, 2);
 
     // load
@@ -128,17 +123,12 @@ export const BatSim = () => {
 
     // voltmeter
     const vx = bx + 58;
-    const meter = '#6f7f9a';
-    line(c, bx, by1 - 6, vx, by1 - 6, meter, 1.4);
-    line(c, bx, by2 + 6, vx, by2 + 6, meter, 1.4);
-    line(c, vx, by1 - 6, vx, mid - 14, meter, 1.4);
-    line(c, vx, mid + 14, vx, by2 + 6, meter, 1.4);
-    c.strokeStyle = palette.ink;
-    c.lineWidth = 2;
-    c.beginPath();
-    c.arc(vx, mid, 14, 0, Math.PI * 2);
-    c.stroke();
-    drawRichText(c, 'V', vx, mid, palette.ink, 13, 'center', 'middle');
+    const voltmeterWire = '#6f7f9a';
+    line(c, bx, by1 - 6, vx, by1 - 6, voltmeterWire, 1.4);
+    line(c, bx, by2 + 6, vx, by2 + 6, voltmeterWire, 1.4);
+    line(c, vx, by1 - 6, vx, mid - 14, voltmeterWire, 1.4);
+    line(c, vx, mid + 14, vx, by2 + 6, voltmeterWire, 1.4);
+    meter(c, vx, mid, 'V');
     drawRichText(c, `${current.toFixed(2)} A`, ax, T0 - 22, YELLOW, 12, 'center');
     drawRichText(c, `${volts.toFixed(2)} V`, vx + 20, mid + 4, YELLOW, 12);
 

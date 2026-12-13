@@ -7,7 +7,7 @@ import { clear, line, path, plotFrame } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
-import { GREEN, arrowHead } from './circuitDrawing';
+import { GREEN, arrowHead } from '../../../simulation/circuitDrawing';
 import { Lines } from '../../../components/content/Lines';
 import { GRAVITY, MATERIALS, PIPE_LENGTH, PIPE_OPTIONS, PipeRun, TIME_AXIS, dragPerMass, type PipeMaterial, type PipeSetup } from './pipeMaths';
 

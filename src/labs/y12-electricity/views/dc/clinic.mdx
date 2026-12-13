@@ -1,9 +1,14 @@
 import { CombinationSolver } from '../../CombinationSolver';
 import { TopicFooter } from '../../TopicFooter';
+import { MixedCircuitFigure } from '../../figures/MixedCircuitFigure';
 
 ## Phase 2.5 · Calculation clinic: combination circuits
 
 Most Merit and Excellence circuit questions have a resistor in series with a parallel pair. There's a reliable recipe.
+
+<MixedCircuitFigure />
+
+The ammeter in the main line reads the supply current, which is the current through $R_{1}$. The voltmeter across the parallel pair reads $V - V_{1}$.
 
 1. **Parallel part.** Combine the parallel branches into one resistance with $\frac{1}{R} = \frac{1}{R_{2}} + \frac{1}{R_{3}}$. Flip it.
 2. **Total.** Add the series resistor: $R_{T} = R_{1} + R_{\parallel}$.

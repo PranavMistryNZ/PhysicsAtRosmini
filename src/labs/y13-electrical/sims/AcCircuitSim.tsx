@@ -9,7 +9,7 @@ import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { acCircuitWorking, seriesCircuit, type SeriesCircuit } from './acCircuitMaths';
-import { GREEN, ROSE, WIRE, dot, resistorH } from './circuitDrawing';
+import { GREEN, ROSE, WIRE, dot, resistorH } from '../../../simulation/circuitDrawing';
 import { Lines } from '../../../components/content/Lines';
 
 type CircuitType = 'RL' | 'RC' | 'LCR';

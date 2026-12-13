@@ -9,7 +9,7 @@ import { SimLegend } from '../../../simulation/SimLegend';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { palette } from '../../../simulation/palette';
 import { lcrAt, lcrRegion, resonantHertz, type LcrRegion } from './acMaths';
-import { GREEN, ROSE } from './circuitDrawing';
+import { GREEN, ROSE } from '../../../simulation/circuitDrawing';
 import { LcrCurve } from './LcrCurve';
 import { LcrDiagrams } from './LcrDiagrams';
 import { useLcrLab, type LcrLab } from './LcrLab';

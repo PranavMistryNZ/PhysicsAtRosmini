@@ -9,7 +9,7 @@ describe('Y12 Electricity lab definition', () => {
     const ids = definition.topics.map((topic) => [topic.id, topic.views.map((view) => view.id)]);
 
     expect(ids).toEqual([
-      ['map', ['summary', 'scope', 'skills', 'formulas', 'terms', 'rearrange', 'challenge']],
+      ['map', ['summary', 'scope', 'skills', 'formulas', 'terms', 'rearrange', 'challenge', 'explain', 'exam']],
       ['field', ['intro', 'lines', 'plates', 'millikan', 'check', 'problems']],
       ['dc', ['intro', 'circuit', 'vi', 'divider', 'clinic', 'check', 'problems']],
       ['mag', ['intro', 'fields', 'force', 'check', 'problems']],

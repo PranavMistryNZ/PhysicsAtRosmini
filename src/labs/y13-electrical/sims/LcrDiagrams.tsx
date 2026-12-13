@@ -5,7 +5,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { SUPPLY_VOLTS, lcrAt, type LcrAt } from './acMaths';
-import { GREEN, ROSE } from './circuitDrawing';
+import { GREEN, ROSE } from '../../../simulation/circuitDrawing';
 import type { LcrLab } from './LcrLab';
 import { Lines } from '../../../components/content/Lines';
 

@@ -49,7 +49,7 @@ const Y12_PRACTICAL = 'y12prac-';
 const Y12_EXTENDED_KEYS = /^(ratings|rr-done|best-[a-z]+|ex-[a-z0-9-]+|exm-[a-z0-9-]+)$/;
 const Y12_NUCLEAR_KEYS = /^(ratings|rr-done|best-[a-z]+|ex-[a-z0-9-]+|exm-[a-z0-9-]+|spot-powers)$/;
 const Y12_MECH_KEYS = /^(ratings|order-2026|rr-done|ceo|spot|exam-last|exam-hist|best-[a-z]+)$/;
-const Y12_ELECTRICITY_KEYS = /^(ratings|rr-done|best-[a-z]+)$/;
+const Y12_ELECTRICITY_KEYS = /^(ratings|rr-done|ceo|spot|exam-last|exam-hist|best-[a-z]+)$/;
 
 const matching = (rule: RegExp) => (key: string) => rule.test(key);
 const prefixed = (prefix: string, rule: RegExp) => (key: string) => key.startsWith(prefix) && rule.test(key.slice(prefix.length));
