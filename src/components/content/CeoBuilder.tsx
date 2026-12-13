@@ -2,19 +2,17 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useState } from 'react';
-import { usePersistentState } from '../../../progress/usePersistentState';
-import { ceoQuestions, type CeoPart, type CeoQuestion } from '../ceoQuestions';
-import { ceoAnswerPart, countSorted, shuffle } from '../mapMaths';
-import { CEO_KEY, parseBuilderBest } from '../storage';
+import { usePersistentState } from '../../progress/usePersistentState';
+import { ceoAnswerPart, countSorted, parseBuilderBest, shuffle, type CeoPart, type CeoQuestion } from './examPractice';
 
 const NO_BEST: Record<string, number> = {};
 const PICKS: readonly CeoPart[] = ['C', 'E', 'O', 'X'];
 const PART_NAMES: Readonly<Record<CeoPart, string>> = { C: 'C · Conceptualise', E: 'E · Execute', O: 'O · Outcomes', X: 'Leave out' };
 
-type QuestionCardProps = { readonly question: CeoQuestion; readonly index: number; readonly onNext: () => void };
+type QuestionCardProps = { readonly question: CeoQuestion; readonly index: number; readonly total: number; readonly storageKey: string; readonly onNext: () => void };
 
-const QuestionCard = ({ question, index, onNext }: QuestionCardProps) => {
-  const [, setBest] = usePersistentState(CEO_KEY, parseBuilderBest, NO_BEST);
+const QuestionCard = ({ question, index, total, storageKey, onNext }: QuestionCardProps) => {
+  const [, setBest] = usePersistentState(storageKey, parseBuilderBest, NO_BEST);
   const [order] = useState(() => shuffle(question.sentences.map((_, position) => position)));
   const [picks, setPicks] = useState<(CeoPart | undefined)[]>(() => question.sentences.map(() => undefined));
   const [isChecked, setIsChecked] = useState(false);
@@ -34,7 +32,7 @@ const QuestionCard = ({ question, index, onNext }: QuestionCardProps) => {
     <Box>
       <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 1, mb: 1 }}>
         <Typography component="span" sx={{ fontWeight: 700 }}>
-          Question {index + 1} of {ceoQuestions.length} · {question.title}
+          Question {index + 1} of {total} · {question.title}
         </Typography>
         <Button variant="outlined" size="small" onClick={onNext}>
           Next question
@@ -105,9 +103,11 @@ const QuestionCard = ({ question, index, onNext }: QuestionCardProps) => {
   );
 };
 
+type CeoBuilderProps = { readonly questions: readonly CeoQuestion[]; readonly storageKey: string };
+
 /** Sorts the sentences of a model answer into Conceptualise, Execute and Outcomes, and keeps the best score per question. */
-export const CeoBuilder = () => {
+export const CeoBuilder = ({ questions, storageKey }: CeoBuilderProps) => {
   const [index, setIndex] = useState(0);
 
-  return <QuestionCard key={index} question={ceoQuestions[index]!} index={index} onNext={() => setIndex((current) => (current + 1) % ceoQuestions.length)} />;
+  return <QuestionCard key={index} question={questions[index]!} index={index} total={questions.length} storageKey={storageKey} onNext={() => setIndex((current) => (current + 1) % questions.length)} />;
 };

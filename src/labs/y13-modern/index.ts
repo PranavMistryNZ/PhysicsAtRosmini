@@ -18,6 +18,8 @@ const lab: LabDefinition = {
       view('skills', 'Skills', lazy(() => import('./views/map/skills.mdx'))),
       view('formulas', 'Formulas', lazy(() => import('./views/map/formulas.mdx'))),
       view('terms', 'Key terms', lazy(() => import('./views/map/terms.mdx'))),
+      view('explain', 'Answer Practice', lazy(() => import('./views/map/explain.mdx'))),
+      view('exam', 'Exam Set', lazy(() => import('./views/map/exam.mdx'))),
     ]),
     topic('photo', 'The photoelectric effect', 'Photoelectric', { dark: '#78d9f7', light: '#0b6e8f' }, [
       view('intro', 'Overview', lazy(() => import('./views/photo/intro.mdx'))),
@@ -26,7 +28,7 @@ const lab: LabDefinition = {
       view('check', 'Check', lazy(() => import('./views/photo/check.mdx'))),
       view('problems', 'Problems', lazy(() => import('./views/photo/problems.mdx'))),
       view('apps', 'Applications', lazy(() => import('./views/photo/apps.mdx'))),
-      view('history', 'Advanced understanding', lazy(() => import('./views/photo/history.mdx'))),
+      view('history', 'Beyond the Exam', lazy(() => import('./views/photo/history.mdx'))),
     ]),
     topic('atom', 'Models of the atom and spectra', 'Atom', { dark: '#c5a2ff', light: '#6b3fb5' }, [
       view('intro', 'Overview', lazy(() => import('./views/atom/intro.mdx'))),
@@ -34,7 +36,7 @@ const lab: LabDefinition = {
       view('check', 'Check', lazy(() => import('./views/atom/check.mdx'))),
       view('problems', 'Problems', lazy(() => import('./views/atom/problems.mdx'))),
       view('apps', 'Applications', lazy(() => import('./views/atom/apps.mdx'))),
-      view('debroglie', 'Advanced understanding', lazy(() => import('./views/atom/debroglie.mdx'))),
+      view('debroglie', 'Beyond the Exam', lazy(() => import('./views/atom/debroglie.mdx'))),
     ]),
     topic('nuc', 'Nuclear reactions', 'Nuclear', { dark: '#ff8a7a', light: '#b3361f' }, [
       view('intro', 'Overview', lazy(() => import('./views/nuc/intro.mdx'))),
@@ -43,7 +45,7 @@ const lab: LabDefinition = {
       view('check', 'Check', lazy(() => import('./views/nuc/check.mdx'))),
       view('problems', 'Problems', lazy(() => import('./views/nuc/problems.mdx'))),
       view('apps', 'Applications', lazy(() => import('./views/nuc/apps.mdx'))),
-      view('quarks', 'Advanced understanding', lazy(() => import('./views/nuc/quarks.mdx'))),
+      view('quarks', 'Beyond the Exam', lazy(() => import('./views/nuc/quarks.mdx'))),
     ]),
   ],
   snapshot,

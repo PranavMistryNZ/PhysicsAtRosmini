@@ -5,22 +5,29 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { useEffect, useState } from 'react';
-import { ExamQuestion, Level } from '../../../components/content/ExamQuestion';
-import { usePersistentState, type Parse } from '../../../progress/usePersistentState';
-import type { ExamRecord } from '../../../progress/summary';
-import { examQuestions, type ExamSetQuestion } from '../examQuestions';
-import { countLevel, gradeFor, pickTimedSet, TOPIC_NAMES, type Grade } from '../mapMaths';
-import { Lines } from '../sims/Lines';
-import { EXAM_HISTORY_KEY, EXAM_LAST_KEY, parseExamHistory } from '../storage';
+import { usePersistentState, type Parse } from '../../progress/usePersistentState';
+import type { ExamRecord } from '../../progress/summary';
+import { ExamQuestion, Level } from './ExamQuestion';
+import { countLevel, gradeFor, parseExamHistory, pickTimedSet, type ExamSetQuestion, type Grade } from './examPractice';
+import { Lines } from './Lines';
 
-const TIMED_MINUTES = 40;
+const MINUTES_PER_QUESTION = 10;
 const SECONDS_PER_MINUTE = 60;
 const HISTORY_LIMIT = 12;
 const NO_HISTORY: ExamRecord[] = [];
 
 const parseLast: Parse<readonly string[]> = (saved) => (Array.isArray(saved) ? saved.filter((entry): entry is string => typeof entry === 'string') : undefined);
 
-type Run = { readonly questions: readonly ExamSetQuestion[]; readonly minutes: number };
+type ExamSetProps<Topic extends string> = {
+  readonly questions: readonly ExamSetQuestion<Topic>[];
+  /** The timed set takes one question from each, in this order. */
+  readonly topics: readonly Topic[];
+  readonly topicNames: Readonly<Record<Topic, string>>;
+  readonly lastKey: string;
+  readonly historyKey: string;
+};
+
+type Run<Topic extends string> = { readonly questions: readonly ExamSetQuestion<Topic>[]; readonly minutes: number };
 
 const clockText = (secondsLeft: number, minutes: number) => {
   if (!minutes) return 'Untimed practice';
@@ -38,26 +45,29 @@ const finishedText = (secondsLeft: number) => {
   return secondsLeft >= 0 ? `Finished with ${m}:${s} to spare` : `Finished ${m}:${s} over time`;
 };
 
-const Home = ({ onStart }: { readonly onStart: (run: Run) => void }) => {
-  const [last] = usePersistentState<readonly string[] | undefined>(EXAM_LAST_KEY, parseLast, undefined);
+type HomeProps<Topic extends string> = ExamSetProps<Topic> & { readonly onStart: (run: Run<Topic>) => void };
+
+const Home = <Topic extends string>({ questions, topics, topicNames, lastKey, onStart }: HomeProps<Topic>) => {
+  const [last] = usePersistentState<readonly string[] | undefined>(lastKey, parseLast, undefined);
+  const timedMinutes = topics.length * MINUTES_PER_QUESTION;
 
   return (
     <Box>
       <Typography>
-        <strong>Timed set:</strong> four questions, one from each section, 40 minutes. Write full answers on paper or in the boxes. When you finish, mark yourself against the schedule.
+        <strong>Timed set:</strong> {topics.length} questions, one from each section, {timedMinutes} minutes. Write full answers on paper or in the boxes. When you finish, mark yourself against the schedule.
       </Typography>
-      <Button variant="contained" sx={{ my: 1.5 }} onClick={() => onStart({ questions: pickTimedSet(examQuestions), minutes: TIMED_MINUTES })}>
-        Start timed set ({TIMED_MINUTES} min)
+      <Button variant="contained" sx={{ my: 1.5 }} onClick={() => onStart({ questions: pickTimedSet(questions, topics), minutes: timedMinutes })}>
+        Start timed set ({timedMinutes} min)
       </Button>
       {last && <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>Last timed set: {last.join(' · ')}</Typography>}
       <Typography sx={{ mt: 1.5 }}>
         <strong>Or practise one question, untimed:</strong>
       </Typography>
       <Box sx={{ display: 'grid', gap: 0.75, mt: 1 }}>
-        {examQuestions.map((question) => (
+        {questions.map((question) => (
           <Button key={question.name} variant="outlined" onClick={() => onStart({ questions: [question], minutes: 0 })} sx={{ justifyContent: 'flex-start', textAlign: 'left', textTransform: 'none' }}>
             <Typography component="span" sx={{ mr: 1.5, fontSize: 12, fontWeight: 700 }}>
-              {TOPIC_NAMES[question.topic]}
+              {topicNames[question.topic]}
             </Typography>
             {question.name}
           </Button>
@@ -67,7 +77,7 @@ const Home = ({ onStart }: { readonly onStart: (run: Run) => void }) => {
   );
 };
 
-type MarkingProps = { readonly question: ExamSetQuestion; readonly ticks: readonly boolean[]; readonly onTick: (point: number, isTicked: boolean) => void };
+type MarkingProps = { readonly question: ExamSetQuestion<string>; readonly ticks: readonly boolean[]; readonly onTick: (point: number, isTicked: boolean) => void };
 
 const Marking = ({ question, ticks, onTick }: MarkingProps) => {
   const [a, m, e] = (['A', 'M', 'E'] as const).map((level) => countLevel(question.points, ticks, level));
@@ -98,10 +108,12 @@ const Marking = ({ question, ticks, onTick }: MarkingProps) => {
 
 const todayText = () => new Date().toLocaleDateString('en-NZ', { day: 'numeric', month: 'short' });
 
-const Attempt = ({ run, onQuit }: { readonly run: Run; readonly onQuit: () => void }) => {
+type AttemptProps<Topic extends string> = Pick<ExamSetProps<Topic>, 'topicNames' | 'lastKey' | 'historyKey'> & { readonly run: Run<Topic>; readonly onQuit: () => void };
+
+const Attempt = <Topic extends string>({ run, topicNames, lastKey, historyKey, onQuit }: AttemptProps<Topic>) => {
   const { questions, minutes } = run;
-  const [history, setHistory] = usePersistentState(EXAM_HISTORY_KEY, parseExamHistory, NO_HISTORY);
-  const [, setLast] = usePersistentState<readonly string[] | undefined>(EXAM_LAST_KEY, parseLast, undefined);
+  const [history, setHistory] = usePersistentState(historyKey, parseExamHistory, NO_HISTORY);
+  const [, setLast] = usePersistentState<readonly string[] | undefined>(lastKey, parseLast, undefined);
   const [secondsLeft, setSecondsLeft] = useState(minutes * SECONDS_PER_MINUTE);
   const [isFinished, setIsFinished] = useState(false);
   const [ticks, setTicks] = useState<boolean[][]>(() => questions.map((question) => question.points.map(() => false)));
@@ -122,7 +134,7 @@ const Attempt = ({ run, onQuit }: { readonly run: Run; readonly onQuit: () => vo
     const entry: ExamRecord = { d: date, timed: Boolean(minutes), q: questions.map((question) => question.name), g: result };
 
     setHistory([...before, entry].slice(-HISTORY_LIMIT));
-    if (minutes) setLast(questions.map((question, index) => `${TOPIC_NAMES[question.topic]}: ${result[index]}`));
+    if (minutes) setLast(questions.map((question, index) => `${topicNames[question.topic]}: ${result[index]}`));
   };
 
   const finish = () => {
@@ -152,7 +164,7 @@ const Attempt = ({ run, onQuit }: { readonly run: Run; readonly onQuit: () => vo
         </Button>
       </Box>
       {questions.map((question, questionIndex) => (
-        <ExamQuestion key={question.name} title={`QUESTION ${questionIndex + 1}`} subject={`${TOPIC_NAMES[question.topic]} · ${question.name}`}>
+        <ExamQuestion key={question.name} title={`QUESTION ${questionIndex + 1}`} subject={`${topicNames[question.topic]} · ${question.name}`}>
           <Typography>{question.context}</Typography>
           {question.parts.map((part, partIndex) => {
             const letter = 'abc'[partIndex];
@@ -184,8 +196,8 @@ const Attempt = ({ run, onQuit }: { readonly run: Run; readonly onQuit: () => vo
 };
 
 /** Timed or single exam questions with self-marking against the schedule. Results go to the saved exam history. */
-export const ExamSet = () => {
-  const [run, setRun] = useState<Run>();
+export const ExamSet = <Topic extends string>(props: ExamSetProps<Topic>) => {
+  const [run, setRun] = useState<Run<Topic>>();
 
-  return run ? <Attempt run={run} onQuit={() => setRun(undefined)} /> : <Home onStart={setRun} />;
+  return run ? <Attempt run={run} topicNames={props.topicNames} lastKey={props.lastKey} historyKey={props.historyKey} onQuit={() => setRun(undefined)} /> : <Home {...props} onStart={setRun} />;
 };

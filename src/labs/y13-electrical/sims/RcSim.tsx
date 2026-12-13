@@ -12,7 +12,7 @@ import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../si
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { CORAL, ROSE, WIRE, circle, dot, energyDots, resistorH } from './circuitDrawing';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 import { rcCircuit } from './RcCircuit';
 import { TAU_ROWS, dischargeTimeConstant, rcEnergies, rcWorking, timeConstant, type SwitchPosition } from './rcMaths';
 

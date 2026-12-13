@@ -10,7 +10,7 @@ import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../si
 import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { rmsValues, rmsWorking } from './acMaths';
 import { GREEN, dot } from './circuitDrawing';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 
 const LEGEND = [
   { color: palette.red, label: 'AC voltage' },

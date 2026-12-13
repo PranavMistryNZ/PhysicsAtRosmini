@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { MathText } from '../../../components/content/MathText';
+import { MathText } from './MathText';
 
 /** Lines of text with $..$ maths and **bold**, separated by line breaks. */
 export const Lines = ({ lines }: { readonly lines: readonly string[] }) =>

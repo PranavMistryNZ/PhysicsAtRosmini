@@ -75,7 +75,7 @@ export const labs: readonly LabMeta[] = [
     blurb: 'Momentum, circular motion & gravity, rotation, SHM.',
     credits: 6,
     type: 'ext',
-    ownsKey: (key) => key === 'mech-scope',
+    ownsKey: matching(/^mech-(scope|exam-last|exam-hist|ceo|spot)$/),
     load: () => import('./y13-mechanics'),
   },
   {
@@ -87,7 +87,7 @@ export const labs: readonly LabMeta[] = [
     blurb: 'Photoelectric effect, energy levels, nuclear reactions.',
     credits: 3,
     type: 'int',
-    ownsKey: (key) => key === 'modern-scope',
+    ownsKey: matching(/^modern-(scope|exam-last|exam-hist|ceo|spot)$/),
     load: () => import('./y13-modern'),
   },
   {

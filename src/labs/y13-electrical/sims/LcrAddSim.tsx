@@ -9,7 +9,7 @@ import { NARROW_WIDTH_PX,SimulationCanvas, type CanvasFrame } from '../../../sim
 import { phasorSum, type AddMode } from './acMaths';
 import { GREEN, ROSE } from './circuitDrawing';
 import { useLcrLab } from './LcrLab';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 
 type Step = 1 | 2 | 3 | 4;
 type Order = 'L' | 'C';

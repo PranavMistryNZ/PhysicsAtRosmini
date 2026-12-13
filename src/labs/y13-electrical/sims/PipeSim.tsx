@@ -8,7 +8,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { GREEN, arrowHead } from './circuitDrawing';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 import { GRAVITY, MATERIALS, PIPE_LENGTH, PIPE_OPTIONS, PipeRun, TIME_AXIS, dragPerMass, type PipeMaterial, type PipeSetup } from './pipeMaths';
 
 const ORANGE = palette.orange;

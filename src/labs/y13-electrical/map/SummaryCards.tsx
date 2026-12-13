@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Link as RouterLink } from 'react-router';
 import { MathText } from '../../../components/content/MathText';
 import { useLabPath } from '../../../components/layout/LabPath';
-import { Lines } from '../sims/Lines';
+import { Lines } from '../../../components/content/Lines';
 import { summaryCards, type SummaryCard } from '../summaryCards';
 
 const GIVEN_COLOR = '#8fd694';

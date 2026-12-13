@@ -7,7 +7,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { CAPTIONS, CoilRun, EMF_AXIS, FLUX_AXIS, MAGNET_LENGTH, coilSample, type CoilMode } from './coilMaths';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 
 const FLUX_COLOR = '#87bbec';
 const COPPER = '#8a5a2e';

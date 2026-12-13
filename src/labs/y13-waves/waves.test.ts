@@ -15,7 +15,7 @@ describe('Wave systems menu', () => {
       ['map', ['scope', 'skills', 'challenge', 'formulas', 'explain', 'exam', 'terms']],
       ['em', ['basics', 'intro', 'interference', 'grating', 'multi', 'sound', 'clinic', 'check', 'problems']],
       ['standing', ['reflection', 'harmonics', 'resonance', 'beats', 'check', 'problems']],
-      ['doppler', ['intro', 'simulation', 'graph', 'clinic', 'check', 'problems']],
+      ['doppler', ['intro', 'simulation', 'graph', 'clinic', 'check', 'problems', 'beyond']],
     ]);
   });
 });

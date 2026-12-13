@@ -7,7 +7,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { arrowHead } from './circuitDrawing';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 import { LoopRun, describeLoop, loopEnd, loopStart, loopState, type LoopSetup } from './loopMaths';
 
 const FLUX_COLOR = '#87bbec';

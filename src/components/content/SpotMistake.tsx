@@ -2,23 +2,21 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useState } from 'react';
-import { parseBestScore } from '../../../progress/bestScore';
-import { usePersistentState } from '../../../progress/usePersistentState';
-import { shuffle } from '../mapMaths';
-import { Lines } from '../sims/Lines';
-import { spotQuestions } from '../spotQuestions';
-import { SPOT_KEY } from '../storage';
+import { parseBestScore } from '../../progress/bestScore';
+import { usePersistentState } from '../../progress/usePersistentState';
+import { shuffle, type SpotQuestion } from './examPractice';
+import { Lines } from './Lines';
 
-const newOrder = () => shuffle(spotQuestions.map((_, index) => index));
+const newOrder = (questions: readonly SpotQuestion[]) => shuffle(questions.map((_, index) => index));
 
 type Round = { readonly order: readonly number[]; readonly position: number; readonly foundFirstTime: number; readonly answered: number };
 
-const newRound = (): Round => ({ order: newOrder(), position: 0, foundFirstTime: 0, answered: 0 });
+const newRound = (questions: readonly SpotQuestion[]): Round => ({ order: newOrder(questions), position: 0, foundFirstTime: 0, answered: 0 });
 
-type AnswerProps = { readonly round: Round; readonly onFound: (isFirstTime: boolean) => void; readonly onNext: () => void };
+type AnswerProps = { readonly questions: readonly SpotQuestion[]; readonly round: Round; readonly onFound: (isFirstTime: boolean) => void; readonly onNext: () => void };
 
-const Answer = ({ round, onFound, onNext }: AnswerProps) => {
-  const item = spotQuestions[round.order[round.position]!]!;
+const Answer = ({ questions, round, onFound, onNext }: AnswerProps) => {
+  const item = questions[round.order[round.position]!]!;
   const [tried, setTried] = useState<ReadonlySet<number>>(new Set());
   const [isSolved, setIsSolved] = useState(false);
 
@@ -36,7 +34,7 @@ const Answer = ({ round, onFound, onNext }: AnswerProps) => {
     <Box>
       <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 1, mb: 1 }}>
         <Typography component="span" sx={{ fontWeight: 700 }}>
-          Answer {round.position + 1} of {spotQuestions.length} · found first time: {round.foundFirstTime} / {round.answered}
+          Answer {round.position + 1} of {questions.length} · found first time: {round.foundFirstTime} / {round.answered}
         </Typography>
         <Button variant="outlined" size="small" onClick={onNext}>
           Next answer
@@ -73,10 +71,12 @@ const Answer = ({ round, onFound, onNext }: AnswerProps) => {
   );
 };
 
+type SpotMistakeProps = { readonly questions: readonly SpotQuestion[]; readonly storageKey: string };
+
 /** Click the sentence of a student answer that holds the mistake. Keeps the best count found first time. */
-export const SpotMistake = () => {
-  const [round, setRound] = useState(newRound);
-  const [best, setBest] = usePersistentState<number | undefined>(SPOT_KEY, parseBestScore, undefined);
+export const SpotMistake = ({ questions, storageKey }: SpotMistakeProps) => {
+  const [round, setRound] = useState(() => newRound(questions));
+  const [best, setBest] = usePersistentState<number | undefined>(storageKey, parseBestScore, undefined);
 
   const found = (isFirstTime: boolean) => {
     const foundFirstTime = round.foundFirstTime + (isFirstTime ? 1 : 0);
@@ -86,7 +86,7 @@ export const SpotMistake = () => {
     else if (best === undefined) setBest(0);
   };
 
-  const next = () => setRound((current) => (current.position + 1 >= current.order.length ? newRound() : { ...current, position: current.position + 1 }));
+  const next = () => setRound((current) => (current.position + 1 >= current.order.length ? newRound(questions) : { ...current, position: current.position + 1 }));
 
-  return <Answer key={`${round.position}-${round.order.join()}`} round={round} onFound={found} onNext={next} />;
+  return <Answer key={`${round.position}-${round.order.join()}`} questions={questions} round={round} onFound={found} onNext={next} />;
 };
