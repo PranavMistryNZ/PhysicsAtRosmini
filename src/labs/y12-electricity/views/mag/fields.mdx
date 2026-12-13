@@ -1,4 +1,7 @@
+import { Quiz } from '../../../../components/content/Quiz';
+import { MAGNETIC_LINE_QUESTIONS } from '../../fieldLineQuestions';
 import { CurrentFieldsLab } from '../../CurrentFieldsLab';
+import { MagneticFieldLinesFigure } from '../../figures/MagneticFieldLinesFigure';
 import { TopicFooter } from '../../TopicFooter';
 
 ## Phase 3.2 · Fields around currents lab
@@ -16,5 +19,27 @@ A current always has a magnetic field around it. Look along a straight wire (end
 - A compass needle lines up with the field: its N end points along the field line.
 
 </ContentCard>
+
+<ContentCard title="Rules for drawing magnetic field lines">
+
+1. Outside a magnet the lines go from N to S. Inside they continue from S to N, so every line is a closed loop with no start or end.
+2. The arrow shows the way the N end of a compass needle points.
+3. Lines never cross.
+4. The closer the lines, the stronger the field.
+
+Unlike electric field lines, there is no general rule that magnetic lines meet a surface at right angles.
+
+- A **straight wire** gives circles centred on the wire. Use the right-hand grip rule: thumb along the conventional current, fingers curl in the direction of the field.
+- A **solenoid** gives a field like a bar magnet's, with straight, evenly spaced lines (a uniform field) inside the coil.
+
+Compare these rules with the electric ones in the [table on the field lines page](/y12/electricity/field/lines).
+
+</ContentCard>
+
+<MagneticFieldLinesFigure />
+
+#### Which drawing is wrong?
+
+<Quiz questions={MAGNETIC_LINE_QUESTIONS} />
 
 <TopicFooter topic="mag" view="fields" />

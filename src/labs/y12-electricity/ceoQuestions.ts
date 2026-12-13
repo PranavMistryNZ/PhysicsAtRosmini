@@ -94,8 +94,8 @@ export const ceoQuestions: readonly CeoQuestion[] = [
     question: 'A metal rod moves to the right through a magnetic field that points out of the page. Explain why a voltage is induced between the ends of the rod, and which end is positive.',
     sentences: [
       { part: 'C', text: 'As the rod moves, the free charges in it move through the field, so each feels a magnetic force. This is electromagnetic induction.' },
-      { part: 'C', text: 'The direction of the force on a positive charge comes from the right-hand slap rule, with the thumb along the velocity.' },
-      { part: 'E', text: 'Fingers out of the page (the field) and thumb to the right (the velocity): the palm faces down, so positive charge is pushed to the bottom end of the rod.' },
+      { part: 'C', text: 'The direction of the force on a positive charge comes from the right-hand slap rule, with the thumb along the movement of positive charge (the + charge\'s velocity).' },
+      { part: 'E', text: 'Fingers out of the page (the field) and thumb along the movement of positive charge (the + charge\'s velocity, to the right): the palm faces down, so positive charge is pushed to the bottom end of the rod.' },
       { part: 'E', text: 'Electrons are pushed the opposite way, to the top end, so the top end has an excess of electrons and the bottom end a shortage.' },
       { part: 'E', text: 'This separation of charge between the ends is the induced voltage, V = BvL.' },
       { part: 'O', text: 'So the bottom end of the rod is positive and the top end is negative.' },

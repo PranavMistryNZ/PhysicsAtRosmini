@@ -16,6 +16,15 @@ export const DEFAULT_DROP_MASS = 1.6;
 /** The drop counts as balanced when the electric force is within this fraction of its weight. */
 const BALANCE_TOLERANCE = 0.012;
 
+export type BalanceState = 'balanced' | 'rises' | 'falls';
+
+/** ratio is the electric force over the weight. */
+export const balanceState = (ratio: number): BalanceState => {
+  if (Math.abs(ratio - 1) < BALANCE_TOLERANCE) return 'balanced';
+
+  return ratio > 1 ? 'rises' : 'falls';
+};
+
 /** The drop mass is in units of 1e-15 kg, as on the slider. */
 export const dropReadings = (volts: number, gapMm: number, electrons: number, massUnits: number) => {
   const gap = gapMm / MM_PER_M;
@@ -25,7 +34,7 @@ export const dropReadings = (volts: number, gapMm: number, electrons: number, ma
   const weight = massUnits * MASS_UNIT_KG * GRAVITY;
   const ratio = electricForce / weight;
 
-  return { gap, charge, field, electricForce, weight, ratio, balanceVolts: (weight * gap) / charge, isBalanced: Math.abs(ratio - 1) < BALANCE_TOLERANCE };
+  return { gap, charge, field, electricForce, weight, ratio, balanceVolts: (weight * gap) / charge, isBalanced: balanceState(ratio) === 'balanced' };
 };
 
 /** One animation step of the drop's height as a fraction between the plates: it rises when the electric force beats the weight. */

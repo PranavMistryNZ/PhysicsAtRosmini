@@ -21,9 +21,9 @@ export const spotQuestions: readonly SpotQuestion[] = [
   },
   {
     question: 'A wire carries a current to the right in a field that points into the page. Find the direction of the force on the wire.',
-    answer: ['Fingers along the field (into the page) and thumb along the current (to the right).', 'The palm faces down, so the force on the wire is down the page.', 'The force is at right angles to both the wire and the field.'],
+    answer: ['Fingers along the field (into the page) and thumb along the movement of positive charge (conventional current, to the right).', 'The palm faces down, so the force on the wire is down the page.', 'The force is at right angles to both the wire and the field.'],
     bad: 1,
-    fix: 'With the fingers pointing into the page and the thumb to the right, the palm faces **up**. The force is up the page. Check: reversing either the field or the current would reverse the force.',
+    fix: 'With the fingers pointing into the page and the thumb along the movement of positive charge (conventional current, to the right), the palm faces **up**. The force is up the page. Check: reversing either the field or the current would reverse the force.',
   },
   {
     question: 'An electron is accelerated from rest through 200 V, and then through 400 V instead. Compare the final speeds. The plates are the same distance apart.',

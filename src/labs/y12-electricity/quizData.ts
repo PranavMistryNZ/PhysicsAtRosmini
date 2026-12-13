@@ -319,7 +319,7 @@ export const QUESTION_POOL: Readonly<Record<QuizTopic, readonly QuizQuestion[]>>
         "to the left"
       ],
       "answerIndex": 0,
-      "explanation": "Slap rule: fingers into the page, thumb to the right, palm faces up."
+      "explanation": "Slap rule: fingers into the page, thumb along the movement of positive charge (conventional current, to the right), palm faces up."
     },
     {
       "id": "mag-5",

@@ -1,6 +1,5 @@
 import { PracticeQuiz } from '../../../../components/content/PracticeQuiz';
 import { ChargePlacementLab } from '../../ChargePlacementLab';
-import { PlatesLab } from '../../PlatesLab';
 import { TopicFooter } from '../../TopicFooter';
 import { PlatesFigure } from '../../figures/PlatesFigure';
 import { SCALING_QUIZ_SIZE, createScalingQuestions } from '../../scalingQuestions';
@@ -8,7 +7,7 @@ import { bestScoreKey } from '../../storage';
 
 ## Phase 1.3 · Parallel plates lab
 
-Release a charge from rest next to one plate and watch it accelerate across the gap. The motion is slowed down a lot: the real crossing takes a few nanoseconds.
+Place a charge between two charged plates to see the force on it, then release it from rest and watch it accelerate towards a plate.
 
 The force on a charge is $F = Eq$ with $E = \frac{V}{d}$. It points along the field for a positive charge and against it for a negative one.
 
@@ -16,11 +15,36 @@ The force on a charge is $F = Eq$ with $E = \frac{V}{d}$. It points along the fi
 
 ### Move the charge
 
-Drag the charge to different places between the plates and watch the force arrow. Try a proton, an electron, an alpha particle and an oil drop.
+Drag the charge to different places between the plates and watch the force arrow, then press RELEASE. Try a proton, an electron, an alpha particle and an oil drop (the drop cannot be released here).
 
 <ChargePlacementLab />
 
-<PlatesLab />
+### Where does the kinetic energy come from?
+
+<ContentCard title="Energy: where the kinetic energy comes from">
+
+**Potential energy in the field.** A mass held above the ground has gravitational potential energy, and it loses it as it falls. A charge held next to the plate that repels it is the same: it has electric potential energy $E_{p}$, and it loses it as the field pushes it across the gap.
+
+**Energy changes.** The field does work on the charge, $W = Eqd = qV$ (derived in "The algebra" below). So $E_{p}$ falls by $Eqd$ and $E_{k}$ rises by the same amount, and the total stays constant:
+
+$$\text{loss in } E_{p} = Eqd = \tfrac{1}{2}mv^{2} = \text{gain in } E_{k}$$
+
+Be careful: $Eqd$ is an energy in $\mathrm{J}$, not a force in $\mathrm{N}$. The force is $F = Eq$.
+
+**Where the energy comes from.** The power supply did work separating the charges onto the plates, and that energy is stored in the electric field between them. The kinetic energy of the charge is that stored energy, passed on to the charge as the field does work on it.
+
+**Worked example.** An electron is released from rest at the negative plate, $V = 500\,\mathrm{V}$, $d = 20\,\mathrm{mm}$.
+
+- $E = \frac{V}{d} = \frac{500}{0.020} = 2.5 \times 10^{4}\,\mathrm{V\,m^{-1}}$
+- $F = Eq = 2.5 \times 10^{4} \times 1.6 \times 10^{-19} = 4.0 \times 10^{-15}\,\mathrm{N}$
+- Loss in $E_{p} = Eqd = 4.0 \times 10^{-15} \times 0.020 = 8.0 \times 10^{-17}\,\mathrm{J}$ (check: $qV = 1.6 \times 10^{-19} \times 500 = 8.0 \times 10^{-17}\,\mathrm{J}$)
+- $\tfrac{1}{2}mv^{2} = 8.0 \times 10^{-17}$, so $v = \sqrt{\frac{2 \times 8.0 \times 10^{-17}}{9.11 \times 10^{-31}}} = 1.3 \times 10^{7}\,\mathrm{m\,s^{-1}}$
+
+**Model answer (E-level): explain where the kinetic energy of the electron comes from.** The power supply stored energy in the electric field between the plates when it separated the charges. The field exerts a force $F = Eq$ on the electron, so it does work $W = Eqd$ as the electron moves a distance $d$. This work transfers energy from the electric potential energy stored in the field to the electron, so $E_{p}$ falls by $Eqd$ and $E_{k}$ rises by the same amount. Energy is conserved, so $\tfrac{1}{2}mv^{2} = Eqd$.
+
+**Balanced forces (the oil drop).** A drop of weight $mg$ in the field also feels an electric force $Eq$ upwards. If $Eq = mg$ the resultant force is zero, so by Newton's first law the drop stays at rest or keeps moving at a constant velocity. It does not stop. Then $\frac{V}{d}\,ne = mg$, so $V = \frac{mgd}{ne}$, or $n = \frac{mgd}{Ve}$. If $V$ rises or $d$ falls, $Eq$ grows and the drop rises. If $V$ falls or $d$ rises, $Eq$ shrinks and the drop falls. Millikan's experiment is on the [Floating charge page](/y12/electricity/field/millikan).
+
+</ContentCard>
 
 ### What happens if...
 

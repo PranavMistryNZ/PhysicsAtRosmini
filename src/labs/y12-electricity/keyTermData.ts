@@ -190,7 +190,7 @@ export const KEY_TERM_GROUPS: readonly TermGroup[] = [
       },
       {
         "name": "Right-hand slap rule",
-        "meaning": "Fingers along the field, thumb along the conventional current (or the velocity of a positive charge): the palm pushes in the direction of the force. Reverse it for a negative charge."
+        "meaning": "Fingers along the field, thumb along the movement of positive charge (conventional current, or the velocity of a positive charge): the palm pushes in the direction of the force. Reverse it for a negative charge."
       },
       {
         "name": "Perpendicular",
