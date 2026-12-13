@@ -20,6 +20,9 @@ export type FreedElectron = {
 
 export type IonMark = { readonly atom: number; readonly at: number; readonly sign: '+' | '−' };
 
+/** One step of the story: it plays from `at` until the next stage starts, then holds. */
+export type Stage = { readonly at: number; readonly label: string; readonly text: string };
+
 export type CloseUp = {
   readonly seconds: number;
   readonly particle: readonly Key[];
@@ -29,8 +32,7 @@ export type CloseUp = {
   readonly capturedBy?: number;
   readonly freed: readonly FreedElectron[];
   readonly ions: readonly IonMark[];
-  /** What is happening, from each time on. */
-  readonly steps: readonly (readonly [number, string])[];
+  readonly stages: readonly Stage[];
 };
 
 export const ATOMS: readonly [Spot, Spot] = [
@@ -41,10 +43,12 @@ export const ATOMS: readonly [Spot, Spot] = [
 const PATH_Y = 0.32;
 const ALPHA_STOP: Spot = { x: 0.82, y: PATH_Y };
 const CAPTURE_GAP = 0.03;
+/** A stage holds just before the next one starts, so its last frame shows nothing of the next. */
+const HOLD_BEFORE_SECONDS = 0.001;
 
 export const CLOSE_UPS: Readonly<Record<RadiationType, CloseUp>> = {
   a: {
-    seconds: 7.5,
+    seconds: 6,
     particle: [
       [0, 0.04, PATH_Y],
       [1.2, 0.33, PATH_Y],
@@ -60,16 +64,20 @@ export const CLOSE_UPS: Readonly<Record<RadiationType, CloseUp>> = {
       { atom: 0, at: 1.2, sign: '+' },
       { atom: 1, at: 2.8, sign: '+' },
     ],
-    steps: [
-      [0, 'An alpha particle (charge +2e) flies past atoms of the air. Each atom is neutral: its electrons balance its nucleus.'],
-      [1.2, 'The alpha attracts an electron and pulls it out of the atom. The atom is now a positive ion, and with the freed electron it makes an ion pair. The energy needed to free the electron comes from the kinetic energy of the alpha, so the alpha slows down.'],
-      [2.8, 'Another ionisation, another loss of kinetic energy. The slower the alpha goes, the longer it spends near each atom, so it ionises even more strongly.'],
-      [4.4, 'All its kinetic energy has gone into ionising atoms, so the alpha stops. This is why alpha has a short range.'],
-      [4.6, 'The slow alpha attracts two free electrons and captures them. It is now a neutral helium atom.'],
+    stages: [
+      { at: 0, label: 'Approach', text: 'An alpha particle (charge +2e) flies towards atoms of the air. Each atom is neutral: its electrons balance its nucleus.' },
+      {
+        at: 1.2,
+        label: 'Ionise',
+        text: 'The alpha attracts an electron and pulls it out of the atom. The atom is now a positive ion, and with the freed electron it makes an ion pair. The energy needed to free the electron comes from the kinetic energy of the alpha, so the alpha slows down.',
+      },
+      { at: 2.8, label: 'Ionise again', text: 'Another ionisation, another loss of kinetic energy. The slower the alpha goes, the longer it spends near each atom, so it ionises even more strongly.' },
+      { at: 4.4, label: 'Stop', text: 'All its kinetic energy has gone into ionising atoms, so the alpha stops. This is why alpha has a short range.' },
+      { at: 4.6, label: 'Capture', text: 'The slow alpha attracts two free electrons and captures them. It is now a neutral helium atom.' },
     ],
   },
   b: {
-    seconds: 5,
+    seconds: 3.6,
     particle: [
       [0, 0.04, PATH_Y],
       [0.7, 0.33, PATH_Y],
@@ -83,15 +91,19 @@ export const CLOSE_UPS: Readonly<Record<RadiationType, CloseUp>> = {
       { atom: 0, at: 0.7, sign: '+' },
       { atom: 1, at: 2.6, sign: '−' },
     ],
-    steps: [
-      [0, 'A beta particle (a fast electron, charge −e) flies past atoms of the air.'],
-      [0.7, 'The beta repels an electron and pushes it out of the atom, leaving a positive ion: an ion pair. That energy comes from the kinetic energy of the beta, so it slows down, and being light it is knocked off course.'],
-      [1.6, 'Each ionisation takes more of its kinetic energy, so it keeps slowing down.'],
-      [2.6, 'An atom captures the slow beta electron and becomes a negative ion.'],
+    stages: [
+      { at: 0, label: 'Approach', text: 'A beta particle (a fast electron, charge −e) flies towards atoms of the air.' },
+      {
+        at: 0.7,
+        label: 'Ionise',
+        text: 'The beta repels an electron and pushes it out of the atom, leaving a positive ion: an ion pair. That energy comes from the kinetic energy of the beta, so it slows down, and being light it is knocked off course.',
+      },
+      { at: 1.6, label: 'Slow down', text: 'Each ionisation takes more of its kinetic energy, so it keeps slowing down.' },
+      { at: 2.6, label: 'Capture', text: 'An atom captures the slow beta electron and becomes a negative ion.' },
     ],
   },
   g: {
-    seconds: 4,
+    seconds: 3.2,
     particle: [
       [0, 0.04, 0.6],
       [1.2, 0.3, 0.6],
@@ -99,10 +111,10 @@ export const CLOSE_UPS: Readonly<Record<RadiationType, CloseUp>> = {
     energy: [1, 0],
     freed: [{ atom: 0, releasedAt: 1.2, releaseAngle: Math.PI, path: [[2.1, 0.66, 0.3], [2.8, 0.98, 0.15]] }],
     ions: [{ atom: 0, at: 1.2, sign: '+' }],
-    steps: [
-      [0, 'A gamma photon has no charge, so it does not pull or push on electrons as it passes. It goes by most atoms without any effect.'],
-      [1.2, 'Now and then it hits an electron directly. The photon is absorbed and gives all its energy to the electron, which is released fast, leaving a positive ion.'],
-      [2.1, 'The fast electron then ionises other atoms, just like a beta particle.'],
+    stages: [
+      { at: 0, label: 'Approach', text: 'A gamma photon has no charge, so it does not pull or push on electrons as it passes. It goes by most atoms without any effect.' },
+      { at: 1.2, label: 'Absorbed', text: 'Now and then it hits an electron directly. The photon is absorbed and gives all its energy to the electron, which is released fast, leaving a positive ion.' },
+      { at: 2.1, label: 'Fast electron', text: 'The fast electron then ionises other atoms, just like a beta particle.' },
     ],
   },
 };
@@ -121,23 +133,11 @@ export const placeAt = (keys: readonly Key[], seconds: number): Spot | undefined
   return { x: startX + share * (endX - startX), y: startY + share * (endY - startY) };
 };
 
-/** The latest entry whose time has come, or the first one before any has. */
-const latest = <T>(times: readonly number[], values: readonly T[], seconds: number): T | undefined => {
-  const index = times.findLastIndex((at) => at <= seconds);
+export const energyAt = ({ particle, energy }: CloseUp, seconds: number) => energy[Math.max(0, particle.findLastIndex(([at]) => at <= seconds))] ?? 1;
 
-  return values[Math.max(0, index)];
+/** The times a stage plays between: from its start to just before the next stage, or to the end of the scene. */
+export const stageSpan = ({ stages, seconds }: CloseUp, index: number) => {
+  const next = stages[index + 1];
+
+  return { from: stages[index]?.at ?? 0, to: next ? next.at - HOLD_BEFORE_SECONDS : seconds };
 };
-
-export const energyAt = ({ particle, energy }: CloseUp, seconds: number) =>
-  latest(
-    particle.map(([at]) => at),
-    energy,
-    seconds,
-  ) ?? 1;
-
-export const stepAt = ({ steps }: CloseUp, seconds: number) =>
-  latest(
-    steps.map(([at]) => at),
-    steps.map(([, text]) => text),
-    seconds,
-  ) ?? '';

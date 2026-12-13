@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CLOSE_UPS, energyAt, placeAt, stepAt } from './closeUpScenes';
+import { CLOSE_UPS, energyAt, placeAt, stageSpan } from './closeUpScenes';
 import type { RadiationType } from './radiation';
 
 const TYPES: RadiationType[] = ['a', 'b', 'g'];
@@ -47,7 +47,17 @@ describe('ionisation close-up', () => {
     expect([placeAt(keys, 0), placeAt(keys, 2), placeAt(keys, 9)]).toEqual([undefined, { x: 0.5, y: 0.25 }, { x: 1, y: 0.5 }]);
   });
 
-  it('explains what is happening from the start of the scene', () => {
-    expect(stepAt(CLOSE_UPS.g, 0)).toContain('no charge');
+  it.for(TYPES)('plays each %s stage up to just before the next, and the last to the end', (type) => {
+    const scene = CLOSE_UPS[type];
+    const spans = scene.stages.map((_, index) => stageSpan(scene, index));
+
+    expect(spans.every(({ from, to }, index) => from < to && to < (scene.stages[index + 1]?.at ?? Infinity))).toBe(true);
+    expect(spans.at(-1)?.to).toBe(scene.seconds);
+  });
+
+  it('holds the ionise stage before the next ionisation, so its last frame shows one ion', () => {
+    const { to } = stageSpan(CLOSE_UPS.a, 1);
+
+    expect(CLOSE_UPS.a.ions.filter(({ at }) => at <= to)).toHaveLength(1);
   });
 });
