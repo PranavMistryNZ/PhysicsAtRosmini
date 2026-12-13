@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import definition from './index';
+import { ELECTRIC_LINE_QUESTIONS, MAGNETIC_LINE_QUESTIONS } from './fieldLineQuestions';
+import { METER_QUESTIONS } from './meterQuestions';
 import { QUESTION_POOL } from './quizData';
+import { RULE_QUESTIONS } from './ruleQuestions';
 import { SCOPE_TOPICS } from './scope';
 import { RATINGS_KEY, REARRANGED_KEY, bestScoreKey, snapshot } from './storage';
 
@@ -11,7 +14,7 @@ describe('Y12 Electricity lab definition', () => {
     expect(ids).toEqual([
       ['map', ['summary', 'scope', 'skills', 'formulas', 'terms', 'rearrange', 'challenge', 'explain', 'exam']],
       ['field', ['intro', 'lines', 'plates', 'millikan', 'check', 'problems']],
-      ['dc', ['intro', 'circuit', 'vi', 'divider', 'clinic', 'check', 'problems']],
+      ['dc', ['intro', 'meters', 'rules', 'circuit', 'vi', 'divider', 'clinic', 'check', 'problems']],
       ['mag', ['intro', 'fields', 'force', 'check', 'problems']],
       ['induct', ['intro', 'rails', 'loop', 'check', 'problems']],
     ]);
@@ -25,9 +28,11 @@ describe('Y12 Electricity lab definition', () => {
   });
 });
 
+const ALL_QUESTION_LISTS = [...Object.values(QUESTION_POOL), ELECTRIC_LINE_QUESTIONS, MAGNETIC_LINE_QUESTIONS, METER_QUESTIONS, RULE_QUESTIONS];
+
 describe('quiz questions', () => {
   it('point their answer at an option that exists', () => {
-    for (const questions of Object.values(QUESTION_POOL)) {
+    for (const questions of ALL_QUESTION_LISTS) {
       for (const { id, options, answerIndex } of questions) {
         expect(options[answerIndex], id).toBeDefined();
       }
@@ -35,7 +40,7 @@ describe('quiz questions', () => {
   });
 
   it('write their maths as $...$, the only form the quiz renders', () => {
-    for (const questions of Object.values(QUESTION_POOL)) {
+    for (const questions of ALL_QUESTION_LISTS) {
       for (const { id, prompt, options, explanation } of questions) {
         for (const text of [prompt, ...options, explanation]) {
           expect(text, id).not.toMatch(/\\[()[\]]/);

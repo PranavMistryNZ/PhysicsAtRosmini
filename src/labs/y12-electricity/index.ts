@@ -23,6 +23,8 @@ const FieldCheck = lazy(() => import('./views/field/check.mdx'));
 const FieldProblems = lazy(() => import('./views/field/problems.mdx'));
 
 const DcIntro = lazy(() => import('./views/dc/intro.mdx'));
+const DcMeters = lazy(() => import('./views/dc/meters.mdx'));
+const DcRules = lazy(() => import('./views/dc/rules.mdx'));
 const DcCircuit = lazy(() => import('./views/dc/circuit.mdx'));
 const DcVi = lazy(() => import('./views/dc/vi.mdx'));
 const DcDivider = lazy(() => import('./views/dc/divider.mdx'));
@@ -84,6 +86,8 @@ const definition: LabDefinition = {
       color: { dark: '#ffb547', light: '#c2410c' },
       views: [
         { id: 'intro', title: 'Foundations', Content: DcIntro },
+        { id: 'meters', title: 'Measuring current and voltage', Content: DcMeters },
+        { id: 'rules', title: 'Series and parallel rules', Content: DcRules },
         { id: 'circuit', title: 'Circuit lab', Content: DcCircuit },
         { id: 'vi', title: 'V–I graphs', Content: DcVi },
         { id: 'divider', title: 'Voltage divider', Content: DcDivider },
