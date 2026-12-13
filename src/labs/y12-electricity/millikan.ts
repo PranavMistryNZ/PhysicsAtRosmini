@@ -10,7 +10,9 @@ export const MIN_DROP_MASS = 1;
 export const MAX_DROP_MASS = 3;
 
 const MM_PER_M = 1000;
-const MASS_UNIT_KG = 1e-15;
+export const MASS_UNIT_KG = 1e-15;
+/** The drop mass the lab starts with, in units of MASS_UNIT_KG. */
+export const DEFAULT_DROP_MASS = 1.6;
 /** The drop counts as balanced when the electric force is within this fraction of its weight. */
 const BALANCE_TOLERANCE = 0.012;
 
