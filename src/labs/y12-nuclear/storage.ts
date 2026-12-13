@@ -12,7 +12,9 @@ const PREFIX = 'y12nuc-';
 export const RATINGS_KEY = `${PREFIX}ratings`;
 export const REARRANGED_KEY = `${PREFIX}rr-done`;
 
-export type BestScoreName = 'mixed' | 'atom' | 'radio' | 'energy';
+export const SPOT_POWERS_KEY = `${PREFIX}spot-powers`;
+
+export type BestScoreName = 'mixed' | 'atom' | 'radio' | 'energy' | 'powers';
 
 export const bestScoreKey = (name: BestScoreName) => `${PREFIX}best-${name}`;
 

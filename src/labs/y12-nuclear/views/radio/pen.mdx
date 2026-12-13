@@ -1,3 +1,5 @@
+import { IonisationCloseUp } from '../../IonisationCloseUp';
+import { IonisationLab } from '../../IonisationLab';
 import { RadiationLab } from '../../RadiationLab';
 import { TopicFooter } from '../../TopicFooter';
 
@@ -6,5 +8,31 @@ import { TopicFooter } from '../../TopicFooter';
 A source sends radiation towards a Geiger–Müller tube. Put different absorbers in the way, or switch on a magnetic field, and work out what the source emits. Remember to subtract the background count.
 
 <RadiationLab />
+
+### What ionisation is
+
+An atom is neutral: its negative electrons balance its positive nucleus. **Ionisation** is removing an electron from an atom (or, less often, adding one). The atom left behind has a charge, so it is an **ion**. The freed electron and the positive ion together are called an **ion pair**.
+
+Radiation ionises in three ways:
+
+- **Alpha** (charge +2e) attracts an electron as it passes and pulls it out of the atom.
+- **Beta** (charge −e) repels an electron and pushes it out of the atom.
+- **Gamma** has no charge, so it pulls on nothing. It ionises only when the photon hits an electron directly and gives it its energy.
+
+Freeing an electron takes energy, and that energy comes from the **kinetic energy of the radiation**. So every ionisation slows an alpha or beta particle down: it loses kinetic energy, and with it speed and momentum. Once all its kinetic energy is used up, the particle stops. That is the end of its range. A stopped alpha particle then captures two free electrons and becomes a neutral helium atom, and a stopped beta electron is captured by an atom, which becomes a negative ion.
+
+Pick a radiation and watch one ionisation at a time.
+
+<IonisationCloseUp />
+
+### Ionisation and range in air
+
+Each dot is an ion pair: the radiation has knocked an electron off an air atom. Every ionisation uses up some of the radiation's kinetic energy, so fire a particle and watch it slow down as the energy bar empties. The more ionising a radiation is, the sooner it runs out of energy and the shorter its range. Switch between the three and compare the number of dots per centimetre with how far each track gets.
+
+<IonisationLab />
+
+**Link it up (Merit).** Alpha makes about 10 000 ion pairs per cm and stops in about 5 cm of air. Gamma makes very few, so it loses energy slowly and goes much further. Explain why this makes alpha the least penetrating and gamma the most penetrating.
+
+<SectionLink to="radio/uses">Next: uses and detection of radiation →</SectionLink>
 
 <TopicFooter topic="radio" view="pen" />

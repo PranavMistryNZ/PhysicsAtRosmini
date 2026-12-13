@@ -1,0 +1,47 @@
+import { FilmBadgeLab } from '../../FilmBadgeLab';
+import { SmokeDetectorLab } from '../../SmokeDetectorLab';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 2.3 · Uses and detection of radiation
+
+The properties you met in the radiation lab decide how each radiation is used. For every use, ask: how strongly does it ionise, how far does it penetrate, and how long does the source last?
+
+### Smoke detector
+
+A small americium-241 source gives out alpha particles into the air between two metal plates. A battery keeps one plate positive and the other negative.
+
+- Each alpha particle ionises air molecules along its short track: it pulls electrons off them, leaving positive ions. Each ion and its electron make an ion pair.
+- The positive ions drift to the negative plate and the electrons to the positive plate. This flow of charge across the gap is a small, steady current, read by the ammeter.
+- Smoke particles are large. Ions and electrons stick to them and are carried away instead of reaching the plates.
+- Fewer charges reach the plates, so the current falls. When it drops below a set level, the alarm sounds.
+
+Try each source and each half-life, then slide the smoke and the years. Watch where the ion pairs come from, and how many of them the smoke takes up.
+
+<SmokeDetectorLab />
+
+**Excellence-style question.** Explain why a smoke detector uses a long half-life alpha source and not a short half-life beta or gamma source. Link the ionisation, the penetration, the safety of the case and the half-life in one argued answer.
+
+A model answer covers these links:
+
+- Alpha ionises strongly, so it makes a large current in a small air gap. Smoke changes that current by an amount big enough to measure. Beta and gamma ionise weakly, so the current is tiny and smoke makes almost no difference.
+- Alpha is the least penetrating, so the case and a few centimetres of air stop it. People in the room are safe. Beta and gamma pass through the case.
+- A long half-life keeps the activity, and so the current, steady for years. With a short half-life the current falls as the source decays, drops below the alarm level with no smoke, and the detector gives a false alarm.
+
+Alpha with a long half-life is therefore the only choice that detects smoke, stays safe and keeps working.
+
+### Film badge detective
+
+Workers near radiation wear a **dosimeter**, a device that records the dose of radiation they receive. A film badge dosimeter holds photographic film behind four windows: open, thin plastic, aluminium and lead. Radiation that gets through a window darkens the film behind it. A window that stops a radiation stays clear of it.
+
+The worker's badge is hidden in the pattern on the left. Tick the radiations you think the worker received and make your badge match.
+
+<FilmBadgeLab />
+
+Use penetration to read the pattern:
+
+- Only the open window dark: alpha, which the plastic stops.
+- Open and plastic dark, aluminium clear: beta, which aluminium stops.
+- Every window dark, lead lightest: gamma, which only lead cuts down.
+- A window darker than the one beside it means more than one radiation reached it.
+
+<TopicFooter topic="radio" view="uses" />

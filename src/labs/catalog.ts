@@ -47,6 +47,7 @@ const Y12_ELECTRICITY = 'y12elec-';
 const Y12_PRACTICAL = 'y12prac-';
 
 const Y12_EXTENDED_KEYS = /^(ratings|rr-done|best-[a-z]+|ex-[a-z0-9-]+|exm-[a-z0-9-]+)$/;
+const Y12_NUCLEAR_KEYS = /^(ratings|rr-done|best-[a-z]+|ex-[a-z0-9-]+|exm-[a-z0-9-]+|spot-powers)$/;
 const Y12_MECH_KEYS = /^(ratings|order-2026|rr-done|ceo|spot|exam-last|exam-hist|best-[a-z]+)$/;
 const Y12_ELECTRICITY_KEYS = /^(ratings|rr-done|best-[a-z]+)$/;
 
@@ -135,7 +136,7 @@ export const labs: readonly LabMeta[] = [
     blurb: 'Atomic structure, radioactivity, half-life, fission and fusion.',
     credits: 3,
     type: 'int',
-    ownsKey: prefixed(Y12_NUCLEAR, Y12_EXTENDED_KEYS),
+    ownsKey: prefixed(Y12_NUCLEAR, Y12_NUCLEAR_KEYS),
     load: () => import('./y12-nuclear'),
   },
   {

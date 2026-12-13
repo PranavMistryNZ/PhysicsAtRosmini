@@ -95,7 +95,7 @@ export const BindingEnergyLab = () => {
         <SliderControl label="Probe: mass number, A" value={probe} text={String(probe)} min={1} max={MAX_MASS_NUMBER} step={1} onChange={setProbe} />
         <Readout>
           Probe <strong>{`A = ${probe}: ${fmt(bindingPerNucleon(probe))} MeV per nucleon`}</strong> · Energy released{' '}
-          <strong>{`${fmt(energy)} J (${fmt(energy / JOULES_PER_MEV)} MeV)`}</strong> · Mass lost, Δm <strong>{fmt(reaction.massLostKg, reaction.figures)} kg</strong> · Reaction{' '}
+          <strong>{`${fmt(energy)} J`}</strong> (extra: {`${fmt(energy / JOULES_PER_MEV)} MeV`}) · Mass lost, Δm <strong>{fmt(reaction.massLostKg, reaction.figures)} kg</strong> · Reaction{' '}
           <strong>{reaction.label}</strong>
           <br />
           <MathText>{reaction.note}</MathText>

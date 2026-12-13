@@ -1,8 +1,9 @@
+import { CarbonDatingLab } from '../../CarbonDatingLab';
 import { HalfLifeCalculator } from '../../HalfLifeCalculator';
 import { HalfLifeLab } from '../../HalfLifeLab';
 import { TopicFooter } from '../../TopicFooter';
 
-## Phase 2.4 · Half-life lab
+## Phase 2.5 · Half-life lab
 
 Each dot is an unstable nucleus. Every second, each one has the same chance of decaying. You can't predict which will go next, but watch how regular the decay curve is.
 
@@ -13,5 +14,20 @@ The expected count is $N_{0}(\tfrac{1}{2})^{n}$, where $n$ is the number of half
 ### Half-life calculator
 
 <HalfLifeCalculator />
+
+### Carbon dating
+
+Carbon-14 dating uses the half-life of carbon-14, 5 730 years. Compare the activity of a find with the activity of living material, then work out the fraction left, the number of half-lives and the age.
+
+<CarbonDatingLab />
+
+<ContentCard title="Why carbon-14 works, and where it stops">
+
+- Living things keep taking in carbon, so the share of carbon-14 in them stays the same as in the air.
+- After death nothing tops it up. The carbon-14 only decays, so the activity halves every 5 730 years.
+- The age comes from the fall in activity: fraction left $= \dfrac{A}{A_{0}}$, then $n = \log_{2}\dfrac{A_{0}}{A}$ and $t = n \times t_{1/2}$.
+- Too old a sample has too little carbon-14 left. Its activity is lost in the background count, so the method cannot date it.
+
+</ContentCard>
 
 <TopicFooter topic="radio" view="halflife" />
