@@ -1,4 +1,7 @@
+import { Quiz } from '../../../../components/content/Quiz';
+import { ELECTRIC_LINE_QUESTIONS } from '../../fieldLineQuestions';
 import { FieldLinesLab } from '../../FieldLinesLab';
+import { FieldLineRulesFigure } from '../../figures/FieldLineRulesFigure';
 import { TopicFooter } from '../../TopicFooter';
 
 ## Phase 1.2 · Field lines lab
@@ -16,5 +19,32 @@ Electric field lines show the direction a **positive** charge would be pushed. D
 - Between parallel plates the lines are straight, parallel and evenly spaced: a **uniform** field.
 
 </ContentCard>
+
+<ContentCard title="Rules for drawing electric field lines">
+
+1. Lines start on positive charges and end on negative charges (or run off to far away). The arrow shows the direction of the force on a **positive** charge.
+2. Lines meet the **surface of a conductor** (a charged plate or sphere) at right angles. This rule is only for the surface of a conductor, not for any surface.
+3. Lines never cross: the field at a point has only one direction.
+4. The closer the lines, the stronger the field. Evenly spaced parallel lines (between plates) mean a uniform field.
+
+</ContentCard>
+
+<FieldLineRulesFigure />
+
+#### Electric and magnetic field lines compared
+
+| | Electric field lines | Magnetic field lines |
+| --- | --- | --- |
+| Where the lines start and end | Start on + charges, end on − charges | Closed loops: N to S outside the magnet, S to N inside |
+| What the arrow shows | The direction of the force on a positive charge | The way the N end of a compass needle points |
+| Can they cross? | No | No |
+| What the spacing shows | Closer lines, stronger field | Closer lines, stronger field |
+| Meet a surface at right angles? | Yes, at the surface of a conductor | Not a general rule |
+
+The magnetic rules are on the [Fields around currents](/y12/electricity/mag/fields) page.
+
+#### Which drawing is wrong?
+
+<Quiz questions={ELECTRIC_LINE_QUESTIONS} />
 
 <TopicFooter topic="field" view="lines" />
