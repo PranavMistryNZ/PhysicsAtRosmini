@@ -1,5 +1,7 @@
 import { MagneticForceLab } from '../../MagneticForceLab';
 import { TopicFooter } from '../../TopicFooter';
+import { HandMatchFigure } from '../../figures/HandMatchFigure';
+import { HandModelCredit } from '../../figures/HandModelCredit';
 import { SlapRuleFigure } from '../../figures/SlapRuleFigure';
 import { WireForceFigure } from '../../figures/WireForceFigure';
 
@@ -9,10 +11,20 @@ The field is at right angles to the screen: ⊗ into it, ⊙ out of it. Predict 
 
 <SlapRuleFigure variant="motor" />
 
-The force on a wire of length $L$ carrying current $\mathrm{I}$ at right angles to the field is $F = BIL$. Here is one worked direction:
+The force on a wire of length $L$ carrying current $\mathrm{I}$ at right angles to the field is $F = BIL$.
+
+**Example 1: match your hand.** This wire points the same way as the hand above. Hold your right hand up to the screen: fingers left along B, thumb up along I. Your palm faces you, so the force comes out of the page.
+
+<HandMatchFigure />
+
+**Example 2: turn your hand.** In most exam questions the field goes into or out of the page. Point your fingers into the screen and your thumb to the right: your palm now faces up the page.
 
 <WireForceFigure />
 
+**Practise: match the hand to the lab.** The hand matches the set-up in the lab under it. Drag the hand (or use the turn buttons) until the fingers point along B, the thumb along I and the palm along F. Change the field, the current or the particle in the lab and line the hand up again. For a moving charge, I is the movement of positive charge, so for an electron it points against its velocity.
+
 <MagneticForceLab />
+
+<HandModelCredit />
 
 <TopicFooter topic="mag" view="force" />

@@ -9,7 +9,9 @@ import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { texNumber } from '../../simulation/texNumber';
+import type { AlignQuestion } from './alignHand';
 import { fieldSymbols } from './fieldSymbols';
+import { HandAligner } from './HandAligner';
 import { flowDots } from './flowDots';
 import {
   CURRENT_DIRECTION_OPTIONS,
@@ -70,6 +72,9 @@ export const MagneticForceLab = () => {
   const charge = chargeReadings(chargeFieldMilliTesla, speedMega, particle);
   const force = mode === 'wire' ? wireForce(fieldT, amps, lengthM) : charge.force;
   const fieldWords = isFieldIntoPage ? 'into the page' : 'out of the page';
+  // The thumb follows the movement of positive charge, so it points against an electron's velocity.
+  const positiveChargeMoves = particle === 'proton' ? 'right' : 'left';
+  const handProblem: AlignQuestion = { field: isFieldIntoPage ? 'in' : 'out', current: mode === 'wire' ? direction : positiveChargeMoves };
 
   const draw = ({ context, width, height }: CanvasFrame) => {
     clear(context, width, height);
@@ -178,6 +183,7 @@ export const MagneticForceLab = () => {
 
   return (
     <div>
+      <HandAligner problem={handProblem} />
       <SimulationCanvas
         label="A magnetic field region with a current-carrying wire or a moving charge"
         height={{ wide: 400, narrow: 340 }}
