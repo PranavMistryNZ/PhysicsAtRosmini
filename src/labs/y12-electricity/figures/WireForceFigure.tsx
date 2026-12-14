@@ -1,7 +1,7 @@
 import { LabFigure } from '../../../components/content/LabFigure';
 import { Arrow, IntoPage } from './Arrow';
 
-const CAPTION = 'A wire carrying current to the right in a field into the page. Slap rule: fingers into the page (B), thumb to the right (I), palm faces up, so the force F = BIL is up the page.';
+const CAPTION = 'A wire carrying current to the right in a field into the page. Slap rule: fingers into the page (B), thumb along the movement of positive charge (conventional current I, to the right), palm faces up, so the force F = BIL is up the page.';
 const WIRE_Y = 125;
 const FIELD_XS = [70, 140, 210, 280, 350];
 const FIELD_YS = [25, 60, 190, 225];
@@ -20,7 +20,7 @@ export const WireForceFigure = () => (
 
       <text className="t1" x="430" y="40" fontSize="14" fontWeight="700">Right-hand slap rule</text>
       <text className="t1" x="430" y="75">Fingers: B, into the page</text>
-      <text className="t3" x="430" y="105">Thumb: I, to the right</text>
+      <text className="t3" x="430" y="105">Thumb: + charge movement (I), right</text>
       <text className="t2" x="430" y="135">Palm: F, up the page</text>
       <text className="mu" x="430" y="175">Reverse I or B and F reverses.</text>
     </svg>
