@@ -9,7 +9,9 @@ import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { texNumber } from '../../simulation/texNumber';
+import type { AlignQuestion } from './alignHand';
 import { fieldSymbols } from './fieldSymbols';
+import { HandAligner } from './HandAligner';
 import { flowDots } from './flowDots';
 import {
   CURRENT_DIRECTION_OPTIONS,
@@ -70,6 +72,9 @@ export const MagneticForceLab = () => {
   const charge = chargeReadings(chargeFieldMilliTesla, speedMega, particle);
   const force = mode === 'wire' ? wireForce(fieldT, amps, lengthM) : charge.force;
   const fieldWords = isFieldIntoPage ? 'into the page' : 'out of the page';
+  // The thumb follows the movement of positive charge, so it points against an electron's velocity.
+  const positiveChargeMoves = particle === 'proton' ? 'right' : 'left';
+  const handProblem: AlignQuestion = { field: isFieldIntoPage ? 'in' : 'out', current: mode === 'wire' ? direction : positiveChargeMoves };
 
   const draw = ({ context, width, height }: CanvasFrame) => {
     clear(context, width, height);
@@ -169,15 +174,16 @@ export const MagneticForceLab = () => {
   const wireEquation = `F = BIL = ${fieldT.toFixed(2)} \\times ${amps.toFixed(1)} \\times ${lengthM.toFixed(2)} = ${texNumber(force)}\\,\\mathrm{N}`;
   const chargeEquation = `F = Bqv = ${texNumber(charge.fieldT)} \\times 1.60 \\times 10^{-19} \\times ${texNumber(charge.speed)} = ${texNumber(force)}\\,\\mathrm{N}`;
   const upWord = isUp ? 'up' : 'down';
-  const wireNote = `Slap rule: fingers ${fieldWords} (B), thumb to the ${direction} (I): your palm pushes ${upWord}.`;
+  const wireNote = `Slap rule: fingers ${fieldWords} (B), thumb along the movement of positive charge (conventional current I, to the ${direction}): your palm pushes ${upWord}.`;
   const chargeNote =
     (particle === 'electron'
-      ? `Slap rule for a positive charge: fingers ${fieldWords}, thumb to the right, palm pushes ${isUp ? 'down' : 'up'}. The electron is negative, so the force is reversed: ${upWord}.`
-      : `Slap rule: fingers ${fieldWords}, thumb to the right (the proton's velocity): palm pushes ${upWord}.`) +
+      ? `Slap rule as if it were a positive charge: fingers ${fieldWords}, thumb along its movement (to the right), palm pushes ${isUp ? 'down' : 'up'}. The electron is negative, so the force is reversed: ${upWord}.`
+      : `Slap rule: fingers ${fieldWords}, thumb along the movement of positive charge (the proton's velocity, to the right): palm pushes ${upWord}.`) +
     ` The force is always at 90° to the velocity, so the charge curves round at constant speed (path radius ${fmt(charge.radius)} m${particle === 'proton' ? `: a proton is ${ELECTRON_TO_PROTON_MASS} times heavier than an electron, so it hardly curves` : ''}).`;
 
   return (
     <div>
+      <HandAligner problem={handProblem} />
       <SimulationCanvas
         label="A magnetic field region with a current-carrying wire or a moving charge"
         height={{ wide: 400, narrow: 340 }}

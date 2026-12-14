@@ -1,10 +1,72 @@
 import { LabFigure } from '../../../components/content/LabFigure';
 import { Arrow, IntoPage } from './Arrow';
+import { palmCentre } from './handFaces';
+import { HandModel } from './HandModel';
+import { cross, turnView, type Vector3 } from './slapRule';
 
-const CAPTION = 'A wire carrying current to the right in a field into the page. Slap rule: fingers into the page (B), thumb to the right (I), palm faces up, so the force F = BIL is up the page.';
+const CAPTION =
+  'A wire carrying current to the right in a field into the page. Right: your right hand seen from behind and above, with the arrows drawn from the middle of the palm. Fingers point into the screen (B), thumb points right along the movement of positive charge (conventional current I), and the palm faces up, so the force F = BIL is up the page.';
 const WIRE_Y = 125;
 const FIELD_XS = [70, 140, 210, 280, 350];
 const FIELD_YS = [25, 60, 190, 225];
+
+const FINGERS: Vector3 = [0, 0, -1];
+const THUMB: Vector3 = [1, 0, 0];
+/** Seen from behind, above and a little to the right, so B, I and F fan out on screen instead of all pointing up. */
+const VIEW = { yaw: 0.6, pitch: 0.5 } as const;
+/** Puts the middle of the palm under the panel title. */
+const HAND_X = 540;
+const HAND_Y = 125;
+const HAND_SIZE = 160;
+
+type ScreenPoint = readonly [number, number];
+
+const [palmX, palmY] = palmCentre(FINGERS, THUMB, VIEW.yaw, VIEW.pitch);
+const PALM: ScreenPoint = [HAND_X + palmX * HAND_SIZE, HAND_Y - palmY * HAND_SIZE];
+
+/** The screen point `length` along `direction` from the middle of the palm. */
+const fromPalm = (direction: Vector3, length: number): ScreenPoint => {
+  const [x, y] = turnView(direction, VIEW.yaw, VIEW.pitch);
+
+  return [PALM[0] + x * length, PALM[1] - y * length];
+};
+
+const FINGERS_TIP = fromPalm(FINGERS, 110);
+const THUMB_TIP = fromPalm(THUMB, 80);
+const FORCE_TIP = fromPalm(cross(THUMB, FINGERS), 85);
+
+/** The hand from Example 1 turned so the fingers point into the screen, with B, I and F drawn from the middle of the palm. */
+const TurnedHand = () => (
+  <>
+    <text className="t1" x="525" y="22" textAnchor="middle" fontSize="14" fontWeight="700">
+      Your hand, from behind and above
+    </text>
+
+    <HandModel fingers={FINGERS} thumb={THUMB} x={HAND_X} y={HAND_Y} size={HAND_SIZE} yaw={VIEW.yaw} pitch={VIEW.pitch} />
+
+    <Arrow from={PALM} to={FINGERS_TIP} tone="field" />
+    <text className="t1" x="405" y={FINGERS_TIP[1] - 24} fontSize="12" fontWeight="700">
+      <tspan>Fingers: B,</tspan>
+      <tspan x="405" dy="14">
+        into the screen
+      </tspan>
+    </text>
+
+    <Arrow from={PALM} to={FORCE_TIP} tone="force" />
+    <text className="t2" x={FORCE_TIP[0] + 8} y={FORCE_TIP[1] + 10} fontSize="12" fontWeight="700">
+      Palm faces up: F
+    </text>
+
+    <Arrow from={PALM} to={THUMB_TIP} tone="motion" />
+    <text className="t3" x={THUMB_TIP[0]} y={THUMB_TIP[1] - 10} textAnchor="middle" fontSize="12" fontWeight="700">
+      Thumb: I, right
+    </text>
+
+    <text className="mu" x="525" y="232" textAnchor="middle">
+      Reverse I or B and F reverses.
+    </text>
+  </>
+);
 
 export const WireForceFigure = () => (
   <LabFigure caption={CAPTION}>
@@ -18,11 +80,7 @@ export const WireForceFigure = () => (
       <Arrow from={[175, 113]} to={[175, 72]} tone="force" />
       <text className="t2" x="185" y="95" fontSize="14" fontWeight="700">F = BIL</text>
 
-      <text className="t1" x="430" y="40" fontSize="14" fontWeight="700">Right-hand slap rule</text>
-      <text className="t1" x="430" y="75">Fingers: B, into the page</text>
-      <text className="t3" x="430" y="105">Thumb: I, to the right</text>
-      <text className="t2" x="430" y="135">Palm: F, up the page</text>
-      <text className="mu" x="430" y="175">Reverse I or B and F reverses.</text>
+      <TurnedHand />
     </svg>
   </LabFigure>
 );

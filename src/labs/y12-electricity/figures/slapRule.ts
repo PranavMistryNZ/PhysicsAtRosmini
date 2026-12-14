@@ -13,8 +13,19 @@ export const SLAP_DIRECTIONS = {
 
 export const cross = ([ax, ay, az]: Vector3, [bx, by, bz]: Vector3): Vector3 => [ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx];
 
-/** How far along the screen diagonal (down and to the left) a unit step out of the page is drawn. */
-const OBLIQUE = Math.SQRT1_2;
+/** Turns a direction about the vertical, then the horizontal, screen axis (radians); the result's z is depth towards the viewer. */
+export const turnView = ([x, y, z]: Vector3, yaw: number, pitch: number): Vector3 => {
+  const [yawedX, yawedZ] = [x * Math.cos(yaw) + z * Math.sin(yaw), -x * Math.sin(yaw) + z * Math.cos(yaw)];
 
-/** Screen offset (x right, y down) of `direction` drawn `length` long, with out of the page as the down-left diagonal. */
-export const screenOffset = ([x, y, z]: Vector3, length: number): readonly [number, number] => [(x - z * OBLIQUE) * length, (-y + z * OBLIQUE) * length];
+  return [yawedX, y * Math.cos(pitch) - yawedZ * Math.sin(pitch), y * Math.sin(pitch) + yawedZ * Math.cos(pitch)];
+};
+
+/** The slap rule seen from above and to the right, so out of the page is drawn down and to the left. */
+export const SLAP_VIEW = { yaw: -0.5, pitch: 0.35 } as const;
+
+/** Screen offset (x right, y down) of `direction` drawn `length` long in the slap rule view. */
+export const screenOffset = (direction: Vector3, length: number): readonly [number, number] => {
+  const [x, y] = turnView(direction, SLAP_VIEW.yaw, SLAP_VIEW.pitch);
+
+  return [x * length, -y * length];
+};

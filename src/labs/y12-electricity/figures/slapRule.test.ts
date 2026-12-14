@@ -14,9 +14,12 @@ describe('right-hand slap rule directions', () => {
     expect(palm[2]).toBe(1);
   });
 
-  it('draws the thumb up the page and the fingers to the left', () => {
-    expect(screenOffset(thumb, 1)).toEqual([0, -1]);
-    expect(screenOffset(fingers, 1)).toEqual([-1, 0]);
+  it('draws the thumb mostly up the page and the fingers mostly to the left', () => {
+    const [thumbX, thumbY] = screenOffset(thumb, 1);
+    const [fingersX, fingersY] = screenOffset(fingers, 1);
+
+    expect(-thumbY).toBeGreaterThan(Math.abs(thumbX));
+    expect(-fingersX).toBeGreaterThan(Math.abs(fingersY));
   });
 
   it('draws the force down and to the left', () => {
