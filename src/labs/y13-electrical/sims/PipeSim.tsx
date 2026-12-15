@@ -7,7 +7,7 @@ import { clear, line, path, plotFrame } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
-import { GREEN, arrowHead } from '../../../simulation/circuitDrawing';
+import { arrowHead } from '../../../simulation/circuitDrawing';
 import { Lines } from '../../../components/content/Lines';
 import { GRAVITY, MATERIALS, PIPE_LENGTH, PIPE_OPTIONS, PipeRun, TIME_AXIS, dragPerMass, type PipeMaterial, type PipeSetup } from './pipeMaths';
 
@@ -99,9 +99,9 @@ export const PipeSim = () => {
       const force = Math.min(60, (34 * drag * metal.v) / GRAVITY);
       if (force > 2) {
         const fx2 = fx + (isNarrow ? 24 : 40);
-        line(c, fx2, yb + 62, fx2, yb + 62 - force, GREEN, 2.5);
-        arrowHead(c, fx2, yb + 62 - force, -Math.PI / 2, GREEN, 7);
-        drawRichText(c, isNarrow ? 'F' : 'magnetic force', fx2 + 6, yb + 62 - force + 8, GREEN, 10);
+        line(c, fx2, yb + 62, fx2, yb + 62 - force, palette.red, 2.5);
+        arrowHead(c, fx2, yb + 62 - force, -Math.PI / 2, palette.red, 7);
+        drawRichText(c, isNarrow ? 'F' : 'magnetic force', fx2 + 6, yb + 62 - force + 8, palette.red, 10);
       }
     }
 
