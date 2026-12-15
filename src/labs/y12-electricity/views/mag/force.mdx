@@ -1,13 +1,38 @@
 import { MagneticForceLab } from '../../MagneticForceLab';
 import { TopicFooter } from '../../TopicFooter';
 import { HandMatchFigure } from '../../figures/HandMatchFigure';
-import { HandModelCredit } from '../../figures/HandModelCredit';
+import { MovingChargeFigure } from '../../figures/MovingChargeFigure';
 import { SlapRuleFigure } from '../../figures/SlapRuleFigure';
 import { WireForceFigure } from '../../figures/WireForceFigure';
 
 ## Phase 3.3 · Magnetic force lab
 
-The field is at right angles to the screen: ⊗ into it, ⊙ out of it. Predict the direction of the force with the slap rule before you look at the arrow.
+<ContentCard title="Why a moving charge feels a force">
+
+**All moving charges in a magnetic field experience a force.** Start every explanation on this topic with this statement.
+
+A positive charge $q$ enters a magnetic field of strength $B$ with velocity $v$, at right angles to the field. It feels a force
+
+$$F = Bqv$$
+
+Why it happens:
+
+- A moving charge is a tiny current, so it makes its own magnetic field around its path (grip rule, thumb along $v$ for a positive charge).
+- On one side of the path this field points the same way as the magnet's field, so the fields add and the field is stronger. On the other side they point opposite ways, so they cancel and the field is weaker.
+- The charge is pushed from the stronger field towards the weaker field. This push is the force $F = Bqv$, at right angles to both $v$ and $B$.
+- A charge at rest makes no magnetic field, so it feels no magnetic force. A charge moving along the field lines feels no force either.
+
+Use the right-hand slap rule for the direction: fingers along $B$, thumb along $v$ (the movement of positive charge), and the force comes out of your palm. For an electron the force is the opposite way.
+
+The force is always at right angles to $v$, so it changes the charge's direction, not its speed: the path bends into a circle.
+
+**Link to $F = BIL$.** A current is moving charges. If charge $q$ travels a length $L$ of wire in time $t$, then $\mathrm{I} = \frac{q}{t}$ and $L = vt$, so $F = BIL = B \times \frac{q}{t} \times vt = Bqv$.
+
+</ContentCard>
+
+<MovingChargeFigure />
+
+The field is at right angles to the screen: ⊗ into it (the tail feathers of a dart flying away), ⊙ out of it (the point of a dart coming at you). Predict the direction of the force with the slap rule before you look at the arrow.
 
 <SlapRuleFigure variant="motor" />
 
@@ -24,7 +49,5 @@ The force on a wire of length $L$ carrying current $\mathrm{I}$ at right angles 
 **Practise: match the hand to the lab.** The hand matches the set-up in the lab under it. Drag the hand (or use the turn buttons) until the fingers point along B, the thumb along I and the palm along F. Change the field, the current or the particle in the lab and line the hand up again. For a moving charge, I is the movement of positive charge, so for an electron it points against its velocity.
 
 <MagneticForceLab />
-
-<HandModelCredit />
 
 <TopicFooter topic="mag" view="force" />
