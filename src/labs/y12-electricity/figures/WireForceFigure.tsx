@@ -1,6 +1,6 @@
 import { LabFigure } from '../../../components/content/LabFigure';
 import { Arrow, IntoPage } from './Arrow';
-import { palmCentre } from './handFaces';
+import { palmCentre, SLAP_HAND } from './handFaces';
 import { HandModel } from './HandModel';
 import { cross, turnView, type Vector3 } from './slapRule';
 
@@ -42,10 +42,10 @@ const TurnedHand = () => (
       Your hand, from behind and above
     </text>
 
-    <HandModel fingers={FINGERS} thumb={THUMB} x={HAND_X} y={HAND_Y} size={HAND_SIZE} yaw={VIEW.yaw} pitch={VIEW.pitch} />
+    <HandModel hand={SLAP_HAND} fingers={FINGERS} thumb={THUMB} x={HAND_X} y={HAND_Y} size={HAND_SIZE} yaw={VIEW.yaw} pitch={VIEW.pitch} />
 
     <Arrow from={PALM} to={FINGERS_TIP} tone="field" />
-    <text className="t1" x="405" y={FINGERS_TIP[1] - 24} fontSize="12" fontWeight="700">
+    <text className="t4" x="405" y={FINGERS_TIP[1] - 24} fontSize="12" fontWeight="700">
       <tspan>Fingers: B,</tspan>
       <tspan x="405" dy="14">
         into the screen
@@ -72,7 +72,7 @@ export const WireForceFigure = () => (
   <LabFigure caption={CAPTION}>
     <svg viewBox="0 0 640 240" role="img" aria-label={CAPTION}>
       <rect className="guide" x="30" y="8" width="360" height="228" />
-      {FIELD_YS.flatMap((y) => FIELD_XS.map((x) => <IntoPage key={`${x}-${y}`} x={x} y={y} />))}
+      {FIELD_YS.flatMap((y) => FIELD_XS.map((x) => <IntoPage key={`${x}-${y}`} x={x} y={y} className="mark" />))}
       <line x1="45" y1={WIRE_Y} x2="375" y2={WIRE_Y} stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
 
       <Arrow from={[120, 150]} to={[260, 150]} tone="motion" />

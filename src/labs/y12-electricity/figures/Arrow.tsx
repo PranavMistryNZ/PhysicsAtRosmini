@@ -1,6 +1,8 @@
-/** Line and fill classes from the shared drawing styles: field is the topic colour, force is red, motion is yellow. */
+/** Line and fill classes from the shared drawing styles: field is blue on every topic page, as in the simulations; force is red, motion is yellow, current is orange and a measured length is grey. */
 const TONES = {
-  field: { line: 'c1 thin', head: 'f1' },
+  field: { line: 'c4 thin', head: 'f4' },
+  measure: { line: 'ax', head: 'mu' },
+  current: { line: 'c5 thin', head: 'f5' },
   force: { line: 'c2 thin', head: 'f2' },
   motion: { line: 'c3 thin', head: 'f3b' },
 } as const;
@@ -44,17 +46,24 @@ export const Arrow = ({ from: [x1, y1], to: [x2, y2], tone }: ArrowProps) => {
   );
 };
 
+type PageMarkProps = {
+  readonly x: number;
+  readonly y: number;
+  /** Drawing class of the mark: a faint grey `ring` by default (current), `mark` for a field, `c4 thin` for a second, bolder field. */
+  readonly className?: string;
+};
+
 /** Marks a field pointing into the page. */
-export const IntoPage = ({ x, y }: { readonly x: number; readonly y: number }) => (
-  <g className="ring" transform={`translate(${x} ${y})`}>
+export const IntoPage = ({ x, y, className = 'ring' }: PageMarkProps) => (
+  <g className={className} transform={`translate(${x} ${y})`}>
     <circle r={7} />
     <path d="M-4.5 -4.5L4.5 4.5M-4.5 4.5L4.5 -4.5" />
   </g>
 );
 
 /** Marks a field or current pointing out of the page. */
-export const OutOfPage = ({ x, y }: { readonly x: number; readonly y: number }) => (
-  <g className="ring" transform={`translate(${x} ${y})`}>
+export const OutOfPage = ({ x, y, className = 'ring' }: PageMarkProps) => (
+  <g className={className} transform={`translate(${x} ${y})`}>
     <circle r={7} />
     <circle r={2} fill="currentColor" />
   </g>

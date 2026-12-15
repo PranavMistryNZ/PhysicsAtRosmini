@@ -19,7 +19,7 @@ export const PlatesFigure = () => (
       {FIELD_LINE_XS.map((x) => (
         <Arrow key={x} from={[x, TOP_SURFACE_Y]} to={[x, BOTTOM_SURFACE_Y]} tone="field" />
       ))}
-      <text className="t1" x="176" y="118" fontSize="14" fontWeight="700" fontStyle="italic">E</text>
+      <text className="t4" x="176" y="118" fontSize="14" fontWeight="700" fontStyle="italic">E</text>
 
       <line className="guide" x1="70" y1={TOP_SURFACE_Y} x2="130" y2={TOP_SURFACE_Y} />
       <line className="guide" x1="70" y1={BOTTOM_SURFACE_Y} x2="130" y2={BOTTOM_SURFACE_Y} />

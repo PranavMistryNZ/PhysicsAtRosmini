@@ -1,6 +1,8 @@
 import { TopicFooter } from '../../TopicFooter';
+import { InducedChargeFigure } from '../../figures/InducedChargeFigure';
 import { SlapRuleFigure } from '../../figures/SlapRuleFigure';
-import { HandModelCredit } from '../../figures/HandModelCredit';
+import { LenzForceFigure } from '../../figures/LenzForceFigure';
+import { PipeSim } from '../../../y13-electrical/sims/PipeSim';
 
 ## Phase 4.1 · Electromagnetic induction foundations
 
@@ -8,7 +10,32 @@ Move a wire across a magnetic field and you get a voltage. This is how almost al
 
 <IntroStep title="Where the voltage comes from">
 
-A metal rod contains free electrons. Moving the rod across a magnetic field moves those electrons across the field too, so each feels a force $F = Bqv$, along the length of the rod. Electrons pile up at one end, leaving the other end positive: there is now a voltage across the rod.
+**All moving charges in a magnetic field experience a force.** A metal rod is full of charges, so when the rod moves across a field, the charges inside move with it and each feels a force $F = Bqv$ along the length of the rod.
+
+**Which end is positive? Use the right-hand slap rule.** Imagine the rod is full of positive charges.
+
+- **Thumb:** the velocity of the rod. The positive charges move with the rod, so the thumb is still the movement of positive charge.
+- **Fingers:** the magnetic field B, as before.
+- **Palm:** the way the positive charges are pushed. They pile up at that end of the rod, so that end is +. The other end is −.
+
+<InducedChargeFigure />
+
+In a real metal it is the free electrons that move, the opposite way to the palm. They pile up at the other end, so the ends get the same signs and the answer is the same.
+
+<ContentCard title="Explaining induction">
+
+Use these four steps, in this order, when a question asks why a voltage is induced:
+
+1. **A force acts on moving charges** in a magnetic field. The rod moves through the field, so the charges inside it move too and feel a force $F = Bqv$.
+2. **The charges inside a metal are free to move.**
+3. **The force makes the charges separate:** positive charge is pushed to one end of the rod (slap rule: palm), leaving the other end negative.
+4. **This separation of charge is a voltage** (a potential difference) across the rod. So a voltage $V = BvL$ is induced in the moving metal.
+
+**Model answer.** *A rod moves right through a field into the page. Explain why a voltage is induced across it, and state which end is positive.* The rod is moving through a magnetic field, so the charges inside it are moving charges, and all moving charges in a magnetic field experience a force. The charges in the metal are free to move, so the force pushes them along the rod. By the right-hand slap rule (fingers into the page along B, thumb right along the rod's velocity), positive charges are pushed up the rod. Charge separates: the top end becomes positive and the bottom end negative. This separation of charge is a potential difference, so a voltage $V = BvL$ is induced across the rod.
+
+**If the rod stops**, the charges no longer move through the field, there is no force, and no voltage is induced. **If the rod moves along the field lines**, there is no force either.
+
+</ContentCard>
 
 $$V = BvL$$
 
@@ -28,15 +55,39 @@ If the rod is part of a complete circuit (for example, sliding along metal rails
 
 <IntroStep title="Lenz's law: the induced current opposes the change">
 
-The induced current flows through the rod, which is in the magnetic field, so the rod now feels a force $F = BIL$. That force always **opposes the motion** that caused it. This is Lenz's law.
+The induced current flows through the rod, and the rod is in the magnetic field. **A current in a magnetic field feels a force**, so the rod now feels a force $F = BIL$. That force always **opposes the motion** that caused it. This is Lenz's law.
+
+Check it with the slap rule twice, for a rod moving right through a field into the page:
+
+1. **Thumb along v** (right): the palm faces up, so the induced current I flows **up** the rod.
+2. **Thumb along I** (up the rod): the palm faces **left**, so $F = BIL$ points left, **opposite to v**.
+
+<LenzForceFigure />
+
+So the induced current always makes a force that slows the rod down. Stop pushing and the rod comes to rest.
 
 It has to be this way because energy is conserved. If the force helped the motion, the rod would speed up and make more current, which would speed it up more: energy from nothing. Instead, you must keep pushing to keep the rod moving at constant speed, and the work you do becomes electrical energy:
 
 $$P_{\text{mechanical}} = Fv = BILv = (BvL)\mathrm{I} = V\mathrm{I} = P_{\text{electrical}}$$
 
-The same idea explains magnetic braking: a magnet falling through a copper pipe induces currents that oppose its fall, so it drifts down slowly.
-
 <SectionLink to="induct/rails">Try it in the sliding rod lab →</SectionLink>
+
+</IntroStep>
+
+<IntroStep title="Magnetic braking: a magnet falling down a pipe">
+
+Drop a strong magnet down a copper pipe and it drifts down slowly, even though copper is not magnetic. The same magnet falls straight through a plastic pipe.
+
+- As the magnet falls, its field sweeps past the metal walls of the pipe. Each ring of the pipe is like the rod: metal moving through a field (relative to the magnet), so a voltage is induced around the ring.
+- The ring is a complete loop of metal, so a current flows round it. These swirling currents in a solid piece of metal are called **eddy currents**.
+- The eddy currents are in the magnet's field, so there is a force between them and the magnet. By Lenz's law it **opposes the motion**: it pushes up on the falling magnet.
+- The faster the magnet falls, the bigger the eddy currents and the bigger the upward force. When the force balances the weight, the magnet falls at a steady speed.
+
+Plastic is an insulator, so no current flows and there is no braking. A slit cut along the copper pipe breaks the rings, so the eddy currents are small and the braking almost disappears.
+
+<PipeSim />
+
+The kinetic energy the magnet would have gained becomes electrical energy in the eddy currents, and then heat in the pipe. Trains and roller coasters use eddy current brakes: there is no contact, so nothing wears out.
 
 </IntroStep>
 
@@ -47,7 +98,5 @@ Pushing a magnet into a coil connected to a meter gives a reading while the magn
 A **generator** spins a coil in a magnetic field. Each side of the coil cuts the field lines, first one way and then the other, so the induced voltage reverses every half turn: alternating current (AC). The turbine does work against the opposing force, and that work becomes electrical energy.
 
 </IntroStep>
-
-<HandModelCredit />
 
 <TopicFooter topic="induct" view="intro" />

@@ -1,5 +1,6 @@
 import { LabFigure } from '../../../components/content/LabFigure';
 import { Arrow } from './Arrow';
+import { palmCentre, SLAP_HAND } from './handFaces';
 import { HandModel } from './HandModel';
 import { PanelGrid } from './PanelGrid';
 import { screenOffset, SLAP_DIRECTIONS, SLAP_VIEW, type Vector3 } from './slapRule';
@@ -40,8 +41,9 @@ const WORDING: Record<Variant, Wording> = {
 const ELECTRON_NOTE = 'For electrons (negative charge) the force is the opposite way.';
 
 const VIEW_BOX = '0 0 400 300';
-/** The middle of the palm on the drawn hand, where the force comes out. */
-const PALM_CENTRE = [250, 195] as const;
+const HAND_X = 200;
+const HAND_Y = 160;
+const HAND_SIZE = 240;
 
 type LinesProps = { readonly lines: readonly string[]; readonly x: number; readonly y: number; readonly className: string; readonly anchor?: 'start' | 'end' };
 
@@ -64,36 +66,37 @@ const along = (from: ScreenPoint, direction: Vector3, length: number): ScreenPoi
   return [from[0] + dx, from[1] + dy];
 };
 
-const HandPanel = ({ wording }: { readonly wording: Wording }) => {
-  const { fingers, thumb, palm } = SLAP_DIRECTIONS;
-  const fingersFrom = [225, 262] as const;
-  const thumbFrom = [235, 145] as const;
+const { fingers, thumb, palm } = SLAP_DIRECTIONS;
+const [palmX, palmY] = palmCentre(fingers, thumb, SLAP_VIEW.yaw, SLAP_VIEW.pitch);
+/** The middle of the drawn palm: all three arrows start here. */
+const PALM: ScreenPoint = [HAND_X + palmX * HAND_SIZE, HAND_Y - palmY * HAND_SIZE];
+const FINGERS_TIP = along(PALM, fingers, 170);
+const THUMB_TIP = along(PALM, thumb, 120);
+const FORCE_TIP = along(PALM, palm, 110);
 
-  return (
-    <svg viewBox={VIEW_BOX} role="img" aria-label={wording.caption}>
-      <text className="t1" x="200" y="16" textAnchor="middle" fontSize="14" fontWeight="700">
-        Right-hand slap rule
-      </text>
-      <HandModel fingers={fingers} thumb={thumb} x={200} y={160} size={240} yaw={SLAP_VIEW.yaw} pitch={SLAP_VIEW.pitch} />
+const HandPanel = ({ wording }: { readonly wording: Wording }) => (
+  <svg viewBox={VIEW_BOX} role="img" aria-label={wording.caption}>
+    <text className="t1" x="200" y="16" textAnchor="middle" fontSize="14" fontWeight="700">
+      Right-hand slap rule
+    </text>
+    <HandModel hand={SLAP_HAND} fingers={fingers} thumb={thumb} x={HAND_X} y={HAND_Y} size={HAND_SIZE} yaw={SLAP_VIEW.yaw} pitch={SLAP_VIEW.pitch} />
 
-      <Arrow from={fingersFrom} to={along(fingersFrom, fingers, 170)} tone="field" />
-      <text className="t1" x="120" y="272" textAnchor="middle" fontSize="12" fontWeight="700">
-        {wording.fingers}
-      </text>
+    <Arrow from={PALM} to={FINGERS_TIP} tone="field" />
+    <text className="t4" x={FINGERS_TIP[0]} y={FINGERS_TIP[1] - 12} textAnchor="middle" fontSize="12" fontWeight="700">
+      {wording.fingers}
+    </text>
 
-      <Arrow from={thumbFrom} to={along(thumbFrom, thumb, 70)} tone="motion" />
-      <Lines className="t3" lines={wording.thumb} x={226} y={50} anchor="end" />
+    <Arrow from={PALM} to={THUMB_TIP} tone="motion" />
+    <Lines className="t3" lines={wording.thumb} x={THUMB_TIP[0] + 10} y={THUMB_TIP[1] + 4} />
 
-      <Arrow from={PALM_CENTRE} to={along(PALM_CENTRE, palm, 100)} tone="force" />
-      <line className="c2 thin" x1={290} y1={154} x2={PALM_CENTRE[0] + 4} y2={PALM_CENTRE[1] - 4} strokeDasharray="3 3" />
-      <Lines className="t2" lines={wording.palm} x={282} y={108} />
+    <Arrow from={PALM} to={FORCE_TIP} tone="force" />
+    <Lines className="t2" lines={wording.palm} x={FORCE_TIP[0] - 8} y={FORCE_TIP[1] + 6} anchor="end" />
 
-      <text className="mu" x="8" y="294" fontSize="11">
-        {ELECTRON_NOTE}
-      </text>
-    </svg>
-  );
-};
+    <text className="mu" x="8" y="294" fontSize="11">
+      {ELECTRON_NOTE}
+    </text>
+  </svg>
+);
 
 const ORIGIN = [230, 170] as const;
 const FIELD_LENGTH = 150;
@@ -129,7 +132,7 @@ const AxesPanel = ({ wording }: { readonly wording: Wording }) => {
       </g>
 
       <Arrow from={ORIGIN} to={bTip} tone="field" />
-      <text className="t1" x={bTip[0] + 4} y={bTip[1] - 10} fontSize="13" fontWeight="700">
+      <text className="t4" x={bTip[0] + 4} y={bTip[1] - 10} fontSize="13" fontWeight="700">
         B (to the left)
       </text>
 
