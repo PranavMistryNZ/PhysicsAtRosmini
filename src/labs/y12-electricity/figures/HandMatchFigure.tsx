@@ -32,7 +32,7 @@ export const HandMatchFigure = () => (
       {FIELD_YS.map((y) => (
         <Arrow key={y} from={[FIELD_FROM_X, y]} to={[FIELD_TO_X, y]} tone="field" />
       ))}
-      <text className="t1" x="100" y="40" fontSize="14" fontWeight="700" fontStyle="italic">
+      <text className="t4" x="100" y="40" fontSize="14" fontWeight="700" fontStyle="italic">
         B
       </text>
 
@@ -52,7 +52,7 @@ export const HandMatchFigure = () => (
       <text className="t1" x="420" y="40" fontSize="14" fontWeight="700">
         Match it with your hand
       </text>
-      <text className="t1" x="420" y="75">
+      <text className="t4" x="420" y="75">
         Fingers: B, to the left
       </text>
       <text className="t3" x="420" y="105">
