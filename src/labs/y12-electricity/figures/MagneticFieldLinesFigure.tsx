@@ -74,7 +74,7 @@ const BarMagnet = () => (
 /** A circle with arrowheads going clockwise: rightwards at the top, leftwards at the bottom. */
 const ClockwiseCircle = ({ radius }: { readonly radius: number }) => (
   <>
-    <circle className="c1 thin" cx={WIRE_X} cy={CENTRE_Y} r={radius} />
+    <circle className="c4 thin" cx={WIRE_X} cy={CENTRE_Y} r={radius} />
     <ArrowHead tip={[WIRE_X + HALF_HEAD, CENTRE_Y - radius]} direction={[1, 0]} tone="field" />
     <ArrowHead tip={[WIRE_X - HALF_HEAD, CENTRE_Y + radius]} direction={[-1, 0]} tone="field" />
   </>

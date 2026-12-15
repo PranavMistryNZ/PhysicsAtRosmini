@@ -8,7 +8,7 @@ type CurvedArrowProps = {
   readonly tone: 'field' | 'force' | 'motion';
 };
 
-const TONE_CLASS = { field: 'c1 thin', force: 'c2 thin', motion: 'c3 thin' } as const;
+const TONE_CLASS = { field: 'c4 thin', force: 'c2 thin', motion: 'c3 thin' } as const;
 /** How far a head centred on a point reaches past it. */
 export const HALF_HEAD = 4.5;
 

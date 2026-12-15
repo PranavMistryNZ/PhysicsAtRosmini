@@ -6,7 +6,7 @@ const DOT_RADIUS_PX = 1.6;
 const SYMBOL_ALPHA = 0.55;
 
 /** Crosses for a field into the page and dots for a field out of it, spread across a region. */
-export const fieldSymbols = (context: CanvasRenderingContext2D, left: number, top: number, right: number, bottom: number, isIntoPage: boolean, step: number, color: string = palette.violet) => {
+export const fieldSymbols = (context: CanvasRenderingContext2D, left: number, top: number, right: number, bottom: number, isIntoPage: boolean, step: number, color: string = palette.cyan) => {
   context.save();
   context.strokeStyle = color;
   context.fillStyle = color;

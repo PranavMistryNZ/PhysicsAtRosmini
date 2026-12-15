@@ -93,7 +93,7 @@ export const LoopFieldLab = () => {
     const loopWidth = LOOP_WIDTH * width;
     const loopHeight = lengthM * width * (isNarrow ? 0.9 : 1);
     const loopTop = middleY - loopHeight / 2;
-    context.strokeStyle = palette.cyan;
+    context.strokeStyle = palette.ink;
     context.lineWidth = 4;
     context.strokeRect(loopLeft, loopTop, loopWidth, loopHeight);
 
@@ -113,8 +113,8 @@ export const LoopFieldLab = () => {
     }
     if (Math.abs(current.speed) > MOVING_SPEED) {
       const along = current.speed > 0 ? 1 : -1;
-      arrow(context, loopMiddleX, loopTop - 16, loopMiddleX + along * 44, loopTop - 16, palette.green, 3, 9);
-      drawRichText(context, 'v', loopMiddleX + along * 22, loopTop - 24, palette.green, 12, 'center');
+      arrow(context, loopMiddleX, loopTop - 16, loopMiddleX + along * 44, loopTop - 16, palette.yellow, 3, 9);
+      drawRichText(context, 'v', loopMiddleX + along * 22, loopTop - 24, palette.yellow, 12, 'center');
     }
     drawRichText(context, state, 8, 18, palette.ink, 12);
     drawRichText(context, 'drag the loop through the field, or press Move', width / 2, fieldHeight + 14, palette.muted, 11, 'center');
