@@ -7,6 +7,8 @@ import { fmt } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
+import { SpringboardLab } from './SpringboardLab';
 import { hangingSpring } from './springsMaths';
 
 const MAX_EXTENSION = 0.4;
@@ -16,7 +18,22 @@ const COIL_TURNS = 14;
 const COIL_WIDTH = 13;
 const FORCE_PIXELS_PER_NEWTON = 4.2;
 
+const MODES = [['hanging', 'One spring'], ['springboard', 'Springboard']] as const;
+
+type Mode = (typeof MODES)[number][0];
+
 export const SpringsLab = () => {
+  const [mode, setMode] = useState<Mode>('hanging');
+
+  return (
+    <div>
+      <SegmentedControl label="Springs mode" value={mode} options={MODES} onChange={setMode} />
+      {mode === 'hanging' ? <HangingSpringLab /> : <SpringboardLab />}
+    </div>
+  );
+};
+
+const HangingSpringLab = () => {
   const [stiffness, setStiffness] = useState(200);
   const [mass, setMass] = useState(1);
   const { force, extension, energy } = hangingSpring(stiffness, mass);

@@ -7,7 +7,7 @@ import { arrow, clear, line } from '../../../simulation/drawing';
 import { fmt } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
-import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { isGuessOnTarget, solveCollision, type CollisionSettings, type CollisionType } from './collideMaths';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { signed } from './signed';
@@ -22,6 +22,9 @@ const MAX_RUN_S = 14;
 const AFTER_HIT_S = 3;
 const EDGE = 20;
 const DEFAULT_SETTINGS: CollisionSettings = { mA: 2, vA: 3, mB: 3, vB: 0 };
+/** Room kept beyond the longest momentum vector for its label, with and without the symbol. */
+const LABEL_ROOM = 165;
+const NARROW_LABEL_ROOM = 95;
 const KINDS = [
   ['stick', 'Dock (stick together)'],
   ['elastic', 'Elastic bounce'],
@@ -138,24 +141,34 @@ export const CollideLab = () => {
     const afterB = result.mB * result.fb;
     const biggest = Math.max(5, Math.abs(first) + Math.abs(second), Math.abs(afterA) + Math.abs(afterB));
     const middleX = w / 2;
-    const barScale = (w / 2 - 90) / biggest;
+    const isNarrow = w < NARROW_WIDTH_PX;
+    const barScale = (w / 2 - (isNarrow ? NARROW_LABEL_ROOM : LABEL_ROOM)) / biggest;
     const top = railY + 44;
-    drawRichText(context, 'MOMENTUM (kg m s⁻¹) · B added nose to tail after A', EDGE, top - 8, palette.muted, 10);
+    drawRichText(context, 'MOMENTUM VECTORS · p_B drawn nose to tail after p_A', EDGE, top - 8, palette.muted, 10);
     line(context, middleX, top, middleX, h - 14, palette.axis, 1);
-    const row = (y: number, a: number, b: number, label: string, show: boolean) => {
-      drawRichText(context, label, EDGE, y + 12, palette.muted, 11);
-      if (!show) return drawRichText(context, '?', middleX + 10, y + 13, palette.muted, 13);
-      context.fillStyle = palette.cyan;
-      context.fillRect(Math.min(middleX, middleX + a * barScale), y, Math.abs(a * barScale), 16);
-      context.fillStyle = palette.orange;
-      context.fillRect(Math.min(middleX + a * barScale, middleX + (a + b) * barScale), y + 2, Math.abs(b * barScale), 12);
-      const total = middleX + (a + b) * barScale;
-      line(context, total, y - 4, total, y + 20, palette.ink, 2);
-      drawRichText(context, `total ${signed(a + b, 1, true)}`, total + (a + b >= 0 ? 6 : -6), y + 32, palette.ink, 11, a + b >= 0 ? 'left' : 'right');
+    const momentum = (value: number) => `${signed(value, 1, true)} kg m s⁻¹`;
+    /** A momentum arrow from `from` to `to` (in kg m s⁻¹ along the rail), labelled at its middle, `labelY` from its line. */
+    const vector = (from: number, to: number, y: number, labelY: number, text: string, color: string) => {
+      if (Math.abs(to - from) < 1e-9) return;
+      const [fromX, toX] = [middleX + from * barScale, middleX + to * barScale];
+      arrow(context, fromX, y, toX, y, color, 4, 12);
+      drawRichText(context, text, (fromX + toX) / 2, y + labelY, color, 11, 'center');
     };
-    const rowGap = Math.min(44, (h - top - 20) / 2);
-    row(top + 6, first, second, 'BEFORE', true);
-    row(top + 6 + rowGap, afterA, afterB, 'AFTER', state.phase === 'done');
+    const row = (y: number, a: number, b: number, label: string, show: boolean) => {
+      drawRichText(context, label, EDGE, y + 4, palette.muted, 11);
+      if (!show) return drawRichText(context, '?', middleX + 10, y + 13, palette.muted, 13);
+      const name = (symbol: string) => (isNarrow ? '' : `${symbol} = `);
+      vector(0, a, y, -8, `${name('p_A')}${momentum(a)}`, palette.cyan);
+      vector(a, a + b, y, 18, `${name('p_B')}${momentum(b)}`, palette.orange);
+
+      const total = middleX + (a + b) * barScale;
+      const isRightward = a + b >= 0;
+      line(context, total, y - 10, total, y + 10, palette.ink, 2);
+      drawRichText(context, `${isNarrow ? 'total ' : 'total p = '}${momentum(a + b)}`, total + (isRightward ? 6 : -6), y + 32, palette.ink, 11, isRightward ? 'left' : 'right');
+    };
+    const rowGap = Math.min(64, (h - top - 20) / 2);
+    row(top + 18, first, second, 'BEFORE', true);
+    row(top + 18 + rowGap, afterA, afterB, 'AFTER', state.phase === 'done');
   };
 
   const joinedNote = () => {
@@ -178,7 +191,7 @@ export const CollideLab = () => {
     <div>
       <SegmentedControl label="Collision type" value={type} options={KINDS} onChange={(next) => { setType(next); reset(settings); }} />
       <SimulationCanvas
-        label="Two craft colliding on a rail with momentum bars"
+        label="Two craft colliding on a rail with momentum vectors"
         height={{ wide: 360, narrow: 300 }}
         isPaused={phase !== 'run'}
         onDraw={draw}
