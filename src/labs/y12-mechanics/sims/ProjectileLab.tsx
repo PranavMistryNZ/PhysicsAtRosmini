@@ -6,16 +6,16 @@ import Typography from '@mui/material/Typography';
 import { useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
-import { arrow, clear, line } from '../../../simulation/drawing';
+import { arrow, clear, line, plotFrame } from '../../../simulation/drawing';
 import { fmt, nice } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
-import { launchOf, markerTimes, ON_TARGET_PERCENT, predictionError, vyAt, xAt, yAt, type Launch } from './projectileMaths';
-import { GRAVITY } from './signed';
+import { launchOf, markerTimes, ON_TARGET_PERCENT, predictionError, TARGET_TOLERANCE, targetCall, vyAt, xAt, yAt, type Launch, type TargetCall } from './projectileMaths';
+import { GRAVITY, signed } from './signed';
 
 type Phase = 'ready' | 'fly' | 'landed';
-type Display = 'comp' | 'velocity' | 'force' | 'slow';
+type Display = 'comp' | 'velocity' | 'force' | 'slow' | 'target';
 type Verdict = { readonly kind: 'info' | 'ok' | 'bad'; readonly text: string };
 type Geometry = { readonly sx: number; readonly sy: number; readonly ground: number; readonly scale: number };
 type Drag = { readonly mode: 'launch' | 'angle' | 'height'; readonly start: { x: number; y: number }; moved: boolean };
@@ -33,8 +33,32 @@ const DISPLAYS: readonly (readonly [Display, string])[] = [
   ['velocity', 'Velocity components'],
   ['force', 'Gravitational force'],
   ['slow', 'Slow motion'],
+  ['target', 'Target mode'],
 ];
+const GRAPH_PAD = { left: 44, right: 16, top: 14, bottom: 24 };
+const TARGET_MARK_WIDTH = 12;
+const MIN_TARGET_BAND_PX = 3;
+/** Shorter flights cannot be launched, and have no graph axis to draw. */
+const MIN_FLIGHT_S = 0.05;
+const TARGET_OUTCOMES: Record<TargetCall['kind'], string> = {
+  over: 'The ball passes over the target.',
+  under: 'The ball passes under the target.',
+  hit: 'Hit: the ball reaches the target.',
+  short: 'Short: the ball lands before it reaches the target.',
+};
 const two = (value: number) => value.toFixed(2);
+
+const targetWorking = (launch: Launch, call: TargetCall, distance: number, targetHeight: number) => {
+  const { vx, vy, height } = launch;
+  const timeLine = `Time to reach the target: $t = \\dfrac{x}{v_{x}} = \\dfrac{${two(distance)}}{${two(vx)}} = ${two(call.time)}\\,\\mathrm{s}$.`;
+  if (call.kind === 'short') return [timeLine, `The flight lasts only ${two(launch.flight)} s, so the ball is on the ground first.`];
+
+  return [
+    timeLine,
+    `Height then: $y = d_{0} + v_{iy}t - ${two(GRAVITY / 2)}t^{2} = ${two(height)} + ${two(vy)}(${two(call.time)}) - ${two(GRAVITY / 2)}(${two(call.time)})^{2} = ${two(call.height)}\\,\\mathrm{m}$.`,
+    `Compare with the target height ${two(targetHeight)} m: ${TARGET_OUTCOMES[call.kind]}`,
+  ];
+};
 
 const workedValues = (launch: Launch) => {
   const { speed, height, vy, vx, flight } = launch;
@@ -72,6 +96,8 @@ export const ProjectileLab = () => {
   const [angle, setAngle] = useState(40);
   const [speed, setSpeed] = useState(20);
   const [height, setHeight] = useState(0);
+  const [targetDistance, setTargetDistance] = useState(15);
+  const [targetHeight, setTargetHeight] = useState(3);
   const [displays, setDisplays] = useState<readonly Display[]>(['comp', 'velocity']);
   const [phase, setPhase] = useState<Phase>('ready');
   const [shownTime, setShownTime] = useState(0);
@@ -93,7 +119,7 @@ export const ProjectileLab = () => {
   };
 
   const fire = (target: Launch) => {
-    if (target.flight < 0.05) {
+    if (target.flight < MIN_FLIGHT_S) {
       setVerdict({ kind: 'info', text: 'With no launch height and no upward velocity the ball cannot leave the ground. Raise the angle or the height.' });
       return false;
     }
@@ -196,8 +222,9 @@ export const ProjectileLab = () => {
   const draw = ({ context, width, height: canvasHeight }: CanvasFrame) => {
     clear(context, width, canvasHeight);
     const t = time.current;
-    const xMax = Math.max(launch.range, 8) * 1.12;
-    const yMax = Math.max(launch.maxHeight, 4) * 1.18;
+    const targetOn = isOn('target');
+    const xMax = Math.max(launch.range, 8, targetOn ? targetDistance : 0) * 1.12;
+    const yMax = Math.max(launch.maxHeight, 4, targetOn ? targetHeight : 0) * 1.18;
     const scale = Math.min((width - PAD.left - PAD.right) / xMax, (canvasHeight - PAD.top - PAD.bottom) / yMax);
     const ground = canvasHeight - PAD.bottom;
     const toX = (x: number) => PAD.left + x * scale;
@@ -239,6 +266,16 @@ export const ProjectileLab = () => {
       context.fillStyle = color;
       context.fill();
     };
+
+    if (targetOn) {
+      const wallX = toX(targetDistance);
+      const markY = toY(targetHeight);
+      const bandPx = Math.max(TARGET_TOLERANCE * scale, MIN_TARGET_BAND_PX);
+      line(context, wallX, ground, wallX, markY, palette.muted, 3);
+      context.fillStyle = palette.green;
+      context.fillRect(wallX - TARGET_MARK_WIDTH / 2, markY - bandPx, TARGET_MARK_WIDTH, bandPx * 2);
+      drawRichText(context, `target ${targetDistance} m, ${targetHeight} m`, Math.min(wallX + 12, width - 120), markY - bandPx - 6, palette.ink, 11);
+    }
 
     if (phase === 'fly') {
       line(context, toX(launch.range), ground - 18, toX(launch.range), ground + 1, palette.green, 1.5, [4, 4]);
@@ -343,6 +380,32 @@ export const ProjectileLab = () => {
     } else dot(x, y, 11.5, palette.cyan);
   };
 
+  const drawGraph = ({ context, width, height: canvasHeight }: CanvasFrame) => {
+    clear(context, width, canvasHeight);
+    const { flight, apexTime, vx, vy } = launch;
+    if (flight < MIN_FLIGHT_S) return;
+
+    const t = time.current;
+    const vMax = Math.ceil(Math.max(launch.speed, launch.landingSpeed));
+    const area = { x: GRAPH_PAD.left, y: GRAPH_PAD.top, width: width - GRAPH_PAD.left - GRAPH_PAD.right, height: canvasHeight - GRAPH_PAD.top - GRAPH_PAD.bottom };
+    const { toX, toY } = plotFrame(context, area, { xMin: 0, xMax: flight, yMin: -vMax, yMax: vMax }, { y: 'v (m s⁻¹)', x: 't (s)', formatX: (value) => fmt(value, 2), formatY: (value) => fmt(value, 2) });
+
+    line(context, toX(0), toY(vx), toX(flight), toY(vx), palette.blue, 2.5);
+    line(context, toX(0), toY(vy), toX(flight), toY(vyAt(launch, flight)), palette.orange, 2.5);
+    drawRichText(context, 'v_x', toX(flight) - 6, toY(vx) - 6, palette.blue, 12, 'right');
+    drawRichText(context, 'v_y', toX(flight) - 6, toY(vyAt(launch, flight)) + 14, palette.orange, 12, 'right');
+    if (apexTime > 0) drawRichText(context, 'apex: v_y = 0', toX(apexTime) + 6, toY(0) - 6, palette.muted, 11);
+    if (phase === 'ready') return;
+
+    line(context, toX(t), area.y, toX(t), area.y + area.height, palette.ink, 1, [3, 4]);
+    for (const [value, color] of [[vx, palette.blue], [vyAt(launch, t), palette.orange]] as const) {
+      context.beginPath();
+      context.arc(toX(t), toY(value), 4.5, 0, Math.PI * 2);
+      context.fillStyle = color;
+      context.fill();
+    }
+  };
+
   const label = () => {
     if (phase === 'ready') return 'READY';
     if (phase === 'landed') return `t = ${two(shownTime)} s · LANDED`;
@@ -353,6 +416,9 @@ export const ProjectileLab = () => {
 
   const isDone = phase === 'landed';
   const pastApex = phase !== 'ready' && (shownTime >= launch.apexTime || isDone);
+  const call = targetCall(launch, targetDistance, targetHeight);
+  const hasReachedTarget = isOn('target') && phase !== 'ready' && (shownTime >= call.time || isDone);
+  const vyNow = phase === 'ready' ? launch.vy : vyAt(launch, shownTime);
 
   return (
     <div>
@@ -368,11 +434,23 @@ export const ProjectileLab = () => {
         onPointerUp={onPointerUp}
         onPointerCancel={() => (drag.current = null)}
       />
+      <SimulationCanvas
+        label="Graph of horizontal and vertical velocity against time. The horizontal velocity is a flat line; the vertical velocity falls in a straight line and passes through zero at the apex."
+        height={{ wide: 170, narrow: 170 }}
+        isPaused={phase !== 'fly'}
+        onDraw={drawGraph}
+      />
       <ControlBar>
         <Typography sx={{ gridColumn: '1 / -1', fontSize: 12, color: 'text.secondary' }}>{label()}</Typography>
         <SliderControl label="Launch angle, θ" value={angle} text={`${angle}°`} min={0} max={80} step={1} onChange={changeAngle} />
         <SliderControl label="Launch speed, v" value={speed} text={`${speed} m s⁻¹`} min={5} max={35} step={1} onChange={(next) => { setSpeed(next); reset(); }} />
         <SliderControl label="Initial height, d₀ (above ground)" value={height} text={`${height} m`} min={0} max={30} step={1} onChange={changeHeight} />
+        {isOn('target') && (
+          <>
+            <SliderControl label="Target distance, x" value={targetDistance} text={`${targetDistance} m`} min={5} max={60} step={1} onChange={(next) => { setTargetDistance(next); reset(); }} />
+            <SliderControl label="Target height, h (above ground)" value={targetHeight} text={`${targetHeight} m`} min={0} max={20} step={0.5} onChange={(next) => { setTargetHeight(next); reset(); }} />
+          </>
+        )}
         <div style={{ gridColumn: '1 / -1', display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
           <Button variant="contained" onClick={launchPlain}>LAUNCH</Button>
           <Button variant="outlined" onClick={() => setIsAsking((asking) => !asking)}>Predict first</Button>
@@ -411,10 +489,20 @@ export const ProjectileLab = () => {
           Horizontal velocity is constant; vertical velocity changes. Gravity points down throughout the flight. Vector lengths are scaled for clarity.
         </Typography>
         <Readout>
-          <MathText>{'$v_{x}$ (constant)'}</MathText> <strong>{fmt(launch.vx)} m s⁻¹</strong> · <MathText>{'$v_{y}$ at launch'}</MathText> <strong>{fmt(launch.vy)} m s⁻¹</strong> · Time of flight{' '}
+          <MathText>{'$v_{x}$ (constant)'}</MathText> <strong>{fmt(launch.vx)} m s⁻¹</strong> · <MathText>{'$v_{y}$ at launch'}</MathText> <strong>{fmt(launch.vy)} m s⁻¹</strong> · <MathText>{'$v_{y}$ now'}</MathText> <strong>{signed(vyNow, 1, true)} m s⁻¹</strong> · Time of flight{' '}
           <strong>{isDone ? `${two(launch.flight)} s` : '?'}</strong> · Range <strong>{isDone ? `${fmt(launch.range)} m` : '?'}</strong> · Max height (above ground){' '}
           <strong>{pastApex ? `${fmt(launch.maxHeight, 2)} m` : '?'}</strong> · Landing speed <strong>{isDone ? `${fmt(launch.landingSpeed)} m s⁻¹` : '?'}</strong>
         </Readout>
+        {hasReachedTarget && (
+          <Typography component="div" role="status" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
+            <strong>{TARGET_OUTCOMES[call.kind]}</strong>
+            {targetWorking(launch, call, targetDistance, targetHeight).map((text) => (
+              <div key={text}>
+                <MathText>{text}</MathText>
+              </div>
+            ))}
+          </Typography>
+        )}
         <Typography component="div" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
           <MathText>{notice(launch, phase, shownTime)}</MathText>
         </Typography>
