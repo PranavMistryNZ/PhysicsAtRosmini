@@ -9,6 +9,8 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { TeachingToggle } from '../../../simulation/TeachingToggle';
+import { angleArc, EXAM_INK, examArrow, LABEL_GAP_PX, LABEL_TEXT_PX, rightAngleMark, STROKE_PX, TEACHING_TOGGLE_LABEL } from './mechanicsStyle';
 import { resultantArrow } from './resultantArrow';
 import {
   challengeText,
@@ -36,6 +38,7 @@ type Phase = 'ready' | 'go' | 'done';
 type Verdict = { readonly tone: 'info' | 'ok' | 'bad'; readonly text: string };
 
 export const RelativeVelocityLab = () => {
+  const [isTeaching, setIsTeaching] = useState(true);
   const [setting, setSetting] = useState<Setting>('river');
   const config = SETTINGS[setting];
   const [speed, setSpeed] = useState(config.speed.start);
@@ -107,45 +110,51 @@ export const RelativeVelocityLab = () => {
     const toX = (x: number) => centre + x * scale;
     const toY = (y: number) => bottom - y * scale;
     const t = time.current;
+    const ink = (colour: string) => (isTeaching ? colour : EXAM_INK);
 
     if (isRiver) {
-      context.fillStyle = palette.grid;
-      context.fillRect(left, 0, right - left, top);
-      context.fillRect(left, bottom, right - left, sceneHeight - bottom);
-      context.save();
-      context.globalAlpha = 0.1;
-      context.fillStyle = palette.cyan;
-      context.fillRect(left, top, right - left, bottom - top);
-      context.restore();
-      drawRichText(context, 'current →', left + 8, top + 18, palette.cyan, 11);
-    } else {
+      if (isTeaching) {
+        context.fillStyle = palette.grid;
+        context.fillRect(left, 0, right - left, top);
+        context.fillRect(left, bottom, right - left, sceneHeight - bottom);
+        context.save();
+        context.globalAlpha = 0.1;
+        context.fillStyle = palette.cyan;
+        context.fillRect(left, top, right - left, bottom - top);
+        context.restore();
+        drawRichText(context, 'current →', left + 8, top + 18, palette.cyan, 11);
+      } else {
+        line(context, left, top, right, top, EXAM_INK, STROKE_PX);
+        line(context, left, bottom, right, bottom, EXAM_INK, STROKE_PX);
+      }
+    } else if (isTeaching) {
       for (let x = left; x < right; x += 40) line(context, x, 0, x, sceneHeight, palette.grid, 1);
       for (let y = 0; y < sceneHeight; y += 40) line(context, left, y, right, y, palette.grid, 1);
       drawRichText(context, 'wind →', left + 8, 36, palette.cyan, 11);
     }
-    context.fillStyle = palette.muted;
+    context.fillStyle = ink(palette.muted);
     context.fillRect(toX(0) - 8, bottom - 2, 16, 4);
-    drawRichText(context, isRiver ? 'start' : 'departure', toX(0), bottom + 18, palette.muted, 11, 'center');
+    drawRichText(context, isRiver ? 'start' : 'departure', toX(0), bottom + 18, ink(palette.muted), 11, 'center');
     const destination = target ?? (isRiver ? null : 0);
     if (destination !== null) {
-      context.fillStyle = palette.orange;
+      context.fillStyle = ink(palette.orange);
       context.fillRect(toX(destination) - 14, top - 6, 28, 8);
-      drawRichText(context, config.destination, toX(destination), top + 18, palette.orange, 11, 'center');
+      drawRichText(context, config.destination, toX(destination), top + 18, ink(palette.orange), 11, 'center');
     }
 
     const px = motion.vx * t;
     const py = motion.vy * t;
-    if (phase !== 'ready') line(context, toX(0), toY(0), toX(px), toY(py), palette.green, 2, [5, 5]);
+    if (phase !== 'ready') line(context, toX(0), toY(0), toX(px), toY(py), ink(palette.green), isTeaching ? 2 : STROKE_PX, [5, 5]);
     else {
       context.save();
-      context.globalAlpha = 0.35;
-      line(context, toX(0), toY(0), toX(motion.drift), toY(config.crossing), palette.green, 1.5, [3, 6]);
+      context.globalAlpha = isTeaching ? 0.35 : 1;
+      line(context, toX(0), toY(0), toX(motion.drift), toY(config.crossing), ink(palette.green), STROKE_PX, [3, 6]);
       context.restore();
     }
     context.save();
     context.translate(toX(px), toY(py));
     context.rotate(motion.heading);
-    context.fillStyle = palette.orange;
+    context.fillStyle = ink(palette.orange);
     context.beginPath();
     if (isRiver) {
       context.moveTo(0, -16);
@@ -163,11 +172,13 @@ export const RelativeVelocityLab = () => {
     const panelTop = isNarrow ? height - 150 : 10;
     const panelW = isNarrow ? width - 24 : panelWidth - 10;
     const panelH = isNarrow ? 140 : height - 20;
-    context.fillStyle = palette.grid;
-    context.beginPath();
-    context.roundRect(panelLeft, panelTop, panelW, panelH, 10);
-    context.fill();
-    drawRichText(context, 'VECTOR TRIANGLE', panelLeft + 14, panelTop + 20, palette.muted, 10);
+    if (isTeaching) {
+      context.fillStyle = palette.grid;
+      context.beginPath();
+      context.roundRect(panelLeft, panelTop, panelW, panelH, 10);
+      context.fill();
+      drawRichText(context, 'VECTOR TRIANGLE', panelLeft + 14, panelTop + 20, palette.muted, 10);
+    }
     const keyHeight = isNarrow ? 10 : 60;
     const availableW = panelW - 30;
     const availableH = panelH - 40 - keyHeight;
@@ -179,13 +190,30 @@ export const RelativeVelocityLab = () => {
     const maxX = Math.max(0, boatX, boatX + current * k);
     const originX = panelLeft + panelW / 2 - (minX + maxX) / 2;
     const originY = panelTop + 28 + (availableH + boatY) / 2;
-    arrow(context, originX, originY, originX + boatX, originY - boatY, palette.orange, 3, 10);
-    if (current > 0) arrow(context, originX + boatX, originY - boatY, originX + boatX + current * k, originY - boatY, palette.cyan, 3, 10);
-    resultantArrow(context, originX, originY, originX + boatX + current * k, originY - boatY, palette.green, 3.5, 11);
-    const keyY = isNarrow ? panelTop + 44 : panelTop + panelH - 50;
-    drawRichText(context, config.craft, panelLeft + 14, keyY, palette.orange, 11);
-    drawRichText(context, config.flow, panelLeft + 14, keyY + 16, palette.cyan, 11);
-    drawRichText(context, 'resultant', panelLeft + 14, keyY + 32, palette.green, 11);
+    const tipX = originX + boatX + current * k;
+    const tipY = originY - boatY;
+    if (isTeaching) {
+      arrow(context, originX, originY, originX + boatX, tipY, palette.orange, 3, 10);
+      if (current > 0) arrow(context, originX + boatX, tipY, tipX, tipY, palette.cyan, 3, 10);
+      resultantArrow(context, originX, originY, tipX, tipY, palette.green, 3.5, 11);
+      const keyY = isNarrow ? panelTop + 44 : panelTop + panelH - 50;
+      drawRichText(context, config.craft, panelLeft + 14, keyY, palette.orange, 11);
+      drawRichText(context, config.flow, panelLeft + 14, keyY + 16, palette.cyan, 11);
+      drawRichText(context, 'resultant', panelLeft + 14, keyY + 32, palette.green, 11);
+      return;
+    }
+    examArrow(context, originX, originY, originX + boatX, tipY);
+    if (current > 0) examArrow(context, originX + boatX, tipY, tipX, tipY);
+    examArrow(context, originX, originY, tipX, tipY);
+    const labelAt = (text: string, x: number, y: number, align: 'left' | 'right' | 'center') => drawRichText(context, text, x, y, EXAM_INK, LABEL_TEXT_PX, align);
+    labelAt(isRiver ? 'v_B' : 'v_P', originX + boatX / 2 - LABEL_GAP_PX, originY - boatY / 2, 'right');
+    if (current > 0) labelAt(isRiver ? 'v_C' : 'v_W', originX + boatX + (current * k) / 2, tipY - LABEL_GAP_PX, 'center');
+    labelAt('v_R', originX + (boatX + current * k) / 2 + LABEL_GAP_PX, originY - boatY / 2 + LABEL_TEXT_PX + LABEL_GAP_PX, 'left');
+    if (current > 0 && speed > 0) {
+      if (heading === 0) rightAngleMark(context, originX + boatX, tipY, 0, 1, 1, 0);
+      const degrees = Math.round(Math.abs(Math.atan2(boatX + current * k, boatY) - Math.atan2(boatX, boatY)) * (180 / Math.PI));
+      if (degrees > 0) angleArc(context, originX, originY, Math.atan2(-boatY, boatX), Math.atan2(-boatY, boatX + current * k), `${degrees}°`);
+    }
   };
 
   const resultantSpeed = Math.hypot(motion.vx, motion.vy);
@@ -203,6 +231,7 @@ export const RelativeVelocityLab = () => {
         onReadout={() => setShownTime(time.current)}
       />
       <ControlBar>
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <Typography sx={{ gridColumn: '1 / -1', fontSize: 12, color: 'text.secondary' }}>{hudText}</Typography>
         <SliderControl label={config.speedLabel} value={speed} text={`${fmt(speed)} ${config.speedUnit}`} min={config.speed.min} max={config.speed.max} step={config.speed.step} onChange={(next) => change(() => setSpeed(next))} />
         <SliderControl label={config.currentLabel} value={current} text={`${fmt(current)} ${config.speedUnit}`} min={config.current.min} max={config.current.max} step={config.current.step} onChange={(next) => change(() => setCurrent(next))} />

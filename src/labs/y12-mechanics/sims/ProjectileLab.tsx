@@ -11,6 +11,8 @@ import { fmt, nice } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { TeachingToggle } from '../../../simulation/TeachingToggle';
+import { angleArc, dimensionLine, EXAM_INK, examArrow, LABEL_GAP_PX, LABEL_TEXT_PX, rightAngleMark, STROKE_PX, TEACHING_TOGGLE_LABEL } from './mechanicsStyle';
 import { launchOf, markerTimes, ON_TARGET_PERCENT, predictionError, TARGET_TOLERANCE, targetCall, vyAt, xAt, yAt, type Launch, type TargetCall } from './projectileMaths';
 import { GRAVITY, signed } from './signed';
 
@@ -46,7 +48,34 @@ const TARGET_OUTCOMES: Record<TargetCall['kind'], string> = {
   hit: 'Hit: the ball reaches the target.',
   short: 'Short: the ball lands before it reaches the target.',
 };
+const EXAM_BALL_PX = 4;
+const EXAM_FORCE_PX = 30;
+/** A vertical component shorter than this is drawn as the whole velocity, with no triangle. */
+const MIN_COMPONENT_PX = 2;
 const two = (value: number) => value.toFixed(2);
+
+/** Exam-style velocity from the object: v_h along the ground, v_v up to the tip of v, nose to tail, with a right-angle square. */
+const drawVelocityTriangle = (context: CanvasRenderingContext2D, x: number, y: number, dx: number, dy: number) => {
+  const tipX = x + dx;
+  const tipY = y + dy;
+  const middleX = x + dx / 2;
+  const middleY = y + dy / 2;
+  const isVerticalSmall = Math.abs(dy) < MIN_COMPONENT_PX;
+  const isTriangleBelow = dy > 0;
+
+  examArrow(context, x, y, tipX, tipY);
+  if (isVerticalSmall) {
+    drawRichText(context, 'v', middleX, y - LABEL_GAP_PX, EXAM_INK, LABEL_TEXT_PX, 'center');
+    return;
+  }
+
+  examArrow(context, x, y, tipX, y);
+  examArrow(context, tipX, y, tipX, tipY);
+  rightAngleMark(context, tipX, y, -1, 0, 0, Math.sign(dy));
+  drawRichText(context, 'v_h', middleX, isTriangleBelow ? y - LABEL_GAP_PX : y + LABEL_GAP_PX + LABEL_TEXT_PX, EXAM_INK, LABEL_TEXT_PX, 'center');
+  drawRichText(context, 'v_v', tipX + LABEL_GAP_PX, middleY + LABEL_TEXT_PX / 3, EXAM_INK, LABEL_TEXT_PX);
+  drawRichText(context, 'v', middleX - LABEL_GAP_PX, middleY + (isTriangleBelow ? LABEL_TEXT_PX : 0), EXAM_INK, LABEL_TEXT_PX, 'right');
+};
 
 const targetWorking = (launch: Launch, call: TargetCall, distance: number, targetHeight: number) => {
   const { vx, vy, height } = launch;
@@ -99,6 +128,7 @@ export const ProjectileLab = () => {
   const [targetDistance, setTargetDistance] = useState(15);
   const [targetHeight, setTargetHeight] = useState(3);
   const [displays, setDisplays] = useState<readonly Display[]>(['comp', 'velocity']);
+  const [isTeaching, setIsTeaching] = useState(true);
   const [phase, setPhase] = useState<Phase>('ready');
   const [shownTime, setShownTime] = useState(0);
   const [isAsking, setIsAsking] = useState(false);
@@ -110,6 +140,8 @@ export const ProjectileLab = () => {
   const drag = useRef<Drag | null>(null);
   const launch = launchOf(angle, speed, height);
   const isOn = (display: Display) => displays.includes(display);
+  const tone = (color: string) => (isTeaching ? color : EXAM_INK);
+  const weight = (teachingPx: number) => (isTeaching ? teachingPx : STROKE_PX);
 
   const reset = () => {
     time.current = 0;
@@ -234,18 +266,20 @@ export const ProjectileLab = () => {
     const sy = toY(launch.height);
     geometry.current = { sx, sy, ground, scale };
 
-    const step = nice(Math.max(xMax, yMax) / 8) * scale;
-    for (let gx = PAD.left; gx < width - 10; gx += step) line(context, gx, PAD.top - 10, gx, ground, palette.grid, 1);
-    for (let gy = ground; gy > PAD.top - 10; gy -= step) line(context, PAD.left, gy, width - 10, gy, palette.grid, 1);
+    if (isTeaching) {
+      const step = nice(Math.max(xMax, yMax) / 8) * scale;
+      for (let gx = PAD.left; gx < width - 10; gx += step) line(context, gx, PAD.top - 10, gx, ground, palette.grid, 1);
+      for (let gy = ground; gy > PAD.top - 10; gy -= step) line(context, PAD.left, gy, width - 10, gy, palette.grid, 1);
+    }
     if (launch.height > 0) {
       context.fillStyle = palette.grid;
-      context.strokeStyle = palette.axis;
-      context.lineWidth = 1.5;
-      context.fillRect(PAD.left - CLIFF_WIDTH, toY(launch.height), CLIFF_WIDTH, launch.height * scale);
+      context.strokeStyle = tone(palette.axis);
+      context.lineWidth = STROKE_PX;
+      if (isTeaching) context.fillRect(PAD.left - CLIFF_WIDTH, toY(launch.height), CLIFF_WIDTH, launch.height * scale);
       context.strokeRect(PAD.left - CLIFF_WIDTH + 0.5, toY(launch.height) + 0.5, CLIFF_WIDTH, launch.height * scale);
-      if (launch.height * scale > 48) drawRichText(context, `${launch.height} m`, PAD.left - CLIFF_WIDTH / 2, toY(launch.height / 2) + 4, palette.muted, 10, 'center');
+      if (launch.height * scale > 48) drawRichText(context, `${launch.height} m`, PAD.left - CLIFF_WIDTH / 2, toY(launch.height / 2) + 4, tone(palette.muted), 10, 'center');
     }
-    line(context, PAD.left - CLIFF_WIDTH, ground, width - 10, ground, palette.axis, 2);
+    line(context, PAD.left - CLIFF_WIDTH, ground, width - 10, ground, tone(palette.axis), weight(2));
 
     const handleX = sx - HEIGHT_HANDLE_OFFSET;
     line(context, handleX, sy, handleX, ground, palette.blue, 2);
@@ -271,32 +305,36 @@ export const ProjectileLab = () => {
       const wallX = toX(targetDistance);
       const markY = toY(targetHeight);
       const bandPx = Math.max(TARGET_TOLERANCE * scale, MIN_TARGET_BAND_PX);
-      line(context, wallX, ground, wallX, markY, palette.muted, 3);
-      context.fillStyle = palette.green;
+      line(context, wallX, ground, wallX, markY, tone(palette.muted), weight(3));
+      context.fillStyle = tone(palette.green);
       context.fillRect(wallX - TARGET_MARK_WIDTH / 2, markY - bandPx, TARGET_MARK_WIDTH, bandPx * 2);
       drawRichText(context, `target ${targetDistance} m, ${targetHeight} m`, Math.min(wallX + 12, width - 120), markY - bandPx - 6, palette.ink, 11);
     }
 
-    if (phase === 'fly') {
+    if (isTeaching && phase === 'fly') {
       line(context, toX(launch.range), ground - 18, toX(launch.range), ground + 1, palette.green, 1.5, [4, 4]);
       dot(toX(launch.range), ground, 3.5, palette.green);
     }
+
+    if (!isTeaching && launch.angle > 0.02) angleArc(context, sx, sy, 0, -launch.angle, `${angle}°`);
 
     if (phase === 'ready') {
       const length = speed * arrowScale * 1.3;
       const ex = sx + length * Math.cos(launch.angle);
       const ey = sy - length * Math.sin(launch.angle);
-      line(context, sx, sy, ex, sy, palette.cyan, 2, [4, 4]);
-      line(context, ex, sy, ex, ey, palette.cyan, 2, [4, 4]);
-      arrow(context, sx, sy, ex, ey, palette.orange, 3, 10);
-      if (launch.angle > 0.02) {
-        context.beginPath();
-        context.arc(sx, sy, 19, -launch.angle, 0);
-        context.strokeStyle = palette.orange;
-        context.lineWidth = 1.5;
-        context.stroke();
-      }
-      dot(sx, sy, 11.5, palette.cyan);
+      if (isTeaching) {
+        line(context, sx, sy, ex, sy, palette.cyan, 2, [4, 4]);
+        line(context, ex, sy, ex, ey, palette.cyan, 2, [4, 4]);
+        arrow(context, sx, sy, ex, ey, palette.orange, 3, 10);
+        if (launch.angle > 0.02) {
+          context.beginPath();
+          context.arc(sx, sy, 19, -launch.angle, 0);
+          context.strokeStyle = palette.orange;
+          context.lineWidth = 1.5;
+          context.stroke();
+        }
+      } else drawVelocityTriangle(context, sx, sy, ex - sx, ey - sy);
+      dot(sx, sy, isTeaching ? 11.5 : EXAM_BALL_PX, tone(palette.cyan));
       return;
     }
 
@@ -307,18 +345,18 @@ export const ProjectileLab = () => {
       if (i) context.lineTo(x, y);
       else context.moveTo(x, y);
     }
-    context.strokeStyle = palette.blue;
-    context.lineWidth = 2.5;
+    context.strokeStyle = tone(palette.blue);
+    context.lineWidth = weight(2.5);
     context.setLineDash([7, 6]);
     context.stroke();
     context.setLineDash([]);
 
-    const strobes = markerTimes(launch).filter((at) => at <= t + 0.000001);
+    const strobes = isTeaching ? markerTimes(launch).filter((at) => at <= t + 0.000001) : [];
     for (const at of strobes) {
       const [x, y] = toPoint(at);
       dot(x, y, 3, palette.blue);
     }
-    if (isOn('velocity') || isOn('force')) {
+    if (isTeaching && (isOn('velocity') || isOn('force'))) {
       const vectorScale = Math.min(arrowScale * 0.85, 2.7);
       const labelTime = launch.apexTime > 0.001 ? launch.apexTime : launch.flight * 0.5;
       for (const at of strobes) {
@@ -347,37 +385,52 @@ export const ProjectileLab = () => {
 
     if (launch.vy > 0 && t >= launch.apexTime) {
       const [ax, ay] = toPoint(launch.apexTime);
-      line(context, ax, ay, ax, ground, palette.orange, 1, [3, 4]);
-      drawRichText(context, `h_max ${fmt(launch.maxHeight, 2)} m`, ax + 8, (ay + ground) / 2, palette.ink, 12);
-      dot(ax, ay, 6, palette.orange);
+      line(context, ax, ay, ax, ground, tone(palette.orange), 1, [3, 4]);
+      if (isTeaching) {
+        drawRichText(context, `h_max ${fmt(launch.maxHeight, 2)} m`, ax + 8, (ay + ground) / 2, palette.ink, 12);
+        dot(ax, ay, 6, palette.orange);
+      }
     }
 
     const [x, y] = toPoint(t);
     const vy = vyAt(launch, t);
     const ex = x + launch.vx * arrowScale;
     const ey = y - vy * arrowScale;
-    if (isOn('comp') && phase !== 'landed') {
-      arrow(context, x, y, ex, y, palette.blue, 2, 8);
-      if (Math.abs(vy) > 0.3) arrow(context, x, y, x, ey, palette.orange, 2, 8);
+    if (isTeaching) {
+      if (isOn('comp') && phase !== 'landed') {
+        arrow(context, x, y, ex, y, palette.blue, 2, 8);
+        if (Math.abs(vy) > 0.3) arrow(context, x, y, x, ey, palette.orange, 2, 8);
+      }
+      arrow(context, x, y, ex, ey, palette.orange, 3, 10);
+      if (Math.abs(vy) < 0.6 && launch.vy > 0) drawRichText(context, 'v = v_x only', ex + 8, ey + 4, palette.ink, 12);
+    } else if (phase !== 'landed') {
+      drawVelocityTriangle(context, x, y, ex - x, ey - y);
+      if (isOn('force')) {
+        examArrow(context, x, y, x, y + EXAM_FORCE_PX);
+        drawRichText(context, 'F_g', x + LABEL_GAP_PX, y + EXAM_FORCE_PX, EXAM_INK, LABEL_TEXT_PX);
+      }
     }
-    arrow(context, x, y, ex, ey, palette.orange, 3, 10);
-    if (Math.abs(vy) < 0.6 && launch.vy > 0) drawRichText(context, 'v = v_x only', ex + 8, ey + 4, palette.ink, 12);
     if (phase === 'landed') {
-      context.beginPath();
-      context.ellipse(x + 10, y - 1.5, 10 + launch.vx, 3, 0, 0, Math.PI * 2);
-      context.fillStyle = palette.cyan;
-      context.fill();
       const lx = toX(launch.range);
       const by = ground + 20;
-      line(context, PAD.left, by, lx, by, palette.axis, 1);
-      line(context, PAD.left, by - 5, PAD.left, by + 5, palette.axis, 1);
-      line(context, lx, by - 5, lx, by + 5, palette.axis, 1);
-      if (width < 560) drawRichText(context, `range ${fmt(launch.range)} m · lands at ${two(launch.flight)} s`, (PAD.left + lx) / 2, by + 15, palette.ink, 11, 'center');
+      if (!isTeaching) dimensionLine(context, PAD.left, lx, by, `${fmt(launch.range)} m`);
       else {
-        drawRichText(context, `range ${fmt(launch.range)} m`, (PAD.left + lx) / 2, by + 15, palette.ink, 12, 'center');
-        drawRichText(context, `lands at ${two(launch.flight)} s`, lx - 14, ground - 30, palette.ink, 12, 'right');
+        context.beginPath();
+        context.ellipse(x + 10, y - 1.5, 10 + launch.vx, 3, 0, 0, Math.PI * 2);
+        context.fillStyle = palette.cyan;
+        context.fill();
+        line(context, PAD.left, by, lx, by, palette.axis, 1);
+        line(context, PAD.left, by - 5, PAD.left, by + 5, palette.axis, 1);
+        line(context, lx, by - 5, lx, by + 5, palette.axis, 1);
+        if (width < 560) drawRichText(context, `range ${fmt(launch.range)} m · lands at ${two(launch.flight)} s`, (PAD.left + lx) / 2, by + 15, palette.ink, 11, 'center');
+        else {
+          drawRichText(context, `range ${fmt(launch.range)} m`, (PAD.left + lx) / 2, by + 15, palette.ink, 12, 'center');
+          drawRichText(context, `lands at ${two(launch.flight)} s`, lx - 14, ground - 30, palette.ink, 12, 'right');
+        }
       }
-    } else dot(x, y, 11.5, palette.cyan);
+    }
+    if (!isTeaching) dot(x, y, EXAM_BALL_PX, EXAM_INK);
+    else if (phase !== 'landed') dot(x, y, 11.5, palette.cyan);
   };
 
   const drawGraph = ({ context, width, height: canvasHeight }: CanvasFrame) => {
@@ -390,12 +443,14 @@ export const ProjectileLab = () => {
     const area = { x: GRAPH_PAD.left, y: GRAPH_PAD.top, width: width - GRAPH_PAD.left - GRAPH_PAD.right, height: canvasHeight - GRAPH_PAD.top - GRAPH_PAD.bottom };
     const { toX, toY } = plotFrame(context, area, { xMin: 0, xMax: flight, yMin: -vMax, yMax: vMax }, { y: 'v (m s⁻¹)', x: 't (s)', formatX: (value) => fmt(value, 2), formatY: (value) => fmt(value, 2) });
 
-    line(context, toX(0), toY(vx), toX(flight), toY(vx), palette.blue, 2.5);
-    line(context, toX(0), toY(vy), toX(flight), toY(vyAt(launch, flight)), palette.orange, 2.5);
-    drawRichText(context, 'v_x', toX(flight) - 6, toY(vx) - 6, palette.blue, 12, 'right');
-    drawRichText(context, 'v_y', toX(flight) - 6, toY(vyAt(launch, flight)) + 14, palette.orange, 12, 'right');
-    if (apexTime > 0) drawRichText(context, 'apex: v_y = 0', toX(apexTime) + 6, toY(0) - 6, palette.muted, 11);
-    if (phase === 'ready') return;
+    const [horizontalName, verticalName] = isTeaching ? ['v_x', 'v_y'] : ['v_h', 'v_v'];
+
+    line(context, toX(0), toY(vx), toX(flight), toY(vx), tone(palette.blue), weight(2.5));
+    line(context, toX(0), toY(vy), toX(flight), toY(vyAt(launch, flight)), tone(palette.orange), weight(2.5));
+    drawRichText(context, horizontalName, toX(flight) - 6, toY(vx) - 6, tone(palette.blue), 12, 'right');
+    drawRichText(context, verticalName, toX(flight) - 6, toY(vyAt(launch, flight)) + 14, tone(palette.orange), 12, 'right');
+    if (apexTime > 0) drawRichText(context, `apex: ${verticalName} = 0`, toX(apexTime) + 6, toY(0) - 6, tone(palette.muted), 11);
+    if (phase === 'ready' || !isTeaching) return;
 
     line(context, toX(t), area.y, toX(t), area.y + area.height, palette.ink, 1, [3, 4]);
     for (const [value, color] of [[vx, palette.blue], [vyAt(launch, t), palette.orange]] as const) {
@@ -441,6 +496,7 @@ export const ProjectileLab = () => {
         onDraw={drawGraph}
       />
       <ControlBar>
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <Typography sx={{ gridColumn: '1 / -1', fontSize: 12, color: 'text.secondary' }}>{label()}</Typography>
         <SliderControl label="Launch angle, θ" value={angle} text={`${angle}°`} min={0} max={80} step={1} onChange={changeAngle} />
         <SliderControl label="Launch speed, v" value={speed} text={`${speed} m s⁻¹`} min={5} max={35} step={1} onChange={(next) => { setSpeed(next); reset(); }} />

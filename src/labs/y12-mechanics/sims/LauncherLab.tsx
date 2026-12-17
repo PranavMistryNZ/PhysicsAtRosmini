@@ -10,6 +10,8 @@ import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { advanceLaunch, energiesAt, FLAT_LENGTH, GRAPH_SECONDS, launcherHud, launcherNote, launchSpeed, newLaunch, predictedHeight, RAMP_ANGLE, storedEnergy, type LauncherSettings } from './launcherMaths';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
+import { TeachingToggle } from '../../../simulation/TeachingToggle';
+import { dimensionLine, EXAM_INK, STROKE_PX, TEACHING_TOGGLE_LABEL } from './mechanicsStyle';
 import { clamp } from './signed';
 
 type Surface = 'smooth' | 'rough';
@@ -19,12 +21,17 @@ const COILS = 12;
 const DRAG_THRESHOLD = 4;
 const MIN_COMPRESSION = 0.05;
 const MAX_COMPRESSION = 0.25;
+/** Room under the floor for the distance line when the energy bars are not drawn. */
+const EXAM_FLOOR_MARGIN_PX = 44;
 
 export const LauncherLab = () => {
   const [k, setK] = useState(120);
   const [x, setX] = useState(0.15);
   const [m, setM] = useState(0.3);
   const [surface, setSurface] = useState<Surface>('smooth');
+  const [isTeaching, setIsTeaching] = useState(true);
+  const tone = (color: string) => (isTeaching ? color : EXAM_INK);
+  const weight = (teachingPx: number) => (isTeaching ? teachingPx : STROKE_PX);
   const settings: LauncherSettings = { k, x, m, isRough: surface === 'rough' };
   const launch = useRef(newLaunch(x));
   const latest = useRef(settings);
@@ -82,34 +89,36 @@ export const LauncherLab = () => {
     const hPred = predictedHeight(p);
     clear(context, width, height);
     const isNarrow = width < NARROW_CANVAS;
-    const sceneHeight = isNarrow ? height * 0.46 : height * 0.55;
+    const sceneHeight = !isTeaching ? height : isNarrow ? height * 0.46 : height * 0.55;
     const wallX = 18;
     const rise = Math.max(0.45, hPred * 1.25);
     const extent = 0.3 + FLAT_LENGTH + rise / Math.tan(RAMP_ANGLE) + 0.1;
     const scale = Math.min((width - 36) / extent, (sceneHeight - 56) / rise);
-    const floor = sceneHeight - 14;
+    const floor = sceneHeight - (isTeaching ? 14 : EXAM_FLOOR_MARGIN_PX);
     const wx = (metres: number) => wallX + (metres + 0.3) * scale;
     const rampEnd = (width - wx(FLAT_LENGTH)) / (scale * Math.cos(RAMP_ANGLE));
     const at = (s: number): [number, number] => (s <= FLAT_LENGTH ? [wx(s), floor] : [wx(FLAT_LENGTH + (s - FLAT_LENGTH) * Math.cos(RAMP_ANGLE)), floor - (s - FLAT_LENGTH) * Math.sin(RAMP_ANGLE) * scale]);
     const [endX, endY] = at(FLAT_LENGTH + rampEnd);
 
-    context.fillStyle = palette.grid;
-    context.beginPath();
-    context.moveTo(wx(-0.3), floor);
-    context.lineTo(wx(FLAT_LENGTH), floor);
-    context.lineTo(endX, endY);
-    context.lineTo(endX, floor + 12);
-    context.lineTo(wx(-0.3), floor + 12);
-    context.closePath();
-    context.fill();
-    context.strokeStyle = p.isRough ? palette.red : palette.axis;
-    context.lineWidth = 3;
+    if (isTeaching) {
+      context.fillStyle = palette.grid;
+      context.beginPath();
+      context.moveTo(wx(-0.3), floor);
+      context.lineTo(wx(FLAT_LENGTH), floor);
+      context.lineTo(endX, endY);
+      context.lineTo(endX, floor + 12);
+      context.lineTo(wx(-0.3), floor + 12);
+      context.closePath();
+      context.fill();
+    }
+    context.strokeStyle = tone(p.isRough ? palette.red : palette.axis);
+    context.lineWidth = weight(3);
     context.beginPath();
     context.moveTo(wx(-0.3), floor);
     context.lineTo(wx(FLAT_LENGTH), floor);
     context.lineTo(endX, endY);
     context.stroke();
-    context.fillStyle = palette.muted;
+    context.fillStyle = tone(palette.muted);
     context.fillRect(wallX - 6, floor - 40, 6, 40);
 
     const [bx, by] = at(state.s);
@@ -117,8 +126,8 @@ export const LauncherLab = () => {
     const nx = state.s <= FLAT_LENGTH ? 0 : -Math.sin(RAMP_ANGLE);
     const ny = state.s <= FLAT_LENGTH ? -1 : -Math.cos(RAMP_ANGLE);
     const isCompressed = state.s < 0 || (!state.isRunning && state.t === 0);
-    context.strokeStyle = palette.muted;
-    context.lineWidth = 2;
+    context.strokeStyle = tone(palette.muted);
+    context.lineWidth = weight(2);
     context.beginPath();
     context.moveTo(wallX, floor - radius);
     if (isCompressed) {
@@ -129,18 +138,23 @@ export const LauncherLab = () => {
     }
     context.stroke();
     context.fillStyle = palette.orange;
-    context.strokeStyle = palette.muted;
+    context.strokeStyle = tone(palette.muted);
     context.beginPath();
     context.arc(bx + nx * radius, by + ny * radius, radius, 0, Math.PI * 2);
-    context.fill();
+    if (isTeaching) context.fill();
     context.stroke();
     geometry.current = { originX: wx(0), scale, ballX: bx + nx * radius, ballY: by + ny * radius, radius };
-    if (!state.isRunning && state.t === 0) drawRichText(context, 'drag the ball back to compress the spring, then let go', wx(-0.3), floor - 52, palette.muted, 9);
+    if (!state.isRunning && state.t === 0) drawRichText(context, 'drag the ball back to compress the spring, then let go', wx(-0.3), floor - 52, tone(palette.muted), 9);
+    drawRichText(context, p.isRough ? 'ROUGH FLOOR AND RAMP (friction)' : 'SMOOTH (no friction)', width - 12, 18, tone(p.isRough ? palette.red : palette.green), 11, 'right');
+
+    if (!isTeaching) {
+      dimensionLine(context, wx(0.2), wx(0.7), floor + 22, '0.5 m');
+      return;
+    }
 
     const highest = floor - state.maxHeight * scale;
     line(context, wx(FLAT_LENGTH), highest, width - 10, highest, palette.pink, 1, [4, 4]);
     if (state.maxHeight > 0.005) drawRichText(context, `highest point ${fmt(state.maxHeight, 3)} m`, width - 12, highest - 5, palette.pink, 10, 'right');
-    drawRichText(context, p.isRough ? 'ROUGH FLOOR AND RAMP (friction)' : 'SMOOTH (no friction)', width - 12, 18, p.isRough ? palette.red : palette.green, 11, 'right');
     line(context, wx(0.2), floor + 22, wx(0.7), floor + 22, palette.muted, 2);
     drawRichText(context, '0.5 m', wx(0.45), floor + 36, palette.muted, 9, 'center');
 
@@ -198,6 +212,7 @@ export const LauncherLab = () => {
         onPointerCancel={() => (drag.current = null)}
       />
       <ControlBar>
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         {control('Spring constant, k', k, `${k} N m⁻¹`, 40, 200, 10, setK)}
         {control('Compression, x', x, `${x.toFixed(2)} m`, 0.05, 0.25, 0.01, setX, true)}
         {control('Mass of the ball', m, `${m.toFixed(2)} kg`, 0.2, 1, 0.05, setM)}

@@ -28,6 +28,7 @@ export const TEACHING_VOLTMETER_COLOR = palette.cyan;
 export const TEACHING_ARROW_COLOR = palette.yellow;
 export const TEACHING_PLUS_COLOR = palette.red;
 export const TEACHING_MINUS_COLOR = palette.blue;
+export const TEACHING_TOGGLE_LABEL = 'Teaching colours and voltage arrows';
 
 /** The height of a resistor of this length. */
 export const resistorThicknessPx = (length: number) => length / RESISTOR_ASPECT;

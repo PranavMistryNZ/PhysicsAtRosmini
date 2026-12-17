@@ -9,9 +9,9 @@ import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { texNumber } from '../../simulation/texNumber';
-import { RESISTOR_LENGTH_PX, TEACHING_ARROW_COLOR } from './circuitStyle';
+import { RESISTOR_LENGTH_PX, TEACHING_ARROW_COLOR, TEACHING_TOGGLE_LABEL } from './circuitStyle';
 import { drawResistor, drawSupply, junction, strokeWire, voltageArrowAcross } from './meterDrawing';
-import { TeachingToggle } from './TeachingToggle';
+import { TeachingToggle } from '../../simulation/TeachingToggle';
 import { DIVIDER_STEP_OHMS, LOAD_OPTIONS, MAX_DIVIDER_OHMS, MAX_SUPPLY_VOLTS, MIN_DIVIDER_OHMS, MIN_SUPPLY_VOLTS, dividerReadings, splitTotal } from './voltageDivider';
 
 const MIN_BAR_FRACTION = 0.05;
@@ -146,7 +146,7 @@ export const DividerLab = () => {
         <SliderControl label="Supply voltage" value={supplyVolts} text={`${supplyVolts} V`} min={MIN_SUPPLY_VOLTS} max={MAX_SUPPLY_VOLTS} step={1} onChange={setSupplyVolts} />
         <SliderControl label="R₁ (top)" value={r1} text={`${r1} Ω`} min={MIN_DIVIDER_OHMS} max={MAX_DIVIDER_OHMS} step={DIVIDER_STEP_OHMS} onChange={setR1} />
         <SliderControl label="R₂ (bottom)" value={r2} text={`${r2} Ω`} min={MIN_DIVIDER_OHMS} max={MAX_DIVIDER_OHMS} step={DIVIDER_STEP_OHMS} onChange={setR2} />
-        <TeachingToggle isOn={isTeaching} onChange={setIsTeaching} />
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <Readout>
           Output voltage (across R₂) <strong>{fmt(outputVolts, 3)} V</strong> · Voltage across R₁ <strong>{fmt(topVolts, 3)} V</strong> · Current from the supply <strong>{fmt(current * 1000, 3)} mA</strong> · Total
           resistance <strong>{fmt(totalOhms, 3)} Ω</strong>

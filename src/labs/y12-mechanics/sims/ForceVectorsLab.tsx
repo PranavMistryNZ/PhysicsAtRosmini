@@ -8,7 +8,9 @@ import { fmt } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { TeachingToggle } from '../../../simulation/TeachingToggle';
 import { addForces, addNote, resolveForce, RESOLVE_NOTE, type Pair } from './forceVectorsMaths';
+import { angleArc, EXAM_INK, examArrow, LABEL_TEXT_PX, rightAngleMark, TEACHING_TOGGLE_LABEL } from './mechanicsStyle';
 import { resultantArrow } from './resultantArrow';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
 
@@ -22,6 +24,7 @@ const MIN_SPAN = 200;
 type Mode = (typeof MODES)[number][0];
 
 export const ForceVectorsLab = () => {
+  const [isTeaching, setIsTeaching] = useState(true);
   const [mode, setMode] = useState<Mode>('add');
   const [f1, setF1] = useState(300);
   const [f2, setF2] = useState(400);
@@ -34,8 +37,14 @@ export const ForceVectorsLab = () => {
 
   const draw = ({ context, width, height }: CanvasFrame) => {
     clear(context, width, height);
-    for (let x = 0; x < width; x += GRID_STEP) line(context, x, 0, x, height, palette.grid, 1);
-    for (let y = 0; y < height; y += GRID_STEP) line(context, 0, y, width, y, palette.grid, 1);
+    if (isTeaching) {
+      for (let x = 0; x < width; x += GRID_STEP) line(context, x, 0, x, height, palette.grid, 1);
+      for (let y = 0; y < height; y += GRID_STEP) line(context, 0, y, width, y, palette.grid, 1);
+    }
+    const ink = (colour: string) => (isTeaching ? colour : EXAM_INK);
+    const labelPx = (teachingPx: number) => (isTeaching ? teachingPx : LABEL_TEXT_PX);
+    const vector = (x1: number, y1: number, x2: number, y2: number, colour: string, width: number, head: number) =>
+      isTeaching ? arrow(context, x1, y1, x2, y2, colour, width, head) : examArrow(context, x1, y1, x2, y2);
 
     const points: Pair[] =
       mode === 'add'
@@ -55,7 +64,7 @@ export const ForceVectorsLab = () => {
     const origin = at([0, 0]);
     const square = () => {
       context.fillStyle = palette.background;
-      context.strokeStyle = palette.axis;
+      context.strokeStyle = ink(palette.axis);
       context.lineWidth = 1.5;
       context.fillRect(origin.x - 10, origin.y - 10, 20, 20);
       context.strokeRect(origin.x - 10, origin.y - 10, 20, 20);
@@ -65,24 +74,31 @@ export const ForceVectorsLab = () => {
       const pa = at(sum.a);
       const pb = at(sum.b);
       const pr = at(sum.resultant);
-      context.save();
-      context.globalAlpha = 0.55;
-      arrow(context, pb.x, pb.y, pr.x, pr.y, palette.blue, 2, 8);
-      context.restore();
-      arrow(context, pa.x, pa.y, pr.x, pr.y, palette.pink, 2, 8);
-      arrow(context, origin.x, origin.y, pa.x, pa.y, palette.blue, 3, 11);
-      arrow(context, origin.x, origin.y, pb.x, pb.y, palette.pink, 3, 11);
-      if (sum.hasResultant) resultantArrow(context, origin.x, origin.y, pr.x, pr.y, palette.orange, 4, 13);
+      const hasAngle = sum.phi > 0.01 && sum.phi < 3.13 && f1 > 0 && f2 > 0;
+      if (isTeaching) {
+        context.save();
+        context.globalAlpha = 0.55;
+        arrow(context, pb.x, pb.y, pr.x, pr.y, palette.blue, 2, 8);
+        context.restore();
+        arrow(context, origin.x, origin.y, pb.x, pb.y, palette.pink, 3, 11);
+      }
+      vector(pa.x, pa.y, pr.x, pr.y, palette.pink, 2, 8);
+      vector(origin.x, origin.y, pa.x, pa.y, palette.blue, 3, 11);
+      if (sum.hasResultant) {
+        if (isTeaching) resultantArrow(context, origin.x, origin.y, pr.x, pr.y, palette.orange, 4, 13);
+        else examArrow(context, origin.x, origin.y, pr.x, pr.y);
+      }
       if (hasEquilibrant && sum.hasResultant) {
         const pe = at([-sum.resultant[0], -sum.resultant[1]]);
-        arrow(context, origin.x, origin.y, pe.x, pe.y, palette.green, 3.5, 12);
-        drawRichText(context, `balancing force ${fmt(sum.size)} N`, pe.x + (pe.x < origin.x ? -6 : 6), pe.y + (pe.y > origin.y ? 16 : -8), palette.green, 12, pe.x < origin.x ? 'right' : 'left');
+        vector(origin.x, origin.y, pe.x, pe.y, palette.green, 3.5, 12);
+        drawRichText(context, isTeaching ? `balancing force ${fmt(sum.size)} N` : 'F_eq', pe.x + (pe.x < origin.x ? -6 : 6), pe.y + (pe.y > origin.y ? 16 : -8), ink(palette.green), labelPx(12), pe.x < origin.x ? 'right' : 'left');
       }
       square();
-      if (f1 > 0) drawRichText(context, `F₁ ${f1} N`, (origin.x + pa.x) / 2, origin.y + 22, palette.blue, 12, 'center');
-      if (f2 > 0) drawRichText(context, `F₂ ${f2} N`, (origin.x + pb.x) / 2 - 8, (origin.y + pb.y) / 2 - 8, palette.pink, 12, 'right');
-      if (sum.hasResultant) drawRichText(context, `R ${fmt(sum.size)} N`, pr.x + 8, pr.y - 8, palette.orange, 13);
-      if (sum.phi > 0.01 && sum.phi < 3.13 && f1 > 0 && f2 > 0) {
+      if (f1 > 0) drawRichText(context, isTeaching ? `F₁ ${f1} N` : 'F_1', (origin.x + pa.x) / 2, origin.y + 22, ink(palette.blue), labelPx(12), 'center');
+      if (f2 > 0 && isTeaching) drawRichText(context, `F₂ ${f2} N`, (origin.x + pb.x) / 2 - 8, (origin.y + pb.y) / 2 - 8, palette.pink, 12, 'right');
+      if (f2 > 0 && !isTeaching) drawRichText(context, 'F_2', (pa.x + pr.x) / 2 + 8, (pa.y + pr.y) / 2, EXAM_INK, LABEL_TEXT_PX);
+      if (sum.hasResultant) drawRichText(context, isTeaching ? `R ${fmt(sum.size)} N` : 'F_net', pr.x + 8, pr.y - 8, ink(palette.orange), labelPx(13));
+      if (isTeaching && hasAngle) {
         context.strokeStyle = palette.muted;
         context.lineWidth = 1.2;
         context.beginPath();
@@ -90,33 +106,41 @@ export const ForceVectorsLab = () => {
         context.stroke();
         drawRichText(context, `${angle}°`, origin.x + 36 * Math.cos(sum.phi / 2), origin.y - 36 * Math.sin(sum.phi / 2) + 4, palette.muted, 11);
       }
-      drawRichText(context, 'VECTOR ADDITION · TIP TO TAIL', 12, 20, palette.muted, 10);
+      if (!isTeaching && f1 > 0 && f2 > 0) {
+        if (angle === 90) rightAngleMark(context, pa.x, pa.y, -1, 0, 0, -1);
+        if (sum.hasResultant && sum.direction > 0.01) angleArc(context, origin.x, origin.y, 0, -(sum.direction * Math.PI) / 180, `${fmt(sum.direction, 0)}°`);
+      }
+      if (isTeaching) drawRichText(context, 'VECTOR ADDITION · TIP TO TAIL', 12, 20, palette.muted, 10);
 
       return;
     }
 
     const px = at([parts.x, 0]);
     const pt = at([parts.x, parts.y]);
-    arrow(context, origin.x, origin.y, px.x, px.y, palette.blue, 3, 11);
-    arrow(context, px.x, px.y, pt.x, pt.y, palette.pink, 3, 11);
-    arrow(context, origin.x, origin.y, pt.x, pt.y, palette.orange, 4, 13);
+    vector(origin.x, origin.y, px.x, px.y, palette.blue, 3, 11);
+    vector(px.x, px.y, pt.x, pt.y, palette.pink, 3, 11);
+    vector(origin.x, origin.y, pt.x, pt.y, palette.orange, 4, 13);
     if (parts.x > 8 && parts.y > 8) {
-      context.strokeStyle = palette.muted;
-      context.lineWidth = 1.2;
-      context.strokeRect(px.x - 10, px.y - 10, 10, 10);
+      if (isTeaching) {
+        context.strokeStyle = palette.muted;
+        context.lineWidth = 1.2;
+        context.strokeRect(px.x - 10, px.y - 10, 10, 10);
+      } else rightAngleMark(context, px.x, px.y, -1, 0, 0, -1);
     }
     if (parts.theta > 0.01) {
-      context.strokeStyle = palette.muted;
-      context.beginPath();
-      context.arc(origin.x, origin.y, 32, -parts.theta, 0);
-      context.stroke();
-      drawRichText(context, `θ ${theta}°`, origin.x + 40 * Math.cos(parts.theta / 2), origin.y - 40 * Math.sin(parts.theta / 2) + 4, palette.muted, 11);
+      if (isTeaching) {
+        context.strokeStyle = palette.muted;
+        context.beginPath();
+        context.arc(origin.x, origin.y, 32, -parts.theta, 0);
+        context.stroke();
+        drawRichText(context, `θ ${theta}°`, origin.x + 40 * Math.cos(parts.theta / 2), origin.y - 40 * Math.sin(parts.theta / 2) + 4, palette.muted, 11);
+      } else angleArc(context, origin.x, origin.y, 0, -parts.theta, `${theta}°`);
     }
     square();
-    if (parts.x > 1) drawRichText(context, `Fₓ = F cos θ = ${fmt(parts.x)} N`, (origin.x + px.x) / 2, origin.y + 22, palette.blue, 12, 'center');
-    if (parts.y > 1) drawRichText(context, `Fᵧ = F sin θ = ${fmt(parts.y)} N`, px.x + 10, (px.y + pt.y) / 2, palette.pink, 12);
-    if (force > 0) drawRichText(context, `F ${force} N`, (origin.x + pt.x) / 2 - 10, (origin.y + pt.y) / 2 - 10, palette.orange, 13, 'right');
-    drawRichText(context, 'RESOLVING INTO COMPONENTS', 12, 20, palette.muted, 10);
+    if (parts.x > 1) drawRichText(context, isTeaching ? `Fₓ = F cos θ = ${fmt(parts.x)} N` : 'F_x', (origin.x + px.x) / 2, origin.y + 22, ink(palette.blue), labelPx(12), 'center');
+    if (parts.y > 1) drawRichText(context, isTeaching ? `Fᵧ = F sin θ = ${fmt(parts.y)} N` : 'F_y', px.x + 10, (px.y + pt.y) / 2, ink(palette.pink), labelPx(12));
+    if (force > 0) drawRichText(context, isTeaching ? `F ${force} N` : 'F', (origin.x + pt.x) / 2 - 10, (origin.y + pt.y) / 2 - 10, ink(palette.orange), labelPx(13), 'right');
+    if (isTeaching) drawRichText(context, 'RESOLVING INTO COMPONENTS', 12, 20, palette.muted, 10);
   };
 
   return (
@@ -124,6 +148,7 @@ export const ForceVectorsLab = () => {
       <SegmentedControl label="Lab mode" value={mode} options={MODES} onChange={setMode} />
       <SimulationCanvas label="Force vectors added tip to tail with the resultant" height={{ wide: 400, narrow: 320 }} onDraw={draw} />
       <ControlBar>
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         {mode === 'add' ? (
           <>
             <SliderControl label="Force F₁ (along the x-axis)" value={f1} text={`${f1} N`} min={0} max={600} step={10} onChange={setF1} />
