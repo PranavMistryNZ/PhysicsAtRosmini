@@ -9,6 +9,8 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { TeachingToggle } from '../../../simulation/TeachingToggle';
+import { dimensionLine, examArrow, EXAM_INK, LABEL_TEXT_PX, STROKE_PX, TEACHING_TOGGLE_LABEL } from './mechanicsStyle';
 import { clamp } from './signed';
 import { isForceShown, overhangTorques, overhangWorking, PLANK_LENGTH, supportForces, torqueNote } from './torqueMaths';
 
@@ -36,7 +38,43 @@ const PLANK_THICKNESS = 14;
 const TIP_ANGLE = 0.09;
 const GRAB_RADIUS = 30;
 
-type Handle<Target> = readonly [target: Target, x: number, y: number];
+type ModeProps = { readonly isTeaching: boolean; readonly onTeachingChange: (isOn: boolean) => void };
+
+type Segment = readonly [x1: number, y1: number, x2: number, y2: number];
+
+/** A force arrow with its label beside it: coloured with the value in teaching mode, thin ink with a symbol otherwise. */
+const forceArrow = (context: CanvasRenderingContext2D, isTeaching: boolean, [x1, y1, x2, y2]: Segment, color: string, [teachingText, symbol]: readonly [string, string], labelX: number, labelY: number, align?: 'right') => {
+  if (isTeaching) arrow(context, x1, y1, x2, y2, color, ARROW_WIDTH, ARROW_HEAD);
+  else examArrow(context, x1, y1, x2, y2);
+  drawRichText(context, isTeaching ? teachingText : symbol, labelX, labelY, isTeaching ? color : EXAM_INK, isTeaching ? FORCE_LABEL_SIZE : LABEL_TEXT_PX, align);
+};
+
+const drawPlank = (context: CanvasRenderingContext2D, isTeaching: boolean, x: number, y: number, length: number) => {
+  context.fillStyle = palette.background;
+  context.strokeStyle = palette.ink;
+  context.lineWidth = isTeaching ? 2 : STROKE_PX;
+  context.beginPath();
+  context.roundRect(x, y, length, PLANK_THICKNESS, 3);
+  context.fill();
+  context.stroke();
+};
+
+/** The load on the plank: a red block in teaching mode, an outline in exam style. */
+const drawLoad = (context: CanvasRenderingContext2D, isTeaching: boolean, x: number, y: number, width: number, height: number, mass: number) => {
+  context.beginPath();
+  context.roundRect(x, y, width, height, 4);
+  if (isTeaching) {
+    context.fillStyle = palette.red;
+    context.fill();
+  } else {
+    context.strokeStyle = EXAM_INK;
+    context.lineWidth = STROKE_PX;
+    context.stroke();
+  }
+  drawRichText(context, `${mass} kg`, x + width / 2, y + height / 2 + 4, isTeaching ? palette.background : EXAM_INK, 11, 'center');
+};
+
+type Handle<Target> =readonly [target: Target, x: number, y: number];
 
 /** What the last draw recorded: the handles, and how to turn canvas x into metres along the plank. */
 type DragGeometry<Target> = { readonly originX: number; readonly scale: number; readonly handles: readonly Handle<Target>[] };
@@ -77,7 +115,7 @@ const usePlankDrag = <Target extends string>(onDrag: (target: Target, metres: nu
   return { geometry, pointerHandlers: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp } };
 };
 
-const TwoSupportLab = () => {
+const TwoSupportLab = ({ isTeaching, onTeachingChange }: ModeProps) => {
   const [plankMass, setPlankMass] = useState(20);
   const [supportB, setSupportB] = useState(4);
   const [cargoMass, setCargoMass] = useState(60);
@@ -91,8 +129,10 @@ const TwoSupportLab = () => {
 
   const draw = ({ context, width, height }: CanvasFrame) => {
     clear(context, width, height);
-    for (let x = 0; x < width; x += GRID_STEP) line(context, x, 0, x, height, palette.grid, 1);
-    for (let y = 0; y < height; y += GRID_STEP) line(context, 0, y, width, y, palette.grid, 1);
+    if (isTeaching) {
+      for (let x = 0; x < width; x += GRID_STEP) line(context, x, 0, x, height, palette.grid, 1);
+      for (let y = 0; y < height; y += GRID_STEP) line(context, 0, y, width, y, palette.grid, 1);
+    }
     const scale = (width - 2 * SIDE_MARGIN) / PLANK_LENGTH;
     const plankY = height * 0.5;
     const toX = (metres: number) => SIDE_MARGIN + metres * scale;
@@ -102,24 +142,33 @@ const TwoSupportLab = () => {
 
     for (const [metres, label] of [[0, 'A'], [supportB, 'B']] as const) {
       const x = toX(metres);
-      context.fillStyle = palette.grid;
-      context.strokeStyle = palette.axis;
-      context.lineWidth = 1.5;
-      context.beginPath();
-      context.moveTo(x, plankY + half);
-      context.lineTo(x - 16, plankY + half + 30);
-      context.lineTo(x + 16, plankY + half + 30);
-      context.closePath();
-      context.fill();
-      context.stroke();
+      if (isTeaching) {
+        context.fillStyle = palette.grid;
+        context.strokeStyle = palette.axis;
+        context.lineWidth = 1.5;
+        context.beginPath();
+        context.moveTo(x, plankY + half);
+        context.lineTo(x - 16, plankY + half + 30);
+        context.lineTo(x + 16, plankY + half + 30);
+        context.closePath();
+        context.fill();
+        context.stroke();
+      } else {
+        line(context, x, plankY + half, x, plankY + half + 30, EXAM_INK, STROKE_PX);
+      }
       drawRichText(context, label, x, plankY + half + 46, palette.ink, 13, 'center');
     }
-    line(context, SIDE_MARGIN - 40, plankY + half + 30, width - SIDE_MARGIN + 40, plankY + half + 30, palette.axis, 2);
+    if (isTeaching) {
+      line(context, SIDE_MARGIN - 40, plankY + half + 30, width - SIDE_MARGIN + 40, plankY + half + 30, palette.axis, 2);
 
-    const rulerY = height - 26;
-    line(context, toX(0), rulerY, toX(PLANK_LENGTH), rulerY, palette.axis, 1);
-    for (let m = 0; m <= PLANK_LENGTH + 0.001; m += 0.5) line(context, toX(m), rulerY - (m % 1 === 0 ? 7 : 4), toX(m), rulerY, palette.axis, 1);
-    for (let m = 0; m <= PLANK_LENGTH; m++) drawRichText(context, `${m} m`, toX(m), rulerY + 14, palette.muted, 10, 'center');
+      const rulerY = height - 26;
+      line(context, toX(0), rulerY, toX(PLANK_LENGTH), rulerY, palette.axis, 1);
+      for (let m = 0; m <= PLANK_LENGTH + 0.001; m += 0.5) line(context, toX(m), rulerY - (m % 1 === 0 ? 7 : 4), toX(m), rulerY, palette.axis, 1);
+      for (let m = 0; m <= PLANK_LENGTH; m++) drawRichText(context, `${m} m`, toX(m), rulerY + 14, palette.muted, 10, 'center');
+    } else {
+      dimensionLine(context, toX(0), toX(supportB), plankY + half + 74, `${supportB.toFixed(1)} m`);
+      if (cargoAt > 0) dimensionLine(context, toX(0), toX(cargoAt), plankY + half + 104, `${cargoAt.toFixed(1)} m`);
+    }
 
     const rotation = tips ? TIP_ANGLE : 0;
     const pivotX = toX(supportB);
@@ -136,39 +185,26 @@ const TwoSupportLab = () => {
       context.rotate(rotation);
       context.translate(-pivotX, -pivotY);
     }
-    context.fillStyle = palette.background;
-    context.strokeStyle = palette.ink;
-    context.lineWidth = 2;
-    context.beginPath();
-    context.roundRect(toX(0), plankY - half, PLANK_LENGTH * scale, PLANK_THICKNESS, 3);
-    context.fill();
-    context.stroke();
-    if (cargoMass > 0) {
-      context.fillStyle = palette.red;
-      context.beginPath();
-      context.roundRect(toX(cargoAt) - cargoWidth / 2, plankY - half - cargoHeight, cargoWidth, cargoHeight, 4);
-      context.fill();
-      drawRichText(context, `${cargoMass} kg`, toX(cargoAt), plankY - half - cargoHeight / 2 + 4, palette.background, 11, 'center');
-    }
+    drawPlank(context, isTeaching, toX(0), plankY - half, PLANK_LENGTH * scale);
+    if (cargoMass > 0) drawLoad(context, isTeaching, toX(cargoAt) - cargoWidth / 2, plankY - half - cargoHeight, cargoWidth, cargoHeight, cargoMass);
     context.restore();
 
     const centre = rotate(toX(PLANK_LENGTH / 2), plankY);
-    arrow(context, centre.x, centre.y, centre.x, centre.y + half + arrowLength(plankWeight), palette.pink, ARROW_WIDTH, ARROW_HEAD);
-    drawRichText(context, `${fmt(plankWeight)} N`, centre.x + 10, centre.y + half + arrowLength(plankWeight) - 2, palette.pink, FORCE_LABEL_SIZE);
+    const plankTip = centre.y + half + arrowLength(plankWeight);
+    forceArrow(context, isTeaching, [centre.x, centre.y, centre.x, plankTip], palette.pink, [`${fmt(plankWeight)} N`, 'F_plank'], centre.x + 10, plankTip - 2);
     if (cargoMass > 0) {
       const load = rotate(toX(cargoAt), plankY - half - cargoHeight / 2);
       const tail = arrowLength(cargoWeight) + cargoHeight / 2 + PLANK_THICKNESS;
-      arrow(context, load.x, load.y, load.x, load.y + tail, palette.pink, ARROW_WIDTH, ARROW_HEAD);
-      drawRichText(context, `${fmt(cargoWeight)} N`, load.x + 10, load.y + tail, palette.pink, FORCE_LABEL_SIZE);
+      forceArrow(context, isTeaching, [load.x, load.y, load.x, load.y + tail], palette.pink, [`${fmt(cargoWeight)} N`, 'F_cargo'], load.x + 10, load.y + tail);
     }
-    if (tips) drawRichText(context, 'A lifts off', toX(0), plankY - 40, palette.red, 13, 'center');
-    else {
-      for (const [metres, force] of [[0, forceA], [supportB, forceB]] as const) {
+    if (tips) {
+      if (isTeaching) drawRichText(context, 'A lifts off', toX(0), plankY - 40, palette.red, 13, 'center');
+    } else {
+      for (const [metres, force, symbol] of [[0, forceA, 'F_A'], [supportB, forceB, 'F_B']] as const) {
         if (!isForceShown(force)) continue;
         const x = toX(metres);
         const tipY = plankY - half - arrowLength(force);
-        arrow(context, x, plankY - half, x, tipY, palette.blue, ARROW_WIDTH, ARROW_HEAD);
-        drawRichText(context, `${fmt(force)} N`, x - 10, tipY + 12, palette.blue, FORCE_LABEL_SIZE, 'right');
+        forceArrow(context, isTeaching, [x, plankY - half, x, tipY], palette.blue, [`${fmt(force)} N`, symbol], x - 10, tipY + 12, 'right');
       }
     }
     const cargoTop = rotate(toX(cargoAt), plankY - half - cargoHeight);
@@ -178,14 +214,15 @@ const TwoSupportLab = () => {
     for (const [, x, y] of handles) drawGrip(context, x, y);
     geometry.current = { originX: toX(0), scale, handles };
 
-    drawRichText(context, tips ? 'WARNING · TIPPING ABOUT B' : 'EQUILIBRIUM · Σ FORCE = 0 · Σ TORQUE = 0 · DRAG THE CARGO OR SUPPORT B', 12, 20, tips ? palette.red : palette.muted, 10);
+    if (isTeaching) drawRichText(context, tips ? 'WARNING · TIPPING ABOUT B' : 'EQUILIBRIUM · Σ FORCE = 0 · Σ TORQUE = 0 · DRAG THE CARGO OR SUPPORT B', 12, 20, tips ? palette.red : palette.muted, 10);
   };
 
   return (
     <div>
       <SimulationCanvas label="A plank on two supports with a load, showing support forces. Drag the cargo or support B." height={{ wide: 360, narrow: 300 }} onDraw={draw} {...pointerHandlers} />
       <ControlBar>
-        <SliderControl label="Plank mass" value={plankMass} text={`${plankMass} kg`} min={5} max={60} step={5} onChange={setPlankMass} />
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={onTeachingChange} />
+        <SliderControl label="Plank mass" value={plankMass} text={`${plankMass} kg`} min={5}max={60} step={5} onChange={setPlankMass} />
         <SliderControl label="Support B position (from A)" value={supportB} text={`${supportB.toFixed(1)} m`} min={2} max={4} step={0.1} onChange={setSupportB} />
         <SliderControl label="Cargo mass" value={cargoMass} text={`${cargoMass} kg`} min={0} max={100} step={5} onChange={setCargoMass} />
         <SliderControl label="Cargo position (from A)" value={cargoAt} text={`${cargoAt.toFixed(1)} m`} min={0} max={4} step={0.1} onChange={setCargoAt} />
@@ -201,7 +238,7 @@ const TwoSupportLab = () => {
   );
 };
 
-const OverhangLab = () => {
+const OverhangLab = ({ isTeaching, onTeachingChange }: ModeProps) => {
   const [plankMass, setPlankMass] = useState(30);
   const [plankLength, setPlankLength] = useState(3);
   const [overhangSetting, setOverhang] = useState(1);
@@ -220,8 +257,10 @@ const OverhangLab = () => {
 
   const draw = ({ context, width, height }: CanvasFrame) => {
     clear(context, width, height);
-    for (let x = 0; x < width; x += GRID_STEP) line(context, x, 0, x, height, palette.grid, 1);
-    for (let y = 0; y < height; y += GRID_STEP) line(context, 0, y, width, y, palette.grid, 1);
+    if (isTeaching) {
+      for (let x = 0; x < width; x += GRID_STEP) line(context, x, 0, x, height, palette.grid, 1);
+      for (let y = 0; y < height; y += GRID_STEP) line(context, 0, y, width, y, palette.grid, 1);
+    }
     const scale = (width - 2 * SIDE_MARGIN) / MAX_PLANK_LENGTH;
     const plankY = height * 0.5;
     const half = PLANK_THICKNESS / 2;
@@ -252,35 +291,20 @@ const OverhangLab = () => {
     context.translate(edgeX, pivotY);
     context.rotate(rotation);
     context.translate(-edgeX, -pivotY);
-    context.fillStyle = palette.background;
-    context.strokeStyle = palette.ink;
-    context.lineWidth = 2;
-    context.beginPath();
-    context.roundRect(startX, plankY - half, plankLength * scale, PLANK_THICKNESS, 3);
-    context.fill();
-    context.stroke();
-    context.fillStyle = palette.red;
-    context.beginPath();
-    context.roundRect(loadX - loadWidth / 2, plankY - half - loadHeight, loadWidth, loadHeight, 4);
-    context.fill();
-    drawRichText(context, `${loadMass} kg`, loadX, plankY - half - loadHeight / 2 + 4, palette.background, 11, 'center');
+    drawPlank(context, isTeaching, startX, plankY - half, plankLength * scale);
+    drawLoad(context, isTeaching, loadX - loadWidth / 2, plankY - half - loadHeight, loadWidth, loadHeight, loadMass);
     context.restore();
 
-    const centre = rotate(startX + (plankLength / 2) * scale, plankY);
-    arrow(context, centre.x, centre.y, centre.x, centre.y + half + arrowLength(plankWeight), palette.pink, ARROW_WIDTH, ARROW_HEAD);
-    drawRichText(context, `${fmt(plankWeight)} N`, centre.x + 10, centre.y + half + arrowLength(plankWeight) - 2, palette.pink, FORCE_LABEL_SIZE);
     const centreX = startX + (plankLength / 2) * scale;
-    for (const [fromX, toX, text, color] of [[centreX, edgeX, `x = ${fmt(centreArm)} m`, palette.blue], [edgeX, loadX, `d = ${fmt(loadAt)} m`, palette.red]] as const) {
-      line(context, fromX, dimensionY, toX, dimensionY, color, 1.5);
-      line(context, fromX, dimensionY - 5, fromX, dimensionY + 5, color, 1.5);
-      line(context, toX, dimensionY - 5, toX, dimensionY + 5, color, 1.5);
-      drawRichText(context, text, (fromX + toX) / 2, dimensionY - 8, color, 11, 'center');
-    }
+    const centre = rotate(centreX, plankY);
+    const plankTip = centre.y + half + arrowLength(plankWeight);
+    forceArrow(context, isTeaching, [centre.x, centre.y, centre.x, plankTip], palette.pink, [`${fmt(plankWeight)} N`, 'F_plank'], centre.x + 10, plankTip - 2);
+    dimensionLine(context, centreX, edgeX, dimensionY, `x = ${fmt(centreArm)} m`);
+    dimensionLine(context, edgeX, loadX, dimensionY, `d = ${fmt(loadAt)} m`);
 
     const load = rotate(loadX, plankY - half - loadHeight / 2);
     const tail = arrowLength(loadWeight) + loadHeight / 2 + PLANK_THICKNESS;
-    arrow(context, load.x, load.y, load.x, load.y + tail, palette.pink, ARROW_WIDTH, ARROW_HEAD);
-    drawRichText(context, `${fmt(loadWeight)} N`, load.x + 10, load.y + tail, palette.pink, FORCE_LABEL_SIZE);
+    forceArrow(context, isTeaching, [load.x, load.y, load.x, load.y + tail], palette.pink, [`${fmt(loadWeight)} N`, 'F_load'], load.x + 10, load.y + tail);
 
     const loadTop = rotate(loadX, plankY - half - loadHeight);
     const handles: Handle<'load' | 'edge'>[] = [
@@ -290,14 +314,15 @@ const OverhangLab = () => {
     for (const [, x, y] of handles) drawGrip(context, x, y);
     geometry.current = { originX: startX, scale, handles };
 
-    drawRichText(context, tips ? 'TIPS ABOUT THE EDGE' : 'BALANCED · DRAG THE LOAD OR THE BENCH EDGE', 12, 20, tips ? palette.red : palette.muted, 10);
+    if (isTeaching) drawRichText(context, tips ? 'TIPS ABOUT THE EDGE' : 'BALANCED · DRAG THE LOAD OR THE BENCH EDGE', 12, 20, tips ? palette.red : palette.muted, 10);
   };
 
   return (
     <div>
       <SimulationCanvas label="A plank overhanging a bench edge with a load moving out along the overhang. Drag the load or the bench edge." height={{ wide: 360, narrow: 300 }} onDraw={draw} {...pointerHandlers} />
       <ControlBar>
-        <SliderControl label="Plank mass" value={plankMass} text={`${plankMass} kg`} min={10} max={60} step={5} onChange={setPlankMass} />
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={onTeachingChange} />
+        <SliderControl label="Plank mass" value={plankMass} text={`${plankMass} kg`} min={10}max={60} step={5} onChange={setPlankMass} />
         <SliderControl label="Plank length" value={plankLength} text={`${plankLength.toFixed(1)} m`} min={2} max={MAX_PLANK_LENGTH} step={0.5} onChange={setPlankLength} />
         <SliderControl label="Overhang past the edge" value={overhang} text={`${overhang.toFixed(1)} m`} min={MIN_OVERHANG} max={maxOverhang} step={0.1} onChange={setOverhang} />
         <SliderControl label="Load mass" value={loadMass} text={`${loadMass} kg`} min={5} max={100} step={5} onChange={setLoadMass} />
@@ -319,11 +344,13 @@ const OverhangLab = () => {
 
 export const TorqueLab = () => {
   const [mode, setMode] = useState<Mode>('supports');
+  const [isTeaching, setIsTeaching] = useState(true);
+  const modeProps = { isTeaching, onTeachingChange: setIsTeaching };
 
   return (
     <div>
       <SegmentedControl label="Torque lab mode" value={mode} options={MODES} onChange={setMode} />
-      {mode === 'supports' ? <TwoSupportLab /> : <OverhangLab />}
+      {mode === 'supports' ? <TwoSupportLab {...modeProps} /> : <OverhangLab {...modeProps} />}
     </div>
   );
 };

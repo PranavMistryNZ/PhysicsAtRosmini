@@ -9,9 +9,9 @@ import { drawGrip } from '../../simulation/grip';
 import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
-import { METER_RADIUS_PX, CELL_LONG_PLATE_PX, CELL_PLATE_OFFSET_PX, CELL_PLATE_THICKNESS_PX, CELL_SHORT_PLATE_PX, LABEL_TEXT_PX, RESISTOR_LENGTH_PX, TEACHING_MINUS_COLOR, TEACHING_PLUS_COLOR } from './circuitStyle';
+import { METER_RADIUS_PX, CELL_LONG_PLATE_PX, CELL_PLATE_OFFSET_PX, CELL_PLATE_THICKNESS_PX, CELL_SHORT_PLATE_PX, LABEL_TEXT_PX, RESISTOR_LENGTH_PX, TEACHING_MINUS_COLOR, TEACHING_PLUS_COLOR, TEACHING_TOGGLE_LABEL } from './circuitStyle';
 import { ammeterColor, drawLamp, drawMeter, drawResistor, strokeWire, voltmeterBelow } from './meterDrawing';
-import { TeachingToggle } from './TeachingToggle';
+import { TeachingToggle } from '../../simulation/TeachingToggle';
 import { COMPONENT_OPTIONS, MAX_RESISTOR_OHMS, MIN_RESISTOR_OHMS, MIN_VOLTS, currentAt, graphMaxVolts, isComponent, maxVolts, type Component } from './voltageCurrent';
 
 const DEFAULT_VOLTS = 6;
@@ -235,7 +235,7 @@ export const VoltageCurrentLab = () => {
         <Button size="small" aria-pressed={showCurve} onClick={() => setShowCurve((shown) => !shown)}>
           Show the full curve
         </Button>
-        <TeachingToggle isOn={isTeaching} onChange={setIsTeaching} />
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <Readout>
           Voltage <strong>{volts.toFixed(1)} V</strong> · Current <strong>{fmt(amps, 3)} A</strong> · Resistance, <MathText>{'$\\frac{V}{\\mathrm{I}}$'}</MathText>{' '}
           <strong>{resistance === undefined ? 'very large' : `${fmt(resistance, 3)} Ω`}</strong> · Power, <MathText>{'$V\\mathrm{I}$'}</MathText> <strong>{fmt(power, 3)} W</strong>

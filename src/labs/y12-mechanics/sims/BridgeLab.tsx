@@ -6,6 +6,8 @@ import { arrow, clear, line } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { TeachingToggle } from '../../../simulation/TeachingToggle';
+import { dimensionLine, examArrow, EXAM_INK, LABEL_TEXT_PX, STROKE_PX, TEACHING_TOGGLE_LABEL } from './mechanicsStyle';
 import { BRIDGE_LENGTH, bridgeForces, bridgeNote, kilonewtons, tonnesText } from './bridgeMaths';
 import { clamp } from './signed';
 
@@ -20,6 +22,7 @@ export const BridgeLab = () => {
   const [truckMass, setTruckMass] = useState(12000);
   const [truckAt, setTruckAt] = useState(5);
   const [isDriving, setIsDriving] = useState(false);
+  const [isTeaching, setIsTeaching] = useState(true);
   const geometry = useRef<Geometry | null>(null);
   const isDragging = useRef(false);
   const forces = bridgeForces(bridgeMass, truckMass, truckAt);
@@ -43,39 +46,51 @@ export const BridgeLab = () => {
     const deckY = height * 0.3;
     const toX = (metres: number) => left + metres * scale;
 
-    context.save();
-    context.globalAlpha = 0.1;
-    context.fillStyle = palette.blue;
-    context.fillRect(left, deckY + 40, right - left, 30);
-    context.restore();
+    if (isTeaching) {
+      context.save();
+      context.globalAlpha = 0.1;
+      context.fillStyle = palette.blue;
+      context.fillRect(left, deckY + 40, right - left, 30);
+      context.restore();
+    }
     for (const metres of [0, BRIDGE_LENGTH]) {
-      context.fillStyle = palette.grid;
-      context.strokeStyle = palette.axis;
-      context.lineWidth = 1.5;
-      context.beginPath();
-      context.moveTo(toX(metres), deckY + 8);
-      context.lineTo(toX(metres) - 18, deckY + 70);
-      context.lineTo(toX(metres) + 18, deckY + 70);
-      context.closePath();
-      context.fill();
-      context.stroke();
+      if (isTeaching) {
+        context.fillStyle = palette.grid;
+        context.strokeStyle = palette.axis;
+        context.lineWidth = 1.5;
+        context.beginPath();
+        context.moveTo(toX(metres), deckY + 8);
+        context.lineTo(toX(metres) - 18, deckY + 70);
+        context.lineTo(toX(metres) + 18, deckY + 70);
+        context.closePath();
+        context.fill();
+        context.stroke();
+      } else {
+        line(context, toX(metres), deckY + 8, toX(metres), deckY + 70, EXAM_INK, STROKE_PX);
+      }
     }
     drawRichText(context, 'A', toX(0), deckY + 88, palette.ink, 13, 'center');
     drawRichText(context, 'B', toX(BRIDGE_LENGTH), deckY + 88, palette.ink, 13, 'center');
-    context.fillStyle = palette.background;
+    context.fillStyle = isTeaching ? palette.background : palette.grid;
     context.strokeStyle = palette.ink;
-    context.lineWidth = 2;
+    context.lineWidth = isTeaching ? 2 : STROKE_PX;
     context.fillRect(toX(0), deckY, BRIDGE_LENGTH * scale, 8);
     context.strokeRect(toX(0), deckY, BRIDGE_LENGTH * scale, 8);
 
     const truckX = toX(truckAt);
     const truckWidth = 46 + truckMass / 1500;
     const truckHeight = 26;
-    context.fillStyle = palette.red;
     context.beginPath();
     context.roundRect(truckX - truckWidth / 2, deckY - truckHeight - 8, truckWidth * 0.7, truckHeight, 3);
     context.roundRect(truckX + truckWidth * 0.22, deckY - truckHeight + 2 - 8, truckWidth * 0.28, truckHeight - 2, 3);
-    context.fill();
+    if (isTeaching) {
+      context.fillStyle = palette.red;
+      context.fill();
+    } else {
+      context.strokeStyle = EXAM_INK;
+      context.lineWidth = STROKE_PX;
+      context.stroke();
+    }
     context.fillStyle = palette.ink;
     for (const wheel of [truckX - truckWidth * 0.35, truckX - truckWidth * 0.1, truckX + truckWidth * 0.35]) {
       context.beginPath();
@@ -85,14 +100,24 @@ export const BridgeLab = () => {
     geometry.current = { truckX, truckY: deckY - truckHeight / 2, left, scale };
 
     const forceScale = (height * 0.16) / MAX_FORCE_SCALE;
-    arrow(context, toX(BRIDGE_LENGTH / 2), deckY + 8, toX(BRIDGE_LENGTH / 2), deckY + 12 + forces.bridgeWeight * forceScale, palette.pink, 2.5, 9);
-    drawRichText(context, kilonewtons(forces.bridgeWeight), toX(BRIDGE_LENGTH / 2) + 8, deckY + 22 + forces.bridgeWeight * forceScale, palette.pink, 11);
-    arrow(context, truckX, deckY + 8, truckX, deckY + 12 + forces.truckWeight * forceScale, palette.pink, 2.5, 9);
-    drawRichText(context, kilonewtons(forces.truckWeight), truckX + 8, deckY + 22 + forces.truckWeight * forceScale, palette.pink, 11);
-    for (const [x, force] of [[toX(0) - 34, forces.forceA], [toX(BRIDGE_LENGTH) + 34, forces.forceB]] as const) {
+    for (const [x, weight, symbol] of [[toX(BRIDGE_LENGTH / 2), forces.bridgeWeight, 'F_bridge'], [truckX, forces.truckWeight, 'F_truck']] as const) {
+      const tipY = deckY + 12 + weight * forceScale;
+      if (isTeaching) arrow(context, x, deckY + 8, x, tipY, palette.pink, 2.5, 9);
+      else examArrow(context, x, deckY + 8, x, tipY);
+      drawRichText(context, isTeaching ? kilonewtons(weight) : symbol, x + 8, tipY + 10, isTeaching ? palette.pink : EXAM_INK, isTeaching ? 11 : LABEL_TEXT_PX);
+    }
+    for (const [x, force, symbol] of [[toX(0) - 34, forces.forceA, 'F_A'], [toX(BRIDGE_LENGTH) + 34, forces.forceB, 'F_B']] as const) {
       const tip = deckY + 70 - Math.max(14, force * forceScale * 1.2);
-      arrow(context, x, deckY + 70, x, tip, palette.blue, 3, 10);
-      drawRichText(context, kilonewtons(force), x, Math.max(14, tip - 8), palette.blue, 11, 'center');
+      if (isTeaching) arrow(context, x, deckY + 70, x, tip, palette.blue, 3, 10);
+      else examArrow(context, x, deckY + 70, x, tip);
+      drawRichText(context, isTeaching ? kilonewtons(force) : symbol, x, Math.max(14, tip - 8), isTeaching ? palette.blue : EXAM_INK, isTeaching ? 11 : LABEL_TEXT_PX, 'center');
+    }
+
+    if (!isTeaching) {
+      if (truckAt > 0) dimensionLine(context, toX(0), truckX, deckY + 116, `${truckAt.toFixed(1)} m`);
+      dimensionLine(context, toX(0), toX(BRIDGE_LENGTH), deckY + 146, `${BRIDGE_LENGTH} m`);
+
+      return;
     }
 
     const graphTop = deckY + 110;
@@ -155,6 +180,7 @@ export const BridgeLab = () => {
         onPointerCancel={() => (isDragging.current = false)}
       />
       <ControlBar>
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <SliderControl label="Bridge mass (uniform, 20 m long)" value={bridgeMass} text={tonnesText(bridgeMass)} min={2000} max={20000} step={1000} onChange={(next) => change(() => setBridgeMass(next))} />
         <SliderControl label="Truck mass" value={truckMass} text={tonnesText(truckMass)} min={2000} max={30000} step={1000} onChange={(next) => change(() => setTruckMass(next))} />
         <SliderControl label="Truck position (from A)" value={truckAt} text={`${truckAt.toFixed(1)} m`} min={0} max={BRIDGE_LENGTH} step={0.5} onChange={(next) => change(() => setTruckAt(next))} />

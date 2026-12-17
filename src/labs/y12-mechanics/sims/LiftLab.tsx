@@ -12,6 +12,8 @@ import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { guessLabels, liftAt, liftNote, predictionPrompt, scalesOf, SNAP_HOLD_SECONDS, tripDuration, verdictText, type Guess, type Trip } from './liftMaths';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
+import { TeachingToggle } from '../../../simulation/TeachingToggle';
+import { EXAM_INK, examArrow, LABEL_TEXT_PX, STROKE_PX, TEACHING_TOGGLE_LABEL } from './mechanicsStyle';
 import { GRAVITY, signed } from './signed';
 
 const TRIP_OPTIONS = [
@@ -38,6 +40,7 @@ export const LiftLab = () => {
   const [guess, setGuess] = useState<Guess | null>(null);
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [isSlow, setIsSlow] = useState(false);
+  const [isTeaching, setIsTeaching] = useState(true);
   const [, setTick] = useState(0);
   const run = useRef<Run>(freshRun());
   const refresh = () => setTick((tick) => tick + 1);
@@ -82,20 +85,24 @@ export const LiftLab = () => {
     const shaftTop = 16;
     const shaftBottom = isNarrow ? height * 0.55 : height - 16;
     const toY = (metres: number) => shaftBottom - (metres / SHAFT_METRES) * (shaftBottom - shaftTop - CAR_HEIGHT) - CAR_HEIGHT;
-    context.fillStyle = palette.grid;
-    context.fillRect(shaftX, shaftTop, shaftWidth, shaftBottom - shaftTop);
-    for (let floor = 0; floor <= SHAFT_FLOORS; floor++) {
-      const y = toY(floor * 3) + CAR_HEIGHT;
-      line(context, shaftX, y, shaftX + 10, y, palette.axis, 1);
-      drawRichText(context, String(floor), shaftX + 14, y - 3, palette.muted, 9);
+    const ink = isTeaching ? palette.ink : EXAM_INK;
+    const strokePx = isTeaching ? 2 : STROKE_PX;
+    if (isTeaching) {
+      context.fillStyle = palette.grid;
+      context.fillRect(shaftX, shaftTop, shaftWidth, shaftBottom - shaftTop);
+      for (let floor = 0; floor <= SHAFT_FLOORS; floor++) {
+        const y = toY(floor * 3) + CAR_HEIGHT;
+        line(context, shaftX, y, shaftX + 10, y, palette.axis, 1);
+        drawRichText(context, String(floor), shaftX + 14, y - 3, palette.muted, 9);
+      }
     }
     const carY = toY(state.height);
     const carX = shaftX + 26;
     const carWidth = shaftWidth - 40;
-    if (trip !== 'snap' || run.current.time < SNAP_HOLD_SECONDS) line(context, carX + carWidth / 2, shaftTop, carX + carWidth / 2, carY, palette.ink, 1.5);
+    if (trip !== 'snap' || run.current.time < SNAP_HOLD_SECONDS) line(context, carX + carWidth / 2, shaftTop, carX + carWidth / 2, carY, ink, 1.5);
     context.fillStyle = palette.background;
-    context.strokeStyle = palette.ink;
-    context.lineWidth = 2;
+    context.strokeStyle = ink;
+    context.lineWidth = strokePx;
     context.beginPath();
     context.roundRect(carX, carY, carWidth, CAR_HEIGHT, 4);
     context.fill();
@@ -103,15 +110,15 @@ export const LiftLab = () => {
 
     const px = carX + carWidth / 2;
     const feet = carY + CAR_HEIGHT - 22;
-    context.fillStyle = palette.ink;
+    context.fillStyle = ink;
     context.beginPath();
     context.roundRect(px - 36, feet, 72, 19, 4);
     context.fill();
     context.fillStyle = palette.background;
     context.fillRect(px - 31, feet + 3, 62, 13);
-    drawRichText(context, `${fmt(reading, 3)} kg`, px, feet + 13.5, palette.red, 11, 'center');
-    context.strokeStyle = palette.ink;
-    context.lineWidth = 3;
+    if (isTeaching) drawRichText(context, `${fmt(reading, 3)} kg`, px, feet + 13.5, palette.red, 11, 'center');
+    context.strokeStyle = ink;
+    context.lineWidth = isTeaching ? 3 : strokePx;
     context.lineCap = 'round';
     context.beginPath();
     context.arc(px, feet - 58, 7, 0, Math.PI * 2);
@@ -124,24 +131,45 @@ export const LiftLab = () => {
     context.moveTo(px - 10, feet - 44);
     context.lineTo(px + 10, feet - 44);
     context.stroke();
-    if (Math.abs(state.velocity) > 0.05) arrow(context, carX - 8, carY + CAR_HEIGHT / 2, carX - 8, carY + CAR_HEIGHT / 2 - Math.sign(state.velocity) * Math.min(40, Math.abs(state.velocity) * 6), palette.blue, 2.5, 8);
+    if (Math.abs(state.velocity) > 0.05) {
+      const carMiddleY = carY + CAR_HEIGHT / 2;
+      const velocityTipY = carMiddleY - Math.sign(state.velocity) * Math.min(40, Math.abs(state.velocity) * 6);
+      if (isTeaching) arrow(context, carX - 8, carMiddleY, carX - 8, velocityTipY, palette.blue, 2.5, 8);
+      else {
+        examArrow(context, carX - 8, carMiddleY, carX - 8, velocityTipY);
+        drawRichText(context, 'v', carX - 8 - LABEL_TEXT_PX, (carMiddleY + velocityTipY) / 2 + 4, EXAM_INK, LABEL_TEXT_PX, 'right');
+      }
+    }
 
     const fbX = isNarrow ? width * 0.74 : shaftX + shaftWidth + (width - shaftX - shaftWidth) * 0.18;
     const fbY = isNarrow ? height * 0.3 : height * 0.42;
     const ks = (isNarrow ? 70 : 110) / (110 * GRAVITY);
-    context.fillStyle = palette.ink;
+    context.fillStyle = ink;
     context.beginPath();
     context.arc(fbX, fbY, 6, 0, Math.PI * 2);
     context.fill();
-    arrow(context, fbX, fbY + 4, fbX, fbY + 4 + mass * GRAVITY * ks + 6, palette.pink, 3.5, 11);
-    if (support > 1) arrow(context, fbX, fbY - 4, fbX, fbY - 4 - support * ks - 6, palette.blue, 3.5, 11);
-    drawRichText(context, `mg = ${fmt(mass * GRAVITY)} N`, fbX + 12, fbY + 4 + mass * GRAVITY * ks, palette.pink, 11);
-    drawRichText(context, `F = ${fmt(support)} N`, fbX + 12, fbY - support * ks, palette.blue, 11);
-    drawRichText(context, 'FREE-BODY DIAGRAM', fbX - 40, isNarrow ? 24 : 26, palette.muted, 10);
-    if (Math.abs(state.acceleration) > 0.01) {
+    const weightTipY = fbY + 4 + mass * GRAVITY * ks + 6;
+    const supportTipY = fbY - 4 - support * ks - 6;
+    if (isTeaching) {
+      arrow(context, fbX, fbY + 4, fbX, weightTipY, palette.pink, 3.5, 11);
+      if (support > 1) arrow(context, fbX, fbY - 4, fbX, supportTipY, palette.blue, 3.5, 11);
+      drawRichText(context, `mg = ${fmt(mass * GRAVITY)} N`, fbX + 12, fbY + 4 + mass * GRAVITY * ks, palette.pink, 11);
+      drawRichText(context, `F = ${fmt(support)} N`, fbX + 12, fbY - support * ks, palette.blue, 11);
+      drawRichText(context, 'FREE-BODY DIAGRAM', fbX - 40, isNarrow ? 24 : 26, palette.muted, 10);
+    } else {
+      examArrow(context, fbX, fbY, fbX, weightTipY);
+      drawRichText(context, 'F_g', fbX + LABEL_TEXT_PX, (fbY + weightTipY) / 2, EXAM_INK, LABEL_TEXT_PX);
+      if (support > 1) {
+        examArrow(context, fbX, fbY, fbX, supportTipY);
+        drawRichText(context, 'F_N', fbX + LABEL_TEXT_PX, (fbY + supportTipY) / 2, EXAM_INK, LABEL_TEXT_PX);
+      }
+    }
+    if (isTeaching && Math.abs(state.acceleration) > 0.01) {
       const netForce = mass * state.acceleration;
       drawRichText(context, `${isNarrow ? 'net ' : 'net force '}${fmt(Math.abs(netForce))} N ${netForce > 0 ? 'up' : 'down'}`, isNarrow ? width - 10 : fbX - 40, isNarrow ? height * 0.52 : fbY + 140, palette.orange, 11, isNarrow ? 'right' : 'left');
     }
+
+    if (!isTeaching) return;
 
     const left = isNarrow ? 50 : fbX + 150;
     const right = width - 16;
@@ -197,6 +225,7 @@ export const LiftLab = () => {
             Slow motion
           </ToggleButton>
         </div>
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <Typography sx={{ gridColumn: '1 / -1', fontSize: 13 }}>{predictionPrompt(trip)}</Typography>
         <ToggleButtonGroup exclusive size="small" aria-label="Prediction" value={guess} onChange={(_event, next: Guess | null) => setGuess(next)} sx={{ gridColumn: '1 / -1', flexWrap: 'wrap' }}>
           {GUESSES.map((option) => (

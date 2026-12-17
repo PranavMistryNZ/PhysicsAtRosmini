@@ -3,11 +3,13 @@ import Typography from '@mui/material/Typography';
 import { useRef, useState } from 'react';
 import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
-import { clear, line } from '../../../simulation/drawing';
+import { clear, coil, line } from '../../../simulation/drawing';
 import { fixed, fmt } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { TeachingToggle } from '../../../simulation/TeachingToggle';
+import { examArrow, EXAM_INK, LABEL_GAP_PX, LABEL_TEXT_PX, STROKE_PX, TEACHING_TOGGLE_LABEL } from './mechanicsStyle';
 import { advanceFlight, energiesAt, newFlight, springboard, type SpringboardSettings } from './springsMaths';
 
 /** Slows the real motion so the rise can be watched. */
@@ -18,8 +20,9 @@ const COIL_WIDTH = 7;
 const BOARD_HEIGHT = 8;
 const PERSON_PX = 56;
 
+/** The flat exam-style spring: a thin zigzag. */
 const drawSpring = (context: CanvasRenderingContext2D, x: number, bottom: number, length: number) => {
-  context.strokeStyle = palette.ink;
+  context.strokeStyle = EXAM_INK;
   context.lineWidth = 1.5;
   context.beginPath();
   context.moveTo(x, bottom);
@@ -28,10 +31,10 @@ const drawSpring = (context: CanvasRenderingContext2D, x: number, bottom: number
   context.stroke();
 };
 
-const drawPerson = (context: CanvasRenderingContext2D, x: number, feet: number) => {
-  context.strokeStyle = palette.red;
-  context.fillStyle = palette.red;
-  context.lineWidth = 3;
+const drawPerson = (context: CanvasRenderingContext2D, isTeaching: boolean, x: number, feet: number) => {
+  context.strokeStyle = isTeaching ? palette.red : EXAM_INK;
+  context.fillStyle = context.strokeStyle;
+  context.lineWidth = isTeaching ? 3 : STROKE_PX;
   context.beginPath();
   context.moveTo(x, feet);
   context.lineTo(x, feet - 30);
@@ -48,6 +51,7 @@ export const SpringboardLab = () => {
   const [stiffness, setStiffness] = useState(5000);
   const [mass, setMass] = useState(60);
   const [extra, setExtra] = useState(0.05);
+  const [isTeaching, setIsTeaching] = useState(true);
   const settings: SpringboardSettings = { springs, stiffness, mass, extra };
   const latest = useRef(settings);
   latest.current = settings;
@@ -86,10 +90,21 @@ export const SpringboardLab = () => {
     context.fillRect(centre - boardWidth / 2 - 10, ground, boardWidth + 20, 10);
     const springLength = SPRING_BASE_PX + boardMetres * scale;
     const gap = boardWidth / p.springs;
-    for (let i = 0; i < p.springs; i++) drawSpring(context, centre - boardWidth / 2 + gap * (i + 0.5), ground, springLength);
+    for (let i = 0; i < p.springs; i++) {
+      const x = centre - boardWidth / 2 + gap * (i + 0.5);
+      if (isTeaching) coil(context, [x, ground], [x, ground - springLength], palette.muted, COIL_TURNS);
+      else drawSpring(context, x, ground, springLength);
+    }
     context.fillStyle = palette.muted;
     context.fillRect(centre - boardWidth / 2, boardY - BOARD_HEIGHT, boardWidth, BOARD_HEIGHT);
-    drawPerson(context, centre, toY(risen) - BOARD_HEIGHT);
+    const feet = toY(risen) - BOARD_HEIGHT;
+    drawPerson(context, isTeaching, centre, feet);
+    if (!isTeaching) {
+      examArrow(context, centre, feet - 22, centre, feet + 14);
+      drawRichText(context, 'F_g', centre + LABEL_GAP_PX, feet + 8, EXAM_INK, LABEL_TEXT_PX);
+
+      return;
+    }
 
     const markerLeft = centre + boardWidth / 2 + 14;
     const markerRight = sceneWidth - 8;
@@ -149,6 +164,7 @@ export const SpringboardLab = () => {
         onReadout={() => tick((count) => count + 1)}
       />
       <ControlBar>
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         {control('Number of springs, n', springs, String(springs), 1, 8, 1, setSprings)}
         {control('Spring constant of each, k', stiffness, `${stiffness} N m⁻¹`, 1000, 10000, 500, setStiffness)}
         {control('Mass of the person, m', mass, `${mass} kg`, 40, 100, 5, setMass)}

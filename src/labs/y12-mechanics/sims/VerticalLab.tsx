@@ -13,6 +13,8 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { TeachingToggle } from '../../../simulation/TeachingToggle';
+import { EXAM_INK, examArrow, LABEL_GAP_PX, LABEL_TEXT_PX, STROKE_PX, TEACHING_TOGGLE_LABEL } from './mechanicsStyle';
 import { clamp, signed } from './signed';
 import {
   airAccelerationTeX,
@@ -62,6 +64,7 @@ export const VerticalLab = () => {
   const [isCompare, setIsCompare] = useState(false);
   const [hasStrobe, setHasStrobe] = useState(true);
   const [isSlow, setIsSlow] = useState(false);
+  const [isTeaching, setIsTeaching] = useState(true);
   const [breakSpeed, setBreakSpeed] = useState(5);
   const [isChallenge, setIsChallenge] = useState(false);
   const [kind, setKind] = useState<ChallengeKind>('time');
@@ -84,6 +87,8 @@ export const VerticalLab = () => {
   const longest = Math.max(...flights.map((flight) => flight.T));
   const rate = Math.max(1, longest / 6) * (isSlow ? SLOW_RATE : 1);
   const energyMass = isCompare ? HEAVY_MASS : hasAir ? mass : EGG_MASS;
+  const tone = (color: string) => (isTeaching ? color : EXAM_INK);
+  const weight = (teachingPx: number) => (isTeaching ? teachingPx : STROKE_PX);
   const heightLocked = isChallenge && kind === 'height';
   const isHidden = isChallenge && shownTime < main.T;
 
@@ -176,15 +181,17 @@ export const VerticalLab = () => {
     const toY = (y: number) => bot - (y / yMax) * (bot - top);
     const started = isRunning || t > 0;
 
-    context.fillStyle = palette.grid;
-    context.fillRect(0, bot, sceneW, sceneH - bot);
-    line(context, 0, bot, sceneW, bot, palette.axis, 2);
+    if (isTeaching) {
+      context.fillStyle = palette.grid;
+      context.fillRect(0, bot, sceneW, sceneH - bot);
+    }
+    line(context, 0, bot, sceneW, bot, tone(palette.axis), weight(2));
     const step = nice(yMax / 6);
     for (let y = 0; y <= yMax; y += step) {
-      line(context, 40, toY(y), 48, toY(y), palette.axis, 1);
-      drawRichText(context, `${fmt(y, 2)} m`, 36, toY(y) + 4, palette.muted, 10, 'right');
+      line(context, 40, toY(y), 48, toY(y), tone(palette.axis), 1);
+      drawRichText(context, `${fmt(y, 2)} m`, 36, toY(y) + 4, tone(palette.muted), 10, 'right');
     }
-    line(context, 48, top, 48, bot, palette.axis, 1);
+    line(context, 48, top, 48, bot, tone(palette.axis), 1);
 
     const xs = flights.length > 1 ? [sceneW * 0.52, sceneW * 0.78] : [sceneW * 0.62];
     const firstX = xs[0] ?? sceneW * 0.62;
@@ -192,8 +199,8 @@ export const VerticalLab = () => {
     if (height > 0) {
       const topY = toY(height);
       context.fillStyle = palette.grid;
-      context.strokeStyle = palette.axis;
-      context.lineWidth = 1.5;
+      context.strokeStyle = tone(palette.axis);
+      context.lineWidth = STROKE_PX;
       context.beginPath();
       context.moveTo(56, bot);
       context.lineTo(56, topY);
@@ -202,31 +209,31 @@ export const VerticalLab = () => {
       context.lineTo(edge + 1, topY + (bot - topY) * 0.6);
       context.lineTo(edge - 4, bot);
       context.closePath();
-      context.fill();
+      if (isTeaching) context.fill();
       context.stroke();
     }
 
     const eggRadius = flights.length > 1 ? 11 : 10;
     const eggPoint = sampleAt(main, t);
     scene.current = { top, bot, yMax, eggX: firstX, eggY: toY(eggPoint.y) - eggRadius, releaseX: firstX, releaseY: toY(height) - eggRadius };
-    if (!started) drawRichText(context, heightLocked ? 'CLICK EGG TO RELEASE' : 'DRAG EGG / RULER · CLICK EGG TO DROP', 55, top - 16, palette.muted, 10);
+    if (!started) drawRichText(context, heightLocked ? 'CLICK EGG TO RELEASE' : 'DRAG EGG / RULER · CLICK EGG TO DROP', 55, top - 16, tone(palette.muted), 10);
     else {
       context.save();
-      context.strokeStyle = palette.cyan;
+      context.strokeStyle = tone(palette.cyan);
       context.globalAlpha = 0.8;
       context.setLineDash([4, 4]);
       context.beginPath();
       context.arc(firstX, scene.current.releaseY, 23, 0, Math.PI * 2);
       context.stroke();
       context.restore();
-      drawRichText(context, 'CLICK TO RESET', firstX + 28, Math.max(top + 10, scene.current.releaseY + 4), palette.cyan, 10);
+      drawRichText(context, 'CLICK TO RESET', firstX + 28, Math.max(top + 10, scene.current.releaseY + 4), tone(palette.cyan), 10);
     }
 
-    const colours = [palette.cyan, palette.pink];
+    const colours = [tone(palette.cyan), tone(palette.pink)];
     flights.forEach((flight, index) => {
       const x = xs[index] ?? firstX;
-      const colour = colours[index] ?? palette.cyan;
-      if (hasStrobe && t > 0) {
+      const colour = colours[index] ?? tone(palette.cyan);
+      if (isTeaching && hasStrobe && t > 0) {
         const strobeStep = nice(Math.max(longest, 0.5) / 10) / 2;
         for (let at = 0; at <= Math.min(t, flight.T) + 1e-9; at += strobeStep) {
           context.globalAlpha = 0.28;
@@ -242,26 +249,44 @@ export const VerticalLab = () => {
       const hasLanded = t >= flight.T && t > 0;
       const isSplat = Math.abs(flight.land) >= breakSpeed;
       context.fillStyle = '#f5e6c8';
-      context.strokeStyle = palette.muted;
-      context.lineWidth = 1.5;
+      context.strokeStyle = tone(palette.muted);
+      context.lineWidth = STROKE_PX;
       context.beginPath();
       if (hasLanded && isSplat) context.ellipse(x, bot - 3, radius * 1.8, 4, 0, 0, Math.PI * 2);
       else context.ellipse(x, (hasLanded ? bot : toY(point.y)) - radius, radius * 0.85, radius * 1.14, 0, 0, Math.PI * 2);
-      context.fill();
+      if (isTeaching) context.fill();
       context.stroke();
-      if (hasLanded) drawRichText(context, isSplat ? 'SPLAT!' : 'CRACK!', x, Math.max(25, bot - 38), isSplat ? palette.orange : palette.cyan, 16, 'center');
-      if (!hasLanded && Math.abs(point.v) > 0.05) arrow(context, x - 18, toY(point.y) - radius, x - 18, toY(point.y) - radius - Math.sign(point.v) * Math.min(80, 8 + Math.abs(point.v) * 3), palette.cyan, 2.5, 8);
-      if (!hasLanded && Math.abs(point.a) > 0.05) {
-        const ax = x + 23;
-        const ay = toY(point.y) - radius;
-        const tip = ay - Math.sign(point.a) * Math.min(70, 10 + Math.abs(point.a) * 2.4);
-        arrow(context, ax, ay, ax, tip, palette.orange, 2.5, 8);
-        drawRichText(context, `a = ${signed(point.a, 2, true)} m s⁻²`, ax + 10, clamp((ay + tip) / 2, top + 15, bot - 12), palette.orange, 11);
+      if (hasLanded && isTeaching) drawRichText(context, isSplat ? 'SPLAT!' : 'CRACK!', x, Math.max(25, bot - 38), isSplat ? palette.orange : palette.cyan, 16, 'center');
+      const eggY = toY(point.y) - radius;
+      const hasVelocity = !hasLanded && Math.abs(point.v) > 0.05;
+      const hasAcceleration = !hasLanded && Math.abs(point.a) > 0.05;
+      const velocityLength = Math.sign(point.v) * Math.min(80, 8 + Math.abs(point.v) * 3);
+      const accelerationLength = Math.sign(point.a) * Math.min(70, 10 + Math.abs(point.a) * 2.4);
+      if (isTeaching) {
+        if (hasVelocity) arrow(context, x - 18, eggY, x - 18, eggY - velocityLength, palette.cyan, 2.5, 8);
+        if (hasAcceleration) {
+          const ax = x + 23;
+          arrow(context, ax, eggY, ax, eggY - accelerationLength, palette.orange, 2.5, 8);
+          drawRichText(context, `a = ${signed(point.a, 2, true)} m s⁻²`, ax + 10, clamp((eggY + eggY - accelerationLength) / 2, top + 15, bot - 12), palette.orange, 11);
+        }
+      } else {
+        const leftEdge = x - radius * 0.85;
+        const rightEdge = x + radius * 0.85;
+        if (hasVelocity) {
+          examArrow(context, leftEdge, eggY, leftEdge, eggY - velocityLength);
+          drawRichText(context, 'v', leftEdge - LABEL_GAP_PX, eggY - velocityLength / 2 + LABEL_TEXT_PX / 3, EXAM_INK, LABEL_TEXT_PX, 'right');
+        }
+        if (hasAcceleration) {
+          examArrow(context, rightEdge, eggY, rightEdge, eggY - accelerationLength);
+          drawRichText(context, 'a', rightEdge + LABEL_GAP_PX, eggY - accelerationLength / 2 + LABEL_TEXT_PX / 3, EXAM_INK, LABEL_TEXT_PX);
+        }
       }
       if (flights.length > 1) drawRichText(context, index ? '0.1 kg' : '5 kg', x, bot + 18, colour, 11, 'center');
     });
-    drawRichText(context, 'v', firstX - 26, top + 12, palette.cyan, 11, 'right');
-    drawRichText(context, 'a', firstX + 26, top + 12, palette.orange, 11);
+    if (isTeaching) {
+      drawRichText(context, 'v', firstX - 26, top + 12, palette.cyan, 11, 'right');
+      drawRichText(context, 'a', firstX + 26, top + 12, palette.orange, 11);
+    }
 
     const gx0 = isNarrow ? 52 : sceneW + 60;
     const gx1 = width - 14;
@@ -288,17 +313,20 @@ export const VerticalLab = () => {
       low -= pad;
       high += pad;
       const toG = (value: number) => y1 - ((value - low) / (high - low)) * (y1 - y0);
-      context.strokeStyle = palette.grid;
-      context.lineWidth = 1;
-      context.strokeRect(gx0, y0, gx1 - gx0, gH);
-      line(context, gx0, toG(0), gx1, toG(0), palette.axis, 1);
+      if (isTeaching) {
+        context.strokeStyle = palette.grid;
+        context.lineWidth = 1;
+        context.strokeRect(gx0, y0, gx1 - gx0, gH);
+      } else line(context, gx0, y0, gx0, y1, EXAM_INK, STROKE_PX);
+      line(context, gx0, toG(0), gx1, toG(0), tone(palette.axis), 1);
       drawRichText(context, label, gx1 - 6, y0 - 9, palette.ink, 11, 'right');
-      drawRichText(context, '0', gx0 - 5, toG(0) + 4, palette.muted, 9, 'right');
-      if (toG(0) - y0 > 18) drawRichText(context, fmt(high - pad, 2), gx0 - 5, y0 + 10, palette.muted, 9, 'right');
-      if (y1 - toG(0) > 18) drawRichText(context, fmt(low + pad, 2), gx0 - 5, y1, palette.muted, 9, 'right');
+      drawRichText(context, '0', gx0 - 5, toG(0) + 4, tone(palette.muted), 9, 'right');
+      if (toG(0) - y0 > 18) drawRichText(context, fmt(high - pad, 2), gx0 - 5, y0 + 10, tone(palette.muted), 9, 'right');
+      if (y1 - toG(0) > 18) drawRichText(context, fmt(low + pad, 2), gx0 - 5, y1, tone(palette.muted), 9, 'right');
       flights.forEach((flight, flightIndex) => {
-        context.strokeStyle = colours[flightIndex] ?? palette.cyan;
-        context.lineWidth = 2.5;
+        context.strokeStyle = colours[flightIndex] ?? tone(palette.cyan);
+        context.lineWidth = weight(2.5);
+        context.setLineDash(!isTeaching && flightIndex ? [6, 4] : []);
         context.beginPath();
         let isFirst = true;
         for (const p of flight.pts) {
@@ -312,8 +340,9 @@ export const VerticalLab = () => {
           context.lineTo(toX(q.t), toG(q[key]));
         }
         context.stroke();
+        context.setLineDash([]);
       });
-      if (index === 2) drawRichText(context, `${fmt(tMax, 2)} s`, gx1, y1 + 14, palette.muted, 10, 'right');
+      if (index === 2) drawRichText(context, `${fmt(tMax, 2)} s`, gx1, y1 + 14, tone(palette.muted), 10, 'right');
     });
   };
 
@@ -432,6 +461,7 @@ export const VerticalLab = () => {
         onPointerCancel={() => (drag.current = null)}
       />
       <ControlBar>
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <Typography sx={{ gridColumn: '1 / -1', fontSize: 12, color: 'text.secondary' }}>{hudText}</Typography>
         <SegmentedControl label="Gravity" value={gravityValue} options={PLANET_OPTIONS} onChange={(value) => change(() => setG(Number(value)))} />
         <SliderControl label="Acceleration due to gravity, g" value={g} text={`${g.toFixed(1)} m s⁻²`} min={0.5} max={25} step={0.1} onChange={(next) => change(() => setG(next))} />

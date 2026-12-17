@@ -9,7 +9,9 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { TeachingToggle } from '../../../simulation/TeachingToggle';
 import { distanceAt, graphNote, positionAt, SCENARIOS, turnTime, velocityAt, type Journey } from './motionGraphsMaths';
+import { EXAM_INK, examArrow, LABEL_GAP_PX, STROKE_PX, TEACHING_TOGGLE_LABEL } from './mechanicsStyle';
 import { signed } from './signed';
 
 const CURVE_POINTS = 120;
@@ -17,7 +19,22 @@ const TRACK_Y = 92;
 const GRAPHS_TOP = 140;
 const SCENARIO_OPTIONS = SCENARIOS.map(({ label }, index) => [String(index), label] as const);
 
-type Graph = { readonly title: string; readonly curve: (t: number) => number; readonly low: number; readonly high: number; readonly color: string; readonly shade: boolean };
+type Graph = { readonly title: string; readonly label: string; readonly curve: (t: number) => number; readonly low: number; readonly high: number; readonly color: string; readonly shade: boolean };
+
+type Area = { readonly x: number; readonly y: number; readonly width: number; readonly height: number };
+
+/** Exam-paper axes with no grid: thin ink lines and a labelled quantity and unit. */
+const examAxes = (context: CanvasRenderingContext2D, { x, y, width, height }: Area, yMin: number, yMax: number, xMax: number, labels: { readonly y: string; readonly x: string }) => {
+  const toX = (value: number) => x + (value / xMax) * width;
+  const toY = (value: number) => y + ((yMax - value) / (yMax - yMin)) * height;
+  const axisY = yMin < 0 && yMax > 0 ? toY(0) : y + height;
+  line(context, x, axisY, x + width, axisY, EXAM_INK, STROKE_PX);
+  line(context, x, y, x, y + height, EXAM_INK, STROKE_PX);
+  drawRichText(context, labels.y, x + 4, y + 12, EXAM_INK, 12);
+  drawRichText(context, labels.x, x + width - 3, axisY - 5, EXAM_INK, 10, 'right');
+
+  return { toX, toY };
+};
 
 export const MotionGraphsLab = () => {
   const [journey, setJourney] = useState<Journey>({ vi: 0, a: 2, duration: 6 });
@@ -25,6 +42,7 @@ export const MotionGraphsLab = () => {
   const [isRunning, setIsRunning] = useState(false);
   const [hasRun, setHasRun] = useState(false);
   const [isShaded, setIsShaded] = useState(false);
+  const [isTeaching, setIsTeaching] = useState(true);
   const [shownTime, setShownTime] = useState(0);
   const time = useRef(0);
 
@@ -53,20 +71,24 @@ export const MotionGraphsLab = () => {
   };
 
   const drawGraph = (context: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, graph: Graph) => {
-    const { toX, toY } = plotFrame(context, { x, y, width, height }, { xMin: 0, xMax: journey.duration, yMin: graph.low, yMax: graph.high }, { y: graph.title, x: 't (s)' });
+    const area = { x, y, width, height };
+    const { toX, toY } = isTeaching
+      ? plotFrame(context, area, { xMin: 0, xMax: journey.duration, yMin: graph.low, yMax: graph.high }, { y: graph.title, x: 't (s)' })
+      : examAxes(context, area, graph.low, graph.high, journey.duration, { y: graph.label, x: 't (s)' });
+    const tickInk = isTeaching ? palette.muted : EXAM_INK;
     const step = nice((graph.high - graph.low) / 4);
-    for (let v = Math.ceil(graph.low / step) * step; v <= graph.high + 1e-9; v += step) drawRichText(context, fmt(v, 2), x - 6, toY(v) + 4, palette.muted, 10, 'right');
+    for (let v = Math.ceil(graph.low / step) * step; v <= graph.high + 1e-9; v += step) drawRichText(context, fmt(v, 2), x - 6, toY(v) + 4, tickInk, 10, 'right');
     const tickEvery = journey.duration > 6 ? 2 : 1;
-    for (let t = 0; t <= journey.duration + 1e-9; t += tickEvery) drawRichText(context, String(t), toX(t), y + height + 14, palette.muted, 10, 'center');
+    for (let t = 0; t <= journey.duration + 1e-9; t += tickEvery) drawRichText(context, String(t), toX(t), y + height + 14, tickInk, 10, 'center');
     if (!hasRun) {
-      drawRichText(context, 'press RUN', x + width / 2, y + height / 2, palette.muted, 12, 'center');
+      drawRichText(context, 'press RUN', x + width / 2, y + height / 2, tickInk, 12, 'center');
       return;
     }
     const until = time.current;
     context.beginPath();
     context.moveTo(toX(0), toY(0));
     for (let i = 0; i <= CURVE_POINTS; i++) context.lineTo(toX((until * i) / CURVE_POINTS), toY(graph.curve((until * i) / CURVE_POINTS)));
-    if (graph.shade) {
+    if (graph.shade && isTeaching) {
       context.lineTo(toX(until), toY(0));
       context.closePath();
       context.fillStyle = 'rgba(120, 217, 247, 0.25)';
@@ -79,9 +101,10 @@ export const MotionGraphsLab = () => {
       if (i) context.lineTo(toX(t), toY(graph.curve(t)));
       else context.moveTo(toX(t), toY(graph.curve(t)));
     }
-    context.strokeStyle = graph.color;
-    context.lineWidth = 2.5;
+    context.strokeStyle = isTeaching ? graph.color : EXAM_INK;
+    context.lineWidth = isTeaching ? 2.5 : STROKE_PX;
     context.stroke();
+    if (!isTeaching) return;
     context.beginPath();
     context.arc(toX(until), toY(graph.curve(until)), 4.5, 0, Math.PI * 2);
     context.fillStyle = palette.ink;
@@ -108,22 +131,31 @@ export const MotionGraphsLab = () => {
     const right = width - 30;
     const trackX = (x: number) => left + ((x - xMin) / (xMax - xMin)) * (right - left);
     const isStacked = width < NARROW_WIDTH_PX;
-    line(context, left, TRACK_Y, right, TRACK_Y, palette.axis, 2);
+    const trackInk = isTeaching ? palette.axis : EXAM_INK;
+    const textInk = isTeaching ? palette.muted : EXAM_INK;
+    line(context, left, TRACK_Y, right, TRACK_Y, trackInk, isTeaching ? 2 : STROKE_PX);
     const tickStep = nice((xMax - xMin) / (isStacked ? 4 : 8));
     for (let x = Math.ceil(xMin / tickStep) * tickStep; x <= xMax; x += tickStep) {
-      line(context, trackX(x), TRACK_Y, trackX(x), TRACK_Y + 6, palette.axis, 1);
-      drawRichText(context, `${fmt(x, 2)} m`, trackX(x), TRACK_Y + 20, palette.muted, 10, 'center');
+      line(context, trackX(x), TRACK_Y, trackX(x), TRACK_Y + 6, trackInk, 1);
+      drawRichText(context, `${fmt(x, 2)} m`, trackX(x), TRACK_Y + 20, textInk, 10, 'center');
     }
-    line(context, trackX(0), TRACK_Y - 40, trackX(0), TRACK_Y, palette.orange, 1, [3, 4]);
-    drawRichText(context, 'start', trackX(0) + 4, TRACK_Y - 32, palette.orange, 10);
+    const startInk = isTeaching ? palette.orange : EXAM_INK;
+    line(context, trackX(0), TRACK_Y - 40, trackX(0), TRACK_Y, startInk, 1, [3, 4]);
+    drawRichText(context, 'start', trackX(0) + 4, TRACK_Y - 32, startInk, 10);
 
     const t = time.current;
     const roverX = trackX(positionAt(journey, t));
     const v = velocityAt(journey, t);
-    context.fillStyle = palette.blue;
     context.beginPath();
     context.roundRect(roverX - 17, TRACK_Y - 22, 34, 15, 4);
-    context.fill();
+    if (isTeaching) {
+      context.fillStyle = palette.blue;
+      context.fill();
+    } else {
+      context.strokeStyle = EXAM_INK;
+      context.lineWidth = STROKE_PX;
+      context.stroke();
+    }
     context.fillStyle = palette.ink;
     for (const wheel of [roverX - 10, roverX + 10]) {
       context.beginPath();
@@ -132,12 +164,14 @@ export const MotionGraphsLab = () => {
     }
     const scale = Math.min(7, (width - 80) / 60);
     if (Math.abs(v) > 0.05) {
-      arrow(context, roverX, TRACK_Y - 34, roverX + v * scale, TRACK_Y - 34, palette.blue, 2.5, 8);
-      drawRichText(context, 'v', roverX + v * scale + Math.sign(v) * 8, TRACK_Y - 30, palette.blue, 11, 'center');
+      if (isTeaching) arrow(context, roverX, TRACK_Y - 34, roverX + v * scale, TRACK_Y - 34, palette.blue, 2.5, 8);
+      else examArrow(context, roverX, TRACK_Y - 34, roverX + v * scale, TRACK_Y - 34);
+      drawRichText(context, 'v', roverX + v * scale + Math.sign(v) * (isTeaching ? 8 : LABEL_GAP_PX), TRACK_Y - 30, isTeaching ? palette.blue : EXAM_INK, 11, 'center');
     }
     if (a !== 0) {
-      arrow(context, roverX, TRACK_Y - 48, roverX + a * scale * 3, TRACK_Y - 48, palette.orange, 2, 7);
-      drawRichText(context, 'a', roverX + a * scale * 3 + Math.sign(a) * 8, TRACK_Y - 44, palette.orange, 11, 'center');
+      if (isTeaching) arrow(context, roverX, TRACK_Y - 48, roverX + a * scale * 3, TRACK_Y - 48, palette.orange, 2, 7);
+      else examArrow(context, roverX, TRACK_Y - 48, roverX + a * scale * 3, TRACK_Y - 48);
+      drawRichText(context, 'a', roverX + a * scale * 3 + Math.sign(a) * (isTeaching ? 8 : LABEL_GAP_PX), TRACK_Y - 44, isTeaching ? palette.orange : EXAM_INK, 11, 'center');
     }
 
     const velocities = [vi, velocityAt(journey, duration), 0];
@@ -152,9 +186,9 @@ export const MotionGraphsLab = () => {
     const vPad = (vHigh - vLow) * 0.1;
     const dPad = (dHigh - dLow) * 0.1;
     const graphs: Graph[] = [
-      { title: isStacked ? 'd (m) · gradient = velocity' : 'd (m) · gradient = v', curve: (at) => positionAt(journey, at), low: dLow - dPad, high: dHigh + dPad, color: palette.blue, shade: false },
-      { title: isStacked ? 'v (m s⁻¹) · gradient = acceleration' : 'v (m s⁻¹) · gradient = a', curve: (at) => velocityAt(journey, at), low: vLow - vPad, high: vHigh + vPad, color: palette.orange, shade: isShaded },
-      { title: isStacked ? 'a (m s⁻²) · area = change in v' : 'a (m s⁻²)', curve: () => a, low: Math.min(0, a) - 1, high: Math.max(0, a) + 1, color: palette.green, shade: false },
+      { title: isStacked ? 'd (m) · gradient = velocity' : 'd (m) · gradient = v', label: 'd (m)', curve: (at) => positionAt(journey, at), low: dLow - dPad, high: dHigh + dPad, color: palette.blue, shade: false },
+      { title: isStacked ? 'v (m s⁻¹) · gradient = acceleration' : 'v (m s⁻¹) · gradient = a', label: 'v (m s⁻¹)', curve: (at) => velocityAt(journey, at), low: vLow - vPad, high: vHigh + vPad, color: palette.orange, shade: isShaded },
+      { title: isStacked ? 'a (m s⁻²) · area = change in v' : 'a (m s⁻²)', label: 'a (m s⁻²)', curve: () => a, low: Math.min(0, a) - 1, high: Math.max(0, a) + 1, color: palette.green, shade: false },
     ];
     if (isStacked) {
       const graphHeight = (height - GRAPHS_TOP - 120) / 3;
@@ -185,6 +219,7 @@ export const MotionGraphsLab = () => {
         onReadout={() => setShownTime(time.current)}
       />
       <ControlBar>
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <Typography sx={{ gridColumn: '1 / -1', fontSize: 12, color: 'text.secondary' }}>t = {shown.toFixed(2)} s</Typography>
         <SliderControl label="Starting velocity, vᵢ" value={vi} text={`${signed(vi, 0, true)} m s⁻¹`} min={-10} max={15} step={1} onChange={(next) => change({ ...journey, vi: next })} />
         <SliderControl label="Acceleration, a" value={a} text={`${signed(a, 1, true)} m s⁻²`} min={-4} max={4} step={0.5} onChange={(next) => change({ ...journey, a: next })} />

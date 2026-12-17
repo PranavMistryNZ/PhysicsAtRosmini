@@ -9,6 +9,8 @@ import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { impact, type Landing } from './impulseMaths';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
+import { TeachingToggle } from '../../../simulation/TeachingToggle';
+import { drawArrowLabel, EXAM_INK, examArrow, examAxes, STROKE_PX, TEACHING_TOGGLE_LABEL } from './mechanicsStyle';
 
 const GRAPH_SECONDS = 0.45;
 const CURVE_POINTS = 100;
@@ -18,6 +20,7 @@ const APPROACH_SECONDS = 0.6;
 const HIT_SECONDS = 1.2;
 const DROP = 44;
 const POD = { width: 52, height: 40 };
+const EXAM_ARROW_PX = 30;
 
 type PodFrame = {
   readonly width: number;
@@ -31,11 +34,12 @@ type PodFrame = {
   readonly settle: number;
   readonly bounces: boolean;
   readonly isFalling: boolean;
+  readonly isTeaching: boolean;
 };
 
 /** The cushion squashes as the pod pushes into it, then springs back; the graph is to scale, this is slow motion. */
 const drawPod = (context: CanvasRenderingContext2D, frame: PodFrame) => {
-  const { width, height, mass, speed, contact, played, approach, revealed, settle } = frame;
+  const { width, height, mass, speed, contact, played, approach, revealed, settle, isTeaching } = frame;
   const centre = width / 2 + 10;
   const ground = height - 50;
   const cushion = 8 + contact * 160;
@@ -44,14 +48,24 @@ const drawPod = (context: CanvasRenderingContext2D, frame: PodFrame) => {
   const lift = played < APPROACH_SECONDS ? DROP * (1 - approach) : frame.bounces ? DROP * 0.25 * settle : 0;
   const top = ground - cushionHeight - lift - POD.height;
 
-  line(context, 14, ground, width + 6, ground, palette.axis, 3);
+  line(context, 14, ground, width + 6, ground, isTeaching ? palette.axis : EXAM_INK, isTeaching ? 3 : STROKE_PX);
   context.fillStyle = palette.grid;
-  context.strokeStyle = palette.cyan;
-  context.lineWidth = 1.5;
+  context.strokeStyle = isTeaching ? palette.cyan : EXAM_INK;
+  context.lineWidth = isTeaching ? 1.5 : STROKE_PX;
   context.beginPath();
   context.roundRect(centre - 45, ground - cushionHeight, 90, cushionHeight, 6);
-  context.fill();
+  if (isTeaching) context.fill();
   context.stroke();
+
+  if (!isTeaching) {
+    context.beginPath();
+    context.roundRect(centre - POD.width / 2, top, POD.width, POD.height, 8);
+    context.stroke();
+    examArrow(context, centre, top + POD.height / 2, centre, top + POD.height + EXAM_ARROW_PX);
+    drawArrowLabel(context, 'v', centre, top + POD.height / 2, 0, 1, POD.height / 2 + EXAM_ARROW_PX);
+    return;
+  }
+
   if (cushionHeight > 22) drawRichText(context, '​cushion', centre, ground - cushionHeight / 2 + 4, palette.cyan, 10, 'center');
   if (frame.isFalling && played < APPROACH_SECONDS) for (const offset of [-20, 0, 20]) line(context, centre + offset, top - 8, centre + offset, top - 20, palette.muted, 2);
   context.fillStyle = palette.red;
@@ -74,6 +88,7 @@ export const ImpulseLab = () => {
   const [contact, setContact] = useState(0.15);
   const [landing, setLanding] = useState<Landing>('stop');
   const [isPlaying, setIsPlaying] = useState(true);
+  const [isTeaching, setIsTeaching] = useState(true);
   const played = useRef(0);
   const result = impact(mass, speed, contact, landing);
 
@@ -93,16 +108,13 @@ export const ImpulseLab = () => {
     const approach = Math.min(1, played.current / APPROACH_SECONDS);
     const settle = Math.min(1, Math.max(0, (played.current - APPROACH_SECONDS - HIT_SECONDS) / (REPLAY_SECONDS - APPROACH_SECONDS - HIT_SECONDS)));
     const sideWidth = width < NARROW_PX ? 0 : Math.min(170, width * 0.2);
-    if (sideWidth) drawPod(context, { width: sideWidth, height, mass, speed, contact, played: played.current, approach, revealed, settle, bounces: landing === 'bounce', isFalling: isPlaying });
+    if (sideWidth) drawPod(context, { width: sideWidth, height, mass, speed, contact, played: played.current, approach, revealed, settle, bounces: landing === 'bounce', isFalling: isPlaying, isTeaching });
     const reference = (Math.PI / 2) * (result.dp / 0.05);
     const step = nice((reference * 1.25) / 5);
     const yMax = step * 5;
-    const { toX, toY } = plotFrame(
-      context,
-      { x: sideWidth + 70, y: 40, width: width - sideWidth - 100, height: height - 90 },
-      { xMin: 0, xMax: GRAPH_SECONDS, yMin: 0, yMax },
-      { y: 'F (N)', x: 't (s)', formatY: (value) => fmt(value, 2) },
-    );
+    const area = { x: sideWidth + 70, y: 40, width: width - sideWidth - 100, height: height - 90 };
+    const range = { xMin: 0, xMax: GRAPH_SECONDS, yMin: 0, yMax };
+    const { toX, toY } = isTeaching ? plotFrame(context, area, range, { y: 'F (N)', x: 't (s)', formatY: (value) => fmt(value, 2) }) : examAxes(context, area, range, { y: 'F (N)', x: 't (s)' });
     const until = revealed * contact;
     context.beginPath();
     for (let i = 0; i <= CURVE_POINTS; i++) {
@@ -111,12 +123,14 @@ export const ImpulseLab = () => {
       if (i) context.lineTo(toX(t), y);
       else context.moveTo(toX(t), y);
     }
-    context.strokeStyle = palette.cyan;
-    context.lineWidth = 2.5;
+    context.strokeStyle = isTeaching ? palette.cyan : EXAM_INK;
+    context.lineWidth = isTeaching ? 2.5 : STROKE_PX;
     context.stroke();
     if (revealed < 1) return;
 
-    line(context, toX(0), toY(Math.min(result.average, yMax)), toX(contact), toY(Math.min(result.average, yMax)), palette.orange, 2, [6, 4]);
+    line(context, toX(0), toY(Math.min(result.average, yMax)), toX(contact), toY(Math.min(result.average, yMax)), isTeaching ? palette.orange : EXAM_INK, isTeaching ? 2 : STROKE_PX, [6, 4]);
+    if (!isTeaching) return;
+
     if (result.peak > yMax) drawRichText(context, `peak off scale: ${fmt(result.peak)} N`, toX(contact) + 8, 52, palette.red, 11);
     else drawRichText(context, `average F = ${fmt(result.average)} N`, toX(contact) + 8, toY(result.average) + 4, palette.orange, 11);
     drawRichText(context, `area = Δp = ${fmt(result.dp)} N s`, sideWidth + 80, height - 20, palette.cyan, 11);
@@ -142,6 +156,7 @@ export const ImpulseLab = () => {
         <Typography sx={{ gridColumn: '1 / -1', fontSize: 12, color: 'text.secondary' }}>
           {isPlaying ? 'SLOW MOTION' : 'IMPACT ANALYSIS'} · Δt = {contact.toFixed(3)} s
         </Typography>
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <SliderControl label="Pod mass" value={mass} text={`${mass} kg`} min={10} max={150} step={5} onChange={(next) => { setMass(next); replay(); }} />
         <SliderControl label="Impact speed" value={speed} text={`${speed} m s⁻¹`} min={1} max={25} step={1} onChange={(next) => { setSpeed(next); replay(); }} />
         <SliderControl label="Stopping time, Δt" value={contact} text={`${contact.toFixed(3)} s`} min={0.01} max={0.4} step={0.01} onChange={(next) => { setContact(next); replay(); }} />

@@ -10,6 +10,8 @@ import { drawGrip } from '../../../simulation/grip';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { TeachingToggle } from '../../../simulation/TeachingToggle';
+import { angleArc, EXAM_INK, examArrow, LABEL_TEXT_PX, STROKE_PX, TEACHING_TOGGLE_LABEL } from './mechanicsStyle';
 import { rampForces, rampNote, SLOPE_LENGTH } from './rampMaths';
 import { clamp } from './signed';
 
@@ -25,6 +27,7 @@ export const RampLab = () => {
   const [mass, setMass] = useState(4);
   const [friction, setFriction] = useState(0.2);
   const [showComponents, setShowComponents] = useState(true);
+  const [isTeaching, setIsTeaching] = useState(true);
   const [, setTick] = useState(0);
   const run = useRef<Run>({ distance: 0, speed: 0, isRunning: false });
   const geometry = useRef<Geometry | null>(null);
@@ -69,23 +72,26 @@ export const RampLab = () => {
     const x1 = x0 + slopePixels * dx;
     const y1 = y0 + slopePixels * dy;
 
+    const outline = isTeaching ? palette.axis : EXAM_INK;
     context.fillStyle = palette.grid;
-    context.strokeStyle = palette.axis;
-    context.lineWidth = 2;
+    context.strokeStyle = outline;
+    context.lineWidth = isTeaching ? 2 : STROKE_PX;
     context.beginPath();
     context.moveTo(x0, y0);
     context.lineTo(x1, y1);
     context.lineTo(x0, y1);
     context.closePath();
-    context.fill();
+    if (isTeaching) context.fill();
     context.stroke();
-    line(context, x0 - 10, y1, x1 + 30, y1, palette.axis, 1);
-    context.strokeStyle = palette.muted;
-    context.lineWidth = 1.5;
-    context.beginPath();
-    context.arc(x1, y1, 34, Math.PI, Math.PI + theta);
-    context.stroke();
-    drawRichText(context, `θ = ${angle}°`, x1 - 96, y1 - 7, palette.ink, 11);
+    line(context, x0 - 10, y1, x1 + 30, y1, outline, isTeaching ? 1 : STROKE_PX);
+    if (isTeaching) {
+      context.strokeStyle = palette.muted;
+      context.lineWidth = 1.5;
+      context.beginPath();
+      context.arc(x1, y1, 34, Math.PI, Math.PI + theta);
+      context.stroke();
+      drawRichText(context, `θ = ${angle}°`, x1 - 96, y1 - 7, palette.ink, 11);
+    } else angleArc(context, x1, y1, Math.PI, Math.PI + theta, `${angle}°`);
 
     const nx = Math.sin(theta);
     const ny = -Math.cos(theta);
@@ -96,27 +102,30 @@ export const RampLab = () => {
     context.translate(px, py);
     context.rotate(theta);
     context.fillStyle = palette.background;
-    context.strokeStyle = palette.ink;
-    context.lineWidth = 2;
+    context.strokeStyle = isTeaching ? palette.ink : EXAM_INK;
+    context.lineWidth = isTeaching ? 2 : STROKE_PX;
     context.fillRect(-BLOCK_SIZE / 2, -BLOCK_SIZE / 2, BLOCK_SIZE, BLOCK_SIZE);
     context.strokeRect(-BLOCK_SIZE / 2, -BLOCK_SIZE / 2, BLOCK_SIZE, BLOCK_SIZE);
     context.restore();
     geometry.current = { x0, y0, x1, y1, px, py };
     drawGrip(context, x0, y0);
-    drawRichText(context, 'drag the top corner ● to tilt the ramp · click the block to release it', 14, height - 10, palette.muted, 9);
+    drawRichText(context, 'drag the top corner ● to tilt the ramp · click the block to release it', 14, height - 10, isTeaching ? palette.muted : EXAM_INK, 9);
 
     const ks = WEIGHT_PIXELS / weight;
-    arrow(context, px, py, px, py + weight * ks, palette.orange, 3.5, 11);
-    drawRichText(context, `mg ${fmt(weight, 3)} N`, px + 6, py + weight * ks + 14, palette.orange, 11);
-    arrow(context, px, py, px + nx * into * ks, py + ny * into * ks, palette.green, 3.5, 11);
-    drawRichText(context, `N ${fmt(into, 3)} N`, px + nx * into * ks + 6, py + ny * into * ks - 4, palette.green, 11);
+    const forceArrow = (x2: number, y2: number, color: string) => (isTeaching ? arrow(context, px, py, x2, y2, color, 3.5, 11) : examArrow(context, px, py, x2, y2));
+    const tag = (teachingText: string, examText: string, x: number, y: number, color: string, align?: 'left' | 'right') =>
+      drawRichText(context, isTeaching ? teachingText : examText, x, y, isTeaching ? color : EXAM_INK, isTeaching ? 11 : LABEL_TEXT_PX, align);
+    forceArrow(px, py + weight * ks, palette.orange);
+    tag(`mg ${fmt(weight, 3)} N`, 'F_g', px + 6, py + weight * ks + 14, palette.orange);
+    forceArrow(px + nx * into * ks, py + ny * into * ks, palette.green);
+    tag(`N ${fmt(into, 3)} N`, 'F_N', px + nx * into * ks + 6, py + ny * into * ks - 4, palette.green);
     if (held > 0.05) {
-      arrow(context, px, py, px - dx * held * ks, py - dy * held * ks, palette.pink, 3.5, 11);
+      forceArrow(px - dx * held * ks, py - dy * held * ks, palette.pink);
       const labelX = px - dx * held * ks - 6;
-      const fits = labelX > 120;
-      drawRichText(context, `friction ${fmt(held, 3)} N`, fits ? labelX : 4, py - dy * held * ks - 22, palette.pink, 11, fits ? 'right' : 'left');
+      const fits = labelX > 120 || !isTeaching;
+      tag(`friction ${fmt(held, 3)} N`, 'F_f', fits ? labelX : 4, py - dy * held * ks - (isTeaching ? 22 : 8), palette.pink, fits ? 'right' : 'left');
     }
-    if (showComponents) {
+    if (isTeaching && showComponents) {
       context.save();
       context.globalAlpha = 0.65;
       arrow(context, px, py, px + dx * along * ks, py + dy * along * ks, palette.orange, 2.5, 9);
@@ -127,7 +136,7 @@ export const RampLab = () => {
       const fits = labelX > 60;
       drawRichText(context, 'mg cos θ', fits ? labelX : px - nx * into * ks + 10, py - ny * into * ks + (fits ? 4 : 16), palette.orange, 10, fits ? 'right' : 'left');
     }
-    if (!isNarrow) {
+    if (isTeaching && !isNarrow) {
       const tx = width * 0.8;
       const ty = height * 0.2;
       const kk = Math.min(1.6, (height * 0.55) / 100) * ks;
@@ -150,7 +159,7 @@ export const RampLab = () => {
       context.stroke();
       drawRichText(context, 'θ', tx + 8, ty + weight * kk - 32, palette.ink, 11);
     }
-    drawRichText(context, slides ? `SLIDING · v = ${fmt(run.current.speed, 3)} m s⁻¹` : 'STAYS PUT: friction can hold it', 14, 22, slides ? palette.red : palette.green, 12);
+    if (isTeaching) drawRichText(context, slides ? `SLIDING · v = ${fmt(run.current.speed, 3)} m s⁻¹` : 'STAYS PUT: friction can hold it', 14, 22, slides ? palette.red : palette.green, 12);
   };
 
   const pointerPoint = (event: PointerEvent<HTMLCanvasElement>) => {
@@ -212,6 +221,7 @@ export const RampLab = () => {
             Show components
           </ToggleButton>
         </div>
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <Readout>
           Net force down slope <strong>{fmt(forces.net, 3)} N</strong> · Acceleration <strong>{fmt(forces.acceleration, 3)} m s⁻²</strong> · Along slope, mg sin θ <strong>{fmt(forces.along, 3)} N</strong> · Into slope, mg cos θ{' '}
           <strong>{fmt(forces.into, 3)} N</strong> · Friction <strong>{fmt(forces.friction, 3)} N</strong>

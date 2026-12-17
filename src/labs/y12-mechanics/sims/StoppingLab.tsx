@@ -10,6 +10,8 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
+import { TeachingToggle } from '../../../simulation/TeachingToggle';
+import { dimensionLine, EXAM_INK, STROKE_PX, TEACHING_TOGGLE_LABEL } from './mechanicsStyle';
 import { DECELERATION, distanceAt, hitSpeed, speedAt, stopOf, toKmh, type Road } from './stoppingMaths';
 
 const ROADS = [
@@ -36,6 +38,7 @@ export const StoppingLab = () => {
   const [gap, setGap] = useState(40);
   const [road, setRoad] = useState<Road>('dry');
   const [isRunning, setIsRunning] = useState(false);
+  const [isTeaching, setIsTeaching] = useState(true);
   const [shownTime, setShownTime] = useState(0);
   const time = useRef(0);
   const geometry = useRef<Geometry | null>(null);
@@ -81,39 +84,47 @@ export const StoppingLab = () => {
     const toX = (metres: number) => ROAD_LEFT + (metres / roadLength) * (right - ROAD_LEFT);
     const laneY = isNarrow ? 92 : 100;
 
-    context.fillStyle = palette.grid;
-    context.fillRect(ROAD_LEFT - 44, laneY - 24, right - ROAD_LEFT + 44, 48);
-    line(context, ROAD_LEFT - 44, laneY, right, laneY, palette.axis, 1, [10, 10]);
-    const step = nice(roadLength / 8);
-    for (let m = 0; m <= roadLength; m += step) {
-      line(context, toX(m), laneY + 24, toX(m), laneY + 30, palette.axis, 1);
-      drawRichText(context, `${m} m`, toX(m), laneY + 42, palette.muted, 9, 'center');
+    const ink = isTeaching ? palette.ink : EXAM_INK;
+    const strokePx = isTeaching ? 2 : STROKE_PX;
+    if (isTeaching) {
+      context.fillStyle = palette.grid;
+      context.fillRect(ROAD_LEFT - 44, laneY - 24, right - ROAD_LEFT + 44, 48);
+      line(context, ROAD_LEFT - 44, laneY, right, laneY, palette.axis, 1, [10, 10]);
+      const step = nice(roadLength / 8);
+      for (let m = 0; m <= roadLength; m += step) {
+        line(context, toX(m), laneY + 24, toX(m), laneY + 30, palette.axis, 1);
+        drawRichText(context, `${m} m`, toX(m), laneY + 42, palette.muted, 9, 'center');
+      }
+      context.fillStyle = 'rgba(255,170,60,.22)';
+      context.fillRect(toX(0), laneY - 24, toX(stop.thinking) - toX(0), 48);
+      context.fillStyle = 'rgba(255,90,90,.2)';
+      context.fillRect(toX(stop.thinking), laneY - 24, toX(stop.stopping) - toX(stop.thinking), 48);
+      drawRichText(context, `thinking ${fmt(stop.thinking, 3)} m`, toX(0), laneY - 44, palette.yellow, 10);
+      drawRichText(context, `braking ${fmt(stop.braking, 3)} m`, toX(stop.thinking), laneY - 30, palette.orange, 10);
+    } else {
+      line(context, ROAD_LEFT - 44, laneY + 24, right, laneY + 24, EXAM_INK, STROKE_PX);
+      dimensionLine(context, toX(0), toX(stop.thinking), laneY + 44, `${fmt(stop.thinking, 3)} m`);
+      dimensionLine(context, toX(stop.thinking), toX(stop.stopping), laneY + 44, `${fmt(stop.braking, 3)} m`);
     }
-    context.fillStyle = 'rgba(255,170,60,.22)';
-    context.fillRect(toX(0), laneY - 24, toX(stop.thinking) - toX(0), 48);
-    context.fillStyle = 'rgba(255,90,90,.2)';
-    context.fillRect(toX(stop.thinking), laneY - 24, toX(stop.stopping) - toX(stop.thinking), 48);
-    drawRichText(context, `thinking ${fmt(stop.thinking, 3)} m`, toX(0), laneY - 44, palette.yellow, 10);
-    drawRichText(context, `braking ${fmt(stop.braking, 3)} m`, toX(stop.thinking), laneY - 30, palette.orange, 10);
 
-    context.fillStyle = palette.red;
+    context.fillStyle = isTeaching ? palette.red : ink;
     context.fillRect(toX(gap) - 4, laneY - 20, 8, 40);
-    drawRichText(context, 'obstacle', toX(gap), laneY + 62, palette.red, 10, 'center');
+    drawRichText(context, 'obstacle', toX(gap), laneY + 62, isTeaching ? palette.red : EXAM_INK, 10, 'center');
     const carX = toX(travelled);
     context.fillStyle = palette.background;
-    context.strokeStyle = isCrashed ? palette.red : palette.ink;
-    context.lineWidth = 2;
+    context.strokeStyle = isCrashed && isTeaching ? palette.red : ink;
+    context.lineWidth = strokePx;
     context.beginPath();
     context.roundRect(carX - CAR_WIDTH, laneY - 12, CAR_WIDTH, 24, 5);
     context.fill();
     context.stroke();
-    if (t > stop.reaction && speedAt(stop, t) > 0.01) {
+    if (isTeaching && t > stop.reaction && speedAt(stop, t) > 0.01) {
       context.fillStyle = palette.red;
       context.fillRect(carX - CAR_WIDTH - 2, laneY - 8, 3, 16);
     }
     geometry.current = { left: ROAD_LEFT, right, roadLength, laneY, gapX: toX(gap), carX };
     drawGrip(context, toX(gap), laneY - 26);
-    drawRichText(context, 'drag the obstacle · click the car to start', right, laneY - 44, palette.muted, 9, 'right');
+    drawRichText(context, 'drag the obstacle · click the car to start', right, laneY - 44, isTeaching ? palette.muted : EXAM_INK, 9, 'right');
 
     const graphTop = laneY + 84;
     const graphHeight = height - graphTop - 40;
@@ -122,33 +133,39 @@ export const StoppingLab = () => {
     const maxSpeed = stop.speed * 1.15;
     const toT = (seconds: number) => ROAD_LEFT + (seconds / maxTime) * (graphRight - ROAD_LEFT);
     const toV = (speed: number) => graphTop + graphHeight - (speed / maxSpeed) * graphHeight;
-    context.fillStyle = palette.grid;
-    context.fillRect(ROAD_LEFT, graphTop, graphRight - ROAD_LEFT, graphHeight);
-    context.strokeStyle = palette.axis;
-    context.lineWidth = 1;
+    context.strokeStyle = isTeaching ? palette.axis : EXAM_INK;
+    context.lineWidth = isTeaching ? 1 : STROKE_PX;
+    if (isTeaching) {
+      context.fillStyle = palette.grid;
+      context.fillRect(ROAD_LEFT, graphTop, graphRight - ROAD_LEFT, graphHeight);
+    }
     context.strokeRect(ROAD_LEFT, graphTop, graphRight - ROAD_LEFT, graphHeight);
-    context.fillStyle = 'rgba(255,170,60,.3)';
-    context.fillRect(toT(0), toV(stop.speed), toT(stop.reaction) - toT(0), toV(0) - toV(stop.speed));
-    context.fillStyle = 'rgba(255,90,90,.28)';
-    context.beginPath();
-    context.moveTo(toT(stop.reaction), toV(stop.speed));
-    context.lineTo(toT(stop.totalTime), toV(0));
-    context.lineTo(toT(stop.reaction), toV(0));
-    context.closePath();
-    context.fill();
-    context.strokeStyle = palette.blue;
-    context.lineWidth = 2.5;
+    if (isTeaching) {
+      context.fillStyle = 'rgba(255,170,60,.3)';
+      context.fillRect(toT(0), toV(stop.speed), toT(stop.reaction) - toT(0), toV(0) - toV(stop.speed));
+      context.fillStyle = 'rgba(255,90,90,.28)';
+      context.beginPath();
+      context.moveTo(toT(stop.reaction), toV(stop.speed));
+      context.lineTo(toT(stop.totalTime), toV(0));
+      context.lineTo(toT(stop.reaction), toV(0));
+      context.closePath();
+      context.fill();
+    }
+    context.strokeStyle = isTeaching ? palette.blue : EXAM_INK;
+    context.lineWidth = isTeaching ? 2.5 : STROKE_PX;
     context.beginPath();
     context.moveTo(toT(0), toV(stop.speed));
     context.lineTo(toT(stop.reaction), toV(stop.speed));
     context.lineTo(toT(stop.totalTime), toV(0));
     context.stroke();
-    drawRichText(context, 'v (m s⁻¹)', ROAD_LEFT, graphTop - 5, palette.ink, 10);
+    drawRichText(context, 'v (m s⁻¹)', ROAD_LEFT, graphTop - 5, ink, 10);
+    drawRichText(context, 't (s) →', graphRight, graphTop + graphHeight + 28, isTeaching ? palette.muted : EXAM_INK, 10, 'right');
+    if (!isTeaching) return;
+
     drawRichText(context, fmt(stop.speed, 3), ROAD_LEFT - 4, toV(stop.speed) + 4, palette.muted, 9, 'right');
     drawRichText(context, '0', ROAD_LEFT - 4, toV(0) + 4, palette.muted, 9, 'right');
     drawRichText(context, 'area = thinking distance', toT(stop.reaction / 2), toV(stop.speed / 2), palette.yellow, 10, 'center');
     if (toT(stop.totalTime) - toT(stop.reaction) > 120) drawRichText(context, 'area = braking distance', toT(stop.reaction) + (toT(stop.totalTime) - toT(stop.reaction)) * 0.38, toV(0) - 10, palette.orange, 10, 'center');
-    drawRichText(context, 't (s) →', graphRight, graphTop + graphHeight + 28, palette.muted, 10, 'right');
     drawRichText(context, `${fmt(stop.reaction, 2)} s`, toT(stop.reaction), graphTop + graphHeight + 14, palette.yellow, 9, 'center');
     drawRichText(context, `${fmt(stop.totalTime, 3)} s`, toT(stop.totalTime), graphTop + graphHeight + 14, palette.orange, 9, 'center');
     if (t > 0) {
@@ -228,6 +245,7 @@ export const StoppingLab = () => {
           <Button variant="contained" onClick={() => { reset(); go(); }}>HAZARD!</Button>
           <Button variant="outlined" onClick={reset}>Reset</Button>
         </div>
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <SegmentedControl label="Driver" value={String(reaction)} options={DRIVER_OPTIONS} onChange={(seconds) => change(() => setReaction(Number(seconds)))} />
         <Typography role="status" sx={{ gridColumn: '1 / -1', fontSize: 13, color: hitAt ? 'error.main' : 'success.main' }}>
           {hitAt ? `The car cannot stop in ${gap} m. It hits the obstacle at ${fmt(toKmh(hit), 3)} km/h (${fmt(hit, 3)} m s⁻¹).` : `Stops ${fmt(gap - stop.stopping, 3)} m before the obstacle.`}

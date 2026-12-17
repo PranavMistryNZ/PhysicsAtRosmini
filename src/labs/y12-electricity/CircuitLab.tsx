@@ -14,10 +14,10 @@ import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { texNumber } from '../../simulation/texNumber';
-import { resistorThicknessPx } from './circuitStyle';
+import { resistorThicknessPx, TEACHING_TOGGLE_LABEL } from './circuitStyle';
 import { flowDots } from './flowDots';
 import { drawAmmeterSlot, drawResistor, drawSupply, junction, labelResistor, resistorLengthPx, strokeWire } from './meterDrawing';
-import { TeachingToggle } from './TeachingToggle';
+import { TeachingToggle } from '../../simulation/TeachingToggle';
 import { CIRCUIT_LAYOUT_OPTIONS, MAX_RESISTANCE_OHMS, MAX_SUPPLY_VOLTS, MIN_RESISTANCE_OHMS, MIN_SUPPLY_VOLTS, isCircuitLayout, solveCircuit, withResistance, type CircuitLayout, type Resistances } from './circuits';
 
 const DEFAULT_VOLTS = 12;
@@ -165,7 +165,7 @@ export const CircuitLab = () => {
             onChange={(next) => setResistances((all) => withResistance(all, index, next))}
           />
         ))}
-        <TeachingToggle isOn={isTeaching} onChange={setIsTeaching} />
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <Readout>
           Total resistance <strong>{fmt(totalResistance)} Ω</strong> · Supply current <strong>{fmt(current)} A</strong> · Total power <strong>{fmt(volts * current)} W</strong>
         </Readout>

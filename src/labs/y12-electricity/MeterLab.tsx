@@ -10,7 +10,7 @@ import { drawRichText } from '../../simulation/richText';
 import { SegmentedControl } from '../../simulation/SegmentedControl';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { MAX_RESISTANCE_OHMS, MAX_SUPPLY_VOLTS, MIN_RESISTANCE_OHMS, MIN_SUPPLY_VOLTS } from './circuits';
-import { METER_RADIUS_PX, VOLTMETER_DROP_PX, terminalOffsetPx } from './circuitStyle';
+import { METER_RADIUS_PX, VOLTMETER_DROP_PX, terminalOffsetPx, TEACHING_TOGGLE_LABEL } from './circuitStyle';
 import {
   ammeterColor,
   drawAmmeterSlot,
@@ -29,7 +29,7 @@ import {
   voltmeterRight,
 } from './meterDrawing';
 import { formatReading, solveMeters, type AmmeterSite, type MeterLayout, type Ohms, type VoltmeterSite } from './meters';
-import { TeachingToggle } from './TeachingToggle';
+import { TeachingToggle } from '../../simulation/TeachingToggle';
 
 const DEFAULT_VOLTS = 12;
 const DEFAULT_OHMS: Ohms = [4, 8];
@@ -239,7 +239,7 @@ export const MeterLab = () => {
         ))}
         <SiteChecks label="Ammeters (in series)" options={ammeterOptions} selected={ammeters} onToggle={(site) => setChosenAmmeters((all) => toggled(all, site))} />
         <SiteChecks label="Voltmeters (across)" options={voltmeterOptions} selected={voltmeters} onToggle={(site) => setChosenVoltmeters((all) => toggled(all, site))} />
-        <TeachingToggle isOn={isTeaching} onChange={setIsTeaching} />
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <FormControlLabel
           sx={{ gridColumn: '1 / -1', m: 0 }}
           label="Show the wrong ways to connect a meter"

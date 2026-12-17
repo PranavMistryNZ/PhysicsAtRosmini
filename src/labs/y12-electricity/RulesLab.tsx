@@ -11,7 +11,7 @@ import { fmt } from '../../simulation/format';
 import { SegmentedControl } from '../../simulation/SegmentedControl';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { MAX_RESISTANCE_OHMS, MAX_SUPPLY_VOLTS, MIN_RESISTANCE_OHMS, MIN_SUPPLY_VOLTS, solveCircuit, withResistance, type Resistances } from './circuits';
-import { VOLTMETER_DROP_PX } from './circuitStyle';
+import { VOLTMETER_DROP_PX, TEACHING_TOGGLE_LABEL } from './circuitStyle';
 import {
   ARROW_DISTANCE_PX,
   drawAmmeterSlot,
@@ -28,7 +28,7 @@ import {
   voltmeterRight,
 } from './meterDrawing';
 import { formatReading } from './meters';
-import { TeachingToggle } from './TeachingToggle';
+import { TeachingToggle } from '../../simulation/TeachingToggle';
 
 type RulesLayout = 'series' | 'parallel';
 
@@ -157,7 +157,7 @@ export const RulesLab = () => {
             onChange={(next) => setOhms((all) => withResistance(all, index, next))}
           />
         ))}
-        <TeachingToggle isOn={isTeaching} onChange={setIsTeaching} />
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <Readout>
           Total resistance <strong>{fmt(totalResistance)} Ω</strong> · Supply current <strong>{fmt(current)} A</strong>
           {rules.map((rule) => (
