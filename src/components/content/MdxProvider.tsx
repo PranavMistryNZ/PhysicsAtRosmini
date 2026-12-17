@@ -11,6 +11,7 @@ import { CardGrid } from './CardGrid';
 import { Chain } from './Chain';
 import { ContentCard } from './ContentCard';
 import { Disclosure } from './Disclosure';
+import { Equations } from './Equations';
 import { Fact, FactGrid } from './FactGrid';
 import { Figure } from './Figure';
 import { Formula } from './Formula';
@@ -42,6 +43,7 @@ const components = {
   IntroStep: Disclosure,
   Figure,
   Formula,
+  Equations,
   Chain,
   Note,
   Handwritten,
