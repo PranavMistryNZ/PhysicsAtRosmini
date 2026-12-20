@@ -16,6 +16,7 @@ const BOUNDARY_GRAB_PX = 16;
 const SOURCE_GRAB_PX = 20;
 const DRAG_START_PX = 4;
 const SIDE_MARGIN = 0.04;
+const ROPE_PX = 3;
 
 type Settings = { readonly mode: PulseMode; readonly ratio: number; readonly height: number; readonly start: number; readonly boundary: number };
 type Layout = { readonly width: number; readonly centreY: number };
@@ -50,15 +51,17 @@ const drawRope = ({ context, width, height }: CanvasFrame, settings: Settings, r
   layout.current = { width, centreY };
 
   if (settings.mode === 'bnd') {
-    const thickness = clamp(3 * (1 / settings.ratio) ** 0.7, 1.5, 12);
-    stroke(context, rope, left, boundary, centreY, amplitude, run.seconds, 3, palette.ink);
-    stroke(context, rope, boundary, end, centreY, amplitude, run.seconds, thickness, palette.muted);
+    // A slower rope is heavier (mass per metre goes as 1/v²), so it is drawn thicker; a faster one thinner.
+    const thickness = clamp(ROPE_PX / settings.ratio ** 1.5, 1.5, 14);
+    const rightRope = settings.ratio < 1 ? 'heavier rope' : settings.ratio > 1 ? 'lighter rope' : 'same rope';
+    stroke(context, rope, left, boundary, centreY, amplitude, run.seconds, ROPE_PX, palette.ink);
+    stroke(context, rope, boundary, end, centreY, amplitude, run.seconds, thickness, palette.pink);
     line(context, boundary, 10, boundary, height - 10, palette.orange, 1.5, [5, 5]);
     drawGrip(context, boundary, centreY - height * 0.3);
-    drawRichText(context, 'thin rope · speed v₁', left, 18, palette.muted, 11);
-    drawRichText(context, `thick rope · speed ${fmt(settings.ratio, 2)} v₁`, end, 18, palette.muted, 11, 'right');
+    drawRichText(context, 'rope 1 · speed v₁', left, 18, palette.ink, 11);
+    drawRichText(context, `${rightRope} · speed ${fmt(settings.ratio, 2)} v₁`, end, 18, palette.pink, 11, 'right');
   } else {
-    stroke(context, rope, left, end, centreY, amplitude, run.seconds, 3, palette.ink);
+    stroke(context, rope, left, end, centreY, amplitude, run.seconds, ROPE_PX, palette.ink);
     if (settings.mode === 'fixed') {
       context.fillStyle = palette.axis;
       context.fillRect(end, centreY - 40, 8, 80);
