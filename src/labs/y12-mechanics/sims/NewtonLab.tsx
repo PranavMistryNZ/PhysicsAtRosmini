@@ -3,13 +3,13 @@ import Typography from '@mui/material/Typography';
 import { useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
-import { arrow, clear, line, path, plotFrame, type Point } from '../../../simulation/drawing';
+import { arrow, clear, line, path, plotFrame, type PlotArea, type Point } from '../../../simulation/drawing';
 import { fmt } from '../../../simulation/format';
 import { drawGrip } from '../../../simulation/grip';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
-import { accelerationOf, advanceBox, forcesOn, FRICTION, newtonNote, RUN_SECONDS, type Surface } from './newtonMaths';
+import { accelerationOf, advanceBox, forcesOn, FRICTION, graphScales, newtonNote, PUSH_SECONDS, pushAt, RUN_SECONDS, runPhases, type Surface } from './newtonMaths';
 import { resultantArrow } from './resultantArrow';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { TeachingToggle } from '../../../simulation/TeachingToggle';
@@ -23,6 +23,10 @@ const SURFACES = [
 ] as const;
 const PIXELS_PER_METRE = 46;
 const MAX_PUSH = 80;
+const TIME_TICK_SECONDS = 2;
+const TICK_TOLERANCE = 1e-9;
+
+type AxisScale = ReturnType<typeof graphScales>['speed'];
 
 type Run = { time: number; distance: number; speed: number; isRunning: boolean; history: { t: number; v: number; a: number }[] };
 type Geometry = { readonly cx: number; readonly cy: number; readonly bw: number; readonly bh: number; readonly ks: number; readonly tip: number };
@@ -54,19 +58,33 @@ export const NewtonLab = () => {
     if (!run.current.isRunning) reset();
   };
 
-  const advance = (dt: number) => {
-    const state = run.current;
-    const next = advanceBox(mass, push, surface, state.speed, state.distance, dt);
+  const step = (state: Run, dt: number) => {
+    const next = advanceBox(mass, pushAt(push, state.time), surface, state.speed, state.distance, dt);
     state.speed = next.speed;
     state.distance = next.distance;
     state.time += dt;
-    state.history.push({ t: state.time, v: state.speed, a: accelerationOf(mass, push, surface, state.speed) });
-    if (state.time >= RUN_SECONDS) state.isRunning = false;
+  };
+
+  const advance = (dt: number) => {
+    const state = run.current;
+    // Split the frame where the push stops, so the push lasts exactly PUSH_SECONDS.
+    const pushLeft = PUSH_SECONDS - state.time;
+    if (pushLeft > 0 && pushLeft < dt) {
+      step(state, pushLeft);
+      step(state, dt - pushLeft);
+    } else step(state, dt);
+
+    state.history.push({ t: state.time, v: state.speed, a: accelerationOf(mass, pushAt(push, state.time), surface, state.speed) });
+    const hasStopped = state.time >= PUSH_SECONDS && state.speed === 0;
+    if (hasStopped || state.time >= RUN_SECONDS) state.isRunning = false;
   };
 
   const state = run.current;
-  const forces = forcesOn(mass, push, surface, state.speed);
-  const acceleration = state.time === 0 ? Math.max(0, forces.net / mass) : accelerationOf(mass, push, surface, state.speed);
+  const shownPush = state.isRunning ? pushAt(push, state.time) : push;
+  const forces = forcesOn(mass, shownPush, surface, state.speed);
+  const acceleration = accelerationOf(mass, shownPush, surface, state.speed);
+  const phases = runPhases(mass, push, surface);
+  const scales = graphScales(mass, push, surface);
 
   const draw = ({ context, width, height }: CanvasFrame) => {
     clear(context, width, height);
@@ -113,7 +131,7 @@ export const NewtonLab = () => {
     const tip = bx + bw / 2 + push * ks + 6;
     const verticalLength = bh / 2 + weightLength;
     if (isTeaching) {
-      if (push > 0) {
+      if (shownPush > 0) {
         arrow(context, bx, cy, tip, cy, palette.blue, 3.5, 11);
         drawRichText(context, `push ${push} N`, tip + 8, cy + 4, palette.blue, 11);
       }
@@ -127,7 +145,7 @@ export const NewtonLab = () => {
       arrow(context, bx, cy, bx, cy - verticalLength, palette.green, 3, 10);
       drawRichText(context, `support ${fmt(mass * GRAVITY, 3)} N`, bx, cy - verticalLength - 6, palette.green, 10, 'center');
     } else {
-      if (push > 0) {
+      if (shownPush > 0) {
         examArrow(context, bx, cy, tip, cy);
         drawArrowLabel(context, 'F_push', bx, cy, 1, 0, tip - bx);
       }
@@ -146,15 +164,19 @@ export const NewtonLab = () => {
     context.arc(bx, cy, 4, 0, Math.PI * 2);
     context.fill();
     geometry.current = { cx: bx, cy, bw, bh, ks, tip };
-    drawGrip(context, tip, cy);
+    if (shownPush > 0 || !state.isRunning) drawGrip(context, tip, cy);
     if (isTeaching) {
-      drawRichText(context, 'drag the arrow tip to change the push · click the box to start or stop', width - 10, floor + 40, palette.muted, 9, 'right');
+      drawRichText(context, `drag the arrow tip to change the push · it pushes for ${PUSH_SECONDS} s, then lets go · click the box to start or stop`, width - 10, floor + 40, palette.muted, 9, 'right');
 
       const netY = floor + 84;
+      const netLength = Math.abs(forces.net) * ks;
       drawRichText(context, 'NET FORCE', 10, netY - 10, palette.muted, 10);
-      if (Math.abs(forces.net) > 0.05) {
-        resultantArrow(context, 10, netY + 6, 10 + forces.net * ks + 4, netY + 6, palette.red, 4, 11);
-        drawRichText(context, `${fmt(forces.net, 3)} N →`, 22 + forces.net * ks, netY + 10, palette.red, 11);
+      if (forces.net > 0.05) {
+        resultantArrow(context, 10, netY + 6, 14 + netLength, netY + 6, palette.red, 4, 11);
+        drawRichText(context, `${fmt(forces.net, 3)} N →`, 22 + netLength, netY + 10, palette.red, 11);
+      } else if (forces.net < -0.05) {
+        resultantArrow(context, 14 + netLength, netY + 6, 10, netY + 6, palette.red, 4, 11);
+        drawRichText(context, `← ${fmt(-forces.net, 3)} N: friction alone slows the box`, 22 + netLength, netY + 10, palette.red, 11);
       } else drawRichText(context, '0 N: balanced, no acceleration', 10, netY + 10, palette.green, 11);
       if (state.speed > 0.05) {
         arrow(context, width - 150, 30, width - 150 + Math.min(130, state.speed * 6), 30, palette.violet, 2.5, 9);
@@ -165,30 +187,40 @@ export const NewtonLab = () => {
     const graphTop = sceneHeight + 34;
     const speedPoints: Point[] = state.history.map(({ t, v }) => [t, v]);
     const accelerationPoints: Point[] = state.history.map(({ t, a }) => [t, a]);
-    const maxSpeed = Math.max(2, ...state.history.map(({ v }) => v * 1.15));
-    const maxAcceleration = Math.max(1, (push / mass) * 1.2);
-    const graph = (x: number, y: number, w: number, h: number, points: Point[], yMax: number, label: string, color: string) => {
+    const tickInk = isTeaching ? palette.muted : EXAM_INK;
+    const graph = (area: PlotArea, points: Point[], scale: AxisScale, label: string, color: string) => {
+      const range = { xMin: 0, xMax: RUN_SECONDS, yMin: scale.min, yMax: scale.max, xStep: TIME_TICK_SECONDS, yStep: scale.step };
+      const labels = { y: label, x: 't (s)' };
+      const { toX, toY } = isTeaching ? plotFrame(context, area, range, labels) : examAxes(context, area, range, labels);
+      for (let value = scale.min; value <= scale.max + TICK_TOLERANCE; value += scale.step) drawRichText(context, fmt(value, 3), area.x - 6, toY(value) + 4, tickInk, 10, 'right');
+      for (let t = 0; t <= RUN_SECONDS; t += TIME_TICK_SECONDS) drawRichText(context, String(t), toX(t), area.y + area.height + 14, tickInk, 10, 'center');
+      if (isTeaching) line(context, toX(PUSH_SECONDS), area.y, toX(PUSH_SECONDS), area.y + area.height, palette.muted, 1, [4, 4]);
+
       context.save();
       context.beginPath();
-      context.rect(x, y, w, h);
+      context.rect(area.x, area.y, area.width, area.height);
       context.clip();
-      const area = { x, y, width: w, height: h };
-      const range = { xMin: 0, xMax: RUN_SECONDS, yMin: 0, yMax };
-      const { toX, toY } = isTeaching ? plotFrame(context, area, range, { y: label, formatY: (value) => fmt(value, 2) }) : examAxes(context, area, range, { y: label });
-      path(context, points.map(([t, value]) => [t, Math.min(value, yMax)] as const), toX, toY, isTeaching ? color : EXAM_INK);
+      path(context, points, toX, toY, isTeaching ? color : EXAM_INK);
       context.restore();
+
+      return { toX, toY };
     };
-    if (isNarrow) {
-      const graphHeight = (height - graphTop - 56) / 2;
-      graph(46, graphTop, width - 60, graphHeight, speedPoints, maxSpeed, 'v (m s⁻¹)', palette.blue);
-      graph(46, graphTop + graphHeight + 30, width - 60, graphHeight, accelerationPoints, maxAcceleration, 'a (m s⁻²)', palette.red);
-    } else {
-      const graphHeight = height - graphTop - 24;
-      const middle = width / 2;
-      graph(46, graphTop, middle - 60, graphHeight, speedPoints, maxSpeed, 'v (m s⁻¹)', palette.blue);
-      graph(middle + 40, graphTop, width - middle - 54, graphHeight, accelerationPoints, maxAcceleration, 'a (m s⁻²)', palette.red);
-    }
-    if (isTeaching) drawRichText(context, `t (0 to ${RUN_SECONDS} s) →`, width - 14, height - 6, palette.muted, 10, 'right');
+
+    const isWide = !isNarrow;
+    const graphHeight = isWide ? height - graphTop - 24 : (height - graphTop - 56) / 2;
+    const middle = width / 2;
+    const speedArea = { x: 46, y: graphTop, width: isWide ? middle - 60 : width - 60, height: graphHeight };
+    const accelerationArea = isWide ? { x: middle + 40, y: graphTop, width: width - middle - 54, height: graphHeight } : { ...speedArea, y: graphTop + graphHeight + 30 };
+    const speedGraph = graph(speedArea, speedPoints, scales.speed, 'v (m s⁻¹)', palette.blue);
+    graph(accelerationArea, accelerationPoints, scales.acceleration, 'a (m s⁻²)', palette.red);
+
+    // Label each straight part of the v-t line with its gradient once it has been drawn.
+    if (!isTeaching || phases.speedingUp === 0) return;
+    const gradientLabel = (t: number, v: number, gradient: number) =>
+      drawRichText(context, `gradient = a = ${fmt(gradient, 3)} m s⁻²`, speedGraph.toX(t) + 8, speedGraph.toY(v) + 4, palette.blue, 10);
+    if (state.time >= PUSH_SECONDS) gradientLabel(PUSH_SECONDS / 2, phases.topSpeed / 2, phases.speedingUp);
+    const slidingMiddle = (PUSH_SECONDS + Math.min(phases.stopTime, RUN_SECONDS)) / 2;
+    if (state.time >= slidingMiddle) gradientLabel(slidingMiddle, phases.topSpeed + phases.slowingDown * (slidingMiddle - PUSH_SECONDS), phases.slowingDown);
   };
 
   const pointerPoint = (event: PointerEvent<HTMLCanvasElement>) => {
@@ -223,7 +255,10 @@ export const NewtonLab = () => {
     drag.current = null;
   };
 
-  const hud = state.isRunning ? `PUSHING · t = ${state.time.toFixed(1)} s` : state.time >= RUN_SECONDS ? 'FINISHED' : 'READY';
+  const clock = `t = ${state.time.toFixed(1)} s`;
+  const runningHud = state.time < PUSH_SECONDS ? `PUSHING · ${clock}` : `LET GO, SLIDING · ${clock}`;
+  const stoppedHud = state.time > 0 ? `FINISHED · ${clock}` : 'READY';
+  const hud = state.isRunning ? runningHud : stoppedHud;
 
   return (
     <div>
@@ -254,7 +289,7 @@ export const NewtonLab = () => {
           <strong>{fmt(state.speed, 3)} m s⁻¹</strong>
         </Readout>
         <Typography component="div" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
-          <MathText>{newtonNote(mass, push, surface, state.speed, forces.friction, forces.net)}</MathText>
+          <MathText>{newtonNote(mass, push, surface)}</MathText>
         </Typography>
       </ControlBar>
     </div>
