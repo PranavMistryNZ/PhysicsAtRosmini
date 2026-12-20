@@ -12,6 +12,8 @@ export type PlotRange = {
   readonly yMax: number;
   /** Data units between vertical grid lines, counted from xMin. Absent to split the width into quarters. */
   readonly xStep?: number;
+  /** Data units between horizontal grid lines, counted from yMin. Absent to split the height into quarters. */
+  readonly yStep?: number;
 };
 export type PlotLabels = {
   readonly y: string;
@@ -70,12 +72,12 @@ export const plotFrame = (context: Context, area: PlotArea, range: PlotRange, la
   const toY = (value: number) => y + ((yMax - value) / (yMax - yMin)) * height;
 
   const xStep = range.xStep ?? (xMax - xMin) / (GRID_LINES - 1);
-  const yStep = (yMax - yMin) / (GRID_LINES - 1);
+  const yStep = range.yStep ?? (yMax - yMin) / (GRID_LINES - 1);
   const drawGrid = (xGap: number, yGap: number, color: string) => {
     stepsFrom(xMin, xMax, xGap).forEach((value) => line(context, toX(value), y, toX(value), y + height, color));
     stepsFrom(yMin, yMax, yGap).forEach((value) => line(context, x, toY(value), x + width, toY(value), color));
   };
-  drawGrid(xStep / minorSplit(toX(xMin + xStep) - x), yStep / minorSplit(height / (GRID_LINES - 1)), PAPER_MINOR);
+  drawGrid(xStep / minorSplit(toX(xMin + xStep) - x), yStep / minorSplit(toY(yMin) - toY(yMin + yStep)), PAPER_MINOR);
   drawGrid(xStep, yStep, PAPER_MAJOR);
 
   const crossesZero = yMin < 0 && yMax > 0;

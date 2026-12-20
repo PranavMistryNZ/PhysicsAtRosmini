@@ -9,7 +9,7 @@ describe('Y12 Practical lab definition', () => {
       ['map', ['summary', 'scope', 'standard', 'rearrange', 'challenge', 'terms']],
       ['err', ['intro', 'check']],
       ['lin', ['intro', 'plotter', 'problems', 'snell']],
-      ['nonlin', ['trolley', 'linearise', 'shapes', 'experiment', 'range', 'graphs', 'problems', 'writeup', 'check']],
+      ['nonlin', ['linearise', 'shapes', 'investigate', 'graphs', 'problems', 'writeup', 'check']],
       ['hw', ['light', 'bung', 'revision', 'excel', 'pole']],
     ]);
   });
@@ -19,5 +19,15 @@ describe('Y12 Practical lab definition', () => {
     const views = definition.topics.flatMap((topic) => topic.views.map((view) => `${topic.id}/${view.id}`));
 
     expect(Object.keys(sources).sort()).toEqual(views.sort());
+  });
+
+  it('sends every moved address to a view that exists, and never shadows a live address', () => {
+    const topics = new Map(definition.topics.map((topic) => [topic.id, topic]));
+    const views = new Set(definition.topics.flatMap((topic) => topic.views.map((view) => `${topic.id}/${view.id}`)));
+
+    for (const [from, to] of Object.entries(definition.moved ?? {})) {
+      expect(views.has(to), `${from} -> ${to}`).toBe(true);
+      expect(views.has(from) || topics.has(from), `${from} is still live`).toBe(false);
+    }
   });
 });

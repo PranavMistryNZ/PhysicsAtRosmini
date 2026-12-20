@@ -40,16 +40,16 @@ export const drawArrowLabel = (context: Context, text: string, x: number, y: num
 export const examAxes = (context: Context, area: PlotArea, range: PlotRange, labels: Pick<PlotLabels, 'x' | 'y'>) => {
   const { x, y, width, height } = area;
   const { xMin, xMax, yMin, yMax } = range;
+  const toX = (value: number) => x + ((value - xMin) / (xMax - xMin)) * width;
+  const toY = (value: number) => y + ((yMax - value) / (yMax - yMin)) * height;
+  const axisY = yMin < 0 && yMax > 0 ? toY(0) : y + height;
 
-  line(context, x, y + height, x + width, y + height, EXAM_INK, STROKE_PX);
+  line(context, x, axisY, x + width, axisY, EXAM_INK, STROKE_PX);
   line(context, x, y, x, y + height, EXAM_INK, STROKE_PX);
   drawRichText(context, labels.y, x + 6, y + LABEL_TEXT_PX / 2, EXAM_INK, LABEL_TEXT_PX, 'left', 'middle');
-  if (labels.x) drawRichText(context, labels.x, x + width - 3, y + height - LABEL_TEXT_PX, EXAM_INK, LABEL_TEXT_PX, 'right');
+  if (labels.x) drawRichText(context, labels.x, x + width - 3, axisY - LABEL_TEXT_PX, EXAM_INK, LABEL_TEXT_PX, 'right');
 
-  return {
-    toX: (value: number) => x + ((value - xMin) / (xMax - xMin)) * width,
-    toY: (value: number) => y + ((yMax - value) / (yMax - yMin)) * height,
-  };
+  return { toX, toY };
 };
 
 /** A double-headed dimension line with end ticks and its value centred above, such as "3.0 m". */

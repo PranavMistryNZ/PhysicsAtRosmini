@@ -7,7 +7,6 @@ import { clear } from '../../simulation/drawing';
 import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
-import { rnd } from './experiments';
 import { SHAPE_EXPLANATION, SHAPE_KINDS, SHAPE_X_RANGE, shapeValue, shapeYMax, type ShapeKind } from './shapes';
 
 const PLAIN = '​';
@@ -15,6 +14,13 @@ const SAMPLE_XS = [1, 1.6, 2.3, 3, 4, 5, 6.2, 7.5, 8.6, 10];
 const SCATTER_SEED = 3;
 const SCATTER = 0.03;
 const PROMPT = 'Choose the relationship that matches the shape.';
+
+/** A repeatable "random" error between -1 and 1 for each seed. */
+const rnd = (seed: number) => {
+  const value = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+
+  return (value - Math.floor(value)) * 2 - 1;
+};
 
 const labelOf = (kind: ShapeKind) => SHAPE_KINDS.find((candidate) => candidate.kind === kind)!.label;
 
