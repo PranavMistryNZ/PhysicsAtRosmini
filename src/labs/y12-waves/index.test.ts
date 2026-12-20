@@ -6,7 +6,7 @@ describe('Y12 Waves lab definition', () => {
     const ids = definition.topics.map((topic) => [topic.id, topic.views.map((view) => view.id)]);
 
     expect(ids).toEqual([
-      ['map', ['summary', 'scope', 'skills', 'formulas', 'terms', 'rearrange', 'challenge']],
+      ['map', ['summary', 'scope', 'skills', 'formulas', 'terms', 'rearrange', 'challenge', 'explain', 'exam']],
       ['wave', ['intro', 'machine', 'ripple', 'interfere', 'refract', 'pulses', 'standing', 'check', 'problems']],
       ['mirror', ['intro', 'bench', 'check', 'problems']],
       ['refr', ['intro', 'snell', 'lens', 'dispersion', 'check', 'problems']],
