@@ -1,0 +1,265 @@
+import { PowerCalculator } from '../../sims/PowerCalculator';
+import { TopicFooter } from '../../TopicFooter';
+import { PracticeQuiz } from '../../PracticeQuiz';
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+
+import { MomentumSolver } from '../../solvers/MomentumSolver';
+import { ImpulseSolver } from '../../solvers/ImpulseSolver';
+import { EnergySolver } from '../../solvers/EnergySolver';
+import { PowerSolver } from '../../solvers/PowerSolver';
+
+## Phase 4.4 · Practice
+
+## Worked solvers
+
+### Momentum in a collision
+
+Type both masses and starting velocities, with right as positive. Add the second mass's final velocity for a collision, or leave it blank if they stick together.
+
+<MomentumSolver />
+
+### Impulse
+
+Type the mass, the initial and final velocities, and the contact time.
+
+<ImpulseSolver />
+
+### Energy
+
+Type the mass, the height dropped, the initial speed and any work lost to friction.
+
+<EnergySolver />
+
+### Power
+
+Type the force, the distance and the time.
+
+<PowerSolver />
+
+## Clinic
+
+### Calculation clinic: energy & power
+
+Energy questions are bookkeeping. Write down where the energy starts, where it ends up, and anything that leaked out on the way.
+
+1. **Before** List every form of energy at the start: $E_{k}$, $E_{p}$, elastic.
+2. **After** List every form at the end.
+3. **Losses** Work against friction or air resistance becomes heat and sound.
+4. **Equate** Energy before = energy after + losses. Solve.
+5. **Check** Height vertical? Speed squared? Units in J?
+
+### Energy bookkeeping examples
+
+| Situation | Energy equation |
+| --- | --- |
+| Dropped from rest, no air resistance | $mgh = \tfrac{1}{2}mv^{2}$ |
+| Thrown upwards, at the highest point | $\tfrac{1}{2}mv_{i}^{2} = mgh$ |
+| Spring launcher fires a ball straight up | $\tfrac{1}{2}kx^{2} = \tfrac{1}{2}mv^{2} = mgh$ |
+| Sliding down a slope with friction | $mgh = \tfrac{1}{2}mv^{2} + F_{f}d$ |
+| Motor lifting at constant speed | $P=\frac{mgh}{t}$ ($E_{k}$ doesn't change) |
+
+### Power & efficiency calculator
+
+<PowerCalculator />
+
+## Quick checks
+
+### Quick check: momentum & impulse
+
+Eight questions, instant feedback. Choose a positive direction before you start each one.
+
+<PracticeQuiz name="dock" />
+
+### Quick check: work, energy & power
+
+Eight questions, instant feedback.
+
+<PracticeQuiz name="fuel" />
+
+## Problems
+
+### Exam-style problems: momentum & impulse
+
+Four original practice questions in the style of NCEA Level 2 AS91171 papers. Attempt every part before opening the worked answer.
+
+<ExamQuestion title="QUESTION ONE" subject="Capsule docking · conservation">
+
+A **2400 kg** capsule moving at **0.60 m s⁻¹** docks with a **3600 kg** module at rest. They lock together.
+
+**(a)** Calculate the capsule's momentum before docking. <Level>A</Level>
+
+**(b)** Calculate the velocity of the combined craft. <Level>M</Level>
+
+**(c)** Show that kinetic energy is not conserved and explain where it went. <Level>E</Level>
+
+<ModelAnswer title="Show worked answer · Question One">
+
+**(a)** $p = mv = 2400 \times 0.60 = 1440 \,\mathrm{kg\,m\,s^{-1}}$ in the capsule's direction of travel.
+
+**(b)** Momentum is conserved: $1440 = (2400 + 3600)v$, so $v = 0.24 \,\mathrm{m\,s^{-1}}$ in the same direction.
+
+**(c)** Before: $\tfrac{1}{2} \times 2400 \times 0.60^{2} = 432 \,\mathrm{J}$. After: $\tfrac{1}{2} \times 6000 \times 0.24^{2} = 173 \,\mathrm{J}$. About 259 J of kinetic energy was transformed into heat, sound and work done deforming the docking latches. Momentum is conserved because there is no external force, but the collision is inelastic.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION TWO" subject="Rebound · impulse with signs">
+
+A **0.15 kg** ball hits a wall at **12 m s⁻¹** and rebounds along the same line at **8.0 m s⁻¹**. It is in contact with the wall for **0.020 s**.
+
+**(a)** Calculate the change in momentum of the ball. <Level>M</Level>
+
+**(b)** Calculate the average force the wall exerts on the ball. <Level>M</Level>
+
+**(c)** Explain why the force would be smaller if the ball hit the wall at the same speed but stuck to it. <Level>E</Level>
+
+<ModelAnswer title="Show worked answer · Question Two">
+
+**(a)** Take towards the wall as positive. $\Delta p = m(v_{f} - v_{i}) = 0.15(-8.0 - 12) = -3.0 \,\mathrm{kg\,m\,s^{-1}}$: 3.0 kg m s⁻¹ away from the wall.
+
+**(b)** $F = \Delta p \div \Delta t = 3.0 \div 0.020 = 150 \,\mathrm{N}$ away from the wall.
+
+**(c)** Sticking, the ball only has to lose its 1.8 kg m s⁻¹ of momentum, so $\Delta p = -1.8\,\mathrm{kg\,m\,s^{-1}}$. Bouncing, the wall must stop the ball and then push it back, so $\Delta p$ is larger. For the same contact time, $F = \frac{\Delta p}{\Delta t}$ is smaller when $\Delta p$ is smaller (90 N instead of 150 N).
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION THREE" subject="Spacewalk · recoil from rest">
+
+An **80 kg** astronaut floating at rest throws a **20 kg** toolbox away at **3.0 m s⁻¹**.
+
+**(a)** State the total momentum of the astronaut and toolbox before the throw. <Level>A</Level>
+
+**(b)** Calculate the astronaut's velocity after the throw. <Level>M</Level>
+
+**(c)** Calculate the total kinetic energy after the throw and explain where it came from, and why momentum is conserved but kinetic energy is not. <Level>E</Level>
+
+<ModelAnswer title="Show worked answer · Question Three">
+
+**(a)** Zero: neither is moving.
+
+**(b)** $0 = 20 \times 3.0 + 80v$, so $v = -0.75 \,\mathrm{m\,s^{-1}}$: 0.75 m s⁻¹ in the opposite direction to the toolbox.
+
+**(c)** $\tfrac{1}{2} \times 20 \times 3.0^{2} + \tfrac{1}{2} \times 80 \times 0.75^{2} = 90 + 22.5 = 113 \,\mathrm{J}$. It came from chemical energy in the astronaut's muscles. The forces between astronaut and toolbox are internal, equal and opposite, and act for the same time, so their impulses cancel and total momentum stays zero. Kinetic energy is not a conserved quantity on its own: energy can be converted into or out of kinetic form, and here it was converted into it.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION FOUR" subject="Crash safety · impulse">
+
+A **70 kg** driver is travelling at **15 m s⁻¹** when the vehicle crashes and stops.
+
+**(a)** Calculate the driver's change in momentum. <Level>A</Level>
+
+**(b)** The airbag brings the driver to rest in **0.15 s**. Calculate the average force on the driver. <Level>M</Level>
+
+**(c)** Without an airbag the driver would hit the dashboard and stop in about **0.010 s**. Use impulse to explain how the airbag reduces injury. <Level>E</Level>
+
+<ModelAnswer title="Show worked answer · Question Four">
+
+**(a)** $\Delta p = 70(0 - 15) = -1050 \,\mathrm{kg\,m\,s^{-1}}$ (1.05 × 10³ kg m s⁻¹ backwards).
+
+**(b)** $F = \Delta p \div \Delta t = 1050 \div 0.15 = 7.0 \times 10^{3} \,\mathrm{N}$
+
+**(c)** The driver's change in momentum is the same either way: they go from 15 m s⁻¹ to rest. Impulse $F\Delta t$ equals that change, so it is fixed too. The airbag makes the stopping time 15 times longer, so the average force is 15 times smaller: 7.0 × 10³ N instead of 1.05 × 10⁵ N. The airbag also spreads that force over a bigger area of the body.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+### Exam-style problems: work, energy & power
+
+Four original practice questions in the style of NCEA Level 2 AS91171 papers. Attempt every part before opening the worked answer. Take $g = 9.8\,\mathrm{m\,s^{-2}}$.
+
+<ExamQuestion title="QUESTION ONE" subject="Cargo crane · work and power">
+
+A crane lifts a **500 kg** crate **12 m** vertically at constant speed in **20 s**.
+
+**(a)** Calculate the work done on the crate. <Level>A</Level>
+
+**(b)** Calculate the useful power output of the crane. <Level>A</Level>
+
+**(c)** The motor draws **4.2 kW**. Calculate the efficiency and explain where the rest of the energy goes. <Level>M</Level>
+
+<ModelAnswer title="Show worked answer · Question One">
+
+**(a)** At constant speed the lifting force equals the weight. $W = Fd = mgh = 500 \times 9.8 \times 12 = 5.9 \times 10^{4} \,\mathrm{J}$ (58 800 J).
+
+**(b)** $P = W \div t = 58\,800 \div 20 = 2.9 \times 10^{3} \,\mathrm{W}$ (2940 W).
+
+**(c)** $\text{Efficiency} = \frac{2940}{4200} = 0.70 = 70\%$. The other 30% is transformed into heat in the motor and cables, sound, and heat from friction in pulleys and gears.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION TWO" subject="Launch track · conservation with friction">
+
+A **450 kg** test car starts from rest at the top of a **32 m** drop on a launch track.
+
+**(a)** Ignoring friction, calculate its speed at the bottom. <Level>M</Level>
+
+**(b)** Ignoring friction, calculate its speed as it passes over a 12 m high hump after the drop. <Level>M</Level>
+
+**(c)** Its measured speed at the bottom is actually **22 m s⁻¹**. The track from the top to the bottom is **80 m** long. Calculate the energy transformed by friction and the average friction force. <Level>E</Level>
+
+<ModelAnswer title="Show worked answer · Question Two">
+
+**(a)** $mgh = \tfrac{1}{2}mv^{2}$, so $v = \sqrt{2gh} = \sqrt{2 \times 9.8 \times 32} = 25 \,\mathrm{m\,s^{-1}}$.
+
+**(b)** Over the hump the car is 32 − 12 = 20 m below the start: $v = \sqrt{2 \times 9.8 \times 20} = 19.8 \,\mathrm{m\,s^{-1}}$.
+
+**(c)** $E_{p}$ at the top: $450 \times 9.8 \times 32 = 141\,120 \,\mathrm{J}$. $E_{k}$ at the bottom: $\tfrac{1}{2} \times 450 \times 22^{2} = 108\,900 \,\mathrm{J}$. Energy transformed to heat and sound = **3.2 × 10⁴ J**. That equals the work done against friction: $F = W \div d = 32\,220 \div 80 = 400 \,\mathrm{N}$ (403 N) on average.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION THREE" subject="Spring launcher · elastic energy">
+
+A toy launcher has a spring with **$k = 400\,\mathrm{N\,m^{-1}}$**, compressed by **5.0 cm**. It fires a **20 g** ball straight up. Ignore air resistance and the small height gained while the spring extends.
+
+**(a)** Calculate the elastic potential energy stored. <Level>A</Level>
+
+**(b)** Calculate the ball's launch speed. <Level>M</Level>
+
+**(c)** Calculate the maximum height and explain how compressing the spring twice as far would change it. <Level>E</Level>
+
+<ModelAnswer title="Show worked answer · Question Three">
+
+**(a)** Convert first: $x = 0.050\,\mathrm{m}$, $m = 0.020\,\mathrm{kg}$. $E_{p} = \tfrac{1}{2}kx^{2} = \tfrac{1}{2} \times 400 \times 0.050^{2} = 0.50 \,\mathrm{J}$
+
+**(b)** $\tfrac{1}{2}mv^{2} = 0.50$, so $v = \sqrt{2 \times 0.50 \div 0.020} = 7.1 \,\mathrm{m\,s^{-1}}$.
+
+**(c)** $mgh = 0.50$, so $h = 0.50 \div (0.020 \times 9.8) = 2.6 \,\mathrm{m}$. Doubling $x$ quadruples the stored energy (it depends on $x^{2}$), so the ball reaches four times the height, about 10 m, and leaves at twice the speed.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION FOUR" subject="Hill climb · power output">
+
+A cyclist and bike with a total mass of **85 kg** ride at constant speed up a hill that rises **40 m** vertically. The climb takes **2.0 minutes**.
+
+**(a)** Calculate the gain in gravitational potential energy. <Level>A</Level>
+
+**(b)** Calculate the minimum average power output. <Level>M</Level>
+
+**(c)** Explain why the cyclist's actual power output must be greater than this. <Level>M</Level>
+
+<ModelAnswer title="Show worked answer · Question Four">
+
+**(a)** $\Delta E_{p} = mg\Delta h = 85 \times 9.8 \times 40 = 3.3 \times 10^{4} \,\mathrm{J}$ (33 320 J).
+
+**(b)** Convert time: 2.0 min = 120 s. $P = 33\,320 \div 120 = 280 \,\mathrm{W}$ (278 W).
+
+**(c)** At constant speed, the cyclist must also do work against air resistance and rolling friction all the way up. That energy becomes heat and sound rather than potential energy, so the total power output is the 280 W gained as $E_{p}$ plus the power used against resistance. (The body's own efficiency means even more chemical energy is used.)
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<TopicFooter topic="dock" view="practice" />

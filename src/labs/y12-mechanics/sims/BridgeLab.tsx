@@ -1,6 +1,7 @@
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useRef, useState, type PointerEvent } from 'react';
+import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
 import { arrow, clear, line } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
@@ -198,7 +199,9 @@ export const BridgeLab = () => {
         <Readout>
           Support force A <strong>{kilonewtons(forces.forceA)}</strong> · Support force B <strong>{kilonewtons(forces.forceB)}</strong>
         </Readout>
-        <Typography sx={{ gridColumn: '1 / -1', fontSize: 13 }}>{bridgeNote(forces, truckAt)}</Typography>
+        <Typography role="status" component="div" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
+          <MathText>{bridgeNote(forces, truckAt)}</MathText>
+        </Typography>
       </ControlBar>
     </div>
   );

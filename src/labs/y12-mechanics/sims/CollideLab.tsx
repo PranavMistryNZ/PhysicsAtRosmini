@@ -2,6 +2,7 @@ import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { useRef, useState } from 'react';
+import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
 import { arrow, clear, line } from '../../../simulation/drawing';
 import { fmt } from '../../../simulation/format';
@@ -206,6 +207,11 @@ export const CollideLab = () => {
   if (!result.meets) note = "These craft never meet: A has to be moving to the right faster than B. Increase A's velocity or make B's velocity smaller or negative.";
   else if (isDone) note = type === 'stick' ? joinedNote() : elasticNote;
 
+  const momentumBefore = `$p_{\\text{before}} =m_{A}v_{A} + m_{B}v_{B} = ${result.mA}(${signed(result.vA, 1)}) + ${result.mB}(${signed(result.vB, 1)}) = ${signed(result.pBefore, 1)}\\,\\mathrm{kg\\,m\\,s^{-1}}$`;
+  const momentumAfter = `$p_{\\text{after}} =${result.mA}(${signed(result.fa, 2)}) + ${result.mB}(${signed(result.fb, 2)}) = ${signed(result.pAfter, 1)}\\,\\mathrm{kg\\,m\\,s^{-1}}$`;
+  const energyCheck = `$E_{k} = \\tfrac{1}{2}mv^{2}$: before ${fmt(result.ekBefore)} J, after ${fmt(result.ekAfter)} J`;
+  const working = `Working: ${momentumBefore}${isDone ? `, ${momentumAfter}. ${energyCheck}.` : '.'}`;
+
   const status = phase === 'ready' ? 'READY' : phase === 'run' ? 'RUNNING' : 'COMPLETE';
   const after = (text: string) => (isDone ? text : '?');
 
@@ -259,6 +265,9 @@ export const CollideLab = () => {
           <strong>{fmt(result.ekBefore)} J</strong> · E<sub>k</sub> after <strong>{after(`${fmt(result.ekAfter)} J`)}</strong>
         </Readout>
         <Typography sx={{ gridColumn: '1 / -1', fontSize: 13 }}>{note}</Typography>
+        <Typography role="status" component="div" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
+          <MathText>{working}</MathText>
+        </Typography>
       </ControlBar>
     </div>
   );

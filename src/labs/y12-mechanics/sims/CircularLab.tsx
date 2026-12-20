@@ -9,6 +9,7 @@ import { fmt } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { texNumber } from '../../../simulation/texNumber';
 import {
   circularFigures,
   circularNote,
@@ -239,7 +240,10 @@ export const CircularLab = () => {
     drawRichText(context, 'Δv = v₂ + (−v₁)', bx + box / 2, by + box + 12, palette.violet, 10, 'center');
   };
 
-  const hud = ride.current.releasedAt ? 'RELEASED · NO NET FORCE · STRAIGHT LINE' : (note.warning ?? 'UNIFORM CIRCULAR MOTION');
+  const [massTex, speedTex, radiusTex, accelerationTex, forceTex] = [mass, speed, radius, acceleration, force].map((value) => texNumber(value));
+  const working = `Working: $a = \\dfrac{v^{2}}{r} = \\dfrac{(${speedTex})^{2}}{${radiusTex}} = ${accelerationTex}\\,\\mathrm{m\\,s^{-2}}$, $F = ma = ${massTex} \\times ${accelerationTex} = ${forceTex}\\,\\mathrm{N}$.`;
+
+  const hud =ride.current.releasedAt ? 'RELEASED · NO NET FORCE · STRAIGHT LINE' : (note.warning ?? 'UNIFORM CIRCULAR MOTION');
 
   return (
     <div>
@@ -293,7 +297,10 @@ export const CircularLab = () => {
           Centripetal acceleration <strong>{fmt(acceleration)} m s⁻²</strong> · Centripetal force <strong>{fmt(force)} N</strong> · Period, T <strong>{periodText(period)}</strong> · Force provided by{' '}
           <strong>{{ string: 'Tension', car: 'Friction', sat: 'Gravity' }[kind]}</strong>
         </Readout>
-        <Typography role="status" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
+        <Typography role="status" component="div" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
+          <MathText>{working}</MathText>
+        </Typography>
+        <Typography sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
           <MathText>{note.text}</MathText>
         </Typography>
       </ControlBar>

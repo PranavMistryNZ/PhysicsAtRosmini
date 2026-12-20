@@ -217,7 +217,9 @@ export const RelativeVelocityLab = () => {
   };
 
   const resultantSpeed = Math.hypot(motion.vx, motion.vy);
-  const hudText = phase === 'go' ? `${setting === 'river' ? 'CROSSING' : 'FLYING'} · t = ${timeText(setting, shownTime)}` : phase === 'done' ? 'ARRIVED' : 'READY';
+  const unit = `\\,\\text{${config.speedUnit}}`;
+  const working = `Working: $v_{x} = ${fmt(speed)}\\sin ${heading}^{\\circ} + ${fmt(current)} = ${fmt(motion.vx)}${unit}$, $v_{y} = ${fmt(speed)}\\cos ${heading}^{\\circ} = ${fmt(motion.vy)}${unit}$, $v_{R} = \\sqrt{(${fmt(motion.vx)})^{2} + (${fmt(motion.vy)})^{2}} = ${fmt(resultantSpeed)}${unit}$.`;
+  const hudText =phase === 'go' ? `${setting === 'river' ? 'CROSSING' : 'FLYING'} · t = ${timeText(setting, shownTime)}` : phase === 'done' ? 'ARRIVED' : 'READY';
 
   return (
     <div>
@@ -249,6 +251,9 @@ export const RelativeVelocityLab = () => {
           Resultant speed <strong>{fmt(resultantSpeed)} {config.speedUnit}</strong> · Direction of travel <strong>{travelDirection(setting, motion.vx, motion.vy)}</strong> · Crossing time <strong>{timeText(setting, motion.time)}</strong> · Lands{' '}
           <strong>{landingText(setting, motion.drift)}</strong>
         </Readout>
+        <Typography role="status" component="div" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
+          <MathText>{working}</MathText>
+        </Typography>
         <Typography component="div" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
           <MathText>{crossingNote(setting, speed, current, heading)}</MathText>
         </Typography>

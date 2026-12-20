@@ -16,5 +16,8 @@ export const bridgeForces = (bridgeMass: number, truckMass: number, truckAt: num
 
 export const tonnesText = (kilograms: number) => `${(kilograms / 1000).toFixed(0)} t (${kilonewtons(kilograms * GRAVITY)})`;
 
+const kilonewtonsTex = (newtons: number) => `${fmt(newtons / 1000, 3)}\\,\\mathrm{kN}`;
+
+/** The sentence under the lab, with `$..$` maths. */
 export const bridgeNote = (forces: ReturnType<typeof bridgeForces>, truckAt: number) =>
-  `Torques about A: F_B × 20 = ${kilonewtons(forces.bridgeWeight)} × 10 + ${kilonewtons(forces.truckWeight)} × ${truckAt.toFixed(1)}, so F_B = ${kilonewtons(forces.forceB)}. Forces balance: F_A = ${kilonewtons(forces.total)} − ${kilonewtons(forces.forceB)} = ${kilonewtons(forces.forceA)}. As the truck moves from A to B, its share of the load moves steadily from A to B, so both lines on the graph are straight.`;
+  `Working: moments about A, $F_{B} \\times 20 = ${kilonewtonsTex(forces.bridgeWeight)} \\times 10 + ${kilonewtonsTex(forces.truckWeight)} \\times ${truckAt.toFixed(1)}$, so $F_{B} = ${kilonewtonsTex(forces.forceB)}$. Forces balance: $F_{A} = ${kilonewtonsTex(forces.total)} - ${kilonewtonsTex(forces.forceB)} = ${kilonewtonsTex(forces.forceA)}$. As the truck moves from A to B, its share of the load moves steadily from A to B, so both lines on the graph are straight.`;

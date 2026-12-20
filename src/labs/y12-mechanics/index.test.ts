@@ -1,19 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import definition from './index';
+import { SCOPE, SCOPE_TOPICS } from './scope';
 
 describe('Y12 Mechanics lab definition', () => {
-  it('keeps the topic and view ids of the old lab in order', () => {
+  it('lists five topics with their views in order', () => {
     const ids = definition.topics.map((topic) => [topic.id, topic.views.map((view) => view.id)]);
 
     expect(ids).toEqual([
-      ['map', ['summary', 'skills', 'formulas', 'terms', 'rearrange', 'numbers', 'challenge', 'explain', 'exam']],
-      ['launch', ['intro', 'graphs', 'vertical', 'stopping', 'clinic', 'check', 'problems']],
-      ['vec', ['intro', 'lab', 'relvel', 'check']],
-      ['thrust', ['intro', 'newton', 'vectors', 'ramp', 'lift', 'torque', 'bridges', 'springs', 'practicals', 'check', 'problems']],
-      ['dock', ['intro', 'collide', 'impulse', 'check', 'problems']],
-      ['proj', ['intro', 'lab', 'check', 'problems']],
-      ['orbit', ['intro', 'lab', 'derive', 'practical', 'clinic', 'check', 'problems']],
-      ['fuel', ['intro', 'lab', 'launcher', 'power', 'clinic', 'check', 'problems']],
+      ['map', ['summary', 'skills', 'formulas', 'terms', 'rearrange', 'challenge', 'explain', 'exam']],
+      ['launch', ['vectors', 'intro', 'graphs', 'vertical', 'stopping', 'projectiles', 'practice']],
+      ['thrust', ['intro', 'forces', 'torque', 'springs', 'practicals', 'practice']],
+      ['orbit', ['intro', 'lab', 'derive', 'practical', 'practice']],
+      ['dock', ['intro', 'collide', 'energy', 'practice']],
     ]);
   });
 
@@ -22,5 +20,22 @@ describe('Y12 Mechanics lab definition', () => {
     const views = definition.topics.flatMap((topic) => topic.views.map((view) => `${topic.id}/${view.id}`));
 
     expect(Object.keys(sources).sort()).toEqual(views.sort());
+  });
+
+  it('sends every moved address to a view that exists, and never shadows a live address', () => {
+    const topics = new Map(definition.topics.map((topic) => [topic.id, topic]));
+    const views = new Set(definition.topics.flatMap((topic) => topic.views.map((view) => `${topic.id}/${view.id}`)));
+
+    for (const [from, to] of Object.entries(definition.moved ?? {})) {
+      expect(views.has(to), `${from} -> ${to}`).toBe(true);
+      expect(views.has(from) || topics.has(from), `${from} is still live`).toBe(false);
+    }
+  });
+
+  it('links every checklist statement to a live view, not a moved one', () => {
+    const views = new Set(definition.topics.flatMap((topic) => topic.views.map((view) => `${topic.id}/${view.id}`)));
+    const links = SCOPE_TOPICS.flatMap((topic) => SCOPE[topic].map(({ to }) => to));
+
+    expect(links.filter((to) => !views.has(to))).toEqual([]);
   });
 });

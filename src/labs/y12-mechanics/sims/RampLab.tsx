@@ -196,6 +196,11 @@ export const RampLab = () => {
     drag.current = null;
   };
 
+  const parallel = `$F_{\\parallel} = mg\\sin\\theta = ${mass} \\times 9.8 \\times \\sin ${angle}^{\\circ} = ${fmt(forces.along, 3)}\\,\\mathrm{N}$`;
+  // The note below already works out the net force, so this line adds only the steps either side of it.
+  const acceleration = forces.slides ? `, then $a = \\dfrac{F_{\\text{net}}}{m} = \\dfrac{${fmt(forces.net, 3)}}{${mass}} = ${fmt(forces.acceleration, 3)}\\,\\mathrm{m\\,s^{-2}}$` : '';
+  const working = `Working: ${parallel}${acceleration}.`;
+
   return (
     <div>
       <SimulationCanvas
@@ -226,6 +231,9 @@ export const RampLab = () => {
           Net force down slope <strong>{fmt(forces.net, 3)} N</strong> · Acceleration <strong>{fmt(forces.acceleration, 3)} m s⁻²</strong> · Along slope, mg sin θ <strong>{fmt(forces.along, 3)} N</strong> · Into slope, mg cos θ{' '}
           <strong>{fmt(forces.into, 3)} N</strong> · Friction <strong>{fmt(forces.friction, 3)} N</strong>
         </Readout>
+        <Typography role="status" component="div" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
+          <MathText>{working}</MathText>
+        </Typography>
         <Typography component="div" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
           <MathText>{rampNote(forces)}</MathText>
         </Typography>

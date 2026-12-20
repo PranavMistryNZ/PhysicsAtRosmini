@@ -19,10 +19,15 @@ export const labLoader = async ({ params }: LoaderFunctionArgs): Promise<LabRout
   const { default: definition } = await lab.load();
 
   const topic = params.topic === undefined ? definition.topics[0] : definition.topics.find((candidate) => candidate.id === params.topic);
-  if (!topic) throw notFound();
+  const view = params.view === undefined ? topic?.views[0] : topic?.views.find((candidate) => candidate.id === params.view);
 
-  const view = params.view === undefined ? topic.views[0] : topic.views.find((candidate) => candidate.id === params.view);
-  if (!view) throw notFound();
+  if (!topic || !view) {
+    const { moved } = definition;
+    const target = params.topic === undefined ? undefined : moved?.[`${params.topic}/${params.view}`] ?? moved?.[params.topic];
+    if (target) throw replace(`${labPath(lab)}/${target}`);
+
+    throw notFound();
+  }
 
   if (params.topic === undefined || params.view === undefined) throw replace(`${labPath(lab)}/${topic.id}/${view.id}`);
 

@@ -1,0 +1,68 @@
+import { ForceViews } from '../../sims/ForceViews';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 2.2 · Forces
+
+Push a box across a floor. The **net force** is the push minus the friction, and only the net force decides the acceleration. Change the push, the mass and the surface, then press Push and read the graphs.
+
+<ForceViews />
+
+<ContentCard title="The physics">
+
+Newton's second law: $F_{\text{net}} = ma$. Add up every force along the line of motion first, with directions, and only then divide by the mass.
+
+- **Double the net force** (same mass): the acceleration doubles, so the v–t graph is twice as steep.
+- **Double the mass** (same net force): the acceleration halves.
+- **Balanced forces** (net force zero): no acceleration. The box stays still, or keeps its constant velocity (Newton's first law).
+- The weight and the support force are equal and opposite here, so they cancel and do not affect the horizontal motion.
+
+<Note>
+
+Try it: set the push below the friction limit on carpet and the box will not move at all. Friction only grows as large as it needs to.
+
+</Note>
+
+</ContentCard>
+
+## Force vectors lab
+
+Two tugs pull a module. Change the size of each pull and the angle between them and watch the resultant form tip to tail. Switch to components to split one force into horizontal and vertical parts.
+
+## Ramp lab: force components on a slope
+
+On a slope, the weight still acts straight down, but it helps to split it into two **components**: one along the slope (which makes the block slide) and one into the slope (which the surface pushes back against).
+
+<ContentCard title="The physics">
+
+Resolve the weight into two perpendicular components:
+
+$F_{\parallel} = mg\sin\theta \qquad F_{\perp} = mg\cos\theta$
+
+- Perpendicular to the slope nothing accelerates, so the support (normal) force equals $mg\cos\theta$. It is **less** than the weight.
+- Along the slope, the net force is $mg\sin\theta$ minus friction.
+- A steeper slope makes $\sin\theta$ bigger and $\cos\theta$ smaller: more force down the slope and less support force.
+- With no friction, $a = g\sin\theta$. The mass cancels, so every block slides with the same acceleration.
+
+</ContentCard>
+
+## Lift lab: why you feel heavier and lighter
+
+Stand on bathroom scales in a lift. The scales measure the **support force** pushing up on you, not your weight. When the lift accelerates, the support force changes, so the reading changes, even though your mass and weight stay exactly the same.
+
+<ContentCard title="The physics">
+
+Two forces act on you: your weight $mg$ down and the support force $F_{N}$ up. Taking up as positive, Newton's second law gives
+
+$F_{N} - mg = ma,\ \text{so}\ F_{N} = m(g + a)$
+
+Accelerating upwards (speeding up going up, or slowing down going down): $F_{N} > mg$, so you feel heavier. Accelerating downwards: $F_{N} < mg$, so you feel lighter. At constant velocity, in either direction, $a = 0$ and the scales read your true weight. In free fall $a = -g$, so $F_{N} = 0$: you feel weightless.
+
+<Note>
+
+Bathroom scales are calibrated in kilograms by dividing the force by 9.8, so $\text{reading in kg} = \frac{F_{N}}{9.8}$.
+
+</Note>
+
+</ContentCard>
+
+<TopicFooter topic="thrust" view="newton" />

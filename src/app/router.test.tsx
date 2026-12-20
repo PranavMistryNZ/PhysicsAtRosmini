@@ -49,6 +49,18 @@ describe('lab address', () => {
   });
 
   it.each([
+    ['an old topic and view', '/y13/modern/old/view'],
+    ['an old topic', '/y13/modern/old'],
+  ])('replaces %s with its new address without adding history', async (_name, path) => {
+    openLab(async () => ({ default: { ...fakeDefinition(), moved: { 'old/view': 'first/model', old: 'first/model' } } }));
+    const router = visit(path);
+
+    expect(await screen.findByText('Content of Model')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/y13/modern/first/model');
+    expect(router.state.historyAction).toBe('REPLACE');
+  });
+
+  it.each([
     ['an unknown year', '/y99/modern/first/intro'],
     ['an unknown lab', '/y13/nothing/first/intro'],
     ['an unknown topic', '/y13/modern/nothing/intro'],
