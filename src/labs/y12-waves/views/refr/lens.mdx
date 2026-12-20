@@ -1,10 +1,87 @@
 import { LensBench } from '../../sims/LensBench';
+import { LensSolver } from '../../sims/ImageSolver';
 import { TopicFooter } from '../../TopicFooter';
 
 ## Phase 3.3 · Lens lab: ray diagrams
 
-The same three-ray method as for mirrors, but now the rays pass through. Move the object inside F of the converging lens to make a magnifying glass.
+The same ray method as for mirrors, but now the rays pass through. As in the exam, the lens is a straight line through its optical centre, with a small symbol to show its kind: every ray bends once, at that line. Move the object inside F of the converging lens to make a magnifying glass.
 
 <LensBench />
+
+<IntroStep title="Words on the diagram">
+
+| Word                       | Meaning                                                                                   |
+| -------------------------- | ----------------------------------------------------------------------------------------- |
+| Principal axis             | The horizontal line through the middle of the lens, at right angles to it.                |
+| Optical centre             | The centre of the lens, where the principal axis passes through it.                       |
+| Principal focus, F         | Where rays parallel to the axis meet after the lens (converging), or seem to come from (diverging). There is one F on each side. |
+| Focal length, $f$          | The distance from the optical centre to F. Positive for converging, negative for diverging. |
+| 2F                         | The point $2f$ from the optical centre, on each side. An object at 2F gives a same-size image at 2F. |
+| Object and image distance  | $d_{o}$ and $d_{i}$, measured from the optical centre. A virtual image has a negative $d_{i}$. |
+| Real and virtual image     | Real: the rays really meet, so it shows on a screen. Virtual: the rays only seem to come from it. |
+
+</IntroStep>
+
+<IntroStep title="The rules for drawing the rays">
+
+**Rule 0.** Light bends towards the normal as it enters glass and away from it as it leaves. A thin lens does both bends close together, so on a diagram each ray bends **once**, at the lens line.
+
+A lens has a focal point F on **each** side, the same distance $f$ from the centre, and 2F at twice that distance.
+
+<CardGrid columns={2}>
+<ContentCard title="Rule 1: parallel ray">From the top of the object, parallel to the principal axis. **Converging:** it bends through F on the far side. **Diverging:** it spreads out as if it came from F on the object's side (dash it back to that F).</ContentCard>
+<ContentCard title="Rule 2: focus ray">From the top of the object, through F on the object's side. **Converging:** it comes out parallel to the axis. **Diverging:** aim it at F on the far side, and it comes out parallel.</ContentCard>
+<ContentCard title="Rule 3: centre ray">From the top of the object through the optical centre. The middle of a thin lens is like a thin flat sheet of glass, so the ray goes straight on without bending.</ContentCard>
+<ContentCard title="Rule 4: axis ray">A ray along the principal axis goes straight through without bending. It lies on the axis, so it tells you the image is on the axis but not how tall it is.</ContentCard>
+</CardGrid>
+
+You only need **two** of rules 1 to 3: where two refracted rays meet is the top of the image. A third ray is a check.
+
+</IntroStep>
+
+<IntroStep title="Step by step: find the image">
+
+1. Draw the principal axis and the lens line. Choose a scale (for example 1 square = 5 cm) and mark F and 2F on **both** sides to that scale.
+2. Draw the object as an upright arrow standing on the axis at the right distance.
+3. Choose two rays from the top of the object (see below) and draw them to the lens line with a ruler. Put arrowheads on them.
+4. Draw the rays leaving the lens. If they **cross** on the far side, that point is the top of a **real** image. If they **spread apart**, extend them back on the object's side with dashed lines: where the dashed lines cross is the top of a **virtual** image.
+5. Draw the image as an arrow from the axis to that point (dashed if virtual).
+6. Measure the image distance and height in squares and convert with your scale. Describe the image: real or virtual, upright or inverted, magnified, diminished or the same size.
+7. Check with $\frac{1}{f} = \frac{1}{d_{o}} + \frac{1}{d_{i}}$ and $m = \frac{d_{i}}{d_{o}} = \frac{h_{i}}{h_{o}}$.
+
+</IntroStep>
+
+<IntroStep title="Which two rays?">
+
+The question decides it. Pick the two rays that are easiest to draw accurately on the grid you are given.
+
+- **Rays 1 and 3** work for every object position, on both lenses. Use them when unsure.
+- **Ray 2** cannot be drawn when the object is at F, and when the object is between F and a converging lens you must draw it as if it came from F: a line from F through the top of the object, carried on to the lens.
+- A ray that reaches the lens line off the edge of the grid is no use: if the image will be large, ray 2 leaves the lens far from the axis, so choose ray 3 instead.
+- If a question asks for a set magnification, work out $d_{o}$ and $d_{i}$ with the formula first, then place the object and draw the rays to confirm.
+
+</IntroStep>
+
+<IntroStep title="Where the object is decides the image">
+
+**Converging (convex) lens.**
+
+| Object position            | Image                                                   | Use               |
+| -------------------------- | ------------------------------------------------------- | ----------------- |
+| Beyond 2F (more than $2f$) | Real, inverted, diminished, between F and 2F on the far side | Camera, the eye |
+| At 2F ($2f$)               | Real, inverted, same size, at 2F on the far side         | Photocopier       |
+| Between 2F and F           | Real, inverted, magnified, beyond 2F on the far side     | Projector         |
+| At F ($f$)                 | No image: the rays come out parallel                     | Spotlight beam    |
+| Between F and the lens     | Virtual, upright, magnified, on the object's side        | Magnifying glass  |
+
+**Diverging (concave) lens.** Wherever the object is, the image is virtual, upright and diminished, on the object's side between the lens and F.
+
+</IntroStep>
+
+### Worked solver: find the image
+
+Type the numbers from a question. A negative f means a diverging lens. Check your ray diagram against the answer.
+
+<LensSolver />
 
 <TopicFooter topic="refr" view="lens" />

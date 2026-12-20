@@ -69,13 +69,13 @@ export const benchEquation = ({ objectDistance: d }: BenchControls, image: Bench
 
 export type BenchRay = { readonly yAtElement: number; readonly slope: number; readonly number: 1 | 2 | 3 };
 
-/** The three standard rays worked out as for a lens; a mirror sends the outgoing part back the other way. */
+/** The three standard rays worked out as for a lens; a mirror sends the outgoing part back the other way. Numbered as on the lesson pages: 1 parallel, 2 through F, 3 to the pole or centre. */
 export const benchRays = ({ objectDistance: d, objectHeight: h }: BenchControls, image: BenchImage): BenchRay[] => {
   const rays: BenchRay[] = [
     { yAtElement: h, slope: -h / image.f, number: 1 },
-    { yAtElement: 0, slope: -h / d, number: 2 },
+    { yAtElement: 0, slope: -h / d, number: 3 },
   ];
-  if (!image.atFocus && Math.abs(d - image.f) > 0.6) rays.push({ yAtElement: (-h * image.f) / (d - image.f), slope: 0, number: 3 });
+  if (!image.atFocus && Math.abs(d - image.f) > 0.6) rays.push({ yAtElement: (-h * image.f) / (d - image.f), slope: 0, number: 2 });
 
   return rays;
 };

@@ -17,46 +17,46 @@ const RAY_COLORS = { 1: palette.yellow, 2: palette.green, 3: palette.cyan } as c
 const FAR_CM = 400;
 const MARK_CM = 18;
 const GRID_CM = 10;
+const SYMBOL_HALF_PX = 26;
+const MIRROR_CURL_PX = 7;
+const LENS_BULGE_PX = 6;
 
 const rayNotes = (isMirror: boolean) => [
   `parallel → ${isMirror ? 'reflects through F' : 'through F'}`,
-  isMirror ? 'to the pole → equal angle' : 'through the centre → straight on',
   `through F → ${isMirror ? 'reflects parallel' : 'comes out parallel'}`,
+  isMirror ? 'to the pole → equal angle' : 'through the centre → straight on',
 ];
 
-const drawElement = (frame: CanvasFrame, kind: BenchKind, f: number, toX: (x: number) => number, toY: (y: number) => number, halfHeight: number, scale: number) => {
-  const { context, height } = frame;
-  const centreY = height / 2;
+/** Exam style: the rays turn at a straight line through the pole or optical centre, and a small symbol on the axis shows the kind. */
+const drawElement = (context: CanvasRenderingContext2D, kind: BenchKind, f: number, x: number, centreY: number, height: number) => {
+  line(context, x, 0, x, height, palette.ink, 1.5);
+  const top = centreY - SYMBOL_HALF_PX;
+  const bottom = centreY + SYMBOL_HALF_PX;
   context.strokeStyle = palette.ink;
   context.fillStyle = `${palette.cyan}22`;
   context.lineWidth = 2;
   if (kind.isMirror) {
-    const radius = 2 * Math.abs(f);
-    const sag = (y: number) => (radius - Math.sqrt(Math.max(0, radius * radius - y * y))) * (f > 0 ? -1 : 1);
-    const reach = Math.min(halfHeight / scale, radius * 0.9);
+    // A concave mirror's ends curl towards the object (left); a convex mirror's curl away.
+    const curl = f > 0 ? -MIRROR_CURL_PX : MIRROR_CURL_PX;
+    const surfaceX = (y: number) => x + curl * ((y - centreY) / SYMBOL_HALF_PX) ** 2;
     context.beginPath();
-    for (let i = 0; i <= 40; i++) {
-      const y = -reach + (2 * reach * i) / 40;
-      if (i) context.lineTo(toX(sag(y)), toY(y));
-      else context.moveTo(toX(sag(y)), toY(y));
+    for (let y = top; y <= bottom; y += 2) {
+      if (y === top) context.moveTo(surfaceX(y), y);
+      else context.lineTo(surfaceX(y), y);
     }
     context.lineWidth = 3;
     context.stroke();
     context.lineWidth = 1;
     context.strokeStyle = palette.muted;
     context.beginPath();
-    for (let y = -reach; y <= reach; y += 4) {
-      const x = toX(sag(y)) + 2;
-      context.moveTo(x, toY(y));
-      context.lineTo(x + 7, toY(y) + 7);
+    for (let y = top; y <= bottom; y += 6) {
+      context.moveTo(surfaceX(y) + 2, y);
+      context.lineTo(surfaceX(y) + 8, y + 6);
     }
     context.stroke();
     return;
   }
-  const bulge = 3.2 * scale;
-  const top = centreY - halfHeight;
-  const bottom = centreY + halfHeight;
-  const x = toX(0);
+  const bulge = LENS_BULGE_PX;
   context.beginPath();
   if (f > 0) {
     context.moveTo(x, top);
@@ -98,8 +98,7 @@ const drawBench = (frame: CanvasFrame, kind: BenchKind, controls: BenchControls,
   line(context, 0, centreY, width, centreY, palette.axis, 1.2);
   drawRichText(context, 'principal axis', width - 6, centreY - 6, palette.muted, 10, 'right');
 
-  const halfHeight = Math.min(centreY - 16, 34 * scale);
-  drawElement(frame, kind, f, toX, toY, halfHeight, scale);
+  drawElement(context, kind, f, toX(0), centreY, height);
 
   const mark = (x: number, text: string) => {
     if (toX(x) < 4 || toX(x) > width - 4) return;
@@ -130,7 +129,7 @@ const drawBench = (frame: CanvasFrame, kind: BenchKind, controls: BenchControls,
       const back = Math.min(imageDistance, number === 1 ? f : imageDistance) - 4;
       line(context, toX(0), toY(yAtElement), toX(out(back)), toY(yAtElement + slope * back), color, 1.5, [5, 5]);
     }
-    if (number === 3 && (d < f || f < 0)) line(context, toX(-d), toY(h), toX(-f), toY(0), color, 1.5, [5, 5]);
+    if (number === 2 && (d < f || f < 0)) line(context, toX(-d), toY(h), toX(-f), toY(0), color, 1.5, [5, 5]);
   });
   if (kind.isMirror) line(context, toX(-12), centreY, toX(0), centreY, palette.muted, 1, [3, 4]);
 
@@ -182,7 +181,7 @@ export const OpticalBench = ({ kinds, label }: Props) => {
           <MathText>{'Image height, $h_{i}$:'}</MathText> <strong>{image.atFocus ? '–' : `${fmt(Math.abs(image.imageHeight), 2)} cm`}</strong>
         </Readout>
         <Alert severity={verdict.severity}>{verdict.text}</Alert>
-        <MathText>{`$$${benchEquation(controls, image)}$$`}</MathText>
+        <MathText>{`$\\displaystyle ${benchEquation(controls, image)}$`}</MathText>
       </ControlBar>
     </div>
   );

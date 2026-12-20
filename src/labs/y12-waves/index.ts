@@ -12,6 +12,8 @@ const Formulas = lazy(() => import('./views/map/formulas.mdx'));
 const Terms = lazy(() => import('./views/map/terms.mdx'));
 const Rearrange = lazy(() => import('./views/map/rearrange.mdx'));
 const Challenge = lazy(() => import('./views/map/challenge.mdx'));
+const Explain = lazy(() => import('./views/map/explain.mdx'));
+const Exam = lazy(() => import('./views/map/exam.mdx'));
 
 const WaveIntro = lazy(() => import('./views/wave/intro.mdx'));
 const WaveMachine = lazy(() => import('./views/wave/machine.mdx'));
@@ -52,6 +54,8 @@ const definition: LabDefinition = {
         { id: 'terms', title: 'Key terms', Content: Terms },
         { id: 'rearrange', title: 'Rearranging formulae', Content: Rearrange },
         { id: 'challenge', title: 'Mixed challenge', Content: Challenge },
+        { id: 'explain', title: 'Answer practice', Content: Explain },
+        { id: 'exam', title: 'Exam set', Content: Exam },
       ],
     },
     {
