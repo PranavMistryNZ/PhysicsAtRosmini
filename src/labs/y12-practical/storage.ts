@@ -42,7 +42,7 @@ const isOptional =<Item>(value: unknown, isItem: (item: unknown) => item is Item
 export const parseInvestigation: Parse<InvestigationState> = (saved) => {
   if (!isRecord(saved)) return undefined;
 
-  const { experiment, seed, step, ivValues, repeats, collected, excluded, iv, dv, controls, techniques, shape, transform, gradient, gradientUnit, constant, writing, selfMarked } = saved;
+  const { experiment, seed, step, ivValues, repeats, collected, excluded, unitFactor, iv, dv, controls, techniques, shape, transform, gradient, gradientUnit, constant, writing, selfMarked } = saved;
 
   const isValid =
     isOneOf(EXPERIMENT_IDS, experiment) &&
@@ -52,6 +52,7 @@ export const parseInvestigation: Parse<InvestigationState> = (saved) => {
     isRepeats(repeats) &&
     typeof collected === 'boolean' &&
     isArrayOf(excluded, isNumber) &&
+    isOptional(unitFactor, isString) &&
     isOptional(iv, isString) &&
     isOptional(dv, isString) &&
     isArrayOf(controls, isString) &&
@@ -66,7 +67,7 @@ export const parseInvestigation: Parse<InvestigationState> = (saved) => {
 
   if (!isValid) return undefined;
 
-  return { experiment, seed, step, ivValues, repeats, collected, excluded, iv, dv, controls, techniques, shape, transform, gradient, gradientUnit, constant, writing, selfMarked };
+  return { experiment, seed, step, ivValues, repeats, collected, excluded, unitFactor, iv, dv, controls, techniques, shape, transform, gradient, gradientUnit, constant, writing, selfMarked };
 };
 
 export const newInvestigation = (experiment: ExperimentId, seed: number): InvestigationState => ({

@@ -19,7 +19,7 @@ export const GradientStep = ({ state, experiment, run, update }: RunStepProps) =
   const { iv, dv, ivPlaces } = experiment;
   const { transform: transformId, excluded } = state;
   const fit = transformId && fitRun(run, experiment, transformId, excluded);
-  if (!transformId || !fit) return <Note>Choose how to straighten the data in the Linearise step first, and keep at least two points.</Note>;
+  if (!transformId || !fit) return <Note>Choose how to straighten the data in the Straighten step first, and keep at least two points.</Note>;
 
   const transform = transformById(transformId);
   const points = run.readings.map((reading) => ({ x: transform.apply(reading.iv), y: meanSI(reading, experiment), id: reading.iv, isExcluded: excluded.includes(reading.iv) }));

@@ -54,6 +54,8 @@ export type InvestigationState = {
   readonly repeats: number;
   readonly collected: boolean;
   readonly excluded: readonly number[];
+  /** The factor picked to convert the recorded readings to SI, as its option value. */
+  readonly unitFactor?: string;
   readonly iv?: string;
   readonly dv?: string;
   readonly controls: readonly string[];

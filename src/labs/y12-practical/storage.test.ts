@@ -11,7 +11,7 @@ describe('Saved investigation', () => {
   });
 
   it('keeps the answers a student has given', () => {
-    const worked = { ...fresh, step: 'gradient', iv: 'length', transform: 'sqrt', gradient: '2.0', writing: { comparison: 'text' }, selfMarked: ['comparison'], excluded: [0.2] } as const;
+    const worked = { ...fresh, step: 'gradient', unitFactor: '0.1', iv: 'length', transform: 'sqrt', gradient: '2.0', writing: { comparison: 'text' }, selfMarked: ['comparison'], excluded: [0.2] } as const;
 
     expect(parseInvestigation(JSON.parse(JSON.stringify(worked)))).toEqual(worked);
   });
@@ -33,6 +33,7 @@ describe('Saved investigation', () => {
     ['too many repeats', { ...fresh, repeats: 4 }],
     ['IV values that are not numbers', { ...fresh, ivValues: [0.2, 'x'] }],
     ['a name that is not text', { ...fresh, iv: 5 }],
+    ['a unit factor that is not text', { ...fresh, unitFactor: 0.1 }],
     ['an unknown self-marked id', { ...fresh, selfMarked: ['essay'] }],
   ])('rejects %s', (_name, saved) => {
     expect(parseInvestigation(saved)).toBeUndefined();
