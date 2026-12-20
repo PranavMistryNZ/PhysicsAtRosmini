@@ -1,5 +1,6 @@
 import { PredictCheck } from '../../PredictCheck';
 import { SnellLab } from '../../sims/SnellLab';
+import { SnellSolver } from '../../sims/SnellSolver';
 import { TopicFooter } from '../../TopicFooter';
 
 ## Phase 3.2 · Snell's law & total internal reflection
@@ -17,5 +18,11 @@ A ray of light crosses the boundary between two materials. Turn up the angle whe
   good="$\sin\theta_{c} = \frac{1.00}{1.33} = 0.752$, so $\theta_{c} = 48.8^\circ$. Set water → air in the lab and try 48° and 50°."
   bad="Use $\sin\theta_{c} = \frac{n_{2}}{n_{1}} = \frac{1.00}{1.33}$, then sin⁻¹."
 />
+
+### Worked solver: Snell's law
+
+Type the numbers from a question: air is 1.00, water 1.33, glass about 1.50. When the light goes into a less dense medium, the solver also finds the critical angle.
+
+<SnellSolver />
 
 <TopicFooter topic="refr" view="snell" />
