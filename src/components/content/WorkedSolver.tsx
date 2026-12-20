@@ -37,11 +37,12 @@ export const WorkedSolver = ({ fields, solve, invalidText }: WorkedSolverProps) 
           />
         ))}
       </Box>
-      <Box>
+      <Box sx={{ minWidth: 0 }}>
         <Typography sx={{ fontWeight: 700, mb: 1 }}>Worked solution</Typography>
         {steps ? (
           steps.map(({ title, tex }) => (
-            <Typography key={title} component="p" sx={{ m: 0, mb: 1 }}>
+            // KaTeX does not wrap, so a formula wider than a phone scrolls within its own line.
+            <Typography key={title} component="p" sx={{ m: 0, mb: 1, overflowX: 'auto' }}>
               <strong>{title}</strong> <MathText>{`$${tex}$`}</MathText>
             </Typography>
           ))
