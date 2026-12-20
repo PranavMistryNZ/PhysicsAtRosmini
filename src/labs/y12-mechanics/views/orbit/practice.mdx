@@ -1,7 +1,56 @@
-import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
+import { OrbitCalculator } from '../../sims/OrbitCalculator';
 import { TopicFooter } from '../../TopicFooter';
+import { PracticeQuiz } from '../../PracticeQuiz';
+import { ExamQuestion, Level } from '../../../../components/content/ExamQuestion';
 
-## Phase 6.7 · Exam-style problems: circular motion
+import { CircularSolver } from '../../solvers/CircularSolver';
+
+## Phase 3.5 · Practice
+
+## Worked solvers
+
+### Circular motion
+
+Type the mass, the speed and the radius of the circle.
+
+<CircularSolver />
+
+## Clinic
+
+### Calculation clinic: circular motion
+
+Most circular motion questions need two steps: get the speed (often from the period), then use it in $a=\frac{v^2}{r}$ or $F=\frac{mv^2}{r}$.
+
+1. **Identify** Which real force points to the centre?
+2. **Speed** If you are given T or rpm, use $v = \frac{2\pi r}{T}$. Convert rpm: $T = \frac{60}{\text{rpm}}$.
+3. **Radius** r is from the centre of the circle, not the diameter. Convert to metres.
+4. **Calculate** $a_{c} = \frac{v^{2}}{r}$, then $F_{c} = ma_{c}$.
+5. **Direction** Say "towards the centre of the circle".
+
+### Orbit calculator: test your own answers
+
+<OrbitCalculator />
+
+### Ratio reasoning
+
+| Change (others fixed) | Effect on $F_{c}$ needed | Why |
+| --- | --- | --- |
+| Speed doubles | $\times 4$ | $F \propto v^{2}$ |
+| Radius doubles (same speed) | $\times \tfrac{1}{2}$ | $F \propto \frac{1}{r}$ |
+| Mass doubles | $\times 2$ | $F \propto m$ |
+| Radius doubles (same period) | $\times 2$ | $v$ doubles too, so $\frac{v^{2}}{r}$ doubles |
+
+## Quick checks
+
+### Quick check: circular motion
+
+Eight questions, instant feedback.
+
+<PracticeQuiz name="orbit" />
+
+## Problems
+
+### Exam-style problems: circular motion
 
 Four original practice questions in the style of NCEA Level 2 AS91171 papers. Attempt every part before opening the worked answer.
 
@@ -97,4 +146,4 @@ A space station of mass **4.2 × 10⁵ kg** orbits at radius **6.78 × 10⁶ m**
 
 </ExamQuestion>
 
-<TopicFooter topic="orbit" view="problems" />
+<TopicFooter topic="orbit" view="practice" />

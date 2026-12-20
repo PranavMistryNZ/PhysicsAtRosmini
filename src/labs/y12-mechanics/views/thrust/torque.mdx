@@ -1,12 +1,28 @@
 import { TorqueLab } from '../../sims/TorqueLab';
 import { TopicFooter } from '../../TopicFooter';
+import { BridgeLab } from '../../sims/BridgeLab';
+import { SeesawLab } from '../../sims/SeesawLab';
 
-## Phase 3.6 · Torque & balance lab
+## Phase 2.3 · Torque & balance
 
 A uniform 4.0 m gantry plank rests on two supports. Support A is fixed at the left end; slide support B and the cargo along the plank. The lab balances torques about A to find each support force. Watch what happens when support A's force reaches zero.
 
 Switch to the overhang mode for the classic exam set-up: a uniform plank rests on a bench edge with part of it sticking out, and a load walks out along the overhang. Take torques about the edge: the load's weight turns the plank clockwise, the plank's weight (acting at its centre) turns it anticlockwise. The plank tips when the load goes past the distance $d_{\max} = \dfrac{Mg\,x_{\text{cm}}}{mg}$, where $x_{\text{cm}}$ is the distance from the edge back to the plank's centre.
 
 <TorqueLab />
+
+## Bridges & seesaws
+
+Two classic torque situations. A truck drives across a bridge resting on two supports: watch the load move from one support to the other. Then balance a seesaw.
+
+### 1 · Truck on a bridge
+
+<BridgeLab />
+
+### 2 · Balance the seesaw
+
+Slide the right-hand child along the plank until the seesaw balances. Then try a new pair, or turn on the harder version where the pivot isn't in the middle and the plank's own weight matters.
+
+<SeesawLab />
 
 <TopicFooter topic="thrust" view="torque" />
