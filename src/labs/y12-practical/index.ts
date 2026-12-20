@@ -20,11 +20,9 @@ const LinPlotter = lazy(() => import('./views/lin/plotter.mdx'));
 const LinProblems = lazy(() => import('./views/lin/problems.mdx'));
 const LinSnell = lazy(() => import('./views/lin/snell.mdx'));
 
-const NonlinTrolley = lazy(() => import('./views/nonlin/trolley.mdx'));
 const NonlinLinearise = lazy(() => import('./views/nonlin/linearise.mdx'));
 const NonlinShapes = lazy(() => import('./views/nonlin/shapes.mdx'));
-const NonlinExperiment = lazy(() => import('./views/nonlin/experiment.mdx'));
-const NonlinRange = lazy(() => import('./views/nonlin/range.mdx'));
+const NonlinInvestigate = lazy(() => import('./views/nonlin/investigate.mdx'));
 const NonlinGraphs = lazy(() => import('./views/nonlin/graphs.mdx'));
 const NonlinProblems = lazy(() => import('./views/nonlin/problems.mdx'));
 const NonlinWriteup = lazy(() => import('./views/nonlin/writeup.mdx'));
@@ -82,11 +80,9 @@ const definition: LabDefinition = {
       railLabel: 'Non-linear data',
       color: { dark: '#c4a5ff', light: '#6d28d9' },
       views: [
-        { id: 'trolley', title: 'Rolling trolley experiment', Content: NonlinTrolley },
         { id: 'linearise', title: 'Linearising', Content: NonlinLinearise },
         { id: 'shapes', title: 'Shape matcher', Content: NonlinShapes },
-        { id: 'experiment', title: 'Run the experiment', Content: NonlinExperiment },
-        { id: 'range', title: 'Range trap', Content: NonlinRange },
+        { id: 'investigate', title: 'Investigation simulator', Content: NonlinInvestigate },
         { id: 'graphs', title: 'Graph practice', Content: NonlinGraphs },
         { id: 'problems', title: 'Practice', Content: NonlinProblems },
         { id: 'writeup', title: 'Writing it up', Content: NonlinWriteup },
@@ -107,6 +103,11 @@ const definition: LabDefinition = {
       ],
     },
   ],
+  moved: {
+    'nonlin/trolley': 'nonlin/investigate',
+    'nonlin/experiment': 'nonlin/investigate',
+    'nonlin/range': 'nonlin/investigate',
+  },
   snapshot,
   loadSearchSources: () => loadSearchTexts(searchSources),
 };

@@ -76,6 +76,7 @@ const owned: readonly (readonly [LabId, string])[] = [
   ['y12prac', 'y12prac-best-err'],
   ['y12prac', 'y12prac-ex-fit'],
   ['y12prac', 'y12prac-exm-fit'],
+  ['y12prac', 'y12prac-investigation'],
 ];
 
 /** Keys a lab does not own. The first two are saved by the old pages but missed by the old rules, so they are not in progress codes. */
