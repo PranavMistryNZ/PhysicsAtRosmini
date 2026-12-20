@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
 import { arrow, clear, line, plotFrame } from '../../../simulation/drawing';
-import { fmt, nice } from '../../../simulation/format';
+import { fixed, fmt, nice } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
@@ -136,6 +136,8 @@ export const ImpulseLab = () => {
     drawRichText(context, `area = Δp = ${fmt(result.dp)} N s`, sideWidth + 80, height - 20, palette.cyan, 11);
   };
 
+  const speedChange = landing === 'bounce' ? speed * 1.5 : speed;
+  const working = `Working: $F\\Delta t = \\Delta p = m\\Delta v = ${mass} \\times ${fmt(speedChange)} = ${fmt(result.dp)}\\,\\mathrm{kg\\,m\\,s^{-1}}$, so $F = \\dfrac{\\Delta p}{\\Delta t} = \\dfrac{${fmt(result.dp)}}{${fixed(contact, 3)}} = ${fmt(result.average)}\\,\\mathrm{N}$.`;
   const times = contact / 0.01;
   const bounceNote = landing === 'bounce' ? ' Bouncing back means a bigger $\\Delta p$ (stop, then go back up), so a bigger force than stopping dead in the same time.' : '';
   const note = `Every curve with these settings has the same area, ${fmt(result.dp)} N s, because the change in momentum is fixed by the mass and speed. This stopping time is ${fmt(times, 2)} times longer than a 0.010 s hard stop, so the average force is ${fmt(times, 2)} times smaller.${bounceNote}${
@@ -164,6 +166,9 @@ export const ImpulseLab = () => {
         <Readout>
           Change in momentum <strong>{fmt(result.dp)} kg m s⁻¹ up</strong> · Average force <strong>{fmt(result.average)} N</strong> · Average force ÷ weight <strong>{fmt(result.timesWeight, 2)} × weight</strong>
         </Readout>
+        <Typography role="status" component="div" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
+          <MathText>{working}</MathText>
+        </Typography>
         <Typography component="div" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
           <MathText>{note}</MathText>
         </Typography>

@@ -143,6 +143,10 @@ export const ForceVectorsLab = () => {
     if (isTeaching) drawRichText(context, 'RESOLVING INTO COMPONENTS', 12, 20, palette.muted, 10);
   };
 
+  const [resultantX, resultantY] = sum.resultant;
+  const addWorking = `Working: $R_{x} = F_{1} + F_{2}\\cos\\theta = ${f1} + ${f2}\\cos ${angle}^{\\circ} = ${fmt(resultantX)}\\,\\mathrm{N}$, $R_{y} = F_{2}\\sin\\theta = ${fmt(resultantY)}\\,\\mathrm{N}$, $R = \\sqrt{R_{x}^{2} + R_{y}^{2}} = \\sqrt{(${fmt(resultantX)})^{2} + (${fmt(resultantY)})^{2}} = ${fmt(sum.size)}\\,\\mathrm{N}$.`;
+  const resolveWorking = `Working: $F_{x} = F\\cos\\theta = ${force}\\cos ${theta}^{\\circ} = ${fmt(parts.x)}\\,\\mathrm{N}$, $F_{y} = F\\sin\\theta = ${force}\\sin ${theta}^{\\circ} = ${fmt(parts.y)}\\,\\mathrm{N}$, check $\\sqrt{(${fmt(parts.x)})^{2} + (${fmt(parts.y)})^{2}} = ${fmt(parts.check)}\\,\\mathrm{N}$.`;
+
   return (
     <div>
       <SegmentedControl label="Lab mode" value={mode} options={MODES} onChange={setMode} />
@@ -161,6 +165,9 @@ export const ForceVectorsLab = () => {
               Resultant, R <strong>{fmt(sum.size)} N</strong> · Direction from F₁ <strong>{sum.hasResultant ? `${fmt(sum.direction, 2)}°` : '–'}</strong> · Horizontal part <strong>{fmt(sum.resultant[0])} N</strong> · Vertical part{' '}
               <strong>{fmt(sum.resultant[1])} N</strong>
             </Readout>
+            <Typography role="status" component="div" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
+              <MathText>{addWorking}</MathText>
+            </Typography>
             <Typography component="div" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
               <MathText>{addNote(angle, hasEquilibrant)}</MathText>
             </Typography>
@@ -173,6 +180,9 @@ export const ForceVectorsLab = () => {
               Horizontal, <MathText>{'$F_{x}$'}</MathText> <strong>{fmt(parts.x)} N</strong> · Vertical, <MathText>{'$F_{y}$'}</MathText> <strong>{fmt(parts.y)} N</strong> · Check: <MathText>{'$\\sqrt{F_{x}^{2} + F_{y}^{2}}$'}</MathText>{' '}
               <strong>{fmt(parts.check)} N</strong>
             </Readout>
+            <Typography role="status" component="div" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
+              <MathText>{resolveWorking}</MathText>
+            </Typography>
             <Typography component="div" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
               <MathText>{RESOLVE_NOTE}</MathText>
             </Typography>
