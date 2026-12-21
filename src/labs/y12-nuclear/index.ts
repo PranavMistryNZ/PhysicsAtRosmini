@@ -47,9 +47,9 @@ const definition: LabDefinition = {
       views: [
         { id: 'summary', title: 'Summary', Content: Summary },
         { id: 'scope', title: 'Course map', Content: Scope },
-        { id: 'skills', title: 'Assessment skills', Content: Skills },
         { id: 'formulas', title: 'Formula & data sheet', Content: Formulas },
         { id: 'terms', title: 'Key terms', Content: Terms },
+        { id: 'skills', title: 'Assessment skills', Content: Skills },
         { id: 'challenge', title: 'Mixed challenge', Content: Challenge },
       ],
     },

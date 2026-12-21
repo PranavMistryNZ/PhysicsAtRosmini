@@ -15,11 +15,11 @@ const lab: LabDefinition = {
   topics: [
     topic('map', 'Map', 'Map', { dark: '#f2d16b', light: '#7a5c00' }, [
       view('scope', 'Summary', lazy(() => import('./views/map/scope.mdx'))),
-      view('skills', 'Exam Skills', lazy(() => import('./views/map/skills.mdx'))),
       view('formulas', 'Formula Sheet', lazy(() => import('./views/map/formulas.mdx'))),
+      view('terms', 'Key Terms', lazy(() => import('./views/map/terms.mdx'))),
+      view('skills', 'Exam Skills', lazy(() => import('./views/map/skills.mdx'))),
       view('explain', 'Answer Practice', lazy(() => import('./views/map/explain.mdx'))),
       view('exam', 'Exam Set', lazy(() => import('./views/map/exam.mdx'))),
-      view('terms', 'Key Terms', lazy(() => import('./views/map/terms.mdx'))),
     ]),
     topic('dc', 'Resistors in DC circuits', 'Resistors', { dark: '#8fd694', light: '#2d7a37' }, [
       view('intro', 'Introduction', lazy(() => import('./views/dc/intro.mdx'))),

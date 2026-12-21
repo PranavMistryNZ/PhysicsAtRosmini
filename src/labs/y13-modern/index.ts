@@ -15,9 +15,9 @@ const lab: LabDefinition = {
   topics: [
     topic('map', 'Map', 'Map', { dark: '#f2d16b', light: '#8a6a00' }, [
       view('scope', 'Scope', lazy(() => import('./views/map/scope.mdx'))),
-      view('skills', 'Skills', lazy(() => import('./views/map/skills.mdx'))),
       view('formulas', 'Formulas', lazy(() => import('./views/map/formulas.mdx'))),
       view('terms', 'Key terms', lazy(() => import('./views/map/terms.mdx'))),
+      view('skills', 'Skills', lazy(() => import('./views/map/skills.mdx'))),
       view('explain', 'Answer Practice', lazy(() => import('./views/map/explain.mdx'))),
       view('exam', 'Exam Set', lazy(() => import('./views/map/exam.mdx'))),
     ]),

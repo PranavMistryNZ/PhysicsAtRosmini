@@ -8,11 +8,11 @@ import { SCOPE_TOPICS } from './scope';
 import { RATINGS_KEY, REARRANGED_KEY, bestScoreKey, snapshot } from './storage';
 
 describe('Y12 Electricity lab definition', () => {
-  it('keeps the topic and view ids of the old lab in order', () => {
+  it('keeps the topic and view ids of the old lab, with the exam tabs last on the course map', () => {
     const ids = definition.topics.map((topic) => [topic.id, topic.views.map((view) => view.id)]);
 
     expect(ids).toEqual([
-      ['map', ['summary', 'scope', 'skills', 'formulas', 'terms', 'rearrange', 'challenge', 'explain', 'exam']],
+      ['map', ['summary', 'scope', 'formulas', 'terms', 'rearrange', 'skills', 'challenge', 'explain', 'exam']],
       ['field', ['intro', 'lines', 'plates', 'millikan', 'check', 'problems']],
       ['dc', ['intro', 'meters', 'rules', 'circuit', 'vi', 'divider', 'clinic', 'check', 'problems']],
       ['mag', ['intro', 'fields', 'force', 'check', 'problems']],

@@ -48,8 +48,8 @@ const definition: LabDefinition = {
         { id: 'scope', title: 'Course map', Content: Scope },
         { id: 'standard', title: 'Standard & mark sheet', Content: Standard },
         { id: 'rearrange', title: 'Rearranging formulae', Content: Rearrange },
-        { id: 'challenge', title: 'Mixed challenge', Content: Challenge },
         { id: 'terms', title: 'Key terms', Content: Terms },
+        { id: 'challenge', title: 'Mixed challenge', Content: Challenge },
       ],
     },
     {

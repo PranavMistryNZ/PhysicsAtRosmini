@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import definition from './index';
 
 describe('Y12 Waves lab definition', () => {
-  it('keeps the topic and view ids of the old lab in order', () => {
+  it('keeps the topic and view ids of the old lab, with the exam tabs last on the course map', () => {
     const ids = definition.topics.map((topic) => [topic.id, topic.views.map((view) => view.id)]);
 
     expect(ids).toEqual([
-      ['map', ['summary', 'scope', 'skills', 'formulas', 'terms', 'rearrange', 'challenge', 'explain', 'exam']],
+      ['map', ['summary', 'scope', 'formulas', 'terms', 'rearrange', 'skills', 'challenge', 'explain', 'exam']],
       ['wave', ['intro', 'machine', 'ripple', 'interfere', 'refract', 'pulses', 'standing', 'check', 'problems']],
       ['mirror', ['intro', 'bench', 'check', 'problems']],
       ['refr', ['intro', 'snell', 'lens', 'dispersion', 'check', 'problems']],
