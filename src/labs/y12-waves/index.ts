@@ -33,6 +33,7 @@ const MirrorProblems = lazy(() => import('./views/mirror/problems.mdx'));
 const RefrIntro = lazy(() => import('./views/refr/intro.mdx'));
 const RefrSnell = lazy(() => import('./views/refr/snell.mdx'));
 const RefrLens = lazy(() => import('./views/refr/lens.mdx'));
+const RefrDraw = lazy(() => import('./views/refr/draw.mdx'));
 const RefrDispersion = lazy(() => import('./views/refr/dispersion.mdx'));
 const RefrCheck = lazy(() => import('./views/refr/check.mdx'));
 const RefrProblems = lazy(() => import('./views/refr/problems.mdx'));
@@ -96,6 +97,7 @@ const definition: LabDefinition = {
         { id: 'intro', title: 'Foundations', Content: RefrIntro },
         { id: 'snell', title: "Snell's law lab", Content: RefrSnell },
         { id: 'lens', title: 'Lens lab', Content: RefrLens },
+        { id: 'draw', title: 'Draw the rays', Content: RefrDraw },
         { id: 'dispersion', title: 'Dispersion prism lab', Content: RefrDispersion },
         { id: 'check', title: 'Quick check', Content: RefrCheck },
         { id: 'problems', title: 'Problems', Content: RefrProblems },

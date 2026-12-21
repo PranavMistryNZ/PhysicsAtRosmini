@@ -72,6 +72,7 @@ const TIPS: Readonly<Record<string, string>> = {
   'refr/intro': "Never write that light bends because it 'hits' the glass. Write that it changes speed, and say which way it bends relative to the normal.",
   'refr/snell': "For a critical angle the answer to $\\frac{n_{2}}{n_{1}}$ must be less than 1. If it isn't, light is going into a higher n and TIR is impossible.",
   'refr/lens': 'Remember which side is which: for a lens a real image forms on the far side; for a mirror it forms in front.',
+  'refr/draw': 'Draw rays with a ruler from the top of the object, with arrows. Real rays solid, extensions back to a virtual image dashed.',
   'refr/problems': 'Show Snell\'s law with the numbers substituted before taking sin⁻¹, so the marker can see your method.',
 };
 
