@@ -54,6 +54,20 @@ describe('dispersion', () => {
       if (red !== undefined && violet !== undefined) expect(violet).toBeGreaterThan(red);
     });
   });
+
+  it('measures the angles shown on the prism from the normals, so they obey Snell at both faces', () => {
+    const APEX_DEG = 60;
+    const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
+    const incidence = 45;
+
+    disperse(incidence).paths.forEach(({ colour, angles }) => {
+      const { refraction, exitIncidence, emergence = Number.NaN } = angles;
+
+      expect(Math.sin(toRadians(incidence))).toBeCloseTo(colour.index * Math.sin(toRadians(refraction)), 9);
+      expect(refraction + exitIncidence).toBeCloseTo(APEX_DEG, 9);
+      expect(colour.index * Math.sin(toRadians(exitIncidence))).toBeCloseTo(Math.sin(toRadians(emergence)), 9);
+    });
+  });
 });
 
 describe('standing waves', () => {

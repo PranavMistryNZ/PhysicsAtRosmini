@@ -49,10 +49,10 @@ const definition: LabDefinition = {
       views: [
         { id: 'summary', title: 'Summary', Content: Summary },
         { id: 'scope', title: 'Course map', Content: Scope },
-        { id: 'skills', title: 'Exam skills', Content: Skills },
         { id: 'formulas', title: 'Formula sheet', Content: Formulas },
         { id: 'terms', title: 'Key terms', Content: Terms },
         { id: 'rearrange', title: 'Rearranging formulae', Content: Rearrange },
+        { id: 'skills', title: 'Exam skills', Content: Skills },
         { id: 'challenge', title: 'Mixed challenge', Content: Challenge },
         { id: 'explain', title: 'Answer practice', Content: Explain },
         { id: 'exam', title: 'Exam set', Content: Exam },

@@ -52,10 +52,10 @@ const definition: LabDefinition = {
       color: { dark: '#ff4d58', light: '#1d4ed8' },
       views: [
         { id: 'summary', title: 'Summary', Content: MapSummary },
-        { id: 'skills', title: 'Exam skills & numbers', Content: MapSkills },
         { id: 'formulas', title: 'Formula sheet', Content: MapFormulas },
         { id: 'terms', title: 'Key terms', Content: MapTerms },
         { id: 'rearrange', title: 'Rearranging formulae', Content: MapRearrange },
+        { id: 'skills', title: 'Exam skills & numbers', Content: MapSkills },
         { id: 'challenge', title: 'Mixed challenge', Content: MapChallenge },
         { id: 'explain', title: 'Answer practice', Content: MapExplain },
         { id: 'exam', title: 'Exam set', Content: MapExam },

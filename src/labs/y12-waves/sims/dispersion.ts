@@ -51,14 +51,30 @@ const refractVector = (direction: Vec, normal: Vec, eta: number): Vec | undefine
   return [eta * direction[0] + factor * normal[0], eta * direction[1] + factor * normal[1]];
 };
 
+/** Degrees between two unit vectors. */
+const angleBetween = (a: Vec, b: Vec) => (Math.acos(clamp(dotProduct(a, b), -1, 1)) * 180) / Math.PI;
+
+/** Angles in degrees, each measured from the normal to the face, as students are taught to measure them. */
+export type FaceAngles = {
+  /** Inside the glass after the first face. */
+  readonly refraction: number;
+  /** Inside the glass, arriving at the second face. */
+  readonly exitIncidence: number;
+  /** Outside the glass after the second face; undefined under total internal reflection. */
+  readonly emergence: number | undefined;
+};
+
 export type ColourPath = {
   readonly colour: SpectrumColour;
   readonly inside: Vec;
+  /** Unit direction of the ray inside the glass. */
+  readonly inner: Vec;
   /** Where the ray meets the second face. */
   readonly exit: Vec;
   readonly emerging: Vec | undefined;
   /** Degrees between the incident and emerging rays. */
   readonly deviation: number | undefined;
+  readonly angles: FaceAngles;
 };
 
 export type Dispersion = { readonly incoming: Vec; readonly start: Vec; readonly paths: readonly ColourPath[] };
@@ -73,9 +89,14 @@ export const disperse = (angleDeg: number): Dispersion => {
     const along = dotProduct([FACE2_MID[0] - FACE1_MID[0], FACE2_MID[1] - FACE1_MID[1]], FACE2_NORMAL) / dotProduct(inner, FACE2_NORMAL);
     const exit: Vec = [FACE1_MID[0] + along * inner[0], FACE1_MID[1] + along * inner[1]];
     const emerging = refractVector(inner, [-FACE2_NORMAL[0], -FACE2_NORMAL[1]], colour.index);
-    const deviation = emerging ? (Math.acos(clamp(dotProduct(incoming, emerging), -1, 1)) * 180) / Math.PI : undefined;
+    const deviation = emerging ? angleBetween(incoming, emerging) : undefined;
+    const angles: FaceAngles = {
+      refraction: angleBetween(inner, [-FACE1_NORMAL[0], -FACE1_NORMAL[1]]),
+      exitIncidence: angleBetween(inner, FACE2_NORMAL),
+      emergence: emerging && angleBetween(emerging, FACE2_NORMAL),
+    };
 
-    return [{ colour, inside: FACE1_MID, exit, emerging, deviation }];
+    return [{ colour, inside: FACE1_MID, inner, exit, emerging, deviation, angles }];
   });
 
   return { incoming, start, paths };

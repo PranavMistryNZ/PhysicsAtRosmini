@@ -10,9 +10,9 @@ import { SCOPE_KEY, snapshot } from './storage';
 import { termGroups } from './terms';
 
 describe('Wave systems menu', () => {
-  it('keeps the topic and view ids and order of the old site', () => {
+  it('keeps the topic and view ids of the old site, with the exam tabs last on the course map', () => {
     expect(lab.topics.map((topic) => [topic.id, topic.views.map((view) => view.id)])).toEqual([
-      ['map', ['scope', 'skills', 'challenge', 'formulas', 'explain', 'exam', 'terms']],
+      ['map', ['scope', 'formulas', 'terms', 'skills', 'challenge', 'explain', 'exam']],
       ['em', ['basics', 'intro', 'interference', 'grating', 'multi', 'sound', 'clinic', 'check', 'problems']],
       ['standing', ['reflection', 'harmonics', 'resonance', 'beats', 'check', 'problems']],
       ['doppler', ['intro', 'simulation', 'graph', 'clinic', 'check', 'problems', 'beyond']],

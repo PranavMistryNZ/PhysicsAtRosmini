@@ -95,6 +95,30 @@ describe('lab address', () => {
   });
 });
 
+describe('leading a new student through the lab', () => {
+  it('shows how to use the lab on the first view only', async () => {
+    visit('/y13/modern/first/intro');
+    expect(await screen.findByRole('heading', { name: 'How to use this lab' })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('link', { name: '0.2 Model' }));
+    await screen.findByText('Content of Model');
+
+    expect(screen.queryByRole('heading', { name: 'How to use this lab' })).toBeNull();
+  });
+
+  it('opens the next tab in order, then the first view of the next topic', async () => {
+    visit('/y13/modern/first/intro');
+    await screen.findByText('Content of Intro');
+
+    await userEvent.click(screen.getByRole('link', { name: 'Next: 0.2 Model →' }));
+    await screen.findByText('Content of Model');
+    await userEvent.click(screen.getByRole('link', { name: 'Next: 1.1 Only view →' }));
+
+    expect(await screen.findByText('Content of Only view')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /^Next:/ })).toBeNull();
+  });
+});
+
 describe('opening a view that is still downloading', () => {
   it('shows loading in the pane while the header and rail stay in place, instead of keeping the old view', async () => {
     const slow = deferredView('slow', 'Slow view');

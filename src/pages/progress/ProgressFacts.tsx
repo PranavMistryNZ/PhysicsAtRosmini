@@ -1,13 +1,15 @@
 import Box from '@mui/material/Box';
-import { labs, type LabId } from '../../labs/catalog';
+import type { LabId, LabMeta } from '../../labs/catalog';
 import { isStarted, type LabSummary } from '../../progress/summary';
 
 export type ProgressFactsProps = {
   readonly summaries: Readonly<Partial<Record<LabId, LabSummary>>>;
+  /** The labs to count: those of the year on show. */
+  readonly labs: readonly LabMeta[];
 };
 
 /** The three numbers at the top of My progress, counted over the labs the student has started. */
-export const ProgressFacts = ({ summaries }: ProgressFactsProps) => {
+export const ProgressFacts = ({ summaries, labs }: ProgressFactsProps) => {
   const started = labs.flatMap((lab) => {
     const summary = summaries[lab.id];
 

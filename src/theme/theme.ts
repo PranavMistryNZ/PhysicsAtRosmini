@@ -85,7 +85,9 @@ export const theme = createTheme({
     MuiCssBaseline: {
       styleOverrides: {
         // Georgia draws old-style numbers by default, which sit lower and smaller than capitals.
-        body: { overflowX: 'hidden', fontVariantNumeric: 'lining-nums' },
+        // Form controls take their font from the browser, not the body, so they are set too.
+        'body, button, input, select, textarea': { fontVariantNumeric: 'lining-nums' },
+        body: { overflowX: 'hidden' },
         'a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible': {
           outline: `${FOCUS_OUTLINE_WIDTH}px solid currentColor`,
           outlineOffset: 3,

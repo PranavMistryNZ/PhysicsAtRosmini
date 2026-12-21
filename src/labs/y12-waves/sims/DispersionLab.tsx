@@ -5,23 +5,59 @@ import { fmt } from '../../../simulation/format';
 import { drawGrip } from '../../../simulation/grip';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
-import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { pointerOnCanvas } from './canvasKit';
-import { MAX_ANGLE_DEG, MIN_ANGLE_DEG, PRISM_VERTICES, angleFromOffset, countTrapped, disperse, dispersionNote, FACE1_MID, type Vec } from './dispersion';
+import { MAX_ANGLE_DEG, MIN_ANGLE_DEG, PRISM_VERTICES, angleFromOffset, countTrapped, disperse, dispersionNote, FACE1_MID, FACE1_NORMAL, FACE2_NORMAL, type Vec } from './dispersion';
 
 const GRIP_RADIUS = 24;
 const PRISM_HEIGHT_RATIO = Math.sqrt(3) / 2;
 const MAX_HEIGHT_SHARE = 0.95;
 const EMERGING_LENGTH = 0.5;
 const PRISM_FILL = '#16213b';
+const WIDE_WIDTH_SHARE = 0.42;
+/** A phone gets a larger share, so the marked angles inside the prism have room. */
+const NARROW_WIDTH_SHARE = 0.58;
+
+/** Share of the prism side that each normal reaches on either side of its face. */
+const NORMAL_REACH = 0.2;
+const ARC_RADIUS = 30;
+const LABEL_GAP = 8;
+/** The colour whose angles are marked: one middle colour keeps the picture readable. */
+const MARKED_COLOUR = 'green';
 
 type Layout = { readonly toPixels: (point: Vec) => Vec; readonly size: number; readonly startPixels: Vec };
 
+const reverse = ([x, y]: Vec): Vec => [-x, -y];
+
+const drawNormal = (context: CanvasRenderingContext2D, [x, y]: Vec, normal: Vec, reach: number) =>
+  line(context, x - normal[0] * reach, y - normal[1] * reach, x + normal[0] * reach, y + normal[1] * reach, palette.muted, 1.2, [5, 5]);
+
+/** Marks the angle at `corner` between two directions leaving it, and writes its value beside the arc. */
+const drawAngle = (context: CanvasRenderingContext2D, [x, y]: Vec, from: Vec, to: Vec, text: string) => {
+  const start = Math.atan2(from[1], from[0]);
+  const end = Math.atan2(to[1], to[0]);
+  const turn = Math.atan2(Math.sin(end - start), Math.cos(end - start));
+  context.strokeStyle = palette.yellow;
+  context.lineWidth = 1.5;
+  context.beginPath();
+  context.arc(x, y, ARC_RADIUS, start, start + turn, turn < 0);
+  context.stroke();
+
+  const middle = start + turn / 2;
+  const labelX = x + Math.cos(middle) * (ARC_RADIUS + LABEL_GAP);
+  const labelY = y + Math.sin(middle) * (ARC_RADIUS + LABEL_GAP) + 4;
+  drawRichText(context, text, labelX, labelY, palette.yellow, 11, Math.cos(middle) < 0 ? 'right' : 'left');
+};
+
+const degreesText = (value: number) => `${fmt(value, 3)}°`;
+
 const drawPrism = ({ context, width, height }: CanvasFrame, angle: number, layout: { current: Layout | undefined }) => {
   clear(context, width, height);
-  const size = Math.min(width * 0.42, (height * MAX_HEIGHT_SHARE) / PRISM_HEIGHT_RATIO);
+  const isNarrow = width < NARROW_WIDTH_PX;
+  const widthShare = isNarrow ? NARROW_WIDTH_SHARE : WIDE_WIDTH_SHARE;
+  const size = Math.min(width * widthShare, (height * MAX_HEIGHT_SHARE) / PRISM_HEIGHT_RATIO);
   const toPixels = ([x, y]: Vec): Vec => [width / 2 + x * size, height / 2 + y * size];
-  const { start, paths } = disperse(angle);
+  const { incoming, start, paths } = disperse(angle);
   const startPixels = toPixels(start);
   const entry = toPixels(FACE1_MID);
   layout.current = { toPixels, size, startPixels };
@@ -49,7 +85,25 @@ const drawPrism = ({ context, width, height }: CanvasFrame, angle: number, layou
     if (emerging) line(context, exitX, exitY, exitX + emerging[0] * EMERGING_LENGTH * size, exitY + emerging[1] * EMERGING_LENGTH * size, colour.color, 2.2);
   });
   context.globalAlpha = 1;
-  drawRichText(context, 'white light', startPixels[0] - 8, startPixels[1] - 10, palette.ink, 10, 'right');
+
+  // Students measure every angle from the normal, so the picture shows the normals and the angles from them.
+  // On a narrow canvas the values would overlap inside the prism, so the arcs carry only their names and the readout gives the values.
+  const angleText = (name: string, value: number) => (isNarrow ? name : `${name} ${degreesText(value)}`);
+  const marked = paths.find(({ colour }) => colour.name === MARKED_COLOUR);
+  const reach = NORMAL_REACH * size;
+  drawNormal(context, entry, FACE1_NORMAL, reach);
+  drawAngle(context, entry, reverse(incoming), FACE1_NORMAL, angleText('θ₁', angle));
+  if (marked) {
+    const exit = toPixels(marked.exit);
+    const { refraction, exitIncidence, emergence } = marked.angles;
+    drawNormal(context, exit, FACE2_NORMAL, reach);
+    drawRichText(context, 'normal', exit[0] + FACE2_NORMAL[0] * reach, exit[1] + FACE2_NORMAL[1] * reach - 6, palette.muted, 10, 'center');
+    drawAngle(context, entry, marked.inner, reverse(FACE1_NORMAL), angleText('θ₂', refraction));
+    drawAngle(context, exit, reverse(marked.inner), reverse(FACE2_NORMAL), angleText('θ₃', exitIncidence));
+    if (marked.emerging && emergence !== undefined) drawAngle(context, exit, marked.emerging, FACE2_NORMAL, angleText('θ₄', emergence));
+  }
+
+  drawRichText(context, 'white light', startPixels[0], startPixels[1] - GRIP_RADIUS, palette.ink, 10, 'center');
   drawRichText(context, 'drag ● to change the angle of incidence', 12, height - 10, palette.muted, 9);
 };
 
@@ -61,6 +115,7 @@ export const DispersionLab = () => {
   const deviation = (name: string) => result.paths.find(({ colour }) => colour.name === name)?.deviation;
   const red = deviation('red');
   const violet = deviation('violet');
+  const marked = result.paths.find(({ colour }) => colour.name === MARKED_COLOUR)?.angles;
   const spread = red === undefined || violet === undefined ? undefined : Math.abs(violet - red);
   const degrees = (value: number | undefined, figures: number) => (value === undefined ? '–' : `${fmt(value, figures)}°`);
 
@@ -86,7 +141,7 @@ export const DispersionLab = () => {
   return (
     <div>
       <SimulationCanvas
-        label="A white light beam entering a glass prism and splitting into a spectrum of colours"
+        label="A white light beam entering a glass prism and splitting into a spectrum of colours, with dashed normals at both faces and the angles of the green ray measured from them"
         height={{ wide: 380, narrow: 300 }}
         onDraw={(frame) => drawPrism(frame, angle, layout)}
         onPointerDown={startDrag}
@@ -102,6 +157,9 @@ export const DispersionLab = () => {
           Deviation of violet light: <strong>{degrees(violet, 3)}</strong>
           <br />
           Spread between red and violet: <strong>{degrees(spread, 2)}</strong>
+          <br />
+          Green light, every angle measured from the normal: θ₁ <strong>{angle}°</strong> in, θ₂ <strong>{degrees(marked?.refraction, 3)}</strong> inside, θ₃{' '}
+          <strong>{degrees(marked?.exitIncidence, 3)}</strong> at the second face, θ₄ <strong>{degrees(marked?.emergence, 3)}</strong> out.
           <p>{dispersionNote(countTrapped(result))}</p>
         </Readout>
       </ControlBar>
