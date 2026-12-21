@@ -26,7 +26,7 @@ export type SimulationCanvasProps = {
   /** Called at most 10 times a second while animating, for updating React state. */
   readonly onReadout?: () => void;
   readonly isPaused?: boolean;
-} & Pick<ComponentProps<'canvas'>, 'onPointerDown' | 'onPointerMove' | 'onPointerUp' | 'onPointerCancel' | 'onPointerLeave'>;
+} & Pick<ComponentProps<'canvas'>, 'onPointerDown' | 'onPointerMove' | 'onPointerUp' | 'onPointerCancel' | 'onPointerLeave' | 'onContextMenu'>;
 
 export const NARROW_WIDTH_PX = 600;
 /** Corner radius of every simulation frame, also used by SVG diagrams that sit beside them. */

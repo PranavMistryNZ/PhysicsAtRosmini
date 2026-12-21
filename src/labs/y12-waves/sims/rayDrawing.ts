@@ -107,12 +107,31 @@ export const snap = (value: number) => Math.round(value / GRID_STEP) * GRID_STEP
 /** Distance from `point` to the infinite line through `from` and `to`. */
 export const distanceToLine = ([x, y]: Point, [x1, y1]: Point, [x2, y2]: Point) => Math.abs((x2 - x1) * (y1 - y) - (x1 - x) * (y2 - y1)) / Math.hypot(x2 - x1, y2 - y1);
 
-const distanceToSegment = (point: Point, [from, to]: Segment) => {
+export const distanceToSegment = (point: Point, [from, to]: Segment) => {
   const [dx, dy] = [to[0] - from[0], to[1] - from[1]];
   const along = ((point[0] - from[0]) * dx + (point[1] - from[1]) * dy) / (dx * dx + dy * dy);
   const t = Math.min(1, Math.max(0, along));
 
   return Math.hypot(point[0] - (from[0] + t * dx), point[1] - (from[1] + t * dy));
+};
+
+export type Mark = { readonly x: number; readonly label: string };
+
+/** The points marked on the principal axis: F and C for a mirror, F and 2F on both sides of a lens, none for a plane mirror. */
+export const marks = (optic: Optic): readonly Mark[] => {
+  const f = focalLength(optic);
+  if (!Number.isFinite(f)) return [];
+  if (isMirror(optic)) {
+    return [
+      { x: -f, label: 'F' },
+      { x: -2 * f, label: 'C' },
+    ];
+  }
+
+  return [-1, 1].flatMap((side) => [
+    { x: side * f, label: 'F' },
+    { x: side * 2 * f, label: '2F' },
+  ]);
 };
 
 export const isOnOutSide = (optic: Optic, [x]: Point) => outSide(optic) * x > 0;
