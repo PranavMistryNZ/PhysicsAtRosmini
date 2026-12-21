@@ -1,11 +1,13 @@
 import { arrow, clear, line, type Point } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
-import { drawRichText } from '../../../simulation/richText';
+import { drawRichText, drawRichTextOnBackdrop } from '../../../simulation/richText';
 import type { CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { dot } from './canvasKit';
 import { LENS_KINDS, MIRROR_KINDS } from './imageFormation';
+import { EYE_SKETCH } from './eyeSketch';
 import { drawElement } from './OpticalBench';
-import { EYE, focalLength, isMirror, objectTip, type DiagramCase, type Optic } from './rayDrawing';
+import { EYE, focalLength, marks, objectTip, type DiagramCase, type Optic } from './rayDrawing';
+import type { Aim } from './rayGuide';
 
 /** Grid squares to show either side of the mirror or lens, and above and below the axis. */
 const X_RANGES: Readonly<Record<Optic, readonly [number, number]>> = {
@@ -17,10 +19,14 @@ const X_RANGES: Readonly<Record<Optic, readonly [number, number]>> = {
 };
 const Y_REACH = 5.5;
 const PLANE_HATCH_PX = 8;
-const EYE_HALF_WIDTH = 0.9;
-const EYE_HALF_HEIGHT = 0.55;
-
+/** Grid squares across the eye drawing. */
+const EYE_SIZE = 2.2;
+/** The eye looks up towards the middle of the mirror, where the rays it sees arrive from: radians, negative upwards on the canvas. */
+const EYE_GAZE = (-12 * Math.PI) / 180;
+const EYE_LABEL_PX = 13;
 export type RayScene = CanvasFrame & {
+  /** Canvas pixels per grid square. */
+  readonly scale: number;
   readonly toX: (x: number) => number;
   readonly toY: (y: number) => number;
   readonly toCanvas: (point: Point) => Point;
@@ -41,39 +47,83 @@ const drawPlaneMirror = ({ context, height }: CanvasFrame, x: number) => {
   context.stroke();
 };
 
-/** An eye looking at the mirror: an almond outline with the pupil on the mirror side. */
-const drawEye = ({ context, toX, toY }: RayScene) => {
-  const [x, y] = EYE;
-  context.strokeStyle = palette.ink;
-  context.lineWidth = 2;
-  context.beginPath();
-  context.moveTo(toX(x - EYE_HALF_WIDTH), toY(y));
-  context.quadraticCurveTo(toX(x), toY(y + 2 * EYE_HALF_HEIGHT), toX(x + EYE_HALF_WIDTH), toY(y));
-  context.quadraticCurveTo(toX(x), toY(y - 2 * EYE_HALF_HEIGHT), toX(x - EYE_HALF_WIDTH), toY(y));
-  context.stroke();
-  dot(context, toX(x + EYE_HALF_WIDTH / 2), toY(y), 4, palette.ink);
-  drawRichText(context, 'eye', toX(x), toY(y - EYE_HALF_HEIGHT) + 16, palette.ink, 11, 'center');
+/** The traced eye sketch, turned to look along EYE_GAZE. */
+const drawEye = ({ context, toCanvas, scale }: RayScene) => {
+  const [x, y] = toCanvas(EYE);
+  const { path, centre, size, gaze } = EYE_SKETCH;
+  const sketchScale = (EYE_SIZE * scale) / size;
+
+  context.save();
+  context.translate(x, y);
+  context.rotate(EYE_GAZE - gaze);
+  context.scale(sketchScale, sketchScale);
+  context.translate(-centre[0], -centre[1]);
+  context.fillStyle = palette.ink;
+  // Built per draw: jsdom has no Path2D, so a module-level one would break any test that imports this file.
+  context.fill(new Path2D(path));
+  context.restore();
+
+  drawRichTextOnBackdrop(context, 'eye', x, y + (EYE_SIZE * scale) / 2 + 16, palette.ink, EYE_LABEL_PX, palette.background, 'center');
 };
 
-const drawMarks = (scene: RayScene, optic: Optic) => {
-  const { context, toX, toY } = scene;
-  const f = focalLength(optic);
-  const mark = (x: number, text: string) => {
-    dot(context, toX(x), toY(0), 3.5, palette.ink);
-    drawRichText(context, text, toX(x), toY(0) + 17, palette.ink, 12, 'center');
-  };
+const RULER_HALF_WIDTH_PX = 13;
+const TICK_PX = 6;
+const LOCK_RING_PX = 9;
 
-  if (!Number.isFinite(f)) return;
-  if (isMirror(optic)) {
-    mark(-f, 'F');
-    mark(-2 * f, 'C');
+/**
+ * A see-through ruler along the whole line of `aim`, with a tick every grid square from where it pivots and a dashed
+ * centre line. A ring and a label show what it locked onto.
+ */
+export const drawRuler = ({ context, toCanvas, farEnd, scale, width, height }: RayScene, { from, to, lock }: Aim) => {
+  const [startX, startY] = toCanvas(farEnd(to, from));
+  const [endX, endY] = toCanvas(farEnd(from, to));
+  const span = Math.hypot(endX - startX, endY - startY);
+  const [alongX, alongY] = [(endX - startX) / span, (endY - startY) / span];
+  const [acrossX, acrossY] = [-alongY * RULER_HALF_WIDTH_PX, alongX * RULER_HALF_WIDTH_PX];
+
+  context.globalAlpha = 0.16;
+  context.fillStyle = palette.yellow;
+  context.beginPath();
+  context.moveTo(startX + acrossX, startY + acrossY);
+  context.lineTo(endX + acrossX, endY + acrossY);
+  context.lineTo(endX - acrossX, endY - acrossY);
+  context.lineTo(startX - acrossX, startY - acrossY);
+  context.fill();
+  context.globalAlpha = 1;
+
+  const [pivotX, pivotY] = toCanvas(from);
+  const [edgeX, edgeY] = [pivotX + acrossX, pivotY + acrossY];
+  const tickCount = Math.ceil((width + height) / scale);
+  for (let step = -tickCount; step <= tickCount; step++) {
+    const [tickX, tickY] = [edgeX + alongX * step * scale, edgeY + alongY * step * scale];
+    const tickLength = step % 5 === 0 ? TICK_PX * 1.8 : TICK_PX;
+    line(context, tickX, tickY, tickX - (acrossX / RULER_HALF_WIDTH_PX) * tickLength, tickY - (acrossY / RULER_HALF_WIDTH_PX) * tickLength, palette.yellow, 1);
+  }
+  line(context, startX, startY, endX, endY, palette.yellow, 1, [6, 6]);
+  if (lock === undefined) return;
+
+  if (lock.kind === 'point') {
+    const [lockX, lockY] = toCanvas(lock.point);
+    context.strokeStyle = palette.yellow;
+    context.lineWidth = 2;
+    context.beginPath();
+    context.arc(lockX, lockY, LOCK_RING_PX, 0, 2 * Math.PI);
+    context.stroke();
+    drawRichText(context, `through ${lock.label}`, lockX, lockY - LOCK_RING_PX - 6, palette.yellow, 12, 'center');
     return;
   }
-  for (const side of [-1, 1]) {
-    mark(side * f, 'F');
-    mark(side * 2 * f, '2F');
-  }
+  // Halfway along, on the side of the ruler away from the axis, so it clears the marked points.
+  const [middleX, middleY] = toCanvas([(from[0] + to[0]) / 2, (from[1] + to[1]) / 2]);
+  const isAboveAxis = middleY < toCanvas([0, 0])[1];
+  const away = (acrossY < 0) === isAboveAxis ? 1.8 : -1.8;
+  drawRichText(context, lock.label, middleX + acrossX * away, middleY + acrossY * away, palette.yellow, 12, 'center');
 };
+
+const drawMarks = ({ context, toX, toY }: RayScene, optic: Optic) =>
+  marks(optic).forEach(({ x, label }) => {
+    dot(context, toX(x), toY(0), 3.5, palette.ink);
+    drawRichText(context, label, toX(x), toY(0) + 17, palette.ink, 12, 'center');
+  });
 
 /** Draws the grid, axis, mirror or lens, its marked points and the object, and returns the mapping between squares and canvas pixels. */
 export const drawRayScene = (frame: CanvasFrame, diagram: DiagramCase): RayScene => {
@@ -88,6 +138,7 @@ export const drawRayScene = (frame: CanvasFrame, diagram: DiagramCase): RayScene
   const reach = (width + height) / scale;
   const scene: RayScene = {
     ...frame,
+    scale,
     toX,
     toY,
     toCanvas: ([x, y]) => [toX(x), toY(y)],
