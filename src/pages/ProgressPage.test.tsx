@@ -34,18 +34,34 @@ describe('progress cards', () => {
     expect(screen.getByText('You have progress saved for this topic. Open the lab once and its summary will appear here.')).toBeInTheDocument();
   });
 
-  it('says Not started yet for a lab with nothing saved', async () => {
+  it('asks a new student their year, then shows only that year with nothing started', async () => {
     await open();
+    expect(screen.queryByText('Not started yet.')).toBeNull();
 
-    expect(screen.getAllByText('Not started yet.')).toHaveLength(9);
+    await userEvent.click(screen.getByRole('button', { name: 'Year 12 · NCEA Level 2' }));
+
+    expect(screen.getAllByText('Not started yet.')).toHaveLength(5);
+    expect(screen.queryByRole('heading', { name: 'Wave Systems', level: 3 })).toBeNull();
   });
 
-  it('counts the topics started in the facts at the top', async () => {
+  it('shows the year of the most recent work and counts only its topics in the facts at the top', async () => {
     saveJson('site-sum-y13waves', wavesSummary);
+    saveJson('site-sum-y12mech', { ...mechSummary, t: (wavesSummary.t ?? 0) + 1 });
+    await open();
+
+    expect(screen.getByRole('heading', { name: 'Mechanics', level: 3 })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Wave Systems', level: 3 })).toBeNull();
+    expect(screen.getByText('1 of 5')).toBeInTheDocument();
+  });
+
+  it('switches to the other year on request', async () => {
     saveJson('site-sum-y12mech', mechSummary);
     await open();
 
-    expect(screen.getByText('2 of 9')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Show Year 13 instead' }));
+
+    expect(screen.getByRole('heading', { name: 'Wave Systems', level: 3 })).toBeInTheDocument();
+    expect(screen.getByText('0 of 4')).toBeInTheDocument();
   });
 
   it('shows Coming soon for a lab that is not on the app and does not link it', async () => {
