@@ -19,7 +19,7 @@ export type CeoSentence = { readonly part: CeoPart; readonly text: string; reado
 
 export type CeoQuestion = { readonly title: string; readonly question: string; readonly sentences: readonly CeoSentence[] };
 
-/** A student answer with one wrong sentence. `fix` may hold **bold** and $...$ maths. */
+/** A student answer with one wrong sentence. Every string may hold **bold** and $...$ maths. */
 export type SpotQuestion = { readonly question: string; readonly answer: readonly string[]; readonly bad: number; readonly fix: string };
 
 /** A Fisher-Yates shuffle that leaves the input alone. */

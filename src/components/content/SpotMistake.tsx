@@ -6,6 +6,7 @@ import { parseBestScore } from '../../progress/bestScore';
 import { usePersistentState } from '../../progress/usePersistentState';
 import { shuffle, type SpotQuestion } from './examPractice';
 import { Lines } from './Lines';
+import { MathText } from './MathText';
 
 const newOrder = (questions: readonly SpotQuestion[]) => shuffle(questions.map((_, index) => index));
 
@@ -41,7 +42,7 @@ const Answer = ({ questions, round, onFound, onNext }: AnswerProps) => {
         </Button>
       </Box>
       <Typography sx={{ my: 1 }}>
-        <strong>Question:</strong> {item.question}
+        <strong>Question:</strong> <MathText>{item.question}</MathText>
       </Typography>
       <Typography sx={{ fontSize: 13, color: 'text.secondary', my: 1 }}>A student wrote this. Click the sentence that contains the mistake.</Typography>
       <Box sx={{ display: 'grid', gap: 0.75, my: 1 }}>
@@ -53,7 +54,7 @@ const Answer = ({ questions, round, onFound, onNext }: AnswerProps) => {
             onClick={() => choose(index)}
             sx={{ justifyContent: 'flex-start', textAlign: 'left', textTransform: 'none' }}
           >
-            {sentence}
+            <MathText>{sentence}</MathText>
           </Button>
         ))}
       </Box>
