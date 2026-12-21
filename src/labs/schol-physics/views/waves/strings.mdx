@@ -1,0 +1,68 @@
+## Strings and beats
+
+### Situation
+
+A guitar string of length $L$, tension $T$ and mass per unit length $\mu$ is plucked. You are asked to find how the wave speed depends on $T$ and $\mu$, to find the harmonics, and to explain how a tuner removes beats.
+
+### Principles used
+
+- Dimensional analysis: an equation must have the same units on both sides.
+- A standing wave on a fixed string has a node at each end, so $L$ holds a whole number of half-wavelengths.
+- $v = f\lambda$.
+
+### Derivation
+
+**Step 1.** Suppose $v = c\,T^{a}\mu^{b}$ where $c$ has no units. Write each quantity in base units: $T$ is $\mathrm{kg\,m\,s^{-2}}$, $\mu$ is $\mathrm{kg\,m^{-1}}$ and $v$ is $\mathrm{m\,s^{-1}}$.
+
+**Step 2.** Match the powers of each base unit.
+
+$$\text{kg: } a + b = 0 \qquad \text{m: } a - b = 1 \qquad \text{s: } -2a = -1$$
+
+so $a = \tfrac{1}{2}$ and $b = -\tfrac{1}{2}$.
+
+$$v = c\sqrt{\frac{T}{\mu}}$$
+
+A full analysis of the forces on a small piece of string gives $c = 1$. Dimensions cannot find the number, only the form.
+
+**Step 3.** The standing wave. A node at each end means $L = n\lambda/2$ for $n = 1, 2, 3, \ldots$
+
+$$\lambda_{n} = \frac{2L}{n}$$
+
+**Step 4.** Use $f = v/\lambda$.
+
+$$f_{n} = \frac{n}{2L}\sqrt{\frac{T}{\mu}}$$
+
+### Check units
+
+$T/\mu$ has units $\mathrm{kg\,m\,s^{-2}} / \mathrm{kg\,m^{-1}} = \mathrm{m^{2}\,s^{-2}}$, so the square root is $\mathrm{m\,s^{-1}}$. Then $\dfrac{1}{L}\,v$ is in $\mathrm{s^{-1}}$, as a frequency should be.
+
+### Check limits
+
+- $T \to 0$: $f \to 0$ and the string goes slack.
+- $\mu \to \infty$: $f \to 0$. A very heavy string is slow, which is why bass strings are thick.
+- $L \to 0$: $f \to \infty$. The shorter the string, the higher the pitch.
+
+### Change one thing
+
+<WorkedExample title="What stays constant when the pitch goes up?">
+
+To raise the frequency of a string you can shorten it (a finger on the fret), tighten it, or use a lighter string. Always say which quantity you change and **which stay constant**. Raising the pitch by increasing the tension needs "length and mass per unit length constant". Raising it by fretting needs "tension and mass per unit length constant".
+
+Beats. Two strings of $440.0\ \mathrm{Hz}$ and $442.0\ \mathrm{Hz}$ together make beats at
+
+$$f_{\text{beat}} = |f_{1} - f_{2}| = 2.0\ \mathrm{Hz}$$
+
+To remove them, the tension of the higher string must fall by a small fraction. Since $f \propto \sqrt{T}$, a small change obeys $\Delta f/f = \tfrac{1}{2}\,\Delta T/T$, so
+
+$$\frac{\Delta T}{T} = \frac{2\,\Delta f}{f} = \frac{2 \times 2.0}{440} = 0.91\%$$
+
+The percentage tension change is twice the percentage frequency change.
+
+</WorkedExample>
+
+### Common mistakes
+
+- Saying the wave speed depends on the frequency. It depends on the string, through $T$ and $\mu$.
+- Using $\mu$ as the total mass instead of the mass per unit length.
+- Claiming the frequency of the string changes with the loudness of the pluck. The amplitude does not set the frequency.
+- Forgetting to say which quantities stay constant.

@@ -1,0 +1,60 @@
+## Path and phase difference
+
+### Situation
+
+Coloured bands appear on a soap film held upright in sunlight. In a double-slit set-up, a thin glass slab is placed over one slit and the fringe pattern moves sideways. Both are explained by working out the path difference and the phase change of the waves that meet.
+
+### Principles used
+
+- Two waves reinforce when they arrive in phase, so the path difference is a whole number of wavelengths, and cancel when it is a half-odd number.
+- The wavelength in a material of refractive index $n$ is $\lambda/n$. The **optical path** of a distance $d$ in the material is $nd$.
+- A wave reflecting from a boundary with a material of higher refractive index changes phase by $\pi$ (half a wavelength). From a lower refractive index it does not.
+
+### Derivation
+
+**Step 1.** Thin film of thickness $t$ and index $n$ in air, light almost normal to the film. One ray reflects from the front surface. Another passes through, reflects from the back surface and comes out. The second ray travels an extra distance $2t$ in the film, so the extra optical path is $2nt$.
+
+**Step 2.** Phase changes. The front reflection is air to film, a higher index, so it changes phase by $\pi$. The back reflection is film to air, a lower index, so it does not. The two rays have a net half-wavelength difference even when $t = 0$.
+
+**Step 3.** Bright where the extra optical path makes up the other half wavelength.
+
+$$2nt = \left(m + \tfrac{1}{2}\right)\lambda \qquad m = 0, 1, 2, \ldots \quad\text{(bright)}$$
+
+$$2nt = m\lambda \qquad m = 0, 1, 2, \ldots \quad\text{(dark)}$$
+
+**Step 4.** A slab of thickness $t$ and index $n$ over one slit adds optical path $nt$ in place of the $t$ of air it replaces, an extra $(n - 1)t$. A fringe shift of $N$ whole fringes needs a change in path of $N\lambda$.
+
+$$N = \frac{(n - 1)\,t}{\lambda}$$
+
+### Check units
+
+$2nt$ and $\lambda$ are lengths, and $n$ has no units. The shift $N$ is a ratio of lengths, a pure number of fringes.
+
+### Check limits
+
+- $t \to 0$ in the soap film: the two reflections cancel, so the film is dark where it is thinnest. At the top of an upright soap film, where gravity drains it to almost nothing, it looks black.
+- $n \to 1$ or $t \to 0$ for the slab: $N \to 0$, since a slab of air changes nothing.
+- A thicker slab shifts the pattern further, but if it is very thick the light from the two slits may no longer overlap well.
+
+### Change one thing
+
+<WorkedExample title="Slab over one slit, and the thinnest bright film">
+
+A plastic slab with $n = 1.50$ and $t = 6.0\ \mu\mathrm{m}$ covers one slit and the light has wavelength $600\ \mathrm{nm}$. The shift is
+
+$$N = \frac{0.50 \times 6.0 \times 10^{-6}}{600 \times 10^{-9}} = 5.0\ \text{fringes}$$
+
+The pattern moves toward the covered slit. Because $N$ is a whole number, the new pattern looks the same as the old one, but a different fringe is now at the centre.
+
+For a soap film with $n = 1.33$ and green light of $550\ \mathrm{nm}$, the thinnest bright film has $m = 0$:
+
+$$t = \frac{\lambda}{4n} = \frac{550}{4 \times 1.33}\ \mathrm{nm} = 103\ \mathrm{nm}$$
+
+</WorkedExample>
+
+### Common mistakes
+
+- Forgetting the phase change at the front surface, so bright and dark are swapped.
+- Using the wavelength in air for a path inside the film. Use $\lambda/n$, or multiply the distance by $n$.
+- Saying the slab changes the frequency. The frequency stays the same in every material. The wavelength and the speed change.
+- Counting the path difference as $t$ instead of $2t$ for a reflection film.

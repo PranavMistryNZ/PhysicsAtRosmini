@@ -1,4 +1,4 @@
-import { labs, type LabMeta } from '../labs/catalog';
+import { labs, levelOf, yearName, type LabMeta } from '../labs/catalog';
 import { isStarted, type LabSummary } from './summary';
 
 type Summaries = Readonly<Partial<Record<LabMeta['id'], LabSummary>>>;
@@ -43,13 +43,14 @@ export const report = (name: string, summaries: Summaries, code?: string): strin
   const lines = ['Physics@Rosmini · revision progress', `Student: ${name || '(no name given)'}`, `Date: ${today}`, ''];
   const notStarted: string[] = [];
 
-  for (const year of [13, 12] as const) {
+  for (const year of [13, 12, 'schol'] as const) {
     const yearLabs = labs.filter((lab) => lab.year === year);
     const done = yearLabs.filter((lab) => isStarted(summaries[lab.id]));
-    yearLabs.filter((lab) => !isStarted(summaries[lab.id])).forEach((lab) => notStarted.push(`Year ${year} ${lab.title}`));
+    // Scholarship is optional, so it is never listed as not started.
+    if (year !== 'schol') yearLabs.filter((lab) => !isStarted(summaries[lab.id])).forEach((lab) => notStarted.push(`${yearName(year)} ${lab.title}`));
     if (!done.length) continue;
 
-    lines.push(`YEAR ${year} · NCEA LEVEL ${year - 10}`);
+    lines.push(`${yearName(year)} · ${levelOf(year)}`.toUpperCase());
     for (const lab of done) {
       const summary = summaries[lab.id];
       if (summary) lines.push(...labLines(lab, summary));

@@ -1,0 +1,49 @@
+## Cells in parallel
+
+### Situation
+
+Two cells with different emfs and internal resistances are joined in parallel across a load $R$. Find the voltage across the load and the current in each cell.
+
+### Principles used
+
+- Kirchhoff's junction rule: currents into a junction sum to zero.
+- Each cell has terminal voltage $V = \varepsilon_{k} - I_{k}r_{k}$.
+- Both cells share the same terminal voltage, since they are joined at the same two points.
+
+### Derivation
+
+**Step 1.** The current from each cell is $I_{k} = (\varepsilon_{k} - V)/r_{k}$.
+
+**Step 2.** The load takes the sum, so $V/R = \sum_{k}(\varepsilon_{k} - V)/r_{k}$.
+
+**Step 3.** Solve for $V$.
+
+$$V = \frac{\varepsilon_{1}/r_{1} + \varepsilon_{2}/r_{2}}{1/R + 1/r_{1} + 1/r_{2}}$$
+
+### Check units
+
+Each term is $\mathrm{V\,\Omega^{-1}}$ over $\mathrm{\Omega^{-1}}$, so the result is volts.
+
+### Check limits
+
+- Equal cells: $\varepsilon_{1} = \varepsilon_{2}$ gives $V$ the same as one cell with the two resistances in parallel.
+- No load, $R \to \infty$: $V$ is a weighted average of the two emfs and a current circulates between the cells.
+- A cell with $r \to 0$ fixes $V$ at its own emf.
+
+### Change one thing
+
+<WorkedExample title="No load: the circulating current">
+
+$\varepsilon_{1} = 1.5\ \mathrm{V}$, $r_{1} = 1.0\ \Omega$, $\varepsilon_{2} = 1.2\ \mathrm{V}$, $r_{2} = 0.50\ \Omega$ with no load. The only loop has emf difference $0.30\ \mathrm{V}$ and resistance $1.5\ \Omega$, so
+
+$$I = \frac{0.30}{1.5} = 0.20\ \mathrm{A}$$
+
+Check against the formula: $V = (1.5 + 2.4)/(1 + 2) = 1.30\ \mathrm{V}$. Then $I_{1} = (1.5 - 1.3)/1.0 = 0.20\ \mathrm{A}$ out of cell 1. The stronger cell charges the weaker one, which wastes energy as heat.
+
+</WorkedExample>
+
+### Common mistakes
+
+- Saying parallel cells always give a bigger emf. They do not, unless they are identical.
+- Ignoring the current that circulates when emfs differ.
+- Adding internal resistances as if the cells were in series.

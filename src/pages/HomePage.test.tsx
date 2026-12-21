@@ -17,12 +17,19 @@ afterEach(() => {
 const bandTitles = () => screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
 
 describe('home page cards', () => {
-  it('lists Year 12 before Year 13, matching the year rail, with the labs in each', async () => {
+  it('lists Year 12, Year 13 then Scholarship, matching the year rail, with the labs in each', async () => {
     visit('/?year=all');
 
     expect(await screen.findByRole('heading', { name: 'Physics@Rosmini', level: 1 })).toBeInTheDocument();
-    expect(bandTitles()).toEqual(['Year 12 · NCEA Level 2', 'Year 13 · NCEA Level 3']);
-    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(9);
+    expect(bandTitles()).toEqual(['Year 12 · NCEA Level 2', 'Year 13 · NCEA Level 3', 'Scholarship · NZ Scholarship']);
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(10);
+  });
+
+  it('shows the Scholarship lab without a credits chip', async () => {
+    visit('/?year=schol');
+
+    expect(await screen.findByRole('heading', { name: 'Scholarship Physics', level: 3 })).toBeInTheDocument();
+    expect(screen.queryByText('0 credits')).toBeNull();
   });
 
   it('links a lab that is on the app and shows one that is not as Coming soon without a link', async () => {
@@ -39,6 +46,7 @@ describe('home page cards', () => {
 
     expect(await screen.findByText('1 of 4 ready')).toBeInTheDocument();
     expect(screen.getByText('1 of 5 ready')).toBeInTheDocument();
+    expect(screen.getByText('0 of 1 ready')).toBeInTheDocument();
   });
 });
 
@@ -50,6 +58,15 @@ describe('the year in the address', () => {
     expect(bandTitles()).toEqual(['Year 12 · NCEA Level 2']);
     expect(screen.getByRole('link', { name: /Y12/ })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('link', { name: /Y13/ })).not.toHaveAttribute('aria-current');
+  });
+
+  it('shows only the Scholarship group for ?year=schol and marks its rail link as current', async () => {
+    visit('/?year=schol');
+
+    expect(await screen.findByRole('heading', { name: 'Scholarship Physics', level: 1 })).toBeInTheDocument();
+    expect(bandTitles()).toEqual(['Scholarship · NZ Scholarship']);
+    expect(screen.getByRole('link', { name: /SCH/ })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: /Y12/ })).not.toHaveAttribute('aria-current');
   });
 
   it('goes Back to the year seen before', async () => {
@@ -66,6 +83,7 @@ describe('the year in the address', () => {
   it.each([
     ['12', 'Year 12 Physics'],
     ['13', 'Year 13 Physics'],
+    ['schol', 'Scholarship Physics'],
     ['all', 'Physics@Rosmini'],
   ])('uses the year %s the old site saved as plain text when the address has none', async (saved, title) => {
     localStorage.setItem('hub-year', saved);
@@ -94,6 +112,7 @@ describe('the year in the address', () => {
   it.each([
     ['Y12', '12'],
     ['Y13', '13'],
+    ['SCH', 'schol'],
     ['ALL', 'all'],
   ])('saves the year picked with %s as plain text', async (link, saved) => {
     visit('/?year=all');
@@ -131,7 +150,15 @@ describe('filters and search', () => {
     expect(shownTitles()).toEqual(['Mechanics', 'Modern Physics']);
 
     await userEvent.click(screen.getByRole('button', { name: 'All' }));
-    expect(shownTitles()).toHaveLength(9);
+    expect(shownTitles()).toHaveLength(10);
+  });
+
+  it('finds the Scholarship lab by the word scholarship', async () => {
+    visit('/?year=all');
+
+    await userEvent.type(await screen.findByRole('searchbox', { name: 'Search topics' }), 'scholarship');
+
+    expect(shownTitles()).toEqual(['Scholarship Physics']);
   });
 
   it('finds a topic by its standard number, ignoring case', async () => {

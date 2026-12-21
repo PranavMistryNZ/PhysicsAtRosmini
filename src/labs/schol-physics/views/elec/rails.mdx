@@ -1,0 +1,55 @@
+## Rod on inclined rails
+
+### Situation
+
+A rod of mass $m$ and length $L$ slides without friction down rails inclined at $\theta$. The rails are joined at the bottom by a resistor $R$. A uniform magnetic field $B$ is either vertical or perpendicular to the slope. Find the terminal speed.
+
+{/* RailsSim */}
+
+### Principles used
+
+- Induced emf $\varepsilon = B_{\perp}vL$, with $B_{\perp}$ the part of $B$ at right angles to the plane of the circuit.
+- $I = \varepsilon/R$ and force on the rod $F = BIL$, at right angles to $B$ and to the rod.
+- At terminal speed, the net force along the slope is zero.
+
+### Derivation
+
+**Step 1.** Field normal to the slope. Flux through the circuit changes as the rod moves, so $\varepsilon = BvL$, $I = BvL/R$, and the magnetic force is $B^{2}L^{2}v/R$ up the slope.
+
+**Step 2.** Balance with $mg\sin\theta$.
+
+$$v_{T} = \frac{mgR\sin\theta}{B^{2}L^{2}}$$
+
+**Step 3.** Vertical field. The component normal to the slope is $B\cos\theta$, so $\varepsilon = B\cos\theta\,vL$. The force on the rod is horizontal, with a component $BIL\cos\theta$ along the slope.
+
+$$mg\sin\theta = \frac{B^{2}L^{2}v\cos^{2}\theta}{R}$$
+
+$$v_{T} = \frac{mgR\sin\theta}{B^{2}L^{2}\cos^{2}\theta}$$
+
+### Check units
+
+$B^{2}L^{2}v/R$ is $\mathrm{T^{2}\,m^{2}\,m\,s^{-1}\,\Omega^{-1}}$, which is newtons, so $v_{T}$ is a speed.
+
+### Check limits
+
+- $\theta \to 0$: $v_{T} \to 0$ because gravity has no component along the slope.
+- $B \to 0$: $v_{T} \to \infty$ because there is nothing to stop the rod.
+- $\theta \to 90^{\circ}$ with a vertical field: $\cos\theta \to 0$, so $v_{T} \to \infty$ because a vertical field no longer links the rod's motion with any flux.
+
+### Change one thing
+
+<WorkedExample title="Same rod, two field directions">
+
+$m = 0.050\ \mathrm{kg}$, $L = 0.40\ \mathrm{m}$, $R = 0.20\ \Omega$, $B = 0.30\ \mathrm{T}$, $\theta = 25^{\circ}$, $g = 9.81\ \mathrm{m\,s^{-2}}$.
+
+Normal field: $v_{T} = 2.88\ \mathrm{m\,s^{-1}}$. Vertical field: $v_{T} = 2.88/\cos^{2}25^{\circ} = 3.51\ \mathrm{m\,s^{-1}}$.
+
+The vertical field is less effective at braking, so the rod ends up faster.
+
+</WorkedExample>
+
+### Common mistakes
+
+- Using the full $B$ in the emf when it is not at right angles to the circuit.
+- Treating the magnetic force as acting along the slope when the field is vertical.
+- Forgetting that the rod accelerates until the forces balance. It does not start at terminal speed.

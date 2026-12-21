@@ -1,0 +1,54 @@
+## Maximum power transfer
+
+### Situation
+
+A battery of emf $\varepsilon$ and internal resistance $r$ drives a load resistor $R$. Find the load that receives the most power.
+
+### Principles used
+
+- Ohm's law for the whole circuit: $I = \varepsilon/(R + r)$.
+- Power in a resistor: $P = I^{2}R$.
+- A maximum of a smooth function has zero gradient.
+
+### Derivation
+
+**Step 1.** Power in the load.
+
+$$P = I^{2}R = \frac{\varepsilon^{2}R}{(R + r)^{2}}$$
+
+**Step 2.** Set the gradient to zero.
+
+$$\frac{dP}{dR} = \varepsilon^{2}\,\frac{(R + r)^{2} - 2R(R + r)}{(R + r)^{4}} = \varepsilon^{2}\,\frac{r - R}{(R + r)^{3}} = 0$$
+
+so $R = r$.
+
+**Step 3.** Substitute back.
+
+$$P_{\max} = \frac{\varepsilon^{2}}{4r}$$
+
+### Check units
+
+$\varepsilon^{2}/r$ is $\mathrm{V^{2}\,\Omega^{-1}}$, which is watts.
+
+### Check limits
+
+- $R \to 0$: $P \to 0$ because the load has no voltage across it.
+- $R \to \infty$: $P \to 0$ because the current vanishes.
+- The power is positive and zero at both ends, so a single turning point between must be the maximum.
+- At the maximum, half of the power from the battery is lost in $r$, so the efficiency is $50\%$.
+
+### Change one thing
+
+<WorkedExample title="Two identical loads">
+
+A cell has $\varepsilon = 3.0\ \mathrm{V}$ and $r = 2.0\ \Omega$. The largest power it can deliver is $3.0^{2}/(4 \times 2.0) = 1.125\ \mathrm{W}$ at $R = 2.0\ \Omega$.
+
+Two loads of $4.0\ \Omega$ in parallel make $2.0\ \Omega$, so together they receive $1.125\ \mathrm{W}$ and each gets half of that. Two identical cells in parallel have $\varepsilon = 3.0\ \mathrm{V}$ and $r = 1.0\ \Omega$, so they can supply up to $3.0^{2}/4 = 2.25\ \mathrm{W}$, at $R = 1.0\ \Omega$.
+
+</WorkedExample>
+
+### Common mistakes
+
+- Calling the maximum power point the most efficient. Efficiency rises as $R$ grows.
+- Forgetting $r$ in the total resistance.
+- Differentiating $I^{2}R$ with $I$ held constant. $I$ depends on $R$.

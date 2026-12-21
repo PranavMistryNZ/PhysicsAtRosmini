@@ -1,0 +1,47 @@
+## Photon absorption and the photoelectric effect
+
+### Situation
+
+A hydrogen atom and a metal surface are both lit by photons. In one case a photon is absorbed only if its energy matches a gap exactly. In the other, any photon with enough energy can free an electron. Explain the difference and find the electron energy.
+
+### Principles used
+
+- Photon energy $E = hf$.
+- Energy levels of hydrogen $E_{n} = -13.6/n^{2}\ \mathrm{eV}$.
+- Energy conservation for one photon and one electron.
+
+### Derivation
+
+**Step 1.** A bound electron in an atom can only move between allowed levels, so it absorbs a photon only when $hf = E_{n'} - E_{n}$ exactly.
+
+**Step 2.** In a metal the electrons are free to take up any energy, once it exceeds the work function $\phi$ needed to escape. One photon gives all of its energy to one electron.
+
+**Step 3.** The largest kinetic energy is what is left.
+
+$$K_{\max} = hf - \phi$$
+
+**Step 4.** A photon above the ionisation energy of a free atom also frees an electron, and the excess becomes kinetic energy: $K = hf - 13.6\ \mathrm{eV}$ for hydrogen from the ground state.
+
+### Check units
+
+Every term is energy. If $hf$ is in electronvolts, $K$ is as well.
+
+### Check limits
+
+- $hf < \phi$: no electrons, however bright the light. Brightness changes the number of photons, not the energy of each.
+- $hf = \phi$: electrons just escape with no kinetic energy.
+- A very large $hf$: $K \approx hf$.
+
+### Change one thing
+
+<WorkedExample title="Hydrogen from n = 1 and a 20 eV photon">
+
+The first excited state is $n = 2$, so the gap from $n = 1$ is $13.6 - 3.4 = 10.2\ \mathrm{eV}$. A photon of $11\ \mathrm{eV}$ is **not** absorbed, since it does not match any gap. A $20\ \mathrm{eV}$ photon ionises hydrogen, since $20 > 13.6$, and the free electron leaves with $20 - 13.6 = 6.4\ \mathrm{eV}$. Free electrons in the same range are not "absorbed": they can be scattered with part of the energy.
+
+</WorkedExample>
+
+### Common mistakes
+
+- Saying a brighter light gives faster electrons. It gives more electrons.
+- Saying an atom absorbs any photon of enough energy. It needs an exact match unless the electron is freed.
+- Using the work function as if it were the ionisation energy of a single atom.

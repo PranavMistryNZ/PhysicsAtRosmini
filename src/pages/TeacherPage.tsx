@@ -19,12 +19,13 @@ const CLASS_KEY = 'teacher-class';
 const CSV_FILENAME = 'class-progress.csv';
 const NO_STUDENTS: StudentRecord[] = [];
 
-type YearChoice = '13' | '12' | 'all';
+type YearChoice = '13' | '12' | 'schol' | 'all';
 
 const YEAR_CHOICES: readonly { readonly id: YearChoice; readonly label: string }[] = [
   { id: '13', label: 'Year 13' },
   { id: '12', label: 'Year 12' },
-  { id: 'all', label: 'Both' },
+  { id: 'schol', label: 'Scholarship' },
+  { id: 'all', label: 'All' },
 ];
 
 export const Component = () => {

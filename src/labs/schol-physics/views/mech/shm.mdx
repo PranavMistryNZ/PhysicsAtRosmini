@@ -1,0 +1,69 @@
+## Proving SHM
+
+### Situation
+
+A bungy jumper, a mass on a spring and a floating buoy all bob up and down. You are asked to "show that the motion is simple harmonic". Then you are asked about springs joined together and the greatest speed of a falling jumper.
+
+### Principles used
+
+- A motion is SHM if the resultant force is proportional to the displacement and points the other way: $F = -kx$.
+- Newton's second law, $F = ma$.
+- Hooke's law for each spring, $F = k\,\Delta x$.
+
+### Derivation
+
+**Step 1.** Show the resultant force. For a mass hanging on a spring, take $x$ as the displacement from the equilibrium position, where $mg = k e$ ($e$ is the extension at equilibrium). At displacement $x$ downward the spring force upward is $k(e + x)$.
+
+$$F = mg - k(e + x) = -kx$$
+
+**Step 2.** Apply Newton's second law.
+
+$$ma = -kx \quad\Rightarrow\quad a = -\frac{k}{m}x$$
+
+**Step 3.** This has the form $a = -\omega^{2}x$, which is the definition of SHM, with
+
+$$\omega = \sqrt{\frac{k}{m}} \qquad T = 2\pi\sqrt{\frac{m}{k}}$$
+
+**Step 4.** Springs in parallel share the extension, so the forces add.
+
+$$F = k_{1}x + k_{2}x \quad\Rightarrow\quad k_{\text{par}} = k_{1} + k_{2}$$
+
+**Step 5.** Springs in series carry the same force, so the extensions add.
+
+$$x = \frac{F}{k_{1}} + \frac{F}{k_{2}} \quad\Rightarrow\quad \frac{1}{k_{\text{ser}}} = \frac{1}{k_{1}} + \frac{1}{k_{2}}$$
+
+### Check units
+
+$k/m$ has units $\mathrm{N\,m^{-1}\,kg^{-1}} = \mathrm{s^{-2}}$, so $\omega$ is in $\mathrm{s^{-1}}$ and $T$ in seconds.
+
+### Check limits
+
+- $k \to \infty$ (a rigid spring): $T \to 0$. The mass jitters very quickly.
+- $m \to \infty$: $T \to \infty$. A heavy mass is slow to respond.
+- The period does not depend on $g$ or on the amplitude, so it is the same on the Moon.
+- In series the combined spring is always softer than either one, and in parallel always stiffer.
+
+### Change one thing
+
+<WorkedExample title="Greatest speed of a bungy jumper">
+
+A jumper of mass $m = 70\ \mathrm{kg}$ falls from rest. The cord has unstretched length $L = 20\ \mathrm{m}$ and spring constant $k = 140\ \mathrm{N\,m^{-1}}$. The speed is greatest when $a = 0$, which is when the cord force balances the weight:
+
+$$k x = mg \quad\Rightarrow\quad x = \frac{mg}{k} = 4.9\ \mathrm{m}$$
+
+Energy conservation from the top to that point (cord energy $\tfrac{1}{2}kx^{2}$):
+
+$$mg(L + x) = \tfrac{1}{2}mv^{2} + \tfrac{1}{2}kx^{2} \quad\Rightarrow\quad v^{2} = 2gL + \frac{mg^{2}}{k}$$
+
+so $v_{\max} = 21.0\ \mathrm{m\,s^{-1}}$. The speed is not greatest at the lowest point of the jump, where it is zero.
+
+Springs of $40\ \mathrm{N\,m^{-1}}$ and $60\ \mathrm{N\,m^{-1}}$ give $24\ \mathrm{N\,m^{-1}}$ in series and $100\ \mathrm{N\,m^{-1}}$ in parallel. A $0.50\ \mathrm{kg}$ mass then has a period of $0.91\ \mathrm{s}$ in series and $0.44\ \mathrm{s}$ in parallel.
+
+</WorkedExample>
+
+### Common mistakes
+
+- Showing that the force is proportional to displacement but not that it points the opposite way. The minus sign is the proof.
+- Measuring $x$ from the unstretched position instead of the equilibrium position when the spring hangs vertically.
+- Adding spring constants for springs in series.
+- Writing "maximum speed at the bottom". The speed is zero there.

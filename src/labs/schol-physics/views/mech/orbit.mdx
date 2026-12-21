@@ -1,0 +1,68 @@
+## Circular orbits
+
+### Situation
+
+A communications satellite of mass $m$ circles the Earth (mass $M$) at radius $r$ from the centre. Derive its period, then find the height at which a satellite stays above one point on the equator.
+
+### Principles used
+
+- Newton's law of gravitation provides the force: $F = GMm/r^{2}$.
+- Newton's second law for circular motion: the resultant force toward the centre is $mv^{2}/r$.
+- Speed in a circle: $v = 2\pi r/T$.
+
+### Derivation
+
+**Step 1.** The only force is gravity, and it supplies the centripetal force.
+
+$$\frac{GMm}{r^{2}} = \frac{mv^{2}}{r} \quad\Rightarrow\quad v^{2} = \frac{GM}{r}$$
+
+**Step 2.** The satellite travels one circumference in one period.
+
+$$v = \frac{2\pi r}{T}$$
+
+**Step 3.** Eliminate $v$.
+
+$$\frac{4\pi^{2}r^{2}}{T^{2}} = \frac{GM}{r} \quad\Rightarrow\quad T^{2} = \frac{4\pi^{2}}{GM}\,r^{3}$$
+
+**Step 4.** For a geostationary satellite the period equals one rotation of the Earth, $T = 86\,164\ \mathrm{s}$. Rearrange for $r$.
+
+$$r = \left(\frac{GM\,T^{2}}{4\pi^{2}}\right)^{1/3} = 4.22 \times 10^{7}\ \mathrm{m}$$
+
+**Step 5.** Subtract the radius of the Earth, $6.37 \times 10^{6}\ \mathrm{m}$, to get the height.
+
+$$h = r - R_{E} = 3.58 \times 10^{7}\ \mathrm{m}$$
+
+with $GM = 3.986 \times 10^{14}\ \mathrm{m^{3}\,s^{-2}}$.
+
+### Check units
+
+$GM\,T^{2}$ has units $\mathrm{m^{3}\,s^{-2}} \cdot \mathrm{s^{2}} = \mathrm{m^{3}}$, so the cube root is a length.
+
+### Check limits
+
+- The mass $m$ of the satellite cancels in step 1, so a heavy and a light satellite share an orbit.
+- $r \to \infty$: $T \to \infty$. Far from the Earth, orbits are slow.
+- Doubling $r$ multiplies $T$ by $2^{3/2} = 2.83$, which is Kepler's third law.
+
+### Change one thing
+
+<WorkedExample title="A low orbit seen from the ground">
+
+A satellite orbits at a height of $400\ \mathrm{km}$, so $r = 6.77 \times 10^{6}\ \mathrm{m}$. Its period is
+
+$$T = 2\pi\sqrt{\frac{r^{3}}{GM}} = 5.54 \times 10^{3}\ \mathrm{s} = 92.4\ \mathrm{min}$$
+
+The angular speed of the satellite is $\omega_{s} = 2\pi/T = 1.133 \times 10^{-3}\ \mathrm{rad\,s^{-1}}$ and of the ground below the equator is $\omega_{E} = 7.29 \times 10^{-5}\ \mathrm{rad\,s^{-1}}$. An observer on the equator sees the satellite move at the **relative** angular speed $\omega_{s} - \omega_{E} = 1.06 \times 10^{-3}\ \mathrm{rad\,s^{-1}}$, so the satellite is back overhead about every
+
+$$\frac{2\pi}{\omega_{s} - \omega_{E}} = 98.8\ \mathrm{min}$$
+
+For the geostationary satellite $\omega_{s} = \omega_{E}$, so the relative angular speed is zero.
+
+</WorkedExample>
+
+### Common mistakes
+
+- Using $r$ as the height above the surface. It is the distance from the centre of the Earth.
+- Calling it "centripetal force" as a separate force. It is the resultant of the real force, here gravity.
+- Using 24 hours for the period. The Earth turns once relative to the stars in $86\,164\ \mathrm{s}$. A 24 hour period gives a very slightly different height, so say which you used.
+- Saying that astronauts are "weightless" because gravity is zero. At $400\ \mathrm{km}$ gravity is still nearly as strong as at the surface. They are in free fall.

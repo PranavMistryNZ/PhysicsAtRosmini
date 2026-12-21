@@ -7,6 +7,10 @@ describe('lab address', () => {
     expect(labPath(lab('y13modern'))).toBe('/y13/modern');
     expect(labPath(lab('y12mech'))).toBe('/y12/mechanics');
   });
+
+  it('uses the word scholarship for the Scholarship group', () => {
+    expect(labPath(lab('schol'))).toBe('/scholarship/physics');
+  });
 });
 
 /** Every row: the lab, a key it must keep owning, and why. These are the rules of the old progress.js. */
@@ -31,6 +35,11 @@ const owned: readonly (readonly [LabId, string])[] = [
   ['y13modern', 'modern-exam-hist'],
   ['y13modern', 'modern-ceo'],
   ['y13modern', 'modern-spot'],
+  ['schol', 'schol-scope'],
+  ['schol', 'schol-exam-last'],
+  ['schol', 'schol-exam-hist'],
+  ['schol', 'schol-ceo'],
+  ['schol', 'schol-spot'],
   ['y13elec', 'emag-scope'],
   ['y13elec', 'emag-exam-last'],
   ['y13elec', 'emag-exam-hist'],
@@ -89,6 +98,7 @@ const notOwned: readonly (readonly [LabId, string])[] = [
   ['y13waves', 'nx-theme'],
   ['y13mech', 'mech-other'],
   ['y13elec', 'emag-theme'],
+  ['schol', 'schol-other'],
   ['y12mech', 'y12mech-ex-launch'],
   ['y12elec', 'y12elec-ex-field'],
   ['y12waves', 'y12waves-theme'],

@@ -1,0 +1,53 @@
+## Dielectric slab: constant Q or constant V
+
+### Situation
+
+A slab of dielectric constant $\kappa$ is slid into a parallel plate capacitor. The answer depends on whether the battery stays connected.
+
+### Principles used
+
+- $C = \kappa C_{0}$ with the slab fully in.
+- $Q = CV$ and $U = \tfrac{1}{2}CV^{2}$.
+- Energy conservation: work done on the slab by the field equals the loss of stored energy, plus any energy returned to the battery.
+
+### Derivation
+
+**Step 1.** Battery connected, $V$ constant. Then $Q = \kappa C_{0}V$, which grows. The stored energy becomes $U = \tfrac{1}{2}\kappa C_{0}V^{2}$, so it rises by $\Delta U = \tfrac{1}{2}(\kappa - 1)C_{0}V^{2}$.
+
+**Step 2.** The battery moves extra charge $\Delta Q = (\kappa - 1)C_{0}V$ through $V$, supplying $\Delta Q\,V = (\kappa - 1)C_{0}V^{2}$.
+
+**Step 3.** The work done on the slab is the battery energy minus the stored energy gain.
+
+$$W = (\kappa - 1)C_{0}V^{2} - \tfrac{1}{2}(\kappa - 1)C_{0}V^{2} = \tfrac{1}{2}(\kappa - 1)C_{0}V^{2}$$
+
+**Step 4.** Battery disconnected, $Q$ constant. Then $V' = V/\kappa$ and $U' = Q^{2}/(2\kappa C_{0}) = U/\kappa$.
+
+$$W = U - U' = \tfrac{1}{2}C_{0}V^{2}\left(1 - \frac{1}{\kappa}\right)$$
+
+### Check units
+
+$C_{0}V^{2}$ is $\mathrm{F\,V^{2}}$, which is joules.
+
+### Check limits
+
+- $\kappa = 1$: no slab, so no force and $W = 0$ in both cases.
+- $\kappa \to \infty$: constant $V$ gives infinite work, while constant $Q$ gives $W \to U$ and the voltage falls to zero.
+- In both cases the slab is pulled in.
+
+### Change one thing
+
+<WorkedExample title="C0 = 4.0 nF, V = 12 V, kappa = 3">
+
+Connected: $Q = 144\ \mathrm{nC}$, stored energy $864\ \mathrm{nJ}$, battery supplies $1152\ \mathrm{nJ}$, work on the slab $576\ \mathrm{nJ}$.
+
+Disconnected: $V' = 4\ \mathrm{V}$, stored energy $96\ \mathrm{nJ}$ (from $288\ \mathrm{nJ}$), work on the slab $192\ \mathrm{nJ}$.
+
+The same slab gets a different pull. The energy stored is the same in both cases at the start, but the force follows the rate of change of energy as the slab moves, and that rate depends on what is held constant.
+
+</WorkedExample>
+
+### Common mistakes
+
+- Saying the capacitor "loses energy" without saying where it goes.
+- Using $Q$ constant when the battery is connected.
+- Forgetting that the battery supplies more energy than the capacitor stores.

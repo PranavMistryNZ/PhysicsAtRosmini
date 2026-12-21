@@ -1,0 +1,88 @@
+import type { CeoQuestion } from '../../components/content/examPractice';
+
+export const ceoQuestions: readonly CeoQuestion[] = [
+  {
+    title: 'Absorbing a photon: atom and metal',
+    question: 'A 11 eV photon is not absorbed by a hydrogen atom in its ground state, but an 11 eV photon above the work function of a metal can free an electron. Explain the difference.',
+    sentences: [
+      { part: 'C', text: 'A bound electron in an atom can only move between fixed energy levels, so it absorbs a photon only if hf equals the gap.' },
+      { part: 'C', text: 'The gaps in hydrogen from the ground state are 10.2 eV, 12.1 eV and so on, and 11 eV matches none of them.' },
+      { part: 'E', text: 'In a metal the electrons are not tied to one atom, so they can take up any energy above the work function.' },
+      { part: 'E', text: 'One photon gives all of its energy to one electron, so the maximum kinetic energy is hf minus the work function.' },
+      { part: 'E', text: 'The photon is below the ionisation energy of hydrogen, so it cannot free the electron either.' },
+      { part: 'O', text: 'So the atom needs an exact match, while the metal needs only enough energy.' },
+      { part: 'X', text: 'The metal absorbs the photon because the light is brighter.', why: 'Brightness changes the number of photons, not the energy of each.' },
+      { part: 'X', text: 'The atom rejects 11 eV because it is less than the 13.6 eV needed.', why: 'It is the mismatch with the gaps that matters. A photon of 12.1 eV would also be absorbed.' },
+    ],
+  },
+  {
+    title: 'Pressure and displacement in a pipe',
+    question: 'Explain why a closed end of a pipe is a pressure antinode but a displacement node.',
+    sentences: [
+      { part: 'C', text: 'A sound wave in a pipe is a longitudinal wave: air moves backwards and forwards along the pipe.' },
+      { part: 'C', text: 'At a closed end the air cannot move past the end, so there is a displacement node.' },
+      { part: 'E', text: 'The air on either side of the node is repeatedly squeezed towards the end and then released, so the pressure changes there the most.' },
+      { part: 'E', text: 'At an open end the air is free to move, so there is a displacement antinode.' },
+      { part: 'E', text: 'The open end is joined to the room, so the pressure stays near atmospheric pressure and the pressure change is a minimum.' },
+      { part: 'O', text: 'So a displacement node is a pressure antinode, and a displacement antinode is a pressure node.' },
+      { part: 'X', text: 'A closed end is a pressure node because the air is not moving.', why: 'The air stops moving, but that is where it is squeezed the most.' },
+      { part: 'X', text: 'The pressure and the displacement are in the same place in a standing wave.', why: 'They are a quarter of a wavelength apart.' },
+    ],
+  },
+  {
+    title: 'Cells with different emfs in parallel',
+    question: 'Two cells of different emfs are connected in parallel with no load. Explain why a current flows and why this is wasteful.',
+    sentences: [
+      { part: 'C', text: 'The two cells are joined at the same two points, so they have to share one terminal voltage.' },
+      { part: 'C', text: 'Each cell has a different emf, so one cannot have its own emf as the terminal voltage.' },
+      { part: 'E', text: 'The cell with the larger emf pushes current through the other cell against its emf, so a current circulates in the loop.' },
+      { part: 'E', text: 'The current is the difference of the emfs divided by the total of the internal resistances.' },
+      { part: 'E', text: 'Energy from the stronger cell is transferred as heat in both internal resistances, with no useful work done.' },
+      { part: 'O', text: 'So the cells waste energy, and the stronger one is drained and the weaker one is charged.' },
+      { part: 'X', text: 'No current flows because there is no load.', why: 'The loop through the two cells is a complete circuit.' },
+      { part: 'X', text: 'The emf of the combination is the sum of the emfs.', why: 'That is for series cells. In parallel the voltage lies between the two emfs.' },
+    ],
+  },
+  {
+    title: 'Slab into a capacitor',
+    question: 'A dielectric slab is slid into a charged capacitor. Explain how the stored energy changes when the battery is disconnected and when it stays connected.',
+    sentences: [
+      { part: 'C', text: 'The slab increases the capacitance by the factor κ, so the same charge needs less voltage.' },
+      { part: 'C', text: 'The stored energy can be written as Q²/2C or as CV²/2, and which one is useful depends on what stays constant.' },
+      { part: 'E', text: 'With the battery disconnected, Q is constant, so U = Q²/2C falls as C rises and the field does positive work pulling the slab in.' },
+      { part: 'E', text: 'With the battery connected, V is constant, so U = CV²/2 rises as C rises.' },
+      { part: 'E', text: 'The battery also pushes extra charge through the voltage V, supplying twice the gain in stored energy, and half of what it supplies does work on the slab.' },
+      { part: 'O', text: 'So the stored energy falls with the battery off and rises with the battery on, but the slab is pulled in both times.' },
+      { part: 'X', text: 'The charge is constant in both cases because capacitors store charge.', why: 'A connected battery keeps the voltage fixed and changes the charge.' },
+      { part: 'X', text: 'Energy is lost when the slab goes in, so it must be heat.', why: 'The energy does work on the slab. It is not lost as heat.' },
+    ],
+  },
+  {
+    title: 'Torque, not force, spins a wheel',
+    question: 'Two forces of the same size act on a wheel. One acts at the rim and the other at a point close to the axle. Explain why the wheel spins up faster with the first.',
+    sentences: [
+      { part: 'C', text: 'A rotational acceleration needs a net torque, not just a net force.' },
+      { part: 'C', text: 'Torque is the force multiplied by the perpendicular distance from the axis, τ = Fr.' },
+      { part: 'E', text: 'The force at the rim has a bigger perpendicular distance, so it produces a larger torque.' },
+      { part: 'E', text: 'The angular acceleration is α = τ/I, and the moment of inertia I is the same for the same wheel.' },
+      { part: 'E', text: 'A larger τ divided by the same I gives a larger α.' },
+      { part: 'O', text: 'So the wheel spins up faster when the force acts at the rim.' },
+      { part: 'X', text: 'The forces are equal, so the angular accelerations are equal.', why: 'Equal forces give equal linear accelerations of the centre, but the torques differ.' },
+      { part: 'X', text: 'The force at the rim is larger because it is further from the axle.', why: 'The forces are the same size. Only the torque differs.' },
+    ],
+  },
+  {
+    title: 'Angular acceleration with no torque',
+    question: 'A skater pulls her arms in while spinning and turns faster. No external torque acts on her. Explain why the angular speed increases.',
+    sentences: [
+      { part: 'C', text: 'With no external torque, the angular momentum L = Iω is conserved.' },
+      { part: 'C', text: 'Pulling the arms in brings mass closer to the axis, so the moment of inertia I falls.' },
+      { part: 'E', text: 'L is constant and I is smaller, so ω must be larger to keep the product Iω the same.' },
+      { part: 'E', text: 'The change in ω is an angular acceleration, but it comes from the change of I and not from an external torque.' },
+      { part: 'E', text: 'Her kinetic energy rises because her muscles do work pulling her arms in.' },
+      { part: 'O', text: 'So her angular speed increases because her angular momentum stays the same while her moment of inertia falls.' },
+      { part: 'X', text: 'She turns faster because there is a torque from her arms.', why: 'The torques from her arms are internal and cancel. They cannot change the total angular momentum.' },
+      { part: 'X', text: 'Angular momentum increases when she pulls her arms in.', why: 'It is conserved. It is the speed that changes.' },
+    ],
+  },
+];

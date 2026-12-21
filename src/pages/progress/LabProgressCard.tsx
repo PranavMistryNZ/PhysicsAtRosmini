@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Link from '@mui/material/Link';
 import { Link as RouterLink } from 'react-router';
-import { labPath, type LabMeta } from '../../labs/catalog';
+import { labPath, yearName, type LabMeta } from '../../labs/catalog';
 import { formatDate } from '../../progress/report';
 import { isStarted, type LabSummary } from '../../progress/summary';
 import { LabCardFrame } from '../LabCardFrame';
@@ -59,7 +59,7 @@ export const LabProgressCard = ({ lab, summary, hasSavedData }: LabProgressCardP
   return (
     <LabCardFrame lab={lab} isFaded={!started}>
       <Box component="span" sx={{ fontSize: 12, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--c)', fontWeight: 700 }}>
-        {lab.standard} · Year {lab.year}
+        {lab.standard} · {yearName(lab.year)}
       </Box>
       <Box component="h3" sx={{ m: 0, fontSize: 19, lineHeight: 1.2, fontWeight: 400 }}>
         {lab.title}
