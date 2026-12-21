@@ -3,6 +3,7 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useState } from 'react';
 import { usePersistentState } from '../../progress/usePersistentState';
+import { MathText } from './MathText';
 import { ceoAnswerPart, countSorted, parseBuilderBest, shuffle, type CeoPart, type CeoQuestion } from './examPractice';
 
 const NO_BEST: Record<string, number> = {};
@@ -39,7 +40,7 @@ const QuestionCard = ({ question, index, total, storageKey, onNext }: QuestionCa
         </Button>
       </Box>
       <Typography sx={{ my: 1 }}>
-        <strong>Question:</strong> {question.question}
+        <strong>Question:</strong> <MathText>{question.question}</MathText>
       </Typography>
       <Typography sx={{ fontSize: 13, color: 'text.secondary', my: 1 }}>
         Sort each sentence: does it belong in <strong>C</strong>, <strong>E</strong> or <strong>O</strong>? Two sentences contain wrong physics. Mark those <strong>✕ Leave out</strong>.
@@ -51,7 +52,9 @@ const QuestionCard = ({ question, index, total, storageKey, onNext }: QuestionCa
 
         return (
           <Box key={position} sx={{ my: 1, p: 1.25, border: 1, borderColor: isChecked ? (isRight ? 'success.main' : 'error.main') : 'divider', borderRadius: 1 }}>
-            <Typography>{sentence.text}</Typography>
+            <Typography>
+              <MathText>{sentence.text}</MathText>
+            </Typography>
             <Box role="group" sx={{ display: 'flex', gap: 0.5, mt: 0.75 }}>
               {PICKS.map((part) => (
                 <Button
@@ -70,7 +73,7 @@ const QuestionCard = ({ question, index, total, storageKey, onNext }: QuestionCa
             </Box>
             {isChecked && (!isRight || sentence.part === 'X') && (
               <Typography sx={{ mt: 0.75, fontSize: 14 }}>
-                <strong>{isRight ? 'Correct, leave it out.' : `This belongs in: ${PART_NAMES[sentence.part]}.`}</strong> {sentence.why}
+                <strong>{isRight ? 'Correct, leave it out.' : `This belongs in: ${PART_NAMES[sentence.part]}.`}</strong> {sentence.why && <MathText>{sentence.why}</MathText>}
               </Typography>
             )}
           </Box>
@@ -94,7 +97,7 @@ const QuestionCard = ({ question, index, total, storageKey, onNext }: QuestionCa
           The finished answer reads:
           {(['C', 'E', 'O'] as const).map((part) => (
             <Typography key={part} sx={{ mt: 1 }}>
-              <strong>{PART_NAMES[part]}:</strong> {ceoAnswerPart(question, part)}
+              <strong>{PART_NAMES[part]}:</strong> <MathText>{ceoAnswerPart(question, part)}</MathText>
             </Typography>
           ))}
         </Box>
