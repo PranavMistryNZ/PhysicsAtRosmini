@@ -40,6 +40,7 @@ const owned: readonly (readonly [LabId, string])[] = [
   ['schol', 'schol-exam-hist'],
   ['schol', 'schol-ceo'],
   ['schol', 'schol-spot'],
+  ['schol', 'schol-solver'],
   ['y13elec', 'emag-scope'],
   ['y13elec', 'emag-exam-last'],
   ['y13elec', 'emag-exam-hist'],

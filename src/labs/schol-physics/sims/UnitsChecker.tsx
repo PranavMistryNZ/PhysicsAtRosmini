@@ -4,16 +4,22 @@ import Chip from '@mui/material/Chip';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { useState } from 'react';
+import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout } from '../../../simulation/controls';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
-import { DRILLS, PHYSICS_SYMBOLS, dimensionOf, formatDimension, isSameDimension, type DimensionResult } from './units';
+import { DRILLS, PHYSICS_SYMBOLS, dimensionOf, formatDimension, isSameDimension, type Dimension, type DimensionResult } from './units';
 
 type Side = 'left' | 'right';
 type Prediction = 'consistent' | 'not consistent';
 
 const PREDICTIONS = [['consistent', 'I predict consistent'], ['not consistent', 'I predict not consistent']] as const;
 
-const unitsText = (result: DimensionResult) => (result.kind === 'dimension' ? formatDimension(result.dimension) : `error: ${result.message}`);
+const UNIT_POWER = /\^(-?[\d.]+)/g;
+
+const unitsTex = (dimension: Dimension) => formatDimension(dimension).replace(UNIT_POWER, '$^{$1}$');
+
+// An error message holds what the student typed, so it is shown as plain text, never as maths.
+const UnitsText = ({ result }: { readonly result: DimensionResult }) => (result.kind === 'dimension' ? <MathText>{unitsTex(result.dimension)}</MathText> : `error: ${result.message}`);
 
 const isConsistent = (left: DimensionResult, right: DimensionResult) => left.kind === 'dimension' && right.kind === 'dimension' && isSameDimension(left.dimension, right.dimension);
 
@@ -52,13 +58,24 @@ export const UnitsChecker = () => {
         </Typography>
         <div style={{ gridColumn: '1 / -1' }} role="group" aria-label="Symbols">
           {Object.entries(PHYSICS_SYMBOLS).map(([symbol, dimension]) => (
-            <Chip key={symbol} size="small" sx={{ m: 0.25 }} label={`${symbol}: ${formatDimension(dimension)}`} onClick={() => insert(symbol)} />
+            <Chip key={symbol} size="small" sx={{ m: 0.25 }} label={
+                <>
+                  {symbol}: <MathText>{unitsTex(dimension)}</MathText>
+                </>
+              }
+              onClick={() => insert(symbol)} />
           ))}
         </div>
         <Readout aria-live="polite">
-          Left: <strong>{unitsText(left)}</strong>
+          Left:{' '}
+          <strong>
+            <UnitsText result={left} />
+          </strong>
           <br />
-          Right: <strong>{unitsText(right)}</strong>
+          Right:{' '}
+          <strong>
+            <UnitsText result={right} />
+          </strong>
           <br />
           <strong>{isConsistent(left, right) ? 'consistent' : 'not consistent'}</strong>
         </Readout>
@@ -67,7 +84,7 @@ export const UnitsChecker = () => {
       {drill && (
         <ControlBar>
           <Typography sx={{ gridColumn: '1 / -1' }}>
-            Drill {drillIndex + 1} of {DRILLS.length}: is <strong>{drill.left} = {drill.right}</strong> dimensionally consistent?
+            Drill {drillIndex + 1} of {DRILLS.length}: is <MathText>{drill.formula}</MathText> dimensionally consistent?
           </Typography>
           <SegmentedControl label="Your prediction" value={prediction} options={PREDICTIONS} onChange={setPrediction} />
           <Button variant="contained" size="small" onClick={check}>
@@ -78,8 +95,7 @@ export const UnitsChecker = () => {
           </Button>
           {isRevealed && (
             <Alert severity={drillIsRight ? 'success' : 'warning'}>
-              {drillIsRight ? 'Your prediction was right. ' : 'Your prediction was wrong. '}
-              The formula is {drill.isConsistent ? 'consistent' : 'not consistent'}. {drill.explanation}
+              <MathText>{`${drillIsRight ? 'Your prediction was right.' : 'Your prediction was wrong.'} The formula is ${drill.isConsistent ? 'consistent' : 'not consistent'}. ${drill.explanation}`}</MathText>
             </Alert>
           )}
         </ControlBar>

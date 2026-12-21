@@ -187,7 +187,7 @@ export const labs: readonly LabMeta[] = [
     // Scholarship carries no credits, so the home card leaves the credits chip out.
     credits: 0,
     type: 'ext',
-    ownsKey: matching(/^schol-(scope|exam-last|exam-hist|ceo|spot)$/),
+    ownsKey: matching(/^schol-(scope|exam-last|exam-hist|ceo|spot|solver)$/),
     load: () => import('./schol-physics'),
   },
 ];

@@ -203,21 +203,42 @@ export const dimensionOf = (expression: string, symbols: SymbolTable = PHYSICS_S
 export type Drill = {
   readonly left: string;
   readonly right: string;
+  /** The equation as shown, in `$...$` TeX. `left` and `right` are what is typed into the checker. */
+  readonly formula: string;
   readonly isConsistent: boolean;
+  /** Shown with `$...$` maths. */
   readonly explanation: string;
 };
 
 export const DRILLS: readonly Drill[] = [
-  { left: 'v', right: 'sqrt(T / mu)', isConsistent: true, explanation: 'T / mu is N per kg per metre, which is m^2 s^-2, so the root is a speed.' },
-  { left: 'v', right: 'sqrt(T mu)', isConsistent: false, explanation: 'T mu is kg^2 m^-1 s^-2, not a speed squared. The tension must be divided by the linear density.' },
-  { left: 'E', right: '1 / 2 m v^2', isConsistent: true, explanation: 'Kinetic energy: kg m^2 s^-2 is a joule.' },
-  { left: 'F', right: 'm a', isConsistent: true, explanation: 'Newton second law: kg m s^-2 is a newton.' },
-  { left: 'P', right: 'V I', isConsistent: true, explanation: 'Electrical power in watts.' },
-  { left: 'P', right: 'I^2 R', isConsistent: true, explanation: 'Heating power: V I with V = I R.' },
-  { left: 'E', right: 'm v', isConsistent: false, explanation: 'm v is momentum, kg m s^-1, not energy.' },
-  { left: 'F', right: 'q v B', isConsistent: true, explanation: 'Magnetic force on a moving charge.' },
-  { left: 'c', right: '1 / sqrt(mu0 epsilon0)', isConsistent: true, explanation: 'mu0 epsilon0 has dimensions of s^2 m^-2, so its inverse root is a speed.' },
-  { left: 'F', right: 'G m m / r', isConsistent: false, explanation: 'Gravity needs r squared: G m m / r is a force times a length.' },
-  { left: 'f', right: '1 / (2 pi) sqrt(k / m)', isConsistent: true, explanation: 'Mass on a spring: k / m is s^-2. The 2 pi is a pure number.' },
-  { left: 'x', right: 'v t + a t', isConsistent: false, explanation: 'v t is a length but a t is a speed, so they cannot be added.' },
+  { left: 'v', right: 'sqrt(T / mu)', formula: '$v = \\sqrt{T / \\mu}$', isConsistent: true, explanation: '$T / \\mu$ is N per kg per metre, which is $\\mathrm{m^2\\,s^{-2}}$, so the root is a speed.' },
+  {
+    left: 'v',
+    right: 'sqrt(T mu)',
+    formula: '$v = \\sqrt{T \\mu}$',
+    isConsistent: false,
+    explanation: '$T \\mu$ is $\\mathrm{kg^2\\,m^{-1}\\,s^{-2}}$, not a speed squared. The tension must be divided by the linear density.',
+  },
+  { left: 'E', right: '1 / 2 m v^2', formula: '$E = \\frac{1}{2} m v^2$', isConsistent: true, explanation: 'Kinetic energy: $\\mathrm{kg\\,m^2\\,s^{-2}}$ is a joule.' },
+  { left: 'F', right: 'm a', formula: '$F = m a$', isConsistent: true, explanation: 'Newton second law: $\\mathrm{kg\\,m\\,s^{-2}}$ is a newton.' },
+  { left: 'P', right: 'V I', formula: '$P = V I$', isConsistent: true, explanation: 'Electrical power in watts.' },
+  { left: 'P', right: 'I^2 R', formula: '$P = I^2 R$', isConsistent: true, explanation: 'Heating power: $V I$ with $V = I R$.' },
+  { left: 'E', right: 'm v', formula: '$E = m v$', isConsistent: false, explanation: '$m v$ is momentum, $\\mathrm{kg\\,m\\,s^{-1}}$, not energy.' },
+  { left: 'F', right: 'q v B', formula: '$F = q v B$', isConsistent: true, explanation: 'Magnetic force on a moving charge.' },
+  {
+    left: 'c',
+    right: '1 / sqrt(mu0 epsilon0)',
+    formula: '$c = \\frac{1}{\\sqrt{\\mu_0 \\varepsilon_0}}$',
+    isConsistent: true,
+    explanation: '$\\mu_0 \\varepsilon_0$ has dimensions of $\\mathrm{s^2\\,m^{-2}}$, so its inverse root is a speed.',
+  },
+  { left: 'F', right: 'G m m / r', formula: '$F = \\frac{G m m}{r}$', isConsistent: false, explanation: 'Gravity needs $r$ squared: $G m m / r$ is a force times a length.' },
+  {
+    left: 'f',
+    right: '1 / (2 pi) sqrt(k / m)',
+    formula: '$f = \\frac{1}{2\\pi} \\sqrt{\\frac{k}{m}}$',
+    isConsistent: true,
+    explanation: 'Mass on a spring: $k / m$ is $\\mathrm{s^{-2}}$. The $2\\pi$ is a pure number.',
+  },
+  { left: 'x', right: 'v t + a t', formula: '$x = v t + a t$', isConsistent: false, explanation: '$v t$ is a length but $a t$ is a speed, so they cannot be added.' },
 ];

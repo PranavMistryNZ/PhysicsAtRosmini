@@ -2,6 +2,7 @@ import Button from '@mui/material/Button';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Switch from '@mui/material/Switch';
 import { useRef, useState } from 'react';
+import { Lines } from '../../../components/content/Lines';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
 import { arrow, clear, line, path, plotFrame, type Point } from '../../../simulation/drawing';
 import { eng, fmt } from '../../../simulation/format';
@@ -86,6 +87,12 @@ export const RailsSim = () => {
 
   const params: RailsParams = { theta: (degrees * Math.PI) / 180, field: isFlipped ? -tesla : tesla, ohms, kilograms, metres: RAIL_SPACING_METRES };
   const terminal = terminalSpeed(params);
+  const isAtTerminal = speed >= 0.99 * terminal;
+
+  const readoutLines = [
+    `$v$ = **${eng(speed, 'm/s')}**, $a$ = **${eng(acceleration(params, speed), 'm/s$^2$')}**, $I$ = **${eng(current(params, speed), 'A')}**, terminal speed $v_t$ = **${eng(terminal, 'm/s')}**`,
+    `Gravity power $mgv\\sin\\theta$ = **${eng(gravityPower(params, speed), 'W')}**, heat power $I^2R$ = **${eng(heatPower(params, speed), 'W')}**${isAtTerminal ? ' (equal: no more speeding up)' : ''}`,
+  ];
 
   const advance = (seconds: number) => {
     const next = step(motion.current, params, seconds);
@@ -118,10 +125,10 @@ export const RailsSim = () => {
         onReadout={() => setSpeed(motion.current.speed)}
       />
       <ControlBar>
-        <SliderControl label="Slope angle, θ" value={degrees} text={`${degrees}°`} min={5} max={60} step={1} onChange={setDegrees} />
-        <SliderControl label="Field, B" value={tesla} text={`${tesla.toFixed(2)} T`} min={0.2} max={2} step={0.05} onChange={setTesla} />
-        <SliderControl label="Resistance, R" value={ohms} text={`${ohms.toFixed(1)} Ω`} min={0.5} max={10} step={0.5} onChange={setOhms} />
-        <SliderControl label="Rod mass, m" value={kilograms} text={`${kilograms.toFixed(2)} kg`} min={0.05} max={1} step={0.05} onChange={setKilograms} />
+        <SliderControl label="Slope angle, $\theta$" value={degrees} text={`${degrees}°`} min={5} max={60} step={1} onChange={setDegrees} />
+        <SliderControl label="Field, $B$" value={tesla} text={`${tesla.toFixed(2)} T`} min={0.2} max={2} step={0.05} onChange={setTesla} />
+        <SliderControl label="Resistance, $R$" value={ohms} text={`${ohms.toFixed(1)} Ω`} min={0.5} max={10} step={0.5} onChange={setOhms} />
+        <SliderControl label="Rod mass, $m$"value={kilograms} text={`${kilograms.toFixed(2)} kg`} min={0.05} max={1} step={0.05} onChange={setKilograms} />
         <FormControlLabel control={<Switch checked={isFlipped} onChange={(event) => setIsFlipped(event.target.checked)} />} label="Flip field direction" />
         <div>
           <Button variant="contained" size="small" sx={{ mr: 1 }} onClick={() => setIsRunning(!isRunning)}>
@@ -132,11 +139,7 @@ export const RailsSim = () => {
           </Button>
         </div>
         <Readout>
-          v = <strong>{eng(speed, 'm/s')}</strong>, a = <strong>{eng(acceleration(params, speed), 'm/s²')}</strong>, I = <strong>{eng(current(params, speed), 'A')}</strong>, terminal speed v_t ={' '}
-          <strong>{eng(terminal, 'm/s')}</strong>
-          <br />
-          Gravity power mg v sin θ = <strong>{eng(gravityPower(params, speed), 'W')}</strong>, heat power I²R = <strong>{eng(heatPower(params, speed), 'W')}</strong>
-          {speed >= 0.99 * terminal ? ' (equal: no more speeding up)' : ''}
+          <Lines lines={readoutLines} />
         </Readout>
       </ControlBar>
     </div>

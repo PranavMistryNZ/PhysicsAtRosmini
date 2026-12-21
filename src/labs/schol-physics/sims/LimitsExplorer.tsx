@@ -3,7 +3,8 @@ import Button from '@mui/material/Button';
 import ButtonGroup from '@mui/material/ButtonGroup';
 import Typography from '@mui/material/Typography';
 import { useState } from 'react';
-import { ControlBar, SliderControl } from '../../../simulation/controls';
+import { MathText } from '../../../components/content/MathText';
+import { ControlBar,SliderControl } from '../../../simulation/controls';
 import { clear, line, path, plotFrame, type Point } from '../../../simulation/drawing';
 import { fmt } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
@@ -74,6 +75,7 @@ export const LimitsExplorer = () => {
 
   const xMax = preset.xMin + ((preset.xMax - preset.xMin) * percent) / 100;
   const isRevealed = guess !== undefined;
+  const verdict = guess === preset.answerIndex ? 'Your sketch matches.' : `The curve ${preset.guesses[preset.answerIndex]}.`;
 
   const choosePreset = (id: string) => {
     setPresetId(id);
@@ -84,17 +86,17 @@ export const LimitsExplorer = () => {
     <div>
       <SegmentedControl label="Formula" value={presetId} options={PRESET_OPTIONS} onChange={choosePreset} />
       <Typography sx={{ mb: 1 }}>
-        <strong>{preset.formula}</strong>
+        <MathText>{preset.formula}</MathText>
       </Typography>
       <ButtonGroup orientation="vertical" size="small" aria-label="Your prediction of the graph shape" sx={{ mb: 1 }}>
         {preset.guesses.map((text, index) => (
-          <Button key={text} variant={guess === index ? 'contained' : 'outlined'} onClick={() => setGuess(index)}>
-            {text}
+          <Button key={text} variant={guess === index ? 'contained' : 'outlined'} onClick={() => setGuess(index)} sx={{ textTransform: 'none' }}>
+            <MathText>{text}</MathText>
           </Button>
         ))}
       </ButtonGroup>
       <SimulationCanvas
-        label={`Graph of ${preset.yLabel} against ${preset.xLabel}. ${isRevealed ? preset.explanation : 'The curve is hidden until you pick a prediction.'}`}
+        label={`Graph of ${preset.yLabel} against ${preset.xLabel}.${isRevealed ? '' : ' The curve is hidden until you pick a prediction.'}`}
         height={CANVAS_HEIGHT}
         onDraw={(frame) => drawPreset(frame, preset, scale, xMax, isRevealed)}
       />
@@ -103,8 +105,7 @@ export const LimitsExplorer = () => {
         <SliderControl label="Range of x shown" value={percent} text={`${percent}% of the range`} min={10} max={100} step={5} onChange={setPercent} />
         {isRevealed && (
           <Alert severity={guess === preset.answerIndex ? 'success' : 'info'}>
-            {guess === preset.answerIndex ? 'Your sketch matches. ' : `The curve ${preset.guesses[preset.answerIndex]}. `}
-            {preset.explanation}
+            <MathText>{`${verdict} ${preset.explanation}`}</MathText>
           </Alert>
         )}
       </ControlBar>
