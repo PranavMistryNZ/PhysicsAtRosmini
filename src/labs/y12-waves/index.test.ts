@@ -9,7 +9,7 @@ describe('Y12 Waves lab definition', () => {
       ['map', ['summary', 'scope', 'formulas', 'terms', 'rearrange', 'skills', 'challenge', 'explain', 'exam']],
       ['wave', ['intro', 'machine', 'ripple', 'interfere', 'refract', 'pulses', 'standing', 'check', 'problems']],
       ['mirror', ['intro', 'bench', 'check', 'problems']],
-      ['refr', ['intro', 'snell', 'lens', 'dispersion', 'check', 'problems']],
+      ['refr', ['intro', 'snell', 'lens', 'draw', 'dispersion', 'check', 'problems']],
     ]);
   });
 

@@ -28,7 +28,7 @@ const rayNotes = (isMirror: boolean) => [
 ];
 
 /** Exam style: the rays turn at a straight line through the pole or optical centre, and a small symbol on the axis shows the kind. */
-const drawElement = (context: CanvasRenderingContext2D, kind: BenchKind, f: number, x: number, centreY: number, height: number) => {
+export const drawElement = (context: CanvasRenderingContext2D, kind: BenchKind, f: number, x: number, centreY: number, height: number) => {
   line(context, x, 0, x, height, palette.ink, 1.5);
   const top = centreY - SYMBOL_HALF_PX;
   const bottom = centreY + SYMBOL_HALF_PX;
