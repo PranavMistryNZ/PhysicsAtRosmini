@@ -15,6 +15,8 @@ export const ControlBar = styled('div')(({ theme }) => ({
   border: `1px solid ${theme.vars.palette.divider}`,
   borderTop: '3px solid var(--topic)',
   borderRadius: 8,
+  // A message is a sentence, too long to read in one control's column.
+  '& > .MuiAlert-root': { gridColumn: '1 / -1' },
 }));
 
 export const Readout = styled('div')(({ theme }) => ({
