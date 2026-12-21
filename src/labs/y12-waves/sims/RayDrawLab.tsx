@@ -34,7 +34,9 @@ type Group = 'plane' | 'curved' | 'lens';
 type Tool = 'ray' | 'dash' | 'image';
 /** A right-click menu at a page position, offering to delete the item under the pointer if there is one. */
 type ContextMenu = { readonly left: number; readonly top: number; readonly index: number | undefined };
-type Item ={ readonly kind: 'ray'; readonly ray: Ray } | { readonly kind: 'dash'; readonly dash: Segment } | { readonly kind: 'image'; readonly tip: Point };
+type Item = { readonly kind: 'ray'; readonly ray: Ray } | { readonly kind: 'dash'; readonly dash: Segment } | { readonly kind: 'image'; readonly tip: Point };
+/** Where a press began, so its release can tell a tap from a drag. */
+type PressStart = { readonly canvas: Point; readonly world: Point; readonly canSelect: boolean; readonly selectedBefore: number | undefined };
 
 const GROUP_OPTICS: Readonly<Record<Group, readonly Optic[]>> = { plane: ['plane'], curved: ['concave', 'convex'], lens: ['converging', 'diverging'] };
 const OPTIC_NAMES: Readonly<Record<Optic, string>> = { plane: 'Plane mirror', concave: 'Concave mirror', convex: 'Convex mirror', converging: 'Converging lens', diverging: 'Diverging lens' };
@@ -43,11 +45,16 @@ const OPTIC_NAMES: Readonly<Record<Optic, string>> = { plane: 'Plane mirror', co
 const SNAP_PX = 10;
 /** On a small canvas the pixel reach would cover whole squares and pull a correct ray onto the wrong point. */
 const MAX_SNAP_SQUARES = 0.3;
-const DELETE_RADIUS_PX = 8;
-const DELETE_OFFSET_PX = 16;
+const BIN_RADIUS_PX = 9;
+const BIN_OFFSET_PX = 18;
 /** Larger than the drawn button, so a fingertip can hit it. */
-const DELETE_REACH_PX = 16;
-const MENU_REACH_PX = 12;
+const BIN_REACH_PX = 16;
+/** How close, in canvas pixels, a tap or right-click must be to a line to pick it. */
+const LINE_REACH_PX = 12;
+/** A press that moves less than this, in canvas pixels, is a tap rather than a drag. */
+const TAP_PX = 6;
+const SELECTION_WIDTH_PX = 12;
+const SELECTION_ALPHA = 0.3;
 
 const RAY = palette.cyan;
 const DASH = palette.violet;
@@ -123,16 +130,14 @@ const drawItems = (scene: RayScene, diagram: DiagramCase, drawing: Drawing, verd
   drawRichText(context, 'image', toX(drawing.image[0]), labelY, IMAGE, 11, 'center');
 };
 
-/** Where each drawn item's delete button sits, in canvas pixels: beside a ray's number, a dashed line's middle or the image's top. */
-const deleteButtons = ({ toCanvas }: RayScene, diagram: DiagramCase, items: readonly Item[]) =>
-  items.map((item, index) => {
-    const [x, y] = toCanvas(buttonAnchor(diagram, item));
-    const at: Point = [x + DELETE_OFFSET_PX, y - DELETE_OFFSET_PX];
+/** Where a selected item's bin button sits, in canvas pixels: beside a ray's number, a dashed line's middle or the image's top. */
+const binAt = ({ toCanvas }: RayScene, diagram: DiagramCase, item: Item): Point => {
+  const [x, y] = toCanvas(binAnchor(diagram, item));
 
-    return { index, at };
-  });
+  return [x + BIN_OFFSET_PX, y - BIN_OFFSET_PX];
+};
 
-const buttonAnchor = (diagram: DiagramCase, item: Item): Point => {
+const binAnchor = (diagram: DiagramCase, item: Item): Point => {
   switch (item.kind) {
     case 'ray': {
       const tip = objectTip(diagram);
@@ -147,21 +152,26 @@ const buttonAnchor = (diagram: DiagramCase, item: Item): Point => {
   }
 };
 
-/** The drawn item nearest `point`, if one passes within `reach` squares of it; the latest wins a tie. */
-const itemNear = ({ farEnd }: RayScene, diagram: DiagramCase, items: readonly Item[], point: Point, reach: number) => {
-  const tip = objectTip(diagram);
-  const distanceTo = (item: Item) => {
-    switch (item.kind) {
-      case 'ray': {
-        const { hit, through } = item.ray;
-        return Math.min(distanceToSegment(point, [tip, hit]), distanceToSegment(point, [hit, farEnd(hit, through)]));
-      }
-      case 'dash':
-        return distanceToSegment(point, item.dash);
-      case 'image':
-        return distanceToSegment(point, [[item.tip[0], 0], item.tip]);
+/** The straight pieces an item is drawn with, in grid squares. */
+const itemSegments = ({ farEnd }: RayScene, diagram: DiagramCase, item: Item): readonly Segment[] => {
+  switch (item.kind) {
+    case 'ray': {
+      const { hit, through } = item.ray;
+      return [
+        [objectTip(diagram), hit],
+        [hit, farEnd(hit, through)],
+      ];
     }
-  };
+    case 'dash':
+      return [item.dash];
+    case 'image':
+      return [[[item.tip[0], 0], item.tip]];
+  }
+};
+
+/** The drawn item nearest `point`, if one passes within `reach` squares of it; the latest wins a tie. */
+const itemNear = (scene: RayScene, diagram: DiagramCase, items: readonly Item[], point: Point, reach: number) => {
+  const distanceTo = (item: Item) => Math.min(...itemSegments(scene, diagram, item).map((segment) => distanceToSegment(point, segment)));
   const close = items.map((item, index) => ({ index, distance: distanceTo(item) })).filter(({ distance }) => distance < reach);
 
   return close.toSorted((first, second) => first.distance - second.distance || second.index - first.index)[0]?.index;
@@ -175,16 +185,33 @@ const itemName = (items: readonly Item[], index: number) => {
   return item?.kind === 'dash' ? 'dashed line' : 'image';
 };
 
-const drawDeleteButton =(context: CanvasRenderingContext2D, [x, y]: Point) => {
-  dot(context, x, y, DELETE_RADIUS_PX, palette.background);
-  context.strokeStyle = palette.red;
+/** A wide see-through band under the selected item. */
+const drawSelection = (scene: RayScene, diagram: DiagramCase, item: Item) => {
+  const { context, toCanvas } = scene;
+  context.save();
+  context.globalAlpha = SELECTION_ALPHA;
+  context.lineCap = 'round';
+  itemSegments(scene, diagram, item).forEach(([from, to]) => line(context, ...toCanvas(from), ...toCanvas(to), palette.ink, SELECTION_WIDTH_PX));
+  context.restore();
+};
+
+/** A neutral grey bin, so it reads as "delete" rather than as a marking cross. */
+const drawBin = (context: CanvasRenderingContext2D, [x, y]: Point) => {
+  const radius = BIN_RADIUS_PX;
+  dot(context, x, y, radius, palette.background);
+  context.strokeStyle = palette.muted;
   context.lineWidth = 1.5;
   context.beginPath();
-  context.arc(x, y, DELETE_RADIUS_PX, 0, 2 * Math.PI);
+  context.arc(x, y, radius, 0, 2 * Math.PI);
+  context.moveTo(x - radius * 0.35, y - radius * 0.3);
+  context.lineTo(x - radius * 0.25, y + radius * 0.5);
+  context.lineTo(x + radius * 0.25, y + radius * 0.5);
+  context.lineTo(x + radius * 0.35, y - radius * 0.3);
+  context.moveTo(x - radius * 0.5, y - radius * 0.3);
+  context.lineTo(x + radius * 0.5, y - radius * 0.3);
+  context.moveTo(x - radius * 0.15, y - radius * 0.45);
+  context.lineTo(x + radius * 0.15, y - radius * 0.45);
   context.stroke();
-  const arm = DELETE_RADIUS_PX * 0.45;
-  line(context, x - arm, y - arm, x + arm, y + arm, palette.red, 1.5);
-  line(context, x - arm, y + arm, x + arm, y - arm, palette.red, 1.5);
 };
 
 export const RayDrawLab = () => {
@@ -199,13 +226,19 @@ export const RayDrawLab = () => {
   const [pending, setPending] = useState<Point>();
   const pointer = useRef<Point>(undefined);
   const isPressed = useRef(false);
+  const pressedAt = useRef<PressStart>(undefined);
+  const [selected, setSelected] = useState<number>();
   const [menu, setMenu] = useState<ContextMenu>();
   const scene = useRef<RayScene>(undefined);
   const [, refresh] = useReducer((count: number) => count + 1, 0);
   const drawing = toDrawing(items);
 
+  const selectedItem = selected === undefined ? undefined : items[selected];
+
+  // Any change drops the selection, since item indexes can shift.
   const edit = (change: () => void) => {
     change();
+    setSelected(undefined);
     setVerdict(undefined);
     setHint(undefined);
   };
@@ -215,6 +248,7 @@ export const RayDrawLab = () => {
     setItems([]);
     setFeatures({});
     setPending(undefined);
+    setSelected(undefined);
     setVerdict(undefined);
     setHint(undefined);
   };
@@ -232,6 +266,7 @@ export const RayDrawLab = () => {
   const draw = (frame: CanvasFrame) => {
     const current = drawRayScene(frame, diagram);
     scene.current = current;
+    if (selectedItem) drawSelection(current, diagram, selectedItem);
     drawItems(current, diagram, drawing, verdict, features.nature === 'virtual');
 
     const { context, toCanvas, farEnd } = current;
@@ -250,38 +285,52 @@ export const RayDrawLab = () => {
 
     // Hidden while dragging, so they never sit on the ruler.
     if (isPressed.current) return;
-    deleteButtons(current, diagram, items).forEach(({ at }) => drawDeleteButton(context, at));
-    const cancelAt = pendingButton(current);
-    if (cancelAt) drawDeleteButton(context, cancelAt);
+    if (selectedItem) drawBin(context, binAt(current, diagram, selectedItem));
+    const dropAt = pendingBin(current);
+    if (dropAt) drawBin(context, dropAt);
   };
 
   const deleteItem = (deleted: number) => edit(() => setItems(items.filter((_item, index) => index !== deleted)));
   const dropPending = () => edit(() => setPending(undefined));
 
-  /** The button that drops a half-drawn ray or dashed line. */
-  const pendingButton = ({ toCanvas }: RayScene): Point | undefined => {
+  /** The bin that drops a half-drawn ray or dashed line. */
+  const pendingBin = ({ toCanvas }: RayScene): Point | undefined => {
     if (pending === undefined) return undefined;
 
     const [x, y] = toCanvas(pending);
-    return [x + DELETE_OFFSET_PX, y + DELETE_OFFSET_PX];
+    return [x + BIN_OFFSET_PX, y + BIN_OFFSET_PX];
   };
 
-  /** Deletes the item, or drops the half-drawn line, whose button is at `point`. True when it did. */
-  const pressDeleteButton = (point: Point) => {
+  /** Deletes the selected item, or drops the half-drawn line, if `point` is on its bin. True when it did. */
+  const pressBin = (point: Point) => {
     const current = scene.current;
     if (current === undefined) return false;
 
-    const isOn = (at: Point) => Math.hypot(at[0] - point[0], at[1] - point[1]) < DELETE_REACH_PX;
-    const cancelAt = pendingButton(current);
-    if (cancelAt && isOn(cancelAt)) {
+    const isOn = (at: Point | undefined) => at !== undefined && Math.hypot(at[0] - point[0], at[1] - point[1]) < BIN_REACH_PX;
+    if (isOn(pendingBin(current))) {
       dropPending();
       return true;
     }
+    if (selected === undefined || selectedItem === undefined || !isOn(binAt(current, diagram, selectedItem))) return false;
 
-    const pressed = deleteButtons(current, diagram, items).findLast(({ at }) => isOn(at));
-    if (pressed === undefined) return false;
+    deleteItem(selected);
+    return true;
+  };
 
-    deleteItem(pressed.index);
+  /**
+   * A tap on a line selects it (or unselects it if it was selected), and a tap anywhere else only clears a selection.
+   * Either way it draws nothing. True when the tap did one of these.
+   */
+  const tapToSelect = ({ world, selectedBefore }: PressStart) => {
+    const current = scene.current;
+    if (current === undefined) return false;
+
+    const index = itemNear(current, diagram, items, world, LINE_REACH_PX / current.scale);
+    if (index === undefined && selectedBefore === undefined) return false;
+
+    // Drops the dashed-line start this press made.
+    setPending(undefined);
+    setSelected(index === selectedBefore ? undefined : index);
     return true;
   };
 
@@ -317,7 +366,7 @@ export const RayDrawLab = () => {
     const point = worldPoint(event);
     if (current === undefined || point === undefined) return;
 
-    const index = itemNear(current, diagram, items, point, MENU_REACH_PX / current.scale);
+    const index = itemNear(current, diagram, items, point, LINE_REACH_PX / current.scale);
     setMenu({ left: event.clientX, top: event.clientY, index });
   };
 
@@ -330,8 +379,9 @@ export const RayDrawLab = () => {
     // The right button opens the context menu instead.
     if (event.button !== 0) return;
 
+    const canvasPoint = pointerOnCanvas(event);
     const point = worldPoint(event);
-    if (point === undefined || pressDeleteButton(pointerOnCanvas(event))) return;
+    if (point === undefined || pressBin(canvasPoint)) return;
 
     if (tool === 'image') {
       const tip: Point = [snap(point[0]), snap(point[1])];
@@ -343,6 +393,7 @@ export const RayDrawLab = () => {
     event.currentTarget.setPointerCapture(event.pointerId);
     isPressed.current = true;
     pointer.current = point;
+    pressedAt.current = { canvas: canvasPoint, world: point, canSelect: pending === undefined, selectedBefore: selected };
     if (tool === 'dash' && pending === undefined) edit(() => setPending(dashStart(diagram, drawing.rays, point, reach())));
     else refresh();
   };
@@ -360,7 +411,12 @@ export const RayDrawLab = () => {
 
     isPressed.current = false;
     const point = worldPoint(event);
-    if (point === undefined) return;
+    const start = pressedAt.current;
+    if (point === undefined || start === undefined) return;
+
+    const [x, y] = pointerOnCanvas(event);
+    const isTap = Math.hypot(x - start.canvas[0], y - start.canvas[1]) < TAP_PX;
+    if (isTap && start.canSelect && tapToSelect(start)) return;
 
     if (tool === 'ray') finishRay(point);
     else finishDash(point);
@@ -384,6 +440,7 @@ export const RayDrawLab = () => {
   const chooseTool = (next: Tool) => {
     setTool(next);
     setPending(undefined);
+    setSelected(undefined);
   };
 
   const undo = () =>
@@ -403,13 +460,15 @@ export const RayDrawLab = () => {
     setHint(undefined);
   };
 
-  const setFeature =(change: Features) => edit(() => setFeatures({ ...features, ...change }));
+  const setFeature = (change: Features) => edit(() => setFeatures({ ...features, ...change }));
   const mark = (isRight: boolean | undefined) => {
     if (isRight === undefined) return '';
     return isRight ? ' ✓' : ' ✗';
   };
 
   const menuIndex = menu?.index;
+  const selectionHelp = selected === undefined ? undefined : `Selected: ${itemName(items, selected)}. Tap the bin beside it to delete it, or tap anywhere else to keep it.`;
+  const help = hint ?? selectionHelp ?? TOOL_HELP[tool](diagram.optic);
 
   return (
     <div>
@@ -465,7 +524,7 @@ export const RayDrawLab = () => {
         ]}
       />
       <ControlBar>
-        <Readout>{hint ?? TOOL_HELP[tool](diagram.optic)}</Readout>
+        <Readout>{help}</Readout>
         <Button variant="outlined" size="small" onClick={undo}>
           Undo
         </Button>
