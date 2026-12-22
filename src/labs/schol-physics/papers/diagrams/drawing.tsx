@@ -26,12 +26,19 @@ export const curve = (startX: number, endX: number, y: (x: number) => number) =>
     return `${index === 0 ? 'M' : 'L'}${x.toFixed(1)},${y(x).toFixed(1)}`;
   }).join(' ');
 
+/** An SVG arc of the given radius about `centre` between two screen angles in degrees (0 is right, 90 is down), for marking an angle. */
+export const arcPath = ([centreX, centreY]: Point, radius: number, fromDegrees: number, toDegrees: number) => {
+  const at = (degrees: number) => `${centreX + radius * Math.cos((degrees * Math.PI) / 180)},${centreY + radius * Math.sin((degrees * Math.PI) / 180)}`;
+
+  return `M${at(fromDegrees)} A${radius},${radius} 0 0 ${toDegrees > fromDegrees ? 1 : 0} ${at(toDegrees)}`;
+};
+
 type SketchProps ={ readonly caption: string; readonly viewBox: string; readonly children: ReactNode };
 
-/** A LabFigure holding one SVG whose accessible name is the caption. */
+/** A LabFigure holding one SVG. The caption holds TeX, so screen readers get it from the typeset figcaption, not the SVG. */
 export const Sketch = ({ caption, viewBox, children }: SketchProps) => (
   <LabFigure caption={caption}>
-    <svg viewBox={viewBox} fill="currentColor" role="img" aria-label={caption}>
+    <svg viewBox={viewBox} fill="currentColor" aria-hidden="true">
       {children}
     </svg>
   </LabFigure>

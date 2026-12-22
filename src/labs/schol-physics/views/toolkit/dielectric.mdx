@@ -1,8 +1,14 @@
+import { DielectricCircuits, DielectricGraph, DielectricSituation } from '../../figures/dielectric';
+
 ## Dielectric slab: constant Q or constant V
 
 ### Situation
 
 A slab of dielectric constant $\kappa$ is slid into a parallel plate capacitor. The answer depends on whether the battery stays connected.
+
+<DielectricSituation />
+
+<DielectricCircuits />
 
 ### Principles used
 
@@ -23,6 +29,8 @@ $$W = (\kappa - 1)C_{0}V^{2} - \tfrac{1}{2}(\kappa - 1)C_{0}V^{2} = \tfrac{1}{2}
 **Step 4.** Battery disconnected, $Q$ constant. Then $V' = V/\kappa$ and $U' = Q^{2}/(2\kappa C_{0}) = U/\kappa$.
 
 $$W = U - U' = \tfrac{1}{2}C_{0}V^{2}\left(1 - \frac{1}{\kappa}\right)$$
+
+<DielectricGraph />
 
 ### Check units
 

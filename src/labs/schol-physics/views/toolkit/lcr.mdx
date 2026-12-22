@@ -1,8 +1,12 @@
+import { LcrCircuit, LcrCurrentGraph, LcrImpedance, LcrReactanceGraph } from '../../figures/lcr';
+
 ## Series LCR resonance
 
 ### Situation
 
 A coil, capacitor and resistor in series are driven by an alternating supply. You are given the resistance and two frequencies at which the current is the same, and are asked to find $L$ and $C$.
+
+<LcrCircuit />
 
 ### Principles used
 
@@ -16,6 +20,8 @@ A coil, capacitor and resistor in series are driven by an alternating supply. Yo
 
 $$\omega_{0} = \frac{1}{\sqrt{LC}}$$
 
+<LcrReactanceGraph />
+
 **Step 2.** At two frequencies $\omega_{1} < \omega_{0} < \omega_{2}$ the current is the same, so $|X_{L} - X_{C}|$ is the same. Because $X$ is negative below resonance and positive above,
 
 $$\omega_{2}L - \frac{1}{\omega_{2}C} = \frac{1}{\omega_{1}C} - \omega_{1}L$$
@@ -26,9 +32,13 @@ $$(\omega_{1} + \omega_{2})L = \frac{1}{C}\left(\frac{1}{\omega_{1}} + \frac{1}{
 
 so $\omega_{1}\omega_{2} = 1/(LC) = \omega_{0}^{2}$.
 
+<LcrCurrentGraph />
+
 **Step 4.** Reactance at $\omega_{2}$ is $X = \sqrt{Z^{2} - R^{2}}$, and $X = \omega_{2}L - 1/(\omega_{2}C)$. Using $1/C = L\omega_{1}\omega_{2}$:
 
 $$X = L(\omega_{2} - \omega_{1}) \quad\Rightarrow\quad L = \frac{\sqrt{Z^{2} - R^{2}}}{\omega_{2} - \omega_{1}}, \qquad C = \frac{1}{L\omega_{1}\omega_{2}}$$
+
+<LcrImpedance />
 
 ### Check units
 

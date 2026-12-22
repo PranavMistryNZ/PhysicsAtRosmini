@@ -1,8 +1,12 @@
+import { OrbitCatchUp, OrbitGeostationary, OrbitPeriodGraph, OrbitSituation } from '../../figures/orbit';
+
 ## Circular orbits
 
 ### Situation
 
 A communications satellite of mass $m$ circles the Earth (mass $M$) at radius $r$ from the centre. Derive its period, then find the height at which a satellite stays above one point on the equator.
+
+<OrbitSituation />
 
 ### Principles used
 
@@ -34,6 +38,8 @@ $$h = r - R_{E} = 3.58 \times 10^{7}\ \mathrm{m}$$
 
 with $GM = 3.986 \times 10^{14}\ \mathrm{m^{3}\,s^{-2}}$.
 
+<OrbitGeostationary />
+
 ### Check units
 
 $GM\,T^{2}$ has units $\mathrm{m^{3}\,s^{-2}} \cdot \mathrm{s^{2}} = \mathrm{m^{3}}$, so the cube root is a length.
@@ -43,6 +49,8 @@ $GM\,T^{2}$ has units $\mathrm{m^{3}\,s^{-2}} \cdot \mathrm{s^{2}} = \mathrm{m^{
 - The mass $m$ of the satellite cancels in step 1, so a heavy and a light satellite share an orbit.
 - $r \to \infty$: $T \to \infty$. Far from the Earth, orbits are slow.
 - Doubling $r$ multiplies $T$ by $2^{3/2} = 2.83$, which is Kepler's third law.
+
+<OrbitPeriodGraph />
 
 ### Change one thing
 
@@ -55,6 +63,8 @@ $$T = 2\pi\sqrt{\frac{r^{3}}{GM}} = 5.54 \times 10^{3}\ \mathrm{s} = 92.4\ \math
 The angular speed of the satellite is $\omega_{s} = 2\pi/T = 1.133 \times 10^{-3}\ \mathrm{rad\,s^{-1}}$ and of the ground below the equator is $\omega_{E} = 7.29 \times 10^{-5}\ \mathrm{rad\,s^{-1}}$. An observer on the equator sees the satellite move at the **relative** angular speed $\omega_{s} - \omega_{E} = 1.06 \times 10^{-3}\ \mathrm{rad\,s^{-1}}$, so the satellite is back overhead about every
 
 $$\frac{2\pi}{\omega_{s} - \omega_{E}} = 98.8\ \mathrm{min}$$
+
+<OrbitCatchUp />
 
 For the geostationary satellite $\omega_{s} = \omega_{E}$, so the relative angular speed is zero.
 

@@ -21,7 +21,7 @@ export const Q2025_4aDiagram = () => {
 
   return (
     <Sketch
-      caption="A simple pendulum of length L and mass m, displaced by a small angle theta so that the bob is a horizontal distance x from the equilibrium line. The forces on the bob are the weight mg and the string tension T. The weight splits into mg cos(theta) along the string, balancing T, and mg sin(theta) along the arc, which is the net restoring force."
+      caption="A simple pendulum of length $L$ and mass $m$, displaced by a small angle $\theta$ so that the bob is a horizontal distance $x$ from the equilibrium line. The forces on the bob are the weight $mg$ and the string tension $T$. The weight splits into $mg\cos\theta$ along the string, balancing $T$, and $mg\sin\theta$ along the arc, which is the net restoring force."
       viewBox="0 0 400 262"
     >
       <Beam left={70} right={260} />
@@ -39,11 +39,11 @@ export const Q2025_4aDiagram = () => {
         m
       </Tag>
       <Arrow from={bob} to={[bobX, bobY + 62]} tone={2} label="mg" labelOffset={[6, 6]} />
-      <Arrow from={bob} to={[bobX - SIN * 66, bobY - COS * 66]} tone={3} label="T" labelOffset={[-10, 4]} anchor="end" />
+      <Arrow from={bob} to={[bobX - SIN * 66, bobY - COS * 66]} tone={3} label="T" labelOffset={[-12, 10]} anchor="end" />
       <Arrow from={bob} to={[bobX - COS * 26, bobY + SIN * 26]} tone={5} label={<>mg sin θ</>} labelOffset={[-4, 22]} anchor="end" />
       <Arrow from={bob} to={[bobX + SIN * 50, bobY + COS * 50]} tone={5} dashed label={<>mg cos θ</>} labelOffset={[6, 16]} />
       <Dimension from={[pivotX, bobY + 80]} to={[bobX, bobY + 80]} label="x" labelOffset={[0, 14]} />
-      <Tag x={pivotX - 8} y={bobY + 24} anchor="end">
+      <Tag x={pivotX - 8} y={BEAM_Y + 110} anchor="end">
         equilibrium
       </Tag>
     </Sketch>
@@ -55,10 +55,10 @@ const RIGHT_PIVOT = 290;
 const SMALL_SHIFT_PX = 30;
 const DROP_PX = 146;
 
-type Pendulums = { readonly leftShift: number; readonly rightShift: number };
+type Pendulums = { readonly leftShift: number; readonly rightShift: number; readonly leftLabelShift?: number };
 
-/** Two pendulums joined by a spring, drawn with each bob shifted sideways from its pivot. */
-const SpringPair = ({ leftShift, rightShift }: Pendulums) => {
+/** Two pendulums joined by a spring, drawn with each bob shifted sideways from its pivot. `leftLabelShift` moves the "mass 1" label clear of forces drawn below the bob. */
+const SpringPair = ({ leftShift, rightShift, leftLabelShift = 0 }: Pendulums) => {
   const bobY = BEAM_Y + DROP_PX;
   const leftBobX = LEFT_PIVOT + leftShift;
   const rightBobX = RIGHT_PIVOT + rightShift;
@@ -74,7 +74,7 @@ const SpringPair = ({ leftShift, rightShift }: Pendulums) => {
       <Spring from={[leftBobX + 9, bobY]} to={[rightBobX - 9, bobY]} tone={3} />
       <circle cx={leftBobX} cy={bobY} r={9} className="f4" />
       <circle cx={rightBobX} cy={bobY} r={9} className="f5" />
-      <Tag x={leftBobX} y={bobY + 28}>
+      <Tag x={leftBobX + leftLabelShift} y={bobY + 28}>
         mass 1
       </Tag>
       <Tag x={rightBobX} y={bobY + 28}>
@@ -86,13 +86,13 @@ const SpringPair = ({ leftShift, rightShift }: Pendulums) => {
 
 export const Q2025_4bDiagram = () => (
   <Sketch
-    caption="Both pendulums (length L, mass m) are moved the same distance x to the right and released together, so they swing in phase. The spring has constant k and its natural length equals the distance between the pivots, so it stays unstretched and exerts no force."
+    caption="Both pendulums (length $L$, mass $m$) are moved the same distance $x$ to the right and released together, so they swing in phase. The spring has constant $k$ and its natural length equals the distance between the pivots, so it stays unstretched and exerts no force."
     viewBox="0 0 400 235"
   >
     <SpringPair leftShift={SMALL_SHIFT_PX} rightShift={SMALL_SHIFT_PX} />
     <Dimension from={[LEFT_PIVOT, 208]} to={[LEFT_PIVOT + SMALL_SHIFT_PX, 208]} label="x" labelOffset={[0, 14]} />
     <Dimension from={[RIGHT_PIVOT, 208]} to={[RIGHT_PIVOT + SMALL_SHIFT_PX, 208]} label="x" labelOffset={[0, 14]} />
-    <Tag x={200} y={BEAM_Y + DROP_PX - 12} tone={3}>
+    <Tag x={200} y={BEAM_Y + DROP_PX - 20} tone={3}>
       spring k, unstretched
     </Tag>
     <Dimension from={[LEFT_PIVOT - 30, BEAM_Y]} to={[LEFT_PIVOT - 30, BEAM_Y + DROP_PX]} label="L" labelOffset={[-12, 0]} />
@@ -118,10 +118,10 @@ const LeftMassForces = ({ shift }: { readonly shift: number }) => {
 
 export const Q2025_4cDiagram = () => (
   <Sketch
-    caption="The pendulums are moved the same distance x in opposite directions, so they swing in opposite phase. The spring is squeezed by 2x. The forces on mass 1 are its weight mg, the tension T and the spring force 2kx pushing it back towards its equilibrium."
+    caption="The pendulums are moved the same distance $x$ in opposite directions, so they swing in opposite phase. The spring is squeezed by $2x$. The forces on mass 1 are its weight $mg$, the tension $T$ and the spring force $2kx$ pushing it back towards its equilibrium."
     viewBox="0 0 400 235"
   >
-    <SpringPair leftShift={SMALL_SHIFT_PX} rightShift={-SMALL_SHIFT_PX} />
+    <SpringPair leftShift={SMALL_SHIFT_PX} rightShift={-SMALL_SHIFT_PX} leftLabelShift={28} />
     <LeftMassForces shift={SMALL_SHIFT_PX} />
     <Dimension from={[LEFT_PIVOT, 208]} to={[LEFT_PIVOT + SMALL_SHIFT_PX, 208]} label="x" labelOffset={[0, 14]} />
     <Dimension from={[RIGHT_PIVOT, 208]} to={[RIGHT_PIVOT - SMALL_SHIFT_PX, 208]} label="x" labelOffset={[0, 14]} />
@@ -130,12 +130,12 @@ export const Q2025_4cDiagram = () => (
 
 export const Q2025_4dDiagram = () => (
   <Sketch
-    caption="Mass 1 is held at its equilibrium position while mass 2 is pulled a distance x to the right, so the spring is stretched by x. The spring pulls mass 2 back with force kx and pulls mass 1 towards mass 2 with the same size of force. Both masses are then released together."
+    caption="Mass 1 is held at its equilibrium position while mass 2 is pulled a distance $x$ to the right, so the spring is stretched by $x$. The spring pulls mass 2 back with force $kx$ and pulls mass 1 towards mass 2 with the same size of force. Both masses are then released together."
     viewBox="0 0 400 235"
   >
     <SpringPair leftShift={0} rightShift={SMALL_SHIFT_PX * 1.4} />
-    <Arrow from={[LEFT_PIVOT, BEAM_Y + DROP_PX]} to={[LEFT_PIVOT + 56, BEAM_Y + DROP_PX]} tone={3} label="kx" labelOffset={[0, -12]} anchor="middle" />
-    <Arrow from={[RIGHT_PIVOT + SMALL_SHIFT_PX * 1.4, BEAM_Y + DROP_PX]} to={[RIGHT_PIVOT + SMALL_SHIFT_PX * 1.4 - 56, BEAM_Y + DROP_PX]} tone={3} label="kx" labelOffset={[0, -12]} anchor="middle" />
+    <Arrow from={[LEFT_PIVOT, BEAM_Y + DROP_PX]} to={[LEFT_PIVOT + 56, BEAM_Y + DROP_PX]} tone={3} label="kx" labelOffset={[0, -16]} anchor="middle" />
+    <Arrow from={[RIGHT_PIVOT + SMALL_SHIFT_PX * 1.4, BEAM_Y + DROP_PX]} to={[RIGHT_PIVOT + SMALL_SHIFT_PX * 1.4 - 56, BEAM_Y + DROP_PX]} tone={3} label="kx" labelOffset={[0, -16]} anchor="middle" />
     <Tag x={LEFT_PIVOT} y={BEAM_Y + DROP_PX + 46} tone={4}>
       held at equilibrium
     </Tag>

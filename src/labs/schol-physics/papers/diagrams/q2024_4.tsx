@@ -25,18 +25,18 @@ const Laser = ({ y }: { readonly y: number }) => (
 
 export const Q2024_4Diagram = () => (
   <Sketch
-    caption="Laser light of frequency f travels to the right. Atom 1 of mass m moves towards the laser at speed v, so it meets the photons head-on. Atom 2 moves away from the laser at speed v, so it is overtaken by the photons from behind. Each photon carries momentum h/lambda."
+    caption="Laser light of frequency $f$ travels to the right. Atom 1 of mass $m$ moves towards the laser at speed $v$, so it meets the photons head-on. Atom 2 moves away from the laser at speed $v$, so it is overtaken by the photons from behind. Each photon carries momentum $h/\lambda$."
     viewBox="0 0 420 250"
   >
     <Laser y={50} />
     <Atom x={330} y={50} label="1" />
-    <Arrow from={[310, 50]} to={[250, 50]} tone={4} label="v" labelOffset={[2, 22]} />
-    <Tag x={330} y={84}>
+    <Arrow from={[310, 50]} to={[250, 50]} tone={4} label="v" labelOffset={[2, 18]} />
+    <Tag x={330} y={90}>
       atom 1 moves towards laser
     </Tag>
     <Laser y={160} />
-    <Atom x={250} y={160} label="2" />
-    <Arrow from={[272, 160]} to={[332, 160]} tone={4} label="v" labelOffset={[2, 22]} />
+    <Atom x={290} y={160} label="2" />
+    <Arrow from={[312, 160]} to={[372, 160]} tone={4} label="v" labelOffset={[2, -12]} />
     <Tag x={290} y={194}>
       atom 2 moves away from laser
     </Tag>

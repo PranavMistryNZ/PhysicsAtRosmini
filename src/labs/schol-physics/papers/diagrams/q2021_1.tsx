@@ -61,7 +61,7 @@ export const Q2021_1cDiagram = () => {
 
   return (
     <Sketch
-      caption="Bragg reflection of a neutron beam from two parallel crystal planes a distance d apart. Rays arrive at a glancing angle theta to the planes. The lower ray travels an extra 2d sin(theta), so the reflected rays add constructively when 2d sin(theta) = n lambda."
+      caption="Bragg reflection of a neutron beam from two parallel crystal planes a distance $d$ apart. Rays arrive at a glancing angle $\theta$ to the planes. The lower ray travels an extra $2d\sin\theta$, so the reflected rays add constructively when $2d\sin\theta = n\lambda$."
       viewBox="0 0 420 240"
     >
       {PLANE_Y.map((y) => (
@@ -73,7 +73,7 @@ export const Q2021_1cDiagram = () => {
       <Arrow from={[hitX + 40, PLANE_Y[1]]} to={[hitX + 40 + rayRun, PLANE_Y[1] - rayRise]} tone={4} />
       <Dimension from={[PLANE_LEFT + 20, PLANE_Y[0]]} to={[PLANE_LEFT + 20, PLANE_Y[1]]} label="d" labelOffset={[-10, 4]} />
       <path d={`M${hitX - 44},${hitY} A44,44 0 0 0 ${hitX - 44 * Math.cos(BRAGG_RAD)},${hitY - 44 * Math.sin(BRAGG_RAD)}`} className="ax" />
-      <Tag x={hitX - 58} y={hitY - 8}>
+      <Tag x={hitX - 74} y={hitY - 6}>
         θ
       </Tag>
       <Tag x={hitX - rayRun} y={hitY - rayRise - 8} tone={4}>
@@ -96,7 +96,7 @@ const DROP_PX = 90;
 
 export const Q2021_1dDiagram = () => (
   <Sketch
-    caption="A horizontal beam of neutrons travels 100 m with speed v and falls under gravity as it goes. The weight mg acts downward, so over the flight time t the neutron drops a vertical distance y below the straight horizontal line."
+    caption="A horizontal beam of neutrons travels 100 m with speed $v$ and falls under gravity as it goes. The weight $mg$ acts downward, so over the flight time $t$ the neutron drops a vertical distance $y$ below the straight horizontal line."
     viewBox="0 0 420 240"
   >
     <line x1={BEAM_START} y1={BEAM_Y} x2={BEAM_END} y2={BEAM_Y} className="guide" />

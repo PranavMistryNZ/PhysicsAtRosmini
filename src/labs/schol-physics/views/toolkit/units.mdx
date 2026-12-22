@@ -1,4 +1,5 @@
 import { UnitsChecker } from '../../sims/UnitsChecker';
+import { PendulumUnits, StringUnits } from '../../figures/units';
 
 ## Dimensional analysis
 
@@ -14,11 +15,15 @@ Write every quantity in base units: kg, m, s, A. An equation can only be true if
 
 $L/g$ is $\mathrm{m} / \mathrm{m\,s^{-2}} = \mathrm{s^{2}}$. The square root is seconds, as a period must be. The check passes. It cannot tell you the $2\pi$.
 
+<PendulumUnits />
+
 </WorkedExample>
 
 <WorkedExample title="Find how the speed on a string depends on T and mu">
 
 Write $v = T^{a}\mu^{b}$ and match kg, m and s, as in the strings view. The answer is $a = \tfrac{1}{2}$, $b = -\tfrac{1}{2}$.
+
+<StringUnits />
 
 </WorkedExample>
 

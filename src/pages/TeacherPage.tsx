@@ -70,7 +70,7 @@ export const Component = () => {
             Class table · {students.length} student{students.length === 1 ? '' : 's'}
           </Box>
           <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: 'wrap', displayPrint: 'none' }}>
-            <Box role="group" aria-label="Year level" sx={{ display: 'flex', gap: 0.75 }}>
+            <Box role="group" aria-label="Year level" sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
               {YEAR_CHOICES.map(({ id, label }) => (
                 <Chip
                   key={id}

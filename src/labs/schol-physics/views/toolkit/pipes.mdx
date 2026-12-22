@@ -1,8 +1,12 @@
+import { PipeEndCorrectionGraph, PipeSituation, PipeStandingWaves } from '../../figures/pipes';
+
 ## Pipes and end correction
 
 ### Situation
 
 A student blows across the end of a pipe and measures the resonant frequency for pipes of different length $L$. The pipe is open at both ends, or closed at one end. Explain the standing waves in terms of pressure and displacement, then find the end correction from a graph.
+
+<PipeSituation />
 
 ### Principles used
 
@@ -23,6 +27,8 @@ $$f_{n} = \frac{(2n - 1)\,v}{4L'}$$
 
 Only odd harmonics appear.
 
+<PipeStandingWaves />
+
 **Step 3.** The antinode is not exactly at the open end. The air just outside the pipe also moves, so the antinode sits a distance $kr$ beyond each open end, where $r$ is the radius of the pipe. The effective length is
 
 $$L' = L + 2kr \ \text{(open at both ends)} \qquad L' = L + kr \ \text{(closed at one end)}$$
@@ -34,6 +40,8 @@ $$\frac{1}{f} = \frac{2}{v}L + \frac{4kr}{v}$$
 A graph of $1/f$ against $L$ is a straight line with gradient $2/v$ and an intercept $4kr/v$ on the $1/f$ axis. Dividing the intercept by the gradient:
 
 $$\frac{\text{intercept}}{\text{gradient}} = 2kr \quad\Rightarrow\quad k = \frac{\text{intercept}}{2r \times \text{gradient}}$$
+
+<PipeEndCorrectionGraph />
 
 ### Check units
 

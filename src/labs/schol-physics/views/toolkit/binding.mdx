@@ -1,8 +1,12 @@
+import { AlphaShareGraph, DecaySituation, EnergyShare } from '../../figures/binding';
+
 ## Alpha decay energy sharing
 
 ### Situation
 
 A nucleus at rest emits an alpha particle. Find the kinetic energy of the alpha and of the recoiling daughter nucleus.
+
+<DecaySituation />
 
 ### Principles used
 
@@ -22,6 +26,8 @@ $$Q = \frac{p^{2}}{2m_{\alpha}} + \frac{p^{2}}{2m_{d}}$$
 
 $$K_{\alpha} = Q\,\frac{m_{d}}{m_{\alpha} + m_{d}}, \qquad K_{d} = Q\,\frac{m_{\alpha}}{m_{\alpha} + m_{d}}$$
 
+<EnergyShare />
+
 ### Check units
 
 The fractions have no units, so both energies are in the units of $Q$.
@@ -31,6 +37,8 @@ The fractions have no units, so both energies are in the units of $Q$.
 - $m_{d} \to \infty$: $K_{\alpha} \to Q$, the daughter takes none.
 - Equal masses split the energy equally.
 - The two shares sum to $Q$.
+
+<AlphaShareGraph />
 
 ### Change one thing
 

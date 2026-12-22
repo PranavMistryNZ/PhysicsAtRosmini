@@ -27,15 +27,15 @@ export const Q2024_1Diagram = () => (
     <Tag x={FRONT_RIGHT + DEPTH_X - 8} y={FRONT_TOP + DEPTH_Y - 6} tone={4} anchor="end">
       back plate
     </Tag>
-    <Dimension from={[FRONT_LEFT, 188]} to={[FRONT_RIGHT, 188]} label="88.0 cm" labelOffset={[0, 16]} />
-    <Dimension from={[34, FRONT_TOP]} to={[34, FRONT_BOTTOM]} label="52.0 cm" labelOffset={[-14, 4]} />
+    <Dimension from={[FRONT_LEFT, 188]} to={[FRONT_RIGHT, 188]} label="88.0 cm" labelOffset={[-34, 16]} />
+    <Dimension from={[34, FRONT_TOP]} to={[34, FRONT_BOTTOM]} label="52.0 cm" labelOffset={[0, -55]} />
     <Dimension from={[FRONT_RIGHT + 14, FRONT_TOP + 4]} to={[FRONT_RIGHT + DEPTH_X + 14, FRONT_TOP + DEPTH_Y + 4]} label="0.80 cm" labelOffset={[30, 16]} />
 
     <Wire points={`${FRONT_LEFT + DEPTH_X + 80},${FRONT_TOP + DEPTH_Y} ${FRONT_LEFT + DEPTH_X + 80},20 330,20 330,65`} />
     <Cell x={330} y={95} vertical />
     <Switch x={330} y={155} vertical isClosed={false} />
     <Wire points="330,185 330,230 130,230 130,172" />
-    <Tag x={348} y={99} anchor="start">
+    <Tag x={356} y={99} anchor="start">
       50.0 V
     </Tag>
     <Tag x={348} y={159} anchor="start">
@@ -94,7 +94,7 @@ const OIL_LEVEL = 85;
 
 export const Q2024_1cDiagram = () => (
   <Sketch
-    caption="The third experiment. The oil-filled tank stays connected to the 50.0 V supply with the switch closed. At t = 0.0 s the valve at the bottom opens and the oil level falls at a constant rate until the tank is empty at t = 12.0 s."
+    caption="The third experiment. The oil-filled tank stays connected to the 50.0 V supply with the switch closed. At $t = 0.0\ \mathrm{s}$ the valve at the bottom opens and the oil level falls at a constant rate until the tank is empty at $t = 12.0\ \mathrm{s}$."
     viewBox="0 0 420 250"
   >
     <rect x={DRAIN_PLATE_LEFT} y={OIL_LEVEL} width={DRAIN_PLATE_RIGHT - DRAIN_PLATE_LEFT} height={DRAIN_BOTTOM - OIL_LEVEL} className="f4" fillOpacity={0.4} />
@@ -105,11 +105,11 @@ export const Q2024_1cDiagram = () => (
     <Tag x={DRAIN_PLATE_RIGHT + 14} y={OIL_LEVEL + 4} anchor="start" tone={4}>
       oil level falls
     </Tag>
-    <Tag x={(DRAIN_PLATE_LEFT + DRAIN_PLATE_RIGHT) / 2} y={DRAIN_TOP - 8}>
+    <Tag x={DRAIN_PLATE_RIGHT + 14} y={DRAIN_TOP + 4} anchor="start">
       plates (air above the oil)
     </Tag>
     <Arrow from={[(DRAIN_PLATE_LEFT + DRAIN_PLATE_RIGHT) / 2, DRAIN_BOTTOM + 2]} to={[(DRAIN_PLATE_LEFT + DRAIN_PLATE_RIGHT) / 2, DRAIN_BOTTOM + 36]} tone={4} />
-    <Tag x={(DRAIN_PLATE_LEFT + DRAIN_PLATE_RIGHT) / 2} y={DRAIN_BOTTOM + 52}>
+    <Tag x={(DRAIN_PLATE_LEFT + DRAIN_PLATE_RIGHT) / 2 - 12} y={DRAIN_BOTTOM + 40} anchor="end">
       valve opens at t = 0.0 s
     </Tag>
 
@@ -117,7 +117,7 @@ export const Q2024_1cDiagram = () => (
     <Switch x={70} y={155} vertical isClosed />
     <Wire points={`70,65 70,30 ${DRAIN_PLATE_LEFT},30 ${DRAIN_PLATE_LEFT},${DRAIN_TOP}`} />
     <Wire points={`70,185 70,235 ${DRAIN_PLATE_RIGHT},235 ${DRAIN_PLATE_RIGHT},${DRAIN_BOTTOM}`} />
-    <Tag x={88} y={99} anchor="start">
+    <Tag x={98} y={99} anchor="start">
       50.0 V
     </Tag>
     <Tag x={88} y={159} anchor="start">
@@ -152,7 +152,7 @@ export const Q2024_1dDiagram = () => (
     </Tag>
     <Dimension from={[PLATE_LEFT, 185]} to={[PLATE_RIGHT, 185]} label="88.0 cm" labelOffset={[0, 16]} />
     <Dimension from={[(PLATE_LEFT + PLATE_RIGHT) / 2 - THIRD_HALF_WIDTH, 60]} to={[(PLATE_LEFT + PLATE_RIGHT) / 2 + THIRD_HALF_WIDTH, 60]} label="44.0 cm" labelOffset={[0, -6]} />
-    <Dimension from={[PLATE_LEFT - 14, BACK_Y]} to={[PLATE_LEFT - 14, FRONT_Y]} label="0.80 cm" labelOffset={[-4, 4]} />
+    <Dimension from={[PLATE_LEFT - 14, BACK_Y]} to={[PLATE_LEFT - 14, FRONT_Y]} label="0.80 cm" labelOffset={[30, 4]} />
     <Cell x={4} y={120} vertical />
     <Wire points={`4,90 4,${BACK_Y - 20} ${PLATE_LEFT},${BACK_Y - 20} ${PLATE_LEFT},${BACK_Y}`} />
     <Wire points={`4,150 4,${FRONT_Y + 20} ${PLATE_LEFT},${FRONT_Y + 20} ${PLATE_LEFT},${FRONT_Y}`} />

@@ -1,8 +1,12 @@
+import { DopplerGraph, DopplerSituation, DopplerWavefronts } from '../../figures/doppler';
+
 ## Doppler effect
 
 ### Situation
 
 A bat flies toward a cave wall at $5.0\ \mathrm{m\,s^{-1}}$ and calls at $40.0\ \mathrm{kHz}$. Before you can find what it hears in the echo, you need the Doppler shift for a moving source, a moving observer, and both.
+
+<DopplerSituation />
 
 ### Principles used
 
@@ -17,6 +21,8 @@ Let $v_{s}$ be the speed of the source toward the observer and $v_{o}$ be the sp
 **Step 1.** Moving source. In one period $1/f$ the first crest travels $v/f$ while the source follows it by $v_{s}/f$. The gap between crests, the new wavelength, is
 
 $$\lambda' = \frac{v - v_{s}}{f}$$
+
+<DopplerWavefronts />
 
 **Step 2.** A stationary observer receives crests at the wave speed $v$.
 
@@ -40,6 +46,8 @@ The factor is a ratio of two speeds, so it has no units and $f'$ is in hertz.
 - $v_{s} \to v$: $f' \to \infty$. The source keeps up with its own crests, so they pile into a shock wave (a sonic boom). The formula stops being valid.
 - $v_{o} \to v$: $f' \to 2f$. This is finite, because the observer cannot catch up with crests that are not bunched. The two limits are **not** symmetric.
 - A source that moves away has $v_{s} < 0$ and the pitch falls.
+
+<DopplerGraph />
 
 ### Change one thing
 

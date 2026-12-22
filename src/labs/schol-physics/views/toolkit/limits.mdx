@@ -1,4 +1,5 @@
 import { LimitsExplorer } from '../../sims/LimitsExplorer';
+import { LimitsApproachGraph, LimitsRangeGraph } from '../../figures/limits';
 
 ## Limiting cases
 
@@ -14,11 +15,15 @@ Push each variable in your answer to zero, to infinity, or to the value where a 
 
 Put $h = 0$: the root becomes $v\sin\alpha$ and $R = v^{2}\sin 2\alpha / g$, the flat ground range. Put $v \to 0$: the particle falls from height $h$ with no sideways speed, so $R \to 0$. Both limits are right.
 
+<LimitsRangeGraph />
+
 </WorkedExample>
 
 <WorkedExample title="Closest approach with recoil: d = d0 (m + M) / M">
 
 For $M \to \infty$ the target is fixed and $d \to d_{0}$. For $M \to 0$ the factor blows up, as a very light target gets knocked away with no resistance. The limits agree with physical sense.
+
+<LimitsApproachGraph />
 
 </WorkedExample>
 

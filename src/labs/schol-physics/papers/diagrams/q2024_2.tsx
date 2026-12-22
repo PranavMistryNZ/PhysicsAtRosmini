@@ -19,7 +19,7 @@ export const Q2024_2aDiagram = () => {
 
   return (
     <Sketch
-      caption="A solid cylinder of mass m rolls without slipping down a slope of length L and height h. The forces on it are the weight mg, the normal force N and static friction f acting up the slope at the contact point. It moves down the slope with speed v and spins with angular speed omega."
+      caption="A solid cylinder of mass $m$ rolls without slipping down a slope of length $L$ and height $h$. The forces on it are the weight $mg$, the normal force $N$ and static friction $f$ acting up the slope at the contact point. It moves down the slope with speed $v$ and spins with angular speed $\omega$."
       viewBox="0 0 420 270"
     >
       <path d={`M${topX},${topY} L${bottomX},${bottomY} H${topX} Z`} className="c1" fillOpacity={0.1} />
@@ -33,12 +33,12 @@ export const Q2024_2aDiagram = () => {
       </Tag>
       <circle cx={centreX} cy={centreY} r={CYLINDER_RADIUS_PX} className="f4" fillOpacity={0.5} />
       <Rotation centre={[centreX, centreY]} radius={CYLINDER_RADIUS_PX - 8} startDegrees={200} endDegrees={340} tone={4} />
-      <Tag x={centreX - 4} y={centreY + 4} tone={4}>
+      <Tag x={centreX - 14} y={centreY - 28} tone={4}>
         ω
       </Tag>
-      <Arrow from={[centreX, centreY]} to={[centreX, centreY + 60]} tone={2} label="mg" labelOffset={[6, 6]} />
+      <Arrow from={[centreX, centreY]} to={[centreX, centreY + 44]} tone={2} label="mg" labelOffset={[8, 8]} />
       <Arrow from={[contactX, contactY]} to={[contactX + 58 * SLOPE_SIN, contactY - 58 * SLOPE_COS]} tone={3} label="N" labelOffset={[6, -2]} />
-      <Arrow from={[contactX, contactY]} to={[contactX - 52 * SLOPE_COS, contactY - 52 * SLOPE_SIN]} tone={5} label="f" labelOffset={[-8, -4]} anchor="end" />
+      <Arrow from={[contactX, contactY]} to={[contactX - 52 * SLOPE_COS, contactY - 52 * SLOPE_SIN]} tone={5} label="f" labelOffset={[-10, -10]} anchor="end" />
       <Arrow from={[centreX + 30 * SLOPE_SIN, centreY - 30 * SLOPE_COS]} to={[centreX + 30 * SLOPE_SIN + 60 * SLOPE_COS, centreY - 30 * SLOPE_COS + 60 * SLOPE_SIN]} tone={1} label="v" labelOffset={[4, -8]} />
     </Sketch>
   );
@@ -46,7 +46,7 @@ export const Q2024_2aDiagram = () => {
 
 export const Q2024_2cDiagram = () => (
   <Sketch
-    caption="A uniform rod of length L pivoted at a point a distance d from its centre of mass (CM). The pivot divides the rod into a part of length L/2 + d on one side and L/2 - d on the other."
+    caption="A uniform rod of length $L$ pivoted at a point a distance $d$ from its centre of mass (CM). The pivot divides the rod into a part of length $L/2 + d$ on one side and $L/2 - d$ on the other."
     viewBox="0 0 420 170"
   >
     <line x1={40} y1={90} x2={380} y2={90} className="c1" strokeWidth={6} />
@@ -74,7 +74,7 @@ const STAFF_CM_X = 210;
 
 export const Q2024_2d1Diagram = () => (
   <Sketch
-    caption="Top view of the staff, free to turn about the pivot, which is not at its centre of mass (CM). Two forces F1 and F2, each a distance s from the pivot on opposite sides, are applied in opposite directions. F2 acts on the CM side and is larger than F1, so the staff has an angular acceleration alpha."
+    caption="Top view of the staff, free to turn about the pivot, which is not at its centre of mass (CM). Two forces $F_1$ and $F_2$, each a distance $s$ from the pivot on opposite sides, are applied in opposite directions. $F_2$ acts on the CM side and is larger than $F_1$, so the staff has an angular acceleration $\alpha$."
     viewBox="0 0 430 220"
   >
     <line x1={STAFF_LEFT} y1={STAFF_Y} x2={STAFF_RIGHT} y2={STAFF_Y} className="c1" strokeWidth={6} />
@@ -99,7 +99,7 @@ export const Q2024_2d1Diagram = () => (
 
 export const Q2024_2d2Diagram = () => (
   <Sketch
-    caption="Top view of the staff turning about its pivot. The tip of the staff moves upward until it strikes the second, blocking staff, shown end-on as a circle. The blocking staff exerts a force F_b on the tip, opposing the motion, at a distance far from the pivot."
+    caption="Top view of the staff turning about its pivot. The tip of the staff moves upward until it strikes the second, blocking staff, shown end-on as a circle. The blocking staff exerts a force $F_b$ on the tip, opposing the motion, at a distance far from the pivot."
     viewBox="0 0 430 220"
   >
     <line x1={STAFF_LEFT} y1={STAFF_Y} x2={STAFF_RIGHT} y2={STAFF_Y} className="c1" strokeWidth={6} />
@@ -107,12 +107,12 @@ export const Q2024_2d2Diagram = () => (
     <Tag x={STAFF_PIVOT_X} y={STAFF_Y + 24} tone={3}>
       pivot
     </Tag>
-    <Arrow from={[STAFF_RIGHT - 20, STAFF_Y]} to={[STAFF_RIGHT - 20, STAFF_Y - 50]} tone={4} label="v" labelOffset={[8, 4]} />
+    <Arrow from={[STAFF_RIGHT - 30, STAFF_Y]} to={[STAFF_RIGHT - 30, STAFF_Y - 50]} tone={4} label="v" labelOffset={[-8, 4]} anchor="end" />
     <circle cx={STAFF_RIGHT - 20} cy={STAFF_Y - 70} r={14} className="f5" fillOpacity={0.6} />
     <Tag x={STAFF_RIGHT - 38} y={STAFF_Y - 90} anchor="end" tone={5}>
       blocking staff
     </Tag>
-    <Arrow from={[STAFF_RIGHT - 20, STAFF_Y - 54]} to={[STAFF_RIGHT - 20, STAFF_Y + 10]} tone={2} dashed label={<Sym main="F" sub="b" />} labelOffset={[8, 20]} />
+    <Arrow from={[STAFF_RIGHT - 10, STAFF_Y - 60]} to={[STAFF_RIGHT - 10, STAFF_Y + 10]} tone={2} dashed label={<Sym main="F" sub="b" />} labelOffset={[8, 20]} />
     <Dimension from={[STAFF_PIVOT_X, 176]} to={[STAFF_RIGHT - 20, 176]} label="distance from pivot" labelOffset={[0, 14]} />
   </Sketch>
 );
