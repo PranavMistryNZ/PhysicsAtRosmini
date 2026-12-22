@@ -1,8 +1,12 @@
+import { ShmBungyGraph, ShmCombinations, ShmForceLine, ShmHangingSpring, ShmWaveGraph } from '../../figures/shm';
+
 ## Proving SHM
 
 ### Situation
 
 A bungy jumper, a mass on a spring and a floating buoy all bob up and down. You are asked to "show that the motion is simple harmonic". Then you are asked about springs joined together and the greatest speed of a falling jumper.
+
+<ShmHangingSpring />
 
 ### Principles used
 
@@ -16,6 +20,8 @@ A bungy jumper, a mass on a spring and a floating buoy all bob up and down. You 
 
 $$F = mg - k(e + x) = -kx$$
 
+<ShmForceLine />
+
 **Step 2.** Apply Newton's second law.
 
 $$ma = -kx \quad\Rightarrow\quad a = -\frac{k}{m}x$$
@@ -24,6 +30,8 @@ $$ma = -kx \quad\Rightarrow\quad a = -\frac{k}{m}x$$
 
 $$\omega = \sqrt{\frac{k}{m}} \qquad T = 2\pi\sqrt{\frac{m}{k}}$$
 
+<ShmWaveGraph />
+
 **Step 4.** Springs in parallel share the extension, so the forces add.
 
 $$F = k_{1}x + k_{2}x \quad\Rightarrow\quad k_{\text{par}} = k_{1} + k_{2}$$
@@ -31,6 +39,8 @@ $$F = k_{1}x + k_{2}x \quad\Rightarrow\quad k_{\text{par}} = k_{1} + k_{2}$$
 **Step 5.** Springs in series carry the same force, so the extensions add.
 
 $$x = \frac{F}{k_{1}} + \frac{F}{k_{2}} \quad\Rightarrow\quad \frac{1}{k_{\text{ser}}} = \frac{1}{k_{1}} + \frac{1}{k_{2}}$$
+
+<ShmCombinations />
 
 ### Check units
 
@@ -56,6 +66,8 @@ Energy conservation from the top to that point (cord energy $\tfrac{1}{2}kx^{2}$
 $$mg(L + x) = \tfrac{1}{2}mv^{2} + \tfrac{1}{2}kx^{2} \quad\Rightarrow\quad v^{2} = 2gL + \frac{mg^{2}}{k}$$
 
 so $v_{\max} = 21.0\ \mathrm{m\,s^{-1}}$. The speed is not greatest at the lowest point of the jump, where it is zero.
+
+<ShmBungyGraph />
 
 Springs of $40\ \mathrm{N\,m^{-1}}$ and $60\ \mathrm{N\,m^{-1}}$ give $24\ \mathrm{N\,m^{-1}}$ in series and $100\ \mathrm{N\,m^{-1}}$ in parallel. A $0.50\ \mathrm{kg}$ mass then has a period of $0.91\ \mathrm{s}$ in series and $0.44\ \mathrm{s}$ in parallel.
 

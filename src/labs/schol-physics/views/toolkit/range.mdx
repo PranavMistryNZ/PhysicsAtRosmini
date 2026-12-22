@@ -1,8 +1,12 @@
+import { RangeComponents, RangeFromHeight, RangeGraph, RangeSituation, RangeWithWind } from '../../figures/range';
+
 ## Projectile range
 
 ### Situation
 
 A groundskeeper uses a spring launcher to throw practice balls across a flat field. The ball leaves the ground at speed $v$ and angle $\theta$ above the horizontal. Show that the range is $R = v^{2}\sin 2\theta / g$, then change the launch.
+
+<RangeSituation />
 
 ### Principles used
 
@@ -14,6 +18,8 @@ A groundskeeper uses a spring launcher to throw practice balls across a flat fie
 **Step 1.** Split the launch velocity into components.
 
 $$v_{x} = v\cos\theta \qquad v_{y} = v\sin\theta$$
+
+<RangeComponents />
 
 **Step 2.** Vertical motion: the ball is back at ground level when its displacement is zero.
 
@@ -37,6 +43,8 @@ $v^{2}/g$ has units $\mathrm{m^{2}\,s^{-2}} / \mathrm{m\,s^{-2}} = \mathrm{m}$, 
 - The maximum range is at $2\theta = 90^{\circ}$, so $\theta = 45^{\circ}$.
 - $g \to 0$: $R \to \infty$, as the ball never comes down.
 
+<RangeGraph />
+
 ### Change one thing
 
 Two changes the papers use. Try each before you open its answer.
@@ -44,6 +52,8 @@ Two changes the papers use. Try each before you open its answer.
 <WorkedExample title="Launch from a height h above the ground">
 
 The ball now lands on ground that is $h$ below the launch point. Only step 2 changes. The vertical displacement at landing is $-h$:
+
+<RangeFromHeight />
 
 $$-h = v\sin\theta \, t - \tfrac{1}{2}g t^{2} \quad\Rightarrow\quad t = \frac{v\sin\theta + \sqrt{v^{2}\sin^{2}\theta + 2gh}}{g}$$
 
@@ -60,6 +70,8 @@ Numbers: $v = 15\ \mathrm{m\,s^{-1}}$, $\theta = 30^{\circ}$, $h = 2.0\ \mathrm{
 <WorkedExample title="A constant horizontal force F opposes the motion">
 
 A steady wind pushes back on the ball of mass $m$ with a constant horizontal force $F$. The vertical motion is unchanged, so $t = 2v\sin\theta/g$ still holds. Horizontally the acceleration is now $-F/m$:
+
+<RangeWithWind />
 
 $$R = v\cos\theta \, t - \frac{F}{2m}t^{2} = \frac{v^{2}\sin 2\theta}{g} - \frac{2Fv^{2}\sin^{2}\theta}{m g^{2}}$$
 

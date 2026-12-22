@@ -1,8 +1,12 @@
+import { CollideEnergyGraph, CollideSituation, CollideSpeedGraph } from '../../figures/collide';
+
 ## Elastic collisions
 
 ### Situation
 
 In a nuclear reactor, a neutron of mass $m$ moving at speed $v$ hits a stationary nucleus of mass $nm$ head-on. The collision is elastic. Find both speeds afterwards and use the result to explain why a moderator slows neutrons.
+
+<CollideSituation />
 
 ### Principles used
 
@@ -43,6 +47,8 @@ Both speeds are $v$ times a number with no units.
 - $n = 1$ (equal masses): $v_{1} = 0$ and $v_{2} = v$. The moving mass stops and the target takes over.
 - $n \to \infty$ (a wall): $v_{1} \to -v$ and $v_{2} \to 0$. The neutron bounces back at its original speed.
 
+<CollideSpeedGraph />
+
 ### Change one thing
 
 <WorkedExample title="How many collisions to slow a neutron?">
@@ -50,6 +56,8 @@ Both speeds are $v$ times a number with no units.
 The fraction of kinetic energy a neutron keeps in one head-on collision is
 
 $$\frac{v_{1}^{2}}{v^{2}} = \left(\frac{n - 1}{n + 1}\right)^{2}$$
+
+<CollideEnergyGraph />
 
 For hydrogen ($n \approx 1$) it keeps almost none. For carbon ($n = 12$) it keeps $(11/13)^{2} = 0.716$. To slow a neutron from $2.0\ \mathrm{MeV}$ to $0.025\ \mathrm{eV}$ in carbon, the energy must fall by a factor of $8 \times 10^{7}$. After $N$ collisions the energy is $0.716^{N}$ of the start, so
 

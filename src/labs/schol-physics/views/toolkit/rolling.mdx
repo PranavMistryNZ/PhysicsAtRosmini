@@ -1,13 +1,19 @@
+import { RollingForces, RollingGraph, RollingSituation } from '../../figures/rolling';
+
 ## Rolling down a slope
 
 ### Situation
 
 A hoop, a solid disc and a solid sphere, all with the same mass and radius, are released together from rest at the top of a ramp of height $h$. They roll without slipping. Find the speed at the bottom and decide the order in which they finish.
 
+<RollingSituation />
+
 ### Principles used
 
 - Conservation of energy: the lost gravitational potential energy becomes translational and rotational kinetic energy. Rolling without slipping means static friction does no work.
 - Rolling condition $v = \omega r$.
+
+<RollingForces />
 - Rotational inertia $I = k m r^{2}$, where $k = 1$ for a hoop, $\tfrac{1}{2}$ for a disc and $\tfrac{2}{5}$ for a solid sphere.
 
 ### Derivation
@@ -35,6 +41,8 @@ $gh$ has units $\mathrm{m^{2}\,s^{-2}}$ and $I/(mr^{2})$ has none, so $v$ is in 
 - $I \to 0$ (all the mass at the axis): $v \to \sqrt{2gh}$, the speed of a frictionless slider.
 - $I/(mr^{2}) \to \infty$: $v \to 0$. Almost all the energy is stored in spinning.
 - The mass and radius do not appear, so a heavy small hoop and a light big hoop finish together.
+
+<RollingGraph />
 
 ### Change one thing
 
