@@ -1,8 +1,12 @@
+import { FilmReflectanceGraph, FilmSituation, SlabOverSlit } from '../../figures/films';
+
 ## Path and phase difference
 
 ### Situation
 
 Coloured bands appear on a soap film held upright in sunlight. In a double-slit set-up, a thin glass slab is placed over one slit and the fringe pattern moves sideways. Both are explained by working out the path difference and the phase change of the waves that meet.
+
+<FilmSituation />
 
 ### Principles used
 
@@ -26,6 +30,8 @@ $$2nt = m\lambda \qquad m = 0, 1, 2, \ldots \quad\text{(dark)}$$
 
 $$N = \frac{(n - 1)\,t}{\lambda}$$
 
+<SlabOverSlit />
+
 ### Check units
 
 $2nt$ and $\lambda$ are lengths, and $n$ has no units. The shift $N$ is a ratio of lengths, a pure number of fringes.
@@ -35,6 +41,8 @@ $2nt$ and $\lambda$ are lengths, and $n$ has no units. The shift $N$ is a ratio 
 - $t \to 0$ in the soap film: the two reflections cancel, so the film is dark where it is thinnest. At the top of an upright soap film, where gravity drains it to almost nothing, it looks black.
 - $n \to 1$ or $t \to 0$ for the slab: $N \to 0$, since a slab of air changes nothing.
 - A thicker slab shifts the pattern further, but if it is very thick the light from the two slits may no longer overlap well.
+
+<FilmReflectanceGraph />
 
 ### Change one thing
 

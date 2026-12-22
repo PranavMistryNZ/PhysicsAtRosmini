@@ -1,8 +1,12 @@
+import { StringBeats, StringFrequencyGraph, StringHarmonics, StringSituation, StringTensionGraph } from '../../figures/strings';
+
 ## Strings and beats
 
 ### Situation
 
 A guitar string of length $L$, tension $T$ and mass per unit length $\mu$ is plucked. You are asked to find how the wave speed depends on $T$ and $\mu$, to find the harmonics, and to explain how a tuner removes beats.
+
+<StringSituation />
 
 ### Principles used
 
@@ -28,9 +32,13 @@ A full analysis of the forces on a small piece of string gives $c = 1$. Dimensio
 
 $$\lambda_{n} = \frac{2L}{n}$$
 
+<StringHarmonics />
+
 **Step 4.** Use $f = v/\lambda$.
 
 $$f_{n} = \frac{n}{2L}\sqrt{\frac{T}{\mu}}$$
+
+<StringFrequencyGraph />
 
 ### Check units
 
@@ -42,6 +50,8 @@ $T/\mu$ has units $\mathrm{kg\,m\,s^{-2}} / \mathrm{kg\,m^{-1}} = \mathrm{m^{2}\
 - $\mu \to \infty$: $f \to 0$. A very heavy string is slow, which is why bass strings are thick.
 - $L \to 0$: $f \to \infty$. The shorter the string, the higher the pitch.
 
+<StringTensionGraph />
+
 ### Change one thing
 
 <WorkedExample title="What stays constant when the pitch goes up?">
@@ -51,6 +61,8 @@ To raise the frequency of a string you can shorten it (a finger on the fret), ti
 Beats. Two strings of $440.0\ \mathrm{Hz}$ and $442.0\ \mathrm{Hz}$ together make beats at
 
 $$f_{\text{beat}} = |f_{1} - f_{2}| = 2.0\ \mathrm{Hz}$$
+
+<StringBeats />
 
 To remove them, the tension of the higher string must fall by a small fraction. Since $f \propto \sqrt{T}$, a small change obeys $\Delta f/f = \tfrac{1}{2}\,\Delta T/T$, so
 

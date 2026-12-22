@@ -1,8 +1,12 @@
+import { ClosestPotentialGraph, ClosestRecoil, ClosestSituation } from '../../figures/closest';
+
 ## Closest approach
 
 ### Situation
 
 An alpha particle is fired straight at a gold nucleus. Find how close it gets before it stops.
+
+<ClosestSituation />
 
 ### Principles used
 
@@ -16,6 +20,8 @@ An alpha particle is fired straight at a gold nucleus. Find how close it gets be
 
 $$K = \frac{k\,Z_{1}Z_{2}e^{2}}{d_{0}} \quad\Rightarrow\quad d_{0} = \frac{kZ_{1}Z_{2}e^{2}}{K}$$
 
+<ClosestPotentialGraph />
+
 **Step 2.** Target of mass $M$ that can recoil. At closest approach both move with the same velocity, so by momentum $mv = (m + M)v'$. The kinetic energy that remains is $\tfrac{1}{2}(m + M)v'^{2} = K\,m/(m + M)$.
 
 **Step 3.** The energy available for potential energy is
@@ -25,6 +31,8 @@ $$K\,\frac{M}{m + M} = \frac{kZ_{1}Z_{2}e^{2}}{d}$$
 so
 
 $$d = d_{0}\,\frac{m + M}{M}$$
+
+<ClosestRecoil />
 
 ### Check units
 
