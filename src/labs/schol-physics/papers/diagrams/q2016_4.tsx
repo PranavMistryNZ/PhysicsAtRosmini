@@ -44,7 +44,7 @@ const SPECTRUM_END = 300;
 
 export const Q2016_4cDiagram = () => (
   <Sketch
-    caption="Sketch of the beta spectrum: number of beta particles against kinetic energy. The electrons share the decay energy with an antineutrino, so they have a continuous range of energies up to a maximum E_max. A two-body decay would instead give a single energy, the dashed line."
+    caption="Sketch of the beta spectrum: number of beta particles against kinetic energy. The electrons share the decay energy with an antineutrino, so they have a continuous range of energies up to a maximum $E_{\max}$. A two-body decay would instead give a single energy, the dashed line."
     viewBox="0 0 420 240"
   >
     <Arrow from={[GRAPH_LEFT, GRAPH_BOTTOM]} to={[GRAPH_RIGHT, GRAPH_BOTTOM]} />

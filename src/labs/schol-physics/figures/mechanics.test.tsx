@@ -4,7 +4,7 @@ import type { ComponentType } from 'react';
 import { describe, expect, it } from 'vitest';
 import { theme } from '../../../theme/theme';
 import { energyKept, neutronVelocityFraction, targetVelocityFraction, CollideEnergyGraph, CollideSituation, CollideSpeedGraph } from './collide';
-import { sampleCurve } from './mechanicsGraph';
+import { sampleCurve } from './graph';
 import { OrbitCatchUp, OrbitGeostationary, OrbitPeriodGraph, OrbitSituation, orbitPeriodHours } from './orbit';
 import { RangeComponents, RangeFromHeight, RangeGraph, RangeSituation, RangeWithWind, rangeFraction } from './range';
 import { RollingForces, RollingGraph, RollingSituation, rollingSpeedFraction } from './rolling';

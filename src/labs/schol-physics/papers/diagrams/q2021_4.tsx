@@ -48,7 +48,7 @@ const ParallelCircuit = ({ isCapacitor }: BranchProps) => (
           L
         </Tag>
         <Resistor x={FIRST_BRANCH_X} y={TOP + 165} vertical />
-        <Tag x={FIRST_BRANCH_X + 16} y={TOP + 169} anchor="start">
+        <Tag x={FIRST_BRANCH_X - 16} y={TOP + 169} anchor="end">
           r (coil resistance)
         </Tag>
       </>
@@ -67,7 +67,7 @@ const ParallelCircuit = ({ isCapacitor }: BranchProps) => (
 
 export const Q2021_4aDiagram = () => (
   <Sketch
-    caption="Circuit for part (a). A 110 V AC supply and switch feed two parallel branches: resistor R1 (22.4 ohm) in series with a capacitor C, and resistor R2 (27.5 ohm) on its own."
+    caption="Circuit for part (a). A 110 V AC supply and switch feed two parallel branches: resistor $R_1$ (22.4 ohm) in series with a capacitor $C$, and resistor $R_2$ (27.5 ohm) on its own."
     viewBox="0 0 420 255"
   >
     <ParallelCircuit isCapacitor />
@@ -76,7 +76,7 @@ export const Q2021_4aDiagram = () => (
 
 export const Q2021_4bDiagram = () => (
   <Sketch
-    caption="Circuit for the later parts. The capacitor is replaced by a real inductor: an ideal inductance L in series with its own coil resistance r. This branch is in series with R1 (22.4 ohm), and in parallel with R2 (27.5 ohm), all on the 110 V AC supply."
+    caption="Circuit for the later parts. The capacitor is replaced by a real inductor: an ideal inductance $L$ in series with its own coil resistance $r$. This branch is in series with $R_1$ (22.4 ohm), and in parallel with $R_2$ (27.5 ohm), all on the 110 V AC supply."
     viewBox="0 0 420 255"
   >
     <ParallelCircuit isCapacitor={false} />

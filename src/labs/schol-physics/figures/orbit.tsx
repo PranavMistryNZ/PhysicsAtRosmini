@@ -1,5 +1,6 @@
+import { texNumber } from '../../../simulation/texNumber';
 import { Arrow, Dimension, Sketch, Sym, Tag } from '../papers/diagrams/drawing';
-import { Axes, GRAPH_VIEWBOX, KeyPoint, graphScale, pathOf, sampleCurve } from './mechanicsGraph';
+import { Axes, GRAPH_VIEWBOX, Marker, createGraph, numberTicks, plotPath } from './graph';
 
 const GM = 3.986e14;
 const SECONDS_PER_HOUR = 3600;
@@ -19,7 +20,7 @@ const satellite = [CENTRE[0] + ORBIT_DRAW * outX, CENTRE[1] + ORBIT_DRAW * outY]
 
 export const OrbitSituation = () => (
   <Sketch
-    caption="Figure: a satellite of mass m circles the Earth (mass M, radius R_E) at radius r from the centre. Gravity F points to the centre and is the only force; the velocity v is along the tangent. The radius r is measured from the centre, not from the surface."
+    caption="Figure: a satellite of mass $m$ circles the Earth (mass $M$, radius $R_E$) at radius $r$ from the centre. Gravity $F$ points to the centre and is the only force; the velocity $v$ is along the tangent. The radius $r$ is measured from the centre, not from the surface."
     viewBox="0 0 300 230"
   >
     <circle cx={CENTRE[0]} cy={CENTRE[1]} r={ORBIT_DRAW} className="ring" />
@@ -28,11 +29,11 @@ export const OrbitSituation = () => (
       M
     </Tag>
     <Arrow from={CENTRE} to={[CENTRE[0] - EARTH_DRAW, CENTRE[1]]} />
-    <Tag x={CENTRE[0] - 22} y={CENTRE[1] - 6}>
+    <Tag x={CENTRE[0] - 20} y={CENTRE[1] + 16}>
       <Sym main="R" sub="E" />
     </Tag>
     <line x1={CENTRE[0]} y1={CENTRE[1]} x2={satellite[0]} y2={satellite[1]} className="guide" />
-    <Tag x={CENTRE[0] + 52} y={CENTRE[1] - 8} anchor="start">
+    <Tag x={CENTRE[0] + 62} y={CENTRE[1] - 4} anchor="start">
       r
     </Tag>
     <circle cx={satellite[0]} cy={satellite[1]} r={5} className="f1" />
@@ -40,7 +41,7 @@ export const OrbitSituation = () => (
       m
     </Tag>
     <Arrow from={satellite} to={[satellite[0] + 50 * outY, satellite[1] - 50 * outX]} tone={2} label="v" labelOffset={[-10, -8]} />
-    <Arrow from={satellite} to={[satellite[0] - 35 * outX, satellite[1] - 35 * outY]} tone={4} label="F" labelOffset={[-12, 14]} />
+    <Arrow from={satellite} to={[satellite[0] - 35 * outX, satellite[1] - 35 * outY]} tone={4} label="F" labelOffset={[-4, 16]} />
   </Sketch>
 );
 
@@ -53,7 +54,7 @@ const GEO_SATELLITE_X = GEO_CENTRE_X + (GEO_EARTH_DRAW * GEO_RADIUS) / EARTH_RAD
 
 export const OrbitGeostationary = () => (
   <Sketch
-    caption={`Figure: the geostationary radius r = ${GEO_RADIUS.toExponential(2)} m is measured from the centre of the Earth. The height above the surface is h = r - R_E = ${GEO_HEIGHT.toExponential(2)} m. Drawn to scale.`}
+    caption={`Figure: the geostationary radius $r = ${texNumber(GEO_RADIUS, 3)}\\ \\mathrm{m}$ is measured from the centre of the Earth. The height above the surface is $h = r - R_E = ${texNumber(GEO_HEIGHT, 3)}\\ \\mathrm{m}$. Drawn to scale.`}
     viewBox="0 0 300 160"
   >
     <circle cx={GEO_CENTRE_X} cy={GEO_Y} r={GEO_EARTH_DRAW} className="c4 thin" style={{ fill: 'currentColor', fillOpacity: 0.1 }} />
@@ -67,13 +68,16 @@ export const OrbitGeostationary = () => (
     <line x1={GEO_CENTRE_X} y1={GEO_Y} x2={GEO_CENTRE_X} y2={145} className="guide" />
     <line x1={GEO_CENTRE_X + GEO_EARTH_DRAW} y1={GEO_Y} x2={GEO_CENTRE_X + GEO_EARTH_DRAW} y2={118} className="guide" />
     <line x1={GEO_SATELLITE_X} y1={GEO_Y} x2={GEO_SATELLITE_X} y2={145} className="guide" />
-    <Dimension from={[GEO_CENTRE_X, 112]} to={[GEO_CENTRE_X + GEO_EARTH_DRAW, 112]} label={<Sym main="R" sub="E" />} labelOffset={[0, -6]} />
+    <Dimension from={[GEO_CENTRE_X, 112]} to={[GEO_CENTRE_X + GEO_EARTH_DRAW, 112]} label={<Sym main="R" sub="E" />} labelOffset={[0, -8]} />
     <Dimension from={[GEO_CENTRE_X + GEO_EARTH_DRAW, 112]} to={[GEO_SATELLITE_X, 112]} label="h" labelOffset={[0, -6]} />
     <Dimension from={[GEO_CENTRE_X, 140]} to={[GEO_SATELLITE_X, 140]} label="r" labelOffset={[0, -6]} />
   </Sketch>
 );
 
-const periodGraph = graphScale(0, 5, 0, 35);
+const periodGraph = createGraph(
+  { min: 0, max: 5, label: 'r (10⁷ m)', ticks: numberTicks([0, 1, 2, 3, 4, 5]) },
+  { min: 0, max: 35, label: 'T (hours)', ticks: numberTicks([0, 6, 12, 18, 24, 30]) },
+);
 const LOW_RADIUS = 6.77e6;
 const metresPerTenMillion = 1e7;
 const periodOfUnits = (tenMillions: number) => orbitPeriodHours(tenMillions * metresPerTenMillion);
@@ -85,19 +89,13 @@ export const OrbitPeriodGraph = () => {
 
   return (
     <Sketch
-      caption="Figure: orbital period against orbital radius from T = 2 pi sqrt(r cubed / GM). The curve rises faster than a straight line (T squared is proportional to r cubed). A 400 km orbit takes about an hour and a half; the geostationary radius gives 24 hours."
+      caption="Figure: orbital period against orbital radius from $T = 2\pi\sqrt{r^3 / GM}$. The curve rises faster than a straight line ($T^2$ is proportional to $r^3$). A 400 km orbit takes about an hour and a half; the geostationary radius gives 24 hours."
       viewBox={GRAPH_VIEWBOX}
     >
-      <Axes
-        scale={scale}
-        xLabel="r (10⁷ m)"
-        yLabel="T (hours)"
-        xTicks={[0, 1, 2, 3, 4, 5].map((value) => ({ value, label: String(value) }))}
-        yTicks={[0, 6, 12, 18, 24, 30].map((value) => ({ value, label: String(value) }))}
-      />
-      <path d={pathOf(sampleCurve(periodOfUnits, 0.05, 5), scale)} className="c1" />
-      <KeyPoint scale={scale} x={LOW_UNITS} y={periodOfUnits(LOW_UNITS)} />
-      <KeyPoint scale={scale} x={GEO_UNITS} y={periodOfUnits(GEO_UNITS)} />
+      <Axes graph={scale} />
+      <path d={plotPath(scale, periodOfUnits, 0.05)} className="c1" />
+      <Marker graph={scale} at={[LOW_UNITS, periodOfUnits(LOW_UNITS)]} />
+      <Marker graph={scale} at={[GEO_UNITS, periodOfUnits(GEO_UNITS)]} />
       <line x1={scale.x(LOW_UNITS)} y1={scale.y(periodOfUnits(LOW_UNITS))} x2={scale.x(LOW_UNITS)} y2={scale.y(9)} className="guide" />
       <Tag x={scale.x(LOW_UNITS) + 6} y={scale.y(9) - 2} anchor="start" tone={2}>
         400 km: 1.5 h

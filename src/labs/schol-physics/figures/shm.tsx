@@ -1,5 +1,5 @@
 import { Arrow, Dimension, Sketch, Spring, Sym, Tag } from '../papers/diagrams/drawing';
-import { Axes, GRAPH_VIEWBOX, KeyPoint, graphScale, pathOf, sampleCurve } from './mechanicsGraph';
+import { Axes, GRAPH_VIEWBOX, Marker, createGraph, numberTicks, plotPath } from './graph';
 
 const GRAVITY = 9.81;
 const CEILING = 20;
@@ -22,7 +22,7 @@ export const ShmHangingSpring = () => {
 
   return (
     <Sketch
-      caption="Figure: a mass on a spring in three positions. (a) the spring at its natural length. (b) at equilibrium the spring is stretched by e, so ke = mg. (c) pulled a further distance x below equilibrium, the spring force is k(e + x) up and the weight is mg down, so the resultant is -kx."
+      caption="Figure: a mass on a spring in three positions. (a) the spring at its natural length. (b) at equilibrium the spring is stretched by $e$, so $ke = mg$. (c) pulled a further distance $x$ below equilibrium, the spring force is $k(e + x)$ up and the weight is $mg$ down, so the resultant is $-kx$."
       viewBox="0 0 420 225"
     >
       <Ceiling x={natural} />
@@ -32,7 +32,7 @@ export const ShmHangingSpring = () => {
       <Ceiling x={equilibrium} />
       <Spring from={[equilibrium, CEILING]} to={[equilibrium, EQUILIBRIUM_END]} tone={1} />
       <HangingMass x={equilibrium} top={EQUILIBRIUM_END} />
-      <Dimension from={[equilibrium - 36, NATURAL_END]} to={[equilibrium - 36, EQUILIBRIUM_END]} label="e" labelOffset={[-8, 4]} />
+      <Dimension from={[equilibrium - 36, NATURAL_END]} to={[equilibrium - 36, EQUILIBRIUM_END]} label="e" labelOffset={[-14, 4]} />
       <line x1={equilibrium - 40} y1={NATURAL_END} x2={equilibrium - 20} y2={NATURAL_END} className="guide" />
       <Arrow from={[forceX(equilibrium), EQUILIBRIUM_END + MASS_HEIGHT / 2]} to={[forceX(equilibrium), EQUILIBRIUM_END - 12]} tone={4} label="ke" labelOffset={[6, 4]} />
       <Arrow from={[forceX(equilibrium), EQUILIBRIUM_END + MASS_HEIGHT / 2]} to={[forceX(equilibrium), EQUILIBRIUM_END + 52]} tone={2} label="mg" labelOffset={[6, 4]} />
@@ -41,7 +41,7 @@ export const ShmHangingSpring = () => {
       <Spring from={[displaced, CEILING]} to={[displaced, DISPLACED_END]} tone={1} />
       <HangingMass x={displaced} top={DISPLACED_END} />
       <line x1={displaced - 44} y1={EQUILIBRIUM_END} x2={displaced + 24} y2={EQUILIBRIUM_END} className="guide" />
-      <Dimension from={[displaced - 36, EQUILIBRIUM_END]} to={[displaced - 36, DISPLACED_END]} label="x" labelOffset={[-8, 4]} />
+      <Dimension from={[displaced - 36, EQUILIBRIUM_END]} to={[displaced - 36, DISPLACED_END]} label="x" labelOffset={[-14, 4]} />
       <Arrow from={[forceX(displaced), DISPLACED_END + MASS_HEIGHT / 2]} to={[forceX(displaced), DISPLACED_END - 22]} tone={4} label="k(e + x)" labelOffset={[6, 4]} />
       <Arrow from={[forceX(displaced), DISPLACED_END + MASS_HEIGHT / 2]} to={[forceX(displaced), DISPLACED_END + 52]} tone={2} label="mg" labelOffset={[6, 4]} />
 
@@ -58,7 +58,6 @@ export const ShmHangingSpring = () => {
   );
 };
 
-const waveGraph = graphScale(0, 2, -1.3, 1.3);
 const TIME_TICKS = [
   { value: 0, label: '0' },
   { value: 0.5, label: 'T/2' },
@@ -66,6 +65,7 @@ const TIME_TICKS = [
   { value: 1.5, label: '3T/2' },
   { value: 2, label: '2T' },
 ];
+const waveGraph = createGraph({ min: 0, max: 2, label: 't', ticks: TIME_TICKS }, { min: -1.3, max: 1.3, label: 'x/A, v/(Aω), a/(Aω²)', ticks: numberTicks([-1, 0, 1]) });
 const RESTING_TIME = 0.25;
 const LABEL_RISE = 8;
 
@@ -81,14 +81,14 @@ export const ShmWaveGraph = () => {
 
   return (
     <Sketch
-      caption="Figure: displacement x, velocity v and acceleration a against time for a mass released from maximum displacement, each as a fraction of its maximum. The velocity is greatest when x = 0 and zero at the ends. The acceleration is always opposite to the displacement: a = -w squared x."
+      caption="Figure: displacement $x$, velocity $v$ and acceleration $a$ against time for a mass released from maximum displacement, each as a fraction of its maximum. The velocity is greatest when $x = 0$ and zero at the ends. The acceleration is always opposite to the displacement: $a = -\omega^2 x$."
       viewBox={GRAPH_VIEWBOX}
     >
-      <Axes scale={scale} axisAt={0} xLabel="t" yLabel="x/A, v/(Aω), a/(Aω²)" xTicks={TIME_TICKS} yTicks={[-1, 0, 1].map((value) => ({ value, label: String(value) }))} />
+      <Axes graph={scale} crossAt={[0, 0]} />
       <line x1={scale.x(RESTING_TIME)} y1={scale.y(-1.1)} x2={scale.x(RESTING_TIME)} y2={scale.y(1.1)} className="guide" />
-      <path d={pathOf(sampleCurve((t) => shmFractions(t).x, 0, 2), scale)} className="c1" />
-      <path d={pathOf(sampleCurve((t) => shmFractions(t).v, 0, 2), scale)} className="c4" />
-      <path d={pathOf(sampleCurve((t) => shmFractions(t).a, 0, 2), scale)} className="c2" />
+      <path d={plotPath(scale, (t) => shmFractions(t).x)} className="c1" />
+      <path d={plotPath(scale, (t) => shmFractions(t).v)} className="c4" />
+      <path d={plotPath(scale, (t) => shmFractions(t).a)} className="c2" />
       <Tag x={scale.x(1)} y={scale.y(1) - LABEL_RISE} tone={1}>
         x
       </Tag>
@@ -112,7 +112,7 @@ export const ShmForceLine = () => {
 
   return (
     <Sketch
-      caption="Figure: resultant force against displacement from equilibrium. The straight line through the origin with a negative gradient is F = -kx: the force is proportional to the displacement and opposite to it. The gradient is -k."
+      caption="Figure: resultant force against displacement from equilibrium. The straight line through the origin with a negative gradient is $F = -kx$: the force is proportional to the displacement and opposite to it. The gradient is $-k$."
       viewBox="0 0 380 210"
     >
       <Arrow from={[centreX - 160, centreY]} to={[centreX + 165, centreY]} label="x" labelOffset={[-4, 18]} anchor="end" />
@@ -144,7 +144,7 @@ const SPRING_BOTTOM = 120;
 
 export const ShmCombinations = () => (
   <Sketch
-    caption="Figure: two springs in series carry the same force F and their extensions add, giving 1/k = 1/k1 + 1/k2. Two springs in parallel have the same extension x and their forces add, giving k = k1 + k2."
+    caption="Figure: two springs in series carry the same force $F$ and their extensions add, giving $1/k = 1/k_1 + 1/k_2$. Two springs in parallel have the same extension $x$ and their forces add, giving $k = k_1 + k_2$."
     viewBox="0 0 360 235"
   >
     <Ceiling x={SERIES_X} />
@@ -164,7 +164,7 @@ export const ShmCombinations = () => (
     <Spring from={[SPRING_RIGHT, CEILING]} to={[SPRING_RIGHT, SPRING_BOTTOM]} tone={4} />
     <line x1={SPRING_LEFT - 8} y1={SPRING_BOTTOM} x2={SPRING_RIGHT + 8} y2={SPRING_BOTTOM} className="ax thin" />
     <HangingMass x={PARALLEL_X} top={SPRING_BOTTOM} />
-    <Tag x={SPRING_LEFT - 10} y={75} anchor="end" tone={1}>
+    <Tag x={SPRING_LEFT - 16} y={75} anchor="end" tone={1}>
       <Sym main="k" sub="1" />
     </Tag>
     <Tag x={SPRING_RIGHT + 10} y={75} anchor="start" tone={4}>
@@ -201,7 +201,10 @@ export const bungySpeed = (fallen: number) => {
   return Math.sqrt(Math.max(0, squared));
 };
 
-const bungyGraph = graphScale(0, BUNGY_DEPTH, 0, 24);
+const bungyGraph = createGraph(
+  { min: 0, max: BUNGY_DEPTH, label: 'distance fallen (m)', ticks: numberTicks([0, 10, 20, 30, 40]) },
+  { min: 0, max: 24, label: 'speed (m/s)', ticks: numberTicks([0, 5, 10, 15, 20]) },
+);
 
 export const ShmBungyGraph = () => {
   const scale = bungyGraph;
@@ -209,19 +212,13 @@ export const ShmBungyGraph = () => {
 
   return (
     <Sketch
-      caption="Figure: speed of a 70 kg jumper against the distance fallen on a 20 m cord with k = 140 N per m. The speed rises as v = sqrt(2gd) until the cord goes taut, keeps rising while the weight is bigger than the cord force, and is greatest where mg = kx, 4.9 m below the taut point. It is zero at the lowest point."
+      caption="Figure: speed of a 70 kg jumper against the distance fallen on a 20 m cord with $k = 140\ \mathrm{N/m}$. The speed rises as $v = \sqrt{2gd}$ until the cord goes taut, keeps rising while the weight is bigger than the cord force, and is greatest where $mg = kx$, 4.9 m below the taut point. It is zero at the lowest point."
       viewBox={GRAPH_VIEWBOX}
     >
-      <Axes
-        scale={scale}
-        xLabel="distance fallen (m)"
-        yLabel="speed (m/s)"
-        xTicks={[0, 10, 20, 30, 40].map((value) => ({ value, label: String(value) }))}
-        yTicks={[0, 5, 10, 15, 20].map((value) => ({ value, label: String(value) }))}
-      />
+      <Axes graph={scale} />
       <line x1={scale.x(CORD_LENGTH)} y1={scale.y(bungySpeed(CORD_LENGTH))} x2={scale.x(CORD_LENGTH)} y2={scale.y(0)} className="guide" />
-      <path d={pathOf(sampleCurve(bungySpeed, 0, BUNGY_DEPTH), scale)} className="c1" />
-      <KeyPoint scale={scale} x={BUNGY_MAX_FALL} y={top} />
+      <path d={plotPath(scale, bungySpeed)} className="c1" />
+      <Marker graph={scale} at={[BUNGY_MAX_FALL, top]} />
       <Tag x={scale.x(BUNGY_MAX_FALL) - 10} y={scale.y(top) - 10} anchor="end" tone={2}>
         greatest speed 21.0 m/s
       </Tag>

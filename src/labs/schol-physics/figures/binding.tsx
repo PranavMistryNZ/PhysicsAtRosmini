@@ -1,5 +1,5 @@
 import { Arrow, Dimension, Sketch, Sym, Tag } from '../papers/diagrams/drawing';
-import { Axes, plotMapper, plotPath, type PlotFrame } from './wavesModernPlot';
+import { Axes, Level, createGraph, numberTicks, plotPath } from './graph';
 
 const ALPHA_MASS_NUMBER = 4;
 
@@ -12,7 +12,7 @@ const NUCLEUS_Y = 60;
 
 /** A nucleus at rest splits into an alpha and a daughter. */
 export const DecaySituation = () => (
-  <Sketch caption="Alpha decay of a nucleus at rest. The total momentum stays zero, so the alpha and the daughter fly apart with equal and opposite momenta p." viewBox="0 0 400 160">
+  <Sketch caption="Alpha decay of a nucleus at rest. The total momentum stays zero, so the alpha and the daughter fly apart with equal and opposite momenta $p$." viewBox="0 0 400 160">
     <circle cx={70} cy={NUCLEUS_Y} r={16} className="f1" />
     <Tag x={70} y={96}>
       parent, at rest
@@ -78,7 +78,7 @@ const ShareBar = ({ top, daughterMass, daughterLabel }: ShareBarProps) => {
 
 /** The split of Q for U-238 and for equal masses. */
 export const EnergyShare = () => (
-  <Sketch caption="How Q is shared. For uranium-238 the light alpha takes almost all of it (98.3%). Equal masses would share it equally. The lighter particle always gets more." viewBox="0 0 400 220">
+  <Sketch caption="How $Q$ is shared. For uranium-238 the light alpha takes almost all of it (98.3%). Equal masses would share it equally. The lighter particle always gets more." viewBox="0 0 400 220">
     <Dimension from={[BAR_LEFT, 40]} to={[BAR_LEFT + BAR_WIDTH, 40]} label="Q = 4.27 MeV" />
     <ShareBar top={56} daughterMass={URANIUM_DAUGHTER_MASS} daughterLabel="daughter: 0.072 MeV" />
     <Tag x={BAR_LEFT} y={142} anchor="start">
@@ -88,34 +88,36 @@ export const EnergyShare = () => (
   </Sketch>
 );
 
-const SHARE_FRAME: PlotFrame = { left: 70, right: 330, top: 30, bottom: 175, xMin: 0, xMax: 250, yMin: 0, yMax: 1.1 };
-const SHARE_MAP = plotMapper(SHARE_FRAME);
+const SHARE_GRAPH = createGraph(
+  { min: 0, max: 250, label: 'mass number of daughter', ticks: numberTicks([50, 100, 150, 200, 250]) },
+  {
+    min: 0,
+    max: 1.1,
+    label: (
+      <>
+        <Sym main="K" sub="α" />/Q
+      </>
+    ),
+    ticks: numberTicks([0.5, 1]),
+  },
+  { left: 70, right: 330, top: 30, bottom: 175 },
+);
 
 /** Alpha share of Q against the daughter's mass number. */
 export const AlphaShareGraph = () => (
-  <Sketch caption="The alpha's share of Q against the daughter's mass number. Equal masses (4) give one half; a heavy daughter leaves the alpha almost all of Q, but never exactly all." viewBox="0 0 400 225">
-    <Axes
-      frame={SHARE_FRAME}
-      xLabel="mass number of daughter"
-      yLabel={
-        <>
-          <Sym main="K" sub="α" />/Q
-        </>
-      }
-      xTicks={[[50, '50'], [100, '100'], [150, '150'], [200, '200'], [250, '250']]}
-      yTicks={[[0.5, '0.5'], [1, '1']]}
-    />
-    <line x1={SHARE_FRAME.left} y1={SHARE_MAP.y(1)} x2={SHARE_FRAME.right} y2={SHARE_MAP.y(1)} className="guide" />
-    <Tag x={SHARE_MAP.x(125)} y={SHARE_MAP.y(1) - 6}>
+  <Sketch caption="The alpha's share of $Q$ against the daughter's mass number. Equal masses (4) give one half; a heavy daughter leaves the alpha almost all of $Q$, but never exactly all." viewBox="0 0 400 225">
+    <Axes graph={SHARE_GRAPH} />
+    <Level graph={SHARE_GRAPH} value={1} />
+    <Tag x={SHARE_GRAPH.x(125)} y={SHARE_GRAPH.y(1) - 6}>
       all of Q
     </Tag>
-    <path d={plotPath(SHARE_FRAME, 0, SHARE_FRAME.xMax, (mass) => alphaShare(mass))} className="c1 thin" />
-    <circle cx={SHARE_MAP.x(ALPHA_MASS_NUMBER)} cy={SHARE_MAP.y(0.5)} r={3.5} className="f2" />
-    <Tag x={SHARE_MAP.x(ALPHA_MASS_NUMBER) + 10} y={SHARE_MAP.y(0.5) + 4} anchor="start">
+    <path d={plotPath(SHARE_GRAPH, (mass) => alphaShare(mass))} className="c1 thin" />
+    <circle cx={SHARE_GRAPH.x(ALPHA_MASS_NUMBER)} cy={SHARE_GRAPH.y(0.5)} r={3.5} className="f2" />
+    <Tag x={SHARE_GRAPH.x(ALPHA_MASS_NUMBER) + 10} y={SHARE_GRAPH.y(0.5) + 4} anchor="start">
       equal masses: 0.5
     </Tag>
-    <circle cx={SHARE_MAP.x(URANIUM_DAUGHTER_MASS)} cy={SHARE_MAP.y(alphaShare(URANIUM_DAUGHTER_MASS))} r={3.5} className="f2" />
-    <Tag x={SHARE_MAP.x(URANIUM_DAUGHTER_MASS) - 6} y={SHARE_MAP.y(alphaShare(URANIUM_DAUGHTER_MASS)) + 24} anchor="end">
+    <circle cx={SHARE_GRAPH.x(URANIUM_DAUGHTER_MASS)} cy={SHARE_GRAPH.y(alphaShare(URANIUM_DAUGHTER_MASS))} r={3.5} className="f2" />
+    <Tag x={SHARE_GRAPH.x(URANIUM_DAUGHTER_MASS) - 6} y={SHARE_GRAPH.y(alphaShare(URANIUM_DAUGHTER_MASS)) + 24} anchor="end">
       U-238: 0.983
     </Tag>
   </Sketch>

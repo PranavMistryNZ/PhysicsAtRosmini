@@ -11,7 +11,6 @@ import { AbsorptionLevels, PhotoelectricEnergy, PhotoelectricGraph, hydrogenLeve
 import { PhotonAbsorbed, PhotonReflected, RadiationForceGraph, radiationForceNn } from './photonp';
 import { PipeEndCorrectionGraph, PipeSituation, PipeStandingWaves, displacementShape, idealReciprocalFrequencyMs, lengthIntercept, reciprocalFrequencyMs, standingWavePositions } from './pipes';
 import { StringBeats, StringFrequencyGraph, StringHarmonics, StringSituation, StringTensionGraph, beatEnvelope, beatSum, tensionFrequencyRatio } from './strings';
-import { plotMapper, plotPath } from './wavesModernPlot';
 
 const FIGURES: Readonly<Record<string, ComponentType>> = {
   DopplerSituation,
@@ -52,21 +51,9 @@ describe('waves and modern toolkit figures', () => {
 
     const svg = container.querySelector('svg');
 
-    expect(svg?.getAttribute('aria-label')).toBeTruthy();
-    expect(container.querySelector('figcaption')?.textContent).toBe(svg?.getAttribute('aria-label'));
+    expect(svg?.getAttribute('aria-hidden')).toBe('true');
+    expect(container.querySelector('figcaption')?.textContent).toBeTruthy();
     expect(svg?.querySelectorAll('text').length).toBeGreaterThan(0);
-  });
-
-  it('maps data to svg coordinates with y growing downward', () => {
-    const map = plotMapper({ left: 10, right: 110, top: 0, bottom: 100, xMin: 0, xMax: 10, yMin: 0, yMax: 5 });
-
-    expect([map.x(10), map.y(5), map.y(0)]).toEqual([110, 0, 100]);
-  });
-
-  it('starts a plotted path at the first sample', () => {
-    const frame = { left: 0, right: 100, top: 0, bottom: 100, xMin: 0, xMax: 1, yMin: 0, yMax: 1 };
-
-    expect(plotPath(frame, 0, 1, (x) => x).startsWith('M0.0,100.0')).toBe(true);
   });
 
   it('gives a source curve that diverges and an observer line that stops at 2', () => {

@@ -21,7 +21,7 @@ const Projectile = ({ hasDrag }: ProjectileProps) => {
     <g>
       <line x1={LAUNCH_X - 20} y1={GROUND_Y} x2={LAUNCH_X + RANGE_PX + 30} y2={GROUND_Y} className="c1" />
       <path d={curve(LAUNCH_X, LAUNCH_X + RANGE_PX, trajectoryY)} className="c4 thin dash" fill="none" />
-      <Arrow from={[LAUNCH_X, GROUND_Y]} to={[LAUNCH_X + 60 * Math.cos(LAUNCH_RAD), GROUND_Y - 60 * Math.sin(LAUNCH_RAD)]} tone={4} label="v" labelOffset={[6, -4]} />
+      <Arrow from={[LAUNCH_X, GROUND_Y]} to={[LAUNCH_X + 60 * Math.cos(LAUNCH_RAD), GROUND_Y - 60 * Math.sin(LAUNCH_RAD)]} tone={4} label="v" labelOffset={[-8, -8]} />
       <path d={`M${LAUNCH_X + 36},${GROUND_Y} A36,36 0 0 0 ${LAUNCH_X + 36 * Math.cos(LAUNCH_RAD)},${GROUND_Y - 36 * Math.sin(LAUNCH_RAD)}`} className="ax" />
       <Tag x={LAUNCH_X + 46} y={GROUND_Y - 8} anchor="start">
         θ
@@ -36,7 +36,7 @@ const Projectile = ({ hasDrag }: ProjectileProps) => {
 
 export const Q2021_3aDiagram = () => (
   <Sketch
-    caption="A ball is launched at speed v and angle theta above the horizontal and lands a horizontal distance d away at the same height. With no air resistance only the weight mg acts, so the horizontal velocity stays constant and the vertical motion has acceleration g downward."
+    caption="A ball is launched at speed $v$ and angle $\theta$ above the horizontal and lands a horizontal distance $d$ away at the same height. With no air resistance only the weight $mg$ acts, so the horizontal velocity stays constant and the vertical motion has acceleration $g$ downward."
     viewBox="0 0 420 240"
   >
     <Projectile hasDrag={false} />
@@ -45,7 +45,7 @@ export const Q2021_3aDiagram = () => (
 
 export const Q2021_3bDiagram = () => (
   <Sketch
-    caption="The same launch with air resistance. A drag force acts opposite to the velocity, here shown at the top of the flight pointing backwards (horizontal), as well as the weight mg. The range d is now shorter."
+    caption="The same launch with air resistance. A drag force acts opposite to the velocity, here shown at the top of the flight pointing backwards (horizontal), as well as the weight $mg$. The range $d$ is now shorter."
     viewBox="0 0 420 240"
   >
     <Projectile hasDrag />
@@ -71,7 +71,7 @@ export const Q2021_3dDiagram = () => {
 
   return (
     <Sketch
-      caption="A ball of mass m and radius R rolls without slipping up a slope. It starts at the bottom with speed v_i and has speed v when it has risen a height h. The forces are the weight mg, the normal force N and static friction f acting up the slope at the contact point. It spins with angular speed omega, v = omega R."
+      caption="A ball of mass $m$ and radius $R$ rolls without slipping up a slope. It starts at the bottom with speed $v_i$ and has speed $v$ when it has risen a height $h$. The forces are the weight $mg$, the normal force $N$ and static friction $f$ acting up the slope at the contact point. It spins with angular speed $\omega$, $v = \omega R$."
       viewBox="0 0 420 250"
     >
       <path d={`M${bottomX},${bottomY} L${topX},${topY} V${bottomY} Z`} className="c1" fillOpacity={0.1} />

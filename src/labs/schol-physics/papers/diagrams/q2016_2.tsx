@@ -6,13 +6,13 @@ const CABLE_RADIUS_PX = 22;
 
 export const Q2016_2aDiagram = () => (
   <Sketch
-    caption="Cross-section of a cable of radius r in a steady wind of speed v. The wind flows past the cable and sheds vortices alternately from each side, which makes the cable vibrate sideways at frequency f."
+    caption="Cross-section of a cable of radius $r$ in a steady wind of speed $v$. The wind flows past the cable and sheds vortices alternately from each side, which makes the cable vibrate sideways at frequency $f$."
     viewBox="0 0 420 220"
   >
     <circle cx={CABLE_X} cy={CABLE_Y} r={CABLE_RADIUS_PX} className="c1" strokeWidth={3} fill="none" />
-    <Arrow from={[CABLE_X, CABLE_Y]} to={[CABLE_X + CABLE_RADIUS_PX, CABLE_Y]} label="r" labelOffset={[-12, -6]} />
+    <Arrow from={[CABLE_X, CABLE_Y]} to={[CABLE_X + CABLE_RADIUS_PX, CABLE_Y]} label="r" labelOffset={[-14, 16]} />
     {[50, 110, 170].map((y) => (
-      <Arrow key={y} from={[30, y]} to={[110, y]} tone={4} label={y === 110 ? 'wind v' : undefined} labelOffset={[-40, -8]} />
+      <Arrow key={y} from={[30, y]} to={[110, y]} tone={4} label={y === 110 ? 'wind v' : undefined} labelOffset={[-40, -12]} />
     ))}
     <path d={curve(CABLE_X + CABLE_RADIUS_PX, 390, (x) => CABLE_Y - 20 * Math.sin((x - CABLE_X) / 12))} className="c4 thin dash" fill="none" />
     <path d={curve(CABLE_X + CABLE_RADIUS_PX, 390, (x) => CABLE_Y + 20 * Math.sin((x - CABLE_X) / 12))} className="c4 thin dash" fill="none" />
@@ -41,7 +41,7 @@ const Cradle = ({ washerX, isOffCentre }: CradleProps) => (
     <line x1={CRADLE_LEFT} y1={SUPPORT_Y} x2={CRADLE_LEFT} y2={CRADLE_Y} className="c1" strokeWidth={2} />
     <line x1={CRADLE_RIGHT} y1={SUPPORT_Y} x2={CRADLE_RIGHT} y2={CRADLE_Y} className="c1" strokeWidth={2} />
     <line x1={CRADLE_LEFT} y1={CRADLE_Y} x2={CRADLE_RIGHT} y2={CRADLE_Y} className="c1" strokeWidth={6} />
-    <Tag x={MID_X} y={CRADLE_Y + 18}>
+    <Tag x={MID_X} y={70}>
       cradle: width 4.0 m, mass 100 kg
     </Tag>
     <rect x={washerX - 14} y={CRADLE_Y - 20} width={28} height={20} className="f5" fillOpacity={0.6} />
@@ -57,7 +57,7 @@ const Cradle = ({ washerX, isOffCentre }: CradleProps) => (
 
 export const Q2016_2cDiagram = () => (
   <Sketch
-    caption="The cradle hangs from two vertical cables, one at each end. The washer sits at the centre of the cradle, so each cable carries the same tension T. Together the two tensions balance the weight of the cradle and the washer."
+    caption="The cradle hangs from two vertical cables, one at each end. The washer sits at the centre of the cradle, so each cable carries the same tension $T$. Together the two tensions balance the weight of the cradle and the washer."
     viewBox="0 0 420 240"
   >
     <Cradle washerX={MID_X} isOffCentre={false} />
@@ -66,13 +66,13 @@ export const Q2016_2cDiagram = () => (
 
 export const Q2016_2dDiagram = () => (
   <Sketch
-    caption="The washer is moved 1.0 m from the centre of the cradle, so its weight is no longer shared equally. The cables are 2.0 m either side of the centre, so the tension T1 in the cable nearer the washer is larger than T2. Taking torques about either cable end finds each tension."
-    viewBox="0 0 420 250"
+    caption="The washer is moved 1.0 m from the centre of the cradle, so its weight is no longer shared equally. The cables are 2.0 m either side of the centre, so the tension $T_1$ in the cable nearer the washer is larger than $T_2$. Taking torques about either cable end finds each tension."
+    viewBox="0 0 420 258"
   >
     <Cradle washerX={MID_X + 60} isOffCentre />
     <Dimension from={[MID_X, 100]} to={[MID_X + 60, 100]} label="1.0 m" labelOffset={[0, -6]} />
     <line x1={MID_X} y1={100} x2={MID_X} y2={CRADLE_Y} className="guide" />
-    <Dimension from={[CRADLE_LEFT, 232]} to={[MID_X, 232]} label="2.0 m" labelOffset={[0, -6]} />
-    <Dimension from={[MID_X, 232]} to={[CRADLE_RIGHT, 232]} label="2.0 m" labelOffset={[0, -6]} />
+    <Dimension from={[CRADLE_LEFT, 240]} to={[MID_X, 240]} label="2.0 m" labelOffset={[0, -6]} />
+    <Dimension from={[MID_X, 240]} to={[CRADLE_RIGHT, 240]} label="2.0 m" labelOffset={[0, -6]} />
   </Sketch>
 );

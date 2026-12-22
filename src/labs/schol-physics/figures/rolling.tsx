@@ -1,5 +1,5 @@
 import { Arrow, Dimension, Sketch, Tag } from '../papers/diagrams/drawing';
-import { Axes, GRAPH_VIEWBOX, graphScale, pathOf, sampleCurve } from './mechanicsGraph';
+import { Axes, GRAPH_VIEWBOX, createGraph, numberTicks, plotPath } from './graph';
 
 const DEGREES = Math.PI / 180;
 
@@ -20,7 +20,7 @@ const BODIES: readonly { readonly kind: BodyKind; readonly along: number }[] = [
 ];
 
 export const RollingSituation = () => (
-  <Sketch caption="Figure: a hoop, a solid disc and a solid sphere of equal mass and radius are released from rest at the top of a ramp of height h at angle theta, and roll without slipping." viewBox="0 0 340 190">
+  <Sketch caption="Figure: a hoop, a solid disc and a solid sphere of equal mass and radius are released from rest at the top of a ramp of height $h$ at angle $\theta$, and roll without slipping." viewBox="0 0 340 190">
     <polygon points={`${RAMP_TOP[0]},${RAMP_TOP[1]} ${RAMP_TOP[0]},${RAMP_BOTTOM[1]} ${RAMP_BOTTOM[0]},${RAMP_BOTTOM[1]}`} className="ax" />
     {BODIES.map(({ kind, along }) => {
       const centreX = RAMP_TOP[0] + along * Math.cos(rampAngle) + BODY_RADIUS * Math.sin(rampAngle);
@@ -58,7 +58,7 @@ const slopeStart = [contact[0] - downX * 150, contact[1] - downY * 150] as const
 
 export const RollingForces = () => (
   <Sketch
-    caption="Figure: forces on a rolling body on a slope at angle theta. Weight mg acts down. The normal force N is perpendicular to the slope and static friction f acts up the slope at the contact point. The dashed components of mg are mg sin(theta) along the slope and mg cos(theta) into it."
+    caption="Figure: forces on a rolling body on a slope at angle $\theta$. Weight $mg$ acts down. The normal force $N$ is perpendicular to the slope and static friction $f$ acts up the slope at the contact point. The dashed components of $mg$ are $mg\sin\theta$ along the slope and $mg\cos\theta$ into it."
     viewBox="0 0 340 200"
   >
     <polygon points={`${slopeStart[0]},${slopeStart[1]} ${slopeEnd[0]},${slopeEnd[1]} ${slopeStart[0]},${slopeEnd[1]}`} className="ax" />
@@ -103,34 +103,28 @@ const SHAPES = [
   { name: 'hoop', k: 1, isBelow: false, anchor: 'start' },
 ] as const;
 
-const graph = graphScale(0, 1.2, 0, 1.1);
+const graph = createGraph(
+  { min: 0, max: 1.2, label: 'k = I / (m r²)', ticks: numberTicks([0, 0.2, 0.4, 0.6, 0.8, 1, 1.2]) },
+  { min: 0, max: 1.1, label: 'v / √(2gh)', ticks: numberTicks([0.5, 1]) },
+);
 const LABEL_GAP = 4;
-const LABEL_LOW = 170;
-const LABEL_HIGH = 150;
+const LABEL_LOW = graph.box.bottom - 20;
+const LABEL_HIGH = graph.box.bottom - 40;
 
 export const RollingGraph = () => (
   <Sketch
-    caption="Figure: speed at the bottom against k, where I = k m r squared, plotted from v = sqrt(2gh / (1 + k)) as a fraction of the sliding speed sqrt(2gh). k = 0 is a frictionless slider; the sphere, disc, thin shell and hoop are marked. A larger k is slower."
+    caption="Figure: speed at the bottom against $k$, where $I = kmr^2$, plotted from $v = \sqrt{2gh / (1 + k)}$ as a fraction of the sliding speed $\sqrt{2gh}$. $k = 0$ is a frictionless slider; the sphere, disc, thin shell and hoop are marked. A larger $k$ is slower."
     viewBox={GRAPH_VIEWBOX}
   >
-    <Axes
-      scale={graph}
-      xLabel="k = I / (m r²)"
-      yLabel="v / √(2gh)"
-      xTicks={[0, 0.2, 0.4, 0.6, 0.8, 1, 1.2].map((value) => ({ value, label: String(value) }))}
-      yTicks={[
-        { value: 0.5, label: '0.5' },
-        { value: 1, label: '1' },
-      ]}
-    />
-    <path d={pathOf(sampleCurve(rollingSpeedFraction, 0, 1.2), graph)} className="c1" />
+    <Axes graph={graph} />
+    <path d={plotPath(graph, rollingSpeedFraction)} className="c1" />
     <circle cx={graph.x(0)} cy={graph.y(1)} r={4} className="f2" />
     <Tag x={graph.x(0) + 10} y={graph.y(1) - 8} anchor="start" tone={2}>
       slider (k = 0)
     </Tag>
     {SHAPES.map(({ name, k, isBelow, anchor }) => (
       <g key={name}>
-        <line x1={graph.x(k)} y1={graph.y(rollingSpeedFraction(k))} x2={graph.x(k)} y2={190} className="guide" />
+        <line x1={graph.x(k)} y1={graph.y(rollingSpeedFraction(k))} x2={graph.x(k)} y2={graph.box.bottom}className="guide" />
         <circle cx={graph.x(k)} cy={graph.y(rollingSpeedFraction(k))} r={4} className="f4" />
         <Tag x={graph.x(k) + (anchor === 'end' ? -LABEL_GAP : LABEL_GAP)} y={isBelow ? LABEL_LOW : LABEL_HIGH} anchor={anchor} tone={4}>
           {name}

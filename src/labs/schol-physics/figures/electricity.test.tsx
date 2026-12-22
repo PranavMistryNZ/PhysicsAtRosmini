@@ -5,7 +5,6 @@ import { describe, expect, it } from 'vitest';
 import { theme } from '../../../theme/theme';
 import { CellsGraph, CellsNoLoad, CellsSituation, parallelVoltage } from './cells';
 import { DielectricCircuits, DielectricGraph, DielectricSituation, workConstantQ, workConstantV } from './dielectric';
-import { mapX, mapY, plotPath, type Axis } from './electricityGraph';
 import { LcrCircuit, LcrCurrentGraph, LcrImpedance, LcrReactanceGraph, RESONANT_RAD_PER_S, relativeCurrent } from './lcr';
 import { LimitsApproachGraph, LimitsRangeGraph, projectileRange, recoilApproach } from './limits';
 import { EfficiencyGraph, PowerGraph, PowerParallelLoads, PowerSituation, efficiency, loadPower } from './power';
@@ -91,13 +90,5 @@ describe('electricity toolkit figures', () => {
     expect(projectileRange(0, 5)).toBeCloseTo(10 * Math.sqrt((2 * 5) / 9.81), 6);
     expect(recoilApproach(1e9)).toBeCloseTo(1, 6);
     expect(recoilApproach(1)).toBe(2);
-  });
-
-  it('maps axis values onto the plot box and clamps curves to the y axis', () => {
-    const axis: Axis = { min: 0, max: 10, label: '', ticks: [] };
-
-    expect(mapX(axis, 10)).toBeGreaterThan(mapX(axis, 0));
-    expect(mapY(axis, 10)).toBeLessThan(mapY(axis, 0));
-    expect(plotPath(axis, axis, () => 1e6).split(' ').every((point) => point.endsWith(`,${mapY(axis, 10).toFixed(1)}`))).toBe(true);
   });
 });

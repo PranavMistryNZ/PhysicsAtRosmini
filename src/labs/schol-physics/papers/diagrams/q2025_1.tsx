@@ -10,7 +10,7 @@ const SERIES_Y = [70, 110, 150];
 
 export const Q2025_1Diagram = () => (
   <Sketch
-    caption="The three circuits in part (a). Each cell is ideal with emf ε and no internal resistance, and each circuit drives the same resistor R: one cell, three cells in series, three cells in parallel."
+    caption="The three circuits in part (a). Each cell is ideal with emf $\varepsilon$ and no internal resistance, and each circuit drives the same resistor $R$: one cell, three cells in series, three cells in parallel."
     viewBox="0 0 490 205"
   >
     <Tag x={75} y={18} bold>
@@ -20,14 +20,14 @@ export const Q2025_1Diagram = () => (
     <Resistor x={120} y={MIDDLE} vertical />
     <Wire points={`30,${MIDDLE - 30} 30,${TOP} 120,${TOP} 120,${MIDDLE - 30}`} />
     <Wire points={`30,${MIDDLE + 30} 30,${BOTTOM} 120,${BOTTOM} 120,${MIDDLE + 30}`} />
-    <Tag x={50} y={MIDDLE + 4} anchor="start">
+    <Tag x={56} y={MIDDLE + 4} anchor="start">
       ε
     </Tag>
     <Tag x={135} y={MIDDLE + 4} anchor="start">
       R
     </Tag>
 
-    <Tag x={235} y={18} bold>
+    <Tag x={225} y={18} bold>
       Circuit 2: three in series
     </Tag>
     {SERIES_Y.map((y) => (
@@ -36,14 +36,14 @@ export const Q2025_1Diagram = () => (
     <Resistor x={280} y={MIDDLE} vertical />
     <Wire points={`190,${SERIES_Y[0]! - 30} 190,${TOP} 280,${TOP} 280,${MIDDLE - 30}`} />
     <Wire points={`190,${SERIES_Y[2]! + 30} 190,${BOTTOM} 280,${BOTTOM} 280,${MIDDLE + 30}`} />
-    <Tag x={208} y={SERIES_Y[1]! + 4} anchor="start">
+    <Tag x={214} y={SERIES_Y[1]! + 4} anchor="start">
       ε each
     </Tag>
     <Tag x={295} y={MIDDLE + 4} anchor="start">
       R
     </Tag>
 
-    <Tag x={390} y={18} bold>
+    <Tag x={400} y={18} bold>
       Circuit 3: three in parallel
     </Tag>
     {PARALLEL_X.map((x) => (
@@ -72,7 +72,7 @@ const CELL_X = 70;
 
 export const Q2025_1bDiagram = () => (
   <Sketch
-    caption="A real cell: an ideal emf ε in series with its internal resistance r, driving the load resistor R. The same current I flows through the emf, r and R."
+    caption="A real cell: an ideal emf $\varepsilon$ in series with its internal resistance $r$, driving the load resistor $R$. The same current $I$ flows through the emf, $r$ and $R$."
     viewBox="0 0 420 210"
   >
     <rect x={30} y={30} width={170} height={150} rx={8} className="guide" />
@@ -85,10 +85,10 @@ export const Q2025_1bDiagram = () => (
     <Wire points={`${CELL_X},80 ${CELL_X},${TOP} 120,${TOP}`} />
     <Wire points={`180,${TOP} ${RESISTOR_X},${TOP} ${RESISTOR_X},80`} />
     <Wire points={`${CELL_X},140 ${CELL_X},${BOTTOM} ${RESISTOR_X},${BOTTOM} ${RESISTOR_X},140`} />
-    <Tag x={CELL_X + 14} y={114} anchor="start">
+    <Tag x={CELL_X + 20} y={114} anchor="start">
       ε
     </Tag>
-    <Tag x={150} y={TOP - 14}>
+    <Tag x={150} y={TOP + 30}>
       r
     </Tag>
     <Tag x={RESISTOR_X + 16} y={114} anchor="start">
@@ -103,7 +103,7 @@ export const Q2025_1bDiagram = () => (
 
 export const Q2025_1cDiagram = () => (
   <Sketch
-    caption="The series AC circuit in part (c). A real inductor (inductance L in series with its internal resistance r = 72.0 ohm) and an ideal capacitor C run from an ideal supply V_S at frequency f. The current is I = 2.20 x 10^-2 A and the voltmeter across the real inductor reads V = 4.20 V, which leads V_S by 120 degrees."
+    caption="The series AC circuit in part (c). A real inductor (inductance $L$ in series with its internal resistance $r = 72.0\ \Omega$) and an ideal capacitor $C$ run from an ideal supply $V_S$ at frequency $f$. The current is $I = 2.20 \times 10^{-2}\ \mathrm{A}$ and the voltmeter across the real inductor reads $V = 4.20\ \mathrm{V}$, which leads $V_S$ by 120 degrees."
     viewBox="0 0 470 235"
   >
     <AcSource x={50} y={110} vertical />
@@ -148,7 +148,7 @@ export const Q2025_1cDiagram = () => (
 
 export const Q2025_1dDiagram = () => (
   <Sketch
-    caption="An ideal inductor, resistor and capacitor in series with an AC supply. The same current I flows through all three, giving voltages V_L, V_R and V_C that are compared with the supply voltage V_S."
+    caption="An ideal inductor, resistor and capacitor in series with an AC supply. The same current $I$ flows through all three, giving voltages $V_L$, $V_R$ and $V_C$ that are compared with the supply voltage $V_S$."
     viewBox="0 0 470 215"
   >
     <AcSource x={50} y={105} vertical />

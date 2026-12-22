@@ -12,7 +12,7 @@ export const Q2024_3aDiagram = () => {
 
   return (
     <Sketch
-      caption="A circular wire loop. Point P is at the top. Point Q is at an angle theta round the loop from P, measured at the centre. A resistance meter is connected between P and Q, so the loop splits into two paths of different length in parallel."
+      caption="A circular wire loop. Point $P$ is at the top. Point $Q$ is at an angle $\theta$ round the loop from $P$, measured at the centre. A resistance meter is connected between $P$ and $Q$, so the loop splits into two paths of different length in parallel."
       viewBox="0 0 420 250"
     >
       <circle cx={LOOP_CENTRE_X} cy={LOOP_CENTRE_Y} r={LOOP_RADIUS_PX} className="c1" strokeWidth={3} fill="none" />
@@ -28,10 +28,10 @@ export const Q2024_3aDiagram = () => {
         P
       </Tag>
       <circle cx={qX} cy={qY} r={5} className="f5" />
-      <Tag x={qX + 10} y={qY - 6} anchor="start" tone={5} bold>
+      <Tag x={qX + 6} y={qY - 14} anchor="start" tone={5} bold>
         Q
       </Tag>
-      <Tag x={LOOP_CENTRE_X - 6} y={LOOP_CENTRE_Y + 24} anchor="end">
+      <Tag x={LOOP_CENTRE_X} y={LOOP_CENTRE_Y + LOOP_RADIUS_PX + 22}>
         wire resistance per length
       </Tag>
       <Arrow from={[LOOP_CENTRE_X, LOOP_CENTRE_Y - LOOP_RADIUS_PX]} to={[300, 36]} dashed />
@@ -51,7 +51,7 @@ const FIELD_TOP = 150;
 
 export const Q2024_3cDiagram = () => (
   <Sketch
-    caption="A square coil of side L, n turns, mass m and resistance R falls with speed v into a region of uniform magnetic field B directed into the page. The changing flux drives a counterclockwise induced current, so the magnetic force F_B on the bottom edge is upward, opposing the weight mg."
+    caption="A square coil of side $L$, $n$ turns, mass $m$ and resistance $R$ falls with speed $v$ into a region of uniform magnetic field $B$ directed into the page. The changing flux drives a counterclockwise induced current, so the magnetic force $F_B$ on the bottom edge is upward, opposing the weight $mg$."
     viewBox="0 0 420 270"
   >
     <rect x={60} y={FIELD_TOP} width={300} height={100} className="f4" fillOpacity={0.12} />
@@ -69,7 +69,7 @@ export const Q2024_3cDiagram = () => (
     <Tag x={COIL_LEFT - 8} y={COIL_BOTTOM - 80} anchor="end" tone={5}>
       induced I
     </Tag>
-    <Tag x={210} y={COIL_BOTTOM - 44}>
+    <Tag x={COIL_RIGHT + 8} y={COIL_BOTTOM - 52} anchor="start">
       n turns, R
     </Tag>
     <Dimension from={[COIL_LEFT, COIL_BOTTOM - 112]} to={[COIL_RIGHT, COIL_BOTTOM - 112]} label="L" labelOffset={[0, -4]} />

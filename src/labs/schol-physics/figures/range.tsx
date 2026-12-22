@@ -1,5 +1,5 @@
 import { Arrow, Dimension, Sketch, Tag, curve } from '../papers/diagrams/drawing';
-import { Axes, GRAPH_VIEWBOX, KeyPoint, graphScale, pathOf, sampleCurve } from './mechanicsGraph';
+import { Axes, GRAPH_VIEWBOX, Marker, createGraph, numberTicks, plotPath, sampleCurve } from './graph';
 
 const DEGREES = Math.PI / 180;
 const GROUND = 160;
@@ -15,7 +15,7 @@ const launchSlope = Math.tan(LAUNCH_DEGREES * DEGREES);
 const flatHeight = (across: number) => across * launchSlope * (1 - across / LAUNCH_RANGE);
 
 export const RangeSituation = () => (
-  <Sketch caption="Figure: a ball leaves the ground at speed v and angle theta above the horizontal, and lands a range R away at the same level. The dashed path is the parabola." viewBox="0 0 400 200">
+  <Sketch caption="Figure: a ball leaves the ground at speed $v$ and angle $\theta$ above the horizontal, and lands a range $R$ away at the same level. The dashed path is the parabola." viewBox="0 0 400 200">
     <line x1={20} y1={GROUND} x2={380} y2={GROUND} className="ax" />
     <path d={curve(40, 40 + LAUNCH_RANGE, (x) => GROUND - flatHeight(x - 40))} className="c1 thin dash" />
     <Arrow from={[40, GROUND]} to={[97, GROUND - 40]} tone={2} label="v" labelOffset={[6, -2]} />
@@ -34,7 +34,7 @@ const componentX = COMPONENT_ORIGIN + COMPONENT_LENGTH * Math.cos(LAUNCH_DEGREES
 const componentY = GROUND - COMPONENT_LENGTH * Math.sin(LAUNCH_DEGREES * DEGREES);
 
 export const RangeComponents = () => (
-  <Sketch caption="Figure: step 1. The launch velocity v splits into a horizontal component v cos(theta) and a vertical component v sin(theta). The horizontal one stays constant; the vertical one is the one gravity changes." viewBox="0 0 320 200">
+  <Sketch caption="Figure: step 1. The launch velocity $v$ splits into a horizontal component $v\cos\theta$ and a vertical component $v\sin\theta$. The horizontal one stays constant; the vertical one is the one gravity changes." viewBox="0 0 320 200">
     <line x1={COMPONENT_ORIGIN} y1={componentY} x2={componentX} y2={componentY} className="guide" />
     <Arrow from={[COMPONENT_ORIGIN, GROUND]} to={[componentX, componentY]} tone={2} label="v" labelOffset={[6, -4]} />
     <Arrow from={[COMPONENT_ORIGIN, GROUND]} to={[componentX, GROUND]} tone={1} dashed label={<>v cos θ</>} labelOffset={[-26, 20]} />
@@ -43,35 +43,25 @@ export const RangeComponents = () => (
     <Tag x={COMPONENT_ORIGIN + 62} y={GROUND - 8} anchor="start">
       θ
     </Tag>
-    <Tag x={COMPONENT_ORIGIN - 10} y={GROUND + 4} anchor="end">
-      x
-    </Tag>
   </Sketch>
 );
 
-const graphScaleRange = graphScale(0, 90, 0, 1.15);
-const ANGLE_TICKS = [0, 15, 30, 45, 60, 75, 90].map((value) => ({ value, label: `${value}°` }));
+const rangeGraph = createGraph(
+  { min: 0, max: 90, label: 'launch angle θ', ticks: [0, 15, 30, 45, 60, 75, 90].map((value) => ({ value, label: `${value}°` })) },
+  { min: 0, max: 1.15, label: 'R / (v²/g)', ticks: numberTicks([0.5, 1]) },
+);
 const EQUAL_RANGE_DEGREES = 30;
 
 export const RangeGraph = () => {
-  const scale = graphScaleRange;
+  const scale = rangeGraph;
   const equal = rangeFraction(EQUAL_RANGE_DEGREES);
 
   return (
-    <Sketch caption="Figure: range against launch angle, plotted from R = (v squared / g) sin 2 theta. The maximum is at 45 degrees. Angles that add to 90 degrees, such as 30 and 60, give the same range. The range is zero at 0 and 90 degrees." viewBox={GRAPH_VIEWBOX}>
-      <Axes
-        scale={scale}
-        xLabel="launch angle θ"
-        yLabel="R / (v²/g)"
-        xTicks={ANGLE_TICKS}
-        yTicks={[
-          { value: 0.5, label: '0.5' },
-          { value: 1, label: '1' },
-        ]}
-      />
+    <Sketch caption="Figure: range against launch angle, plotted from $R = (v^2 / g) \sin 2\theta$. The maximum is at 45 degrees. Angles that add to 90 degrees, such as 30 and 60, give the same range. The range is zero at 0 and 90 degrees." viewBox={GRAPH_VIEWBOX}>
+      <Axes graph={scale} />
       <line x1={scale.x(EQUAL_RANGE_DEGREES)} y1={scale.y(equal)} x2={scale.x(90 - EQUAL_RANGE_DEGREES)} y2={scale.y(equal)} className="guide" />
-      <path d={pathOf(sampleCurve(rangeFraction, 0, 90), scale)} className="c1" />
-      <KeyPoint scale={scale} x={45} y={1} />
+      <path d={plotPath(scale, rangeFraction)} className="c1" />
+      <Marker graph={scale} at={[45, 1]} />
       <circle cx={scale.x(EQUAL_RANGE_DEGREES)} cy={scale.y(equal)} r={3.5} className="f4" />
       <circle cx={scale.x(90 - EQUAL_RANGE_DEGREES)} cy={scale.y(equal)} r={3.5} className="f4" />
       <Tag x={scale.x(45) + 10} y={scale.y(1) - 8} anchor="start" tone={2}>
@@ -90,7 +80,7 @@ const CLIFF_CURVE = 0.002818;
 const CLIFF_LANDING = 290;
 
 export const RangeFromHeight = () => (
-  <Sketch caption="Figure: launch from a height h above the ground. The ball lands a distance R from the launch point, on ground that is h below the launch level, so the flight is longer and the range is larger than on flat ground." viewBox="0 0 400 200">
+  <Sketch caption="Figure: launch from a height $h$ above the ground. The ball lands a distance $R$ from the launch point, on ground that is $h$ below the launch level, so the flight is longer and the range is larger than on flat ground." viewBox="0 0 400 200">
     <path d={`M30,${GROUND} V${CLIFF_TOP} H50`} className="ax thin" />
     <line x1={20} y1={GROUND} x2={380} y2={GROUND} className="ax" />
     <line x1={50} y1={CLIFF_TOP} x2={50 + CLIFF_LANDING} y2={CLIFF_TOP} className="guide" />
@@ -122,7 +112,7 @@ const BALL_X = WIND_ORIGIN + WIND_PUSH * BALL_TIME - WIND_DRAG * BALL_TIME ** 2;
 const BALL_Y = GROUND - WIND_RISE * BALL_TIME * (1 - BALL_TIME);
 
 export const RangeWithWind =() => (
-  <Sketch caption="Figure: a steady horizontal force F opposes the motion. The vertical motion is unchanged, so the flight time is the same, but the horizontal speed falls and the ball lands short of the no-wind range (dashed). Weight mg acts the whole time." viewBox="0 0 400 200">
+  <Sketch caption="Figure: a steady horizontal force $F$ opposes the motion. The vertical motion is unchanged, so the flight time is the same, but the horizontal speed falls and the ball lands short of the no-wind range (dashed). Weight $mg$ acts the whole time." viewBox="0 0 400 200">
     <line x1={20} y1={GROUND} x2={380} y2={GROUND} className="ax" />
     <path d={flightPath((t) => WIND_PUSH * t, (t) => WIND_RISE * t * (1 - t))} className="c1 thin dash" />
     <path d={flightPath((t) => WIND_PUSH * t - WIND_DRAG * t * t, (t) => WIND_RISE * t * (1 - t))} className="c1" />

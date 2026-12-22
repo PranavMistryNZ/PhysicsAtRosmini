@@ -1,25 +1,26 @@
 import { Cell, Wire } from '../../y12-electricity/figures/CircuitSymbols';
 import { Arrow, Dimension, Sketch, Sym, Tag } from '../papers/diagrams/drawing';
 import { Capacitor, Switch } from '../papers/diagrams/circuitParts';
-import { Axes, GRAPH_VIEWBOX, Level, Marker, Plot, plotPath, type Axis } from './electricityGraph';
+import { Axes, GRAPH_VIEWBOX, Level, Marker, Plot, plotPath, createGraph, type GraphAxis } from './graph';
 
 /** Work done on the slab as a multiple of C0 V^2 / 2, with the battery connected (V constant). */
 export const workConstantV = (kappa: number) => kappa - 1;
 /** Work done on the slab as a multiple of C0 V^2 / 2, with the battery disconnected (Q constant). */
 export const workConstantQ = (kappa: number) => 1 - 1 / kappa;
 
-const KAPPA_AXIS: Axis = {
+const KAPPA_AXIS: GraphAxis = {
   min: 1,
   max: 6,
   label: 'κ',
   ticks: [1, 2, 3, 4, 5, 6].map((value) => ({ value, label: String(value) })),
 };
-const WORK_AXIS: Axis = {
+const WORK_AXIS: GraphAxis = {
   min: 0,
   max: 5,
   label: 'W / (½C₀V²)',
   ticks: [0, 1, 2, 3, 4, 5].map((value) => ({ value, label: String(value) })),
 };
+const WORK_GRAPH = createGraph(KAPPA_AXIS, WORK_AXIS);
 
 const TOP_PLATE_Y = 50;
 const BOTTOM_PLATE_Y = 142;
@@ -29,7 +30,7 @@ const PLATE_RIGHT = 320;
 export const DielectricSituation = () => (
   <Sketch
     viewBox="0 0 420 200"
-    caption="A dielectric slab of constant κ slides between the plates of a parallel plate capacitor, each of area A and a distance d apart. The field pulls the slab in."
+    caption="A dielectric slab of constant $\kappa$ slides between the plates of a parallel plate capacitor, each of area $A$ and a distance $d$ apart. The field pulls the slab in."
   >
     <rect x={100} y={TOP_PLATE_Y} width={PLATE_RIGHT - 100} height={PLATE_THICKNESS} />
     <rect x={100} y={BOTTOM_PLATE_Y} width={PLATE_RIGHT - 100} height={PLATE_THICKNESS} />
@@ -51,7 +52,7 @@ export const DielectricSituation = () => (
   </Sketch>
 );
 
-const SWITCH_Y = 30;
+const SWITCH_Y = 46;
 
 /** A battery, a switch and the capacitor in a loop, the switch closed or open. */
 const SlabLoop = ({ left, isClosed, title }: { readonly left: number; readonly isClosed: boolean; readonly title: string }) => {
@@ -79,7 +80,7 @@ const SlabLoop = ({ left, isClosed, title }: { readonly left: number; readonly i
 export const DielectricCircuits = () => (
   <Sketch
     viewBox="0 0 440 190"
-    caption="Left: the battery stays connected, so V stays fixed and the battery supplies extra charge. Right: the switch is open, so the charge Q on the plates is fixed and V falls."
+    caption="Left: the battery stays connected, so $V$ stays fixed and the battery supplies extra charge. Right: the switch is open, so the charge $Q$ on the plates is fixed and $V$ falls."
   >
     <SlabLoop left={40} isClosed title="Switch closed: V constant" />
     <SlabLoop left={250} isClosed={false} title="Switch open: Q constant" />
@@ -89,13 +90,13 @@ export const DielectricCircuits = () => (
 export const DielectricGraph = () => (
   <Sketch
     viewBox={GRAPH_VIEWBOX}
-    caption="Work done on the slab, in units of C₀V²/2, against κ. At constant V it grows without limit. At constant Q it levels off at the original stored energy. The dots mark κ = 3 from the worked example."
+    caption="Work done on the slab, in units of $C_0V^2/2$, against $\kappa$. At constant $V$ it grows without limit. At constant $Q$ it levels off at the original stored energy. The dots mark $\kappa = 3$ from the worked example."
   >
-    <Axes x={KAPPA_AXIS} y={WORK_AXIS} />
-    <Level y={WORK_AXIS} value={1} label="constant Q limit: W → U" />
-    <Plot d={plotPath(KAPPA_AXIS, WORK_AXIS, workConstantV)} />
-    <Plot d={plotPath(KAPPA_AXIS, WORK_AXIS, workConstantQ)} tone={4} />
-    <Marker x={KAPPA_AXIS} y={WORK_AXIS} at={[3, workConstantV(3)]} label="constant V: 576 nJ" offset={[-10, -8]} anchor="end" />
-    <Marker x={KAPPA_AXIS} y={WORK_AXIS} at={[3, workConstantQ(3)]} label="constant Q: 192 nJ" offset={[10, 18]} guides={false} />
+    <Axes graph={WORK_GRAPH} />
+    <Level graph={WORK_GRAPH} value={1} label="constant Q limit: W → U" />
+    <Plot d={plotPath(WORK_GRAPH, workConstantV)} />
+    <Plot d={plotPath(WORK_GRAPH, workConstantQ)} tone={4} />
+    <Marker graph={WORK_GRAPH} at={[3, workConstantV(3)]} label="constant V: 576 nJ" offset={[-10, -8]} anchor="end" />
+    <Marker graph={WORK_GRAPH} at={[3, workConstantQ(3)]} label="constant Q: 192 nJ" offset={[10, 18]} guides={false} />
   </Sketch>
 );

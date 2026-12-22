@@ -1,6 +1,6 @@
 import { Cell, Junction, Resistor, Wire } from '../../y12-electricity/figures/CircuitSymbols';
 import { Arrow, Dimension, Rotation, Sketch, Sym, Tag } from '../papers/diagrams/drawing';
-import { Axes, GRAPH_VIEWBOX, Level, Plot, plotPath, type Axis } from './electricityGraph';
+import { Axes, GRAPH_VIEWBOX, Level, Plot, plotPath, createGraph, type GraphAxis } from './graph';
 
 type CellSpec = { readonly emf: number; readonly internalOhms: number };
 
@@ -12,18 +12,19 @@ const SECOND: CellSpec = { emf: 1.2, internalOhms: 0.5 };
 export const parallelVoltage = (loadOhms: number, first: CellSpec = FIRST, second: CellSpec = SECOND) =>
   (first.emf / first.internalOhms + second.emf / second.internalOhms) / (1 / loadOhms + 1 / first.internalOhms + 1 / second.internalOhms);
 
-const LOAD_AXIS: Axis = {
+const LOAD_AXIS: GraphAxis = {
   min: 0,
   max: 10,
   label: 'R (Ω)',
   ticks: [0, 2, 4, 6, 8, 10].map((value) => ({ value, label: String(value) })),
 };
-const VOLTAGE_AXIS: Axis = {
+const VOLTAGE_AXIS: GraphAxis = {
   min: 0,
   max: 1.6,
   label: 'V (V)',
   ticks: [0, 0.5, 1, 1.5].map((value) => ({ value, label: value.toFixed(1) })),
 };
+const VOLTAGE_GRAPH = createGraph(LOAD_AXIS, VOLTAGE_AXIS);
 
 const TOP = 30;
 const BOTTOM = 215;
@@ -51,7 +52,7 @@ const CellBranch = ({ x, index }: { readonly x: number; readonly index: '1' | '2
 export const CellsSituation = () => (
   <Sketch
     viewBox="0 0 440 240"
-    caption="Two cells in parallel across a load R. Both cells and the load share one terminal voltage V, and the two cell currents add to give the load current I."
+    caption="Two cells in parallel across a load $R$. Both cells and the load share one terminal voltage $V$, and the two cell currents add to give the load current $I$."
   >
     <Wire points={`${FIRST_X},${TOP} ${LOAD_X},${TOP}`} />
     <Wire points={`${FIRST_X},${BOTTOM} ${LOAD_X},${BOTTOM}`} />
@@ -110,10 +111,10 @@ export const CellsNoLoad = () => (
 export const CellsGraph = () => (
   <Sketch
     viewBox={GRAPH_VIEWBOX}
-    caption="Terminal voltage against load for the two cells of the worked example (1.5 V with 1.0 Ω, 1.2 V with 0.50 Ω). V falls to zero as R goes to zero and levels off at the no-load value, between the two emfs."
+    caption="Terminal voltage against load for the two cells of the worked example (1.5 V with 1.0 Ω, 1.2 V with 0.50 Ω). $V$ falls to zero as $R$ goes to zero and levels off at the no-load value, between the two emfs."
   >
-    <Axes x={LOAD_AXIS} y={VOLTAGE_AXIS} />
-    <Level y={VOLTAGE_AXIS} value={1.3} label="R → ∞: V = 1.30 V" />
-    <Plot d={plotPath(LOAD_AXIS, VOLTAGE_AXIS, (loadOhms) => parallelVoltage(loadOhms))} />
+    <Axes graph={VOLTAGE_GRAPH} />
+    <Level graph={VOLTAGE_GRAPH} value={1.3} label="R → ∞: V = 1.30 V" />
+    <Plot d={plotPath(VOLTAGE_GRAPH, (loadOhms) => parallelVoltage(loadOhms))} />
   </Sketch>
 );

@@ -10,7 +10,7 @@ export const Q2016_3Diagram = () => {
 
   return (
     <Sketch
-      caption="Looking down on the north pole. A satellite of mass m orbits the Earth (radius R_E) at height h, so the orbit radius is r = R_E + h. Gravity F_g is the only force and points to the centre, and the velocity v is tangent to the circular orbit. The Earth rotates in the same direction as the satellite."
+      caption="Looking down on the north pole. A satellite of mass $m$ orbits the Earth (radius $R_E$) at height $h$, so the orbit radius is $r = R_E + h$. Gravity $F_g$ is the only force and points to the centre, and the velocity $v$ is tangent to the circular orbit. The Earth rotates in the same direction as the satellite."
       viewBox="0 0 420 250"
     >
       <circle cx={EARTH_X} cy={EARTH_Y} r={EARTH_RADIUS_PX} className="f4" fillOpacity={0.35} />
@@ -22,7 +22,7 @@ export const Q2016_3Diagram = () => {
       <Tag x={EARTH_X} y={EARTH_Y - EARTH_RADIUS_PX + 26} tone={4}>
         rotation
       </Tag>
-      <Dimension from={[EARTH_X, EARTH_Y]} to={[EARTH_X - EARTH_RADIUS_PX * 0.7, EARTH_Y + EARTH_RADIUS_PX * 0.7]} label={<Sym main="R" sub="E" />} labelOffset={[-4, 20]} />
+      <Dimension from={[EARTH_X, EARTH_Y]} to={[EARTH_X - EARTH_RADIUS_PX * 0.7, EARTH_Y + EARTH_RADIUS_PX * 0.7]} label={<Sym main="R" sub="E" />} labelOffset={[10, 22]} />
       <Dimension from={[EARTH_X, EARTH_Y + 90]} to={[EARTH_X + ORBIT_RADIUS_PX, EARTH_Y + 90]} label="r" labelOffset={[0, 16]} />
       <circle cx={satelliteX} cy={EARTH_Y} r={6} className="f3b" />
       <Tag x={satelliteX + 10} y={EARTH_Y - 10} anchor="start" tone={3}>
@@ -30,7 +30,7 @@ export const Q2016_3Diagram = () => {
       </Tag>
       <Arrow from={[satelliteX, EARTH_Y]} to={[satelliteX - 48, EARTH_Y]} tone={2} label={<Sym main="F" sub="g" />} labelOffset={[0, -10]} anchor="middle" />
       <Arrow from={[satelliteX, EARTH_Y]} to={[satelliteX, EARTH_Y + 56]} tone={4} label="v" labelOffset={[10, 6]} />
-      <Dimension from={[satelliteX + 36, EARTH_Y - EARTH_RADIUS_PX]} to={[satelliteX + 36, EARTH_Y]} label="h" labelOffset={[10, 4]} />
+      <Dimension from={[satelliteX + 90, EARTH_Y - EARTH_RADIUS_PX]} to={[satelliteX + 90, EARTH_Y]} label="h" labelOffset={[10, 4]} />
     </Sketch>
   );
 };
@@ -46,7 +46,7 @@ export const Q2016_3dDiagram = () => {
 
   return (
     <Sketch
-      caption="Observer P on the Earth's surface can see the satellite only while it is above the horizon. The horizon line at P is the tangent to the Earth, perpendicular to the radius R_E. At the limit the satellite is at orbit radius r from the centre, and the angle at the centre between P and the satellite is alpha, with cos(alpha) = R_E / r."
+      caption="Observer $P$ on the Earth's surface can see the satellite only while it is above the horizon. The horizon line at $P$ is the tangent to the Earth, perpendicular to the radius $R_E$. At the limit the satellite is at orbit radius $r$ from the centre, and the angle at the centre between $P$ and the satellite is $\alpha$, with $\cos\alpha = R_E / r$."
       viewBox="0 0 420 250"
     >
       <circle cx={VIEW_CENTRE_X} cy={VIEW_CENTRE_Y} r={VIEW_RADIUS_PX} className="f4" fillOpacity={0.3} />

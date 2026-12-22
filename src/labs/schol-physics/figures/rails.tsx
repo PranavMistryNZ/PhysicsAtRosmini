@@ -1,5 +1,5 @@
-import { Arrow, Sketch, Sym, Tag, type Point } from '../papers/diagrams/drawing';
-import { Axes, GRAPH_BOX, arcPath, GRAPH_VIEWBOX, Level, Plot, mapX, mapY, plotPath, type Axis } from './electricityGraph';
+import { Arrow, arcPath, Sketch, Sym, Tag, type Point } from '../papers/diagrams/drawing';
+import { Axes, GRAPH_BOX, GRAPH_VIEWBOX, Level, Plot, plotPath, createGraph, type GraphAxis } from './graph';
 
 const SLOPE_DEGREES = 25;
 const SLOPE_RADIANS = (SLOPE_DEGREES * Math.PI) / 180;
@@ -47,7 +47,7 @@ export const RailsSituation = () => {
   return (
     <Sketch
       viewBox="0 0 420 220"
-      caption="Side view of the rails. The rod (seen end-on, length L into the page) slides down a slope at angle θ with speed v. The rails are joined at the bottom by the resistor R. Here B is at right angles to the slope."
+      caption="Side view of the rails. The rod (seen end-on, length $L$ into the page) slides down a slope at angle $\theta$ with speed $v$. The rails are joined at the bottom by the resistor $R$. Here $B$ is at right angles to the slope."
     >
       <line x1={SIDE_BOTTOM[0]} y1={SIDE_BOTTOM[1]} x2={top[0]} y2={top[1]} className="ax thin" />
       <line x1={SIDE_BOTTOM[0]} y1={SIDE_BOTTOM[1]} x2={top[0]} y2={SIDE_BOTTOM[1]} className="guide" />
@@ -82,15 +82,15 @@ export const RailsForces = () => {
   return (
     <Sketch
       viewBox="0 0 420 240"
-      caption="Forces on the rod at terminal speed, field normal to the slope. The weight mg is split into mg sin θ along the slope and mg cos θ into it. The magnetic force F_B up the slope balances mg sin θ."
+      caption="Forces on the rod at terminal speed, field normal to the slope. The weight $mg$ is split into $mg\sin\theta$ along the slope and $mg\cos\theta$ into it. The magnetic force $F_B$ up the slope balances $mg\sin\theta$."
     >
       <Slope centre={BODY} reach={150} />
       <circle cx={BODY[0]} cy={BODY[1]} r={4} />
       <Arrow from={BODY} to={[BODY[0], BODY[1] + WEIGHT_LENGTH]} tone={2} label="mg" labelOffset={[8, 8]} />
-      <Arrow from={BODY} to={[downSlopeX, downSlopeY]} tone={2} dashed label="mg sin θ" labelOffset={[-6, 16]} anchor="end" />
+      <Arrow from={BODY} to={[downSlopeX, downSlopeY]} tone={2} dashed label="mg sin θ" labelOffset={[-10, 16]} anchor="end" />
       <Arrow from={BODY} to={[intoX, intoY]} tone={2} dashed label="mg cos θ" labelOffset={[8, 6]} />
       <Arrow from={BODY} to={along(BODY, OUT_OF_SLOPE, intoSlope)} tone={4} label="N" labelOffset={[-8, 6]} anchor="end" />
-      <Arrow from={BODY} to={along(BODY, UP_SLOPE, alongSlope)} tone={5} label={<Sym main="F" sub="B" />} labelOffset={[4, -14]} />
+      <Arrow from={BODY} to={along(BODY, UP_SLOPE, alongSlope)} tone={5} label={<Sym main="F" sub="B" />} labelOffset={[-6, -18]} />
       <path d={arcPath(BODY, 40, 90, 90 - SLOPE_DEGREES)} className="ax thin" />
       <Tag x={BODY[0] + 5} y={BODY[1] + 54} anchor="start">
         θ
@@ -109,7 +109,7 @@ export const RailsVerticalField = () => {
   return (
     <Sketch
       viewBox="0 0 420 220"
-      caption="Vertical field. The force on the rod is horizontal, so only its component BIL cos θ acts along the slope. The part BIL sin θ presses into the slope. The effective field along the slope is B cos θ."
+      caption="Vertical field. The force on the rod is horizontal, so only its component $BIL\cos\theta$ acts along the slope. The part $BIL\sin\theta$ presses into the slope. The effective field along the slope is $B\cos\theta$."
     >
       <Slope centre={BODY} reach={150} />
       <circle cx={BODY[0]} cy={BODY[1]} r={5} className="c4 thin" />
@@ -119,7 +119,7 @@ export const RailsVerticalField = () => {
       <Arrow from={leftFoot} to={[leftFoot[0], leftFoot[1] - 60]} tone={2} label="B" labelOffset={[8, 6]} />
       <Arrow from={rightFoot} to={[rightFoot[0], rightFoot[1] - 50]} tone={2} label="B" labelOffset={[8, 6]} />
       <Arrow from={BODY} to={[BODY[0] + force, BODY[1]]} tone={5} label="F = BIL" labelOffset={[8, 16]} />
-      <Arrow from={BODY} to={[alongX, alongY]} tone={5} dashed label="BIL cos θ" labelOffset={[6, -8]} />
+      <Arrow from={BODY} to={[alongX, alongY]} tone={5} dashed label="BIL cos θ" labelOffset={[0, -16]} />
       <Arrow from={BODY} to={[intoX, intoY]} tone={5} dashed label="BIL sin θ" labelOffset={[8, 14]} />
       <path d={arcPath(BODY, 40, 0, -SLOPE_DEGREES)} className="ax thin" />
       <Tag x={BODY[0] + 48} y={BODY[1] - 6} anchor="start">
@@ -129,7 +129,7 @@ export const RailsVerticalField = () => {
   );
 };
 
-const TIME_AXIS: Axis = {
+const TIME_AXIS: GraphAxis = {
   min: 0,
   max: 4,
   label: 't (s)',
@@ -137,7 +137,7 @@ const TIME_AXIS: Axis = {
 };
 const NORMAL_LIMIT = railSpeed(1e6, NORMAL_FIELD_FACTOR);
 const VERTICAL_LIMIT = railSpeed(1e6, VERTICAL_FIELD_FACTOR);
-const SPEED_AXIS: Axis = {
+const SPEED_AXIS: GraphAxis = {
   min: 0,
   max: 4,
   label: 'v (m/s)',
@@ -150,21 +150,22 @@ const SPEED_AXIS: Axis = {
     { value: 4, label: '4' },
   ],
 };
+const SPEED_GRAPH = createGraph(TIME_AXIS, SPEED_AXIS);
 
 export const RailsGraph = () => (
   <Sketch
     viewBox={GRAPH_VIEWBOX}
-    caption="Speed of the rod after release, for the worked example. It starts at zero, accelerates, and levels off at the terminal speed where the magnetic force balances mg sin θ. The vertical field brakes less, so its terminal speed is higher."
+    caption="Speed of the rod after release, for the worked example. It starts at zero, accelerates, and levels off at the terminal speed where the magnetic force balances $mg\sin\theta$. The vertical field brakes less, so its terminal speed is higher."
   >
-    <Axes x={TIME_AXIS} y={SPEED_AXIS} />
-    <Level y={SPEED_AXIS} value={NORMAL_LIMIT} />
-    <Level y={SPEED_AXIS} value={VERTICAL_LIMIT} />
-    <Plot d={plotPath(TIME_AXIS, SPEED_AXIS, (seconds) => railSpeed(seconds, NORMAL_FIELD_FACTOR))} tone={1} />
-    <Plot d={plotPath(TIME_AXIS, SPEED_AXIS, (seconds) => railSpeed(seconds, VERTICAL_FIELD_FACTOR))} tone={2} />
-    <Tag x={(mapX(TIME_AXIS, 2.6) + GRAPH_BOX.right) / 2} y={mapY(SPEED_AXIS, VERTICAL_LIMIT) - 6} tone={2}>
+    <Axes graph={SPEED_GRAPH} />
+    <Level graph={SPEED_GRAPH} value={NORMAL_LIMIT} />
+    <Level graph={SPEED_GRAPH} value={VERTICAL_LIMIT} />
+    <Plot d={plotPath(SPEED_GRAPH, (seconds) => railSpeed(seconds, NORMAL_FIELD_FACTOR))} tone={1} />
+    <Plot d={plotPath(SPEED_GRAPH, (seconds) => railSpeed(seconds, VERTICAL_FIELD_FACTOR))} tone={2} />
+    <Tag x={(SPEED_GRAPH.x(2.6) + GRAPH_BOX.right) / 2} y={SPEED_GRAPH.y(VERTICAL_LIMIT) - 6} tone={2}>
       vertical field
     </Tag>
-    <Tag x={(mapX(TIME_AXIS, 2.6) + GRAPH_BOX.right) / 2} y={mapY(SPEED_AXIS, NORMAL_LIMIT) + 20} tone={1}>
+    <Tag x={(SPEED_GRAPH.x(2.6) + GRAPH_BOX.right) / 2} y={SPEED_GRAPH.y(NORMAL_LIMIT) + 20} tone={1}>
       field normal to slope
     </Tag>
   </Sketch>

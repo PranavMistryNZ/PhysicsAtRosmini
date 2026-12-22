@@ -1,5 +1,5 @@
 import { Arrow, Dimension, Sketch, Tag } from '../papers/diagrams/drawing';
-import { Axes, plotMapper, plotPath, type PlotFrame } from './wavesModernPlot';
+import { Axes, createGraph, numberTicks, plotPath } from './graph';
 
 const FILM_INDEX = 1.33;
 const WAVELENGTH_NM = 550;
@@ -15,7 +15,7 @@ const FILM_BOTTOM = 150;
 
 /** Two reflected rays from a thin film, drawn nearly normal but spread so they can be seen. */
 export const FilmSituation = () => (
-  <Sketch caption="Light on a film of thickness t and index n in air. Ray 1 reflects at the front surface (phase change pi). Ray 2 enters, reflects at the back surface (no phase change) and returns, travelling an extra 2t in the film." viewBox="0 0 400 240">
+  <Sketch caption="Light on a film of thickness $t$ and index $n$ in air. Ray 1 reflects at the front surface (phase change $\pi$). Ray 2 enters, reflects at the back surface (no phase change) and returns, travelling an extra $2t$ in the film." viewBox="0 0 400 240">
     <rect x={90} y={FILM_TOP} width={220} height={FILM_BOTTOM - FILM_TOP} className="f1" opacity={0.15} />
     <line x1={90} y1={FILM_TOP} x2={310} y2={FILM_TOP} className="ax" />
     <line x1={90} y1={FILM_BOTTOM} x2={310} y2={FILM_BOTTOM} className="ax" />
@@ -56,7 +56,7 @@ const NEW_CENTRE_Y = 88;
 
 /** Double slit with a slab over the upper slit. */
 export const SlabOverSlit = () => (
-  <Sketch caption="A slab of index n and thickness t over one slit adds (n - 1)t of optical path, so the whole fringe pattern shifts toward the covered slit. Distances are not to scale." viewBox="0 0 400 230">
+  <Sketch caption="A slab of index $n$ and thickness $t$ over one slit adds $(n - 1)t$ of optical path, so the whole fringe pattern shifts toward the covered slit. Distances are not to scale." viewBox="0 0 400 230">
     <g className="c1 thin">
       <line x1={BARRIER_X} y1={20} x2={BARRIER_X} y2={SLIT_ONE_Y - SLIT_HALF_GAP} />
       <line x1={BARRIER_X} y1={SLIT_ONE_Y + SLIT_HALF_GAP} x2={BARRIER_X} y2={SLIT_TWO_Y - SLIT_HALF_GAP} />
@@ -87,17 +87,20 @@ export const SlabOverSlit = () => (
   </Sketch>
 );
 
-const REFLECTANCE_FRAME: PlotFrame = { left: 60, right: 330, top: 40, bottom: 175, xMin: 0, xMax: 400, yMin: 0, yMax: 1.1 };
-const REFLECTANCE_MAP = plotMapper(REFLECTANCE_FRAME);
+const REFLECTANCE_GRAPH = createGraph(
+  { min: 0, max: 400, label: 'film thickness t (nm)', ticks: numberTicks([100, 200, 300, 400]) },
+  { min: 0, max: 1.1, label: 'reflected intensity', ticks: [{ value: 1, label: 'max' }] },
+  { left: 60, right: 330, top: 40, bottom: 175 },
+);
 
 /** Reflected intensity against film thickness. */
 export const FilmReflectanceGraph = () => (
-  <Sketch caption="Reflected brightness of a soap film (n = 1.33, 550 nm light) against thickness: dark at t = 0, first bright at lambda/4n, then repeating every lambda/2n." viewBox="0 0 400 225">
-    <Axes frame={REFLECTANCE_FRAME} xLabel="film thickness t (nm)" yLabel="reflected intensity" xTicks={[[100, '100'], [200, '200'], [300, '300'], [400, '400']]} yTicks={[[1, 'max']]} />
-    <path d={plotPath(REFLECTANCE_FRAME, 0, 400, filmReflectance)} className="c1 thin" />
-    <line x1={REFLECTANCE_MAP.x(thinnestBrightNm)} y1={REFLECTANCE_MAP.y(1)} x2={REFLECTANCE_MAP.x(thinnestBrightNm)} y2={REFLECTANCE_FRAME.bottom} className="guide" />
-    <circle cx={REFLECTANCE_MAP.x(thinnestBrightNm)} cy={REFLECTANCE_MAP.y(1)} r={3.5} className="f2" />
-    <Tag x={REFLECTANCE_MAP.x(thinnestBrightNm) + 10} y={REFLECTANCE_MAP.y(1) - 8} anchor="start">
+  <Sketch caption="Reflected brightness of a soap film ($n = 1.33$, 550 nm light) against thickness: dark at $t = 0$, first bright at $\lambda/4n$, then repeating every $\lambda/2n$." viewBox="0 0 400 225">
+    <Axes graph={REFLECTANCE_GRAPH} />
+    <path d={plotPath(REFLECTANCE_GRAPH, filmReflectance)} className="c1 thin" />
+    <line x1={REFLECTANCE_GRAPH.x(thinnestBrightNm)} y1={REFLECTANCE_GRAPH.y(1)} x2={REFLECTANCE_GRAPH.x(thinnestBrightNm)} y2={REFLECTANCE_GRAPH.box.bottom} className="guide" />
+    <circle cx={REFLECTANCE_GRAPH.x(thinnestBrightNm)} cy={REFLECTANCE_GRAPH.y(1)} r={3.5} className="f2" />
+    <Tag x={REFLECTANCE_GRAPH.x(thinnestBrightNm) + 10} y={REFLECTANCE_GRAPH.y(1) - 8} anchor="start">
       thinnest bright film, t = 103 nm
     </Tag>
   </Sketch>

@@ -1,5 +1,5 @@
 import { Arrow, Dimension, Sketch, Sym, Tag } from '../papers/diagrams/drawing';
-import { Axes, plotMapper, plotPath, type PlotFrame } from './wavesModernPlot';
+import { Axes, createGraph, numberTicks, plotPath } from './graph';
 
 const PLANCK_EV_S = 4.136e-15;
 const WORK_FUNCTION_EV = 2.3;
@@ -31,12 +31,12 @@ const ATOM_ARROWS = [
   { x: 140, tipEv: hydrogenLevelEv(1) + 11, tone: 2, first: '11 eV', second: 'no match' },
   { x: 210, tipEv: hydrogenLevelEv(2), tone: 4, first: '10.2 eV', second: 'absorbed' },
   // The 20 eV arrow stops just above n = infinity: the full height would leave the figure.
-  { x: 280, tipEv: 1.5, tone: 3, first: '20 eV', second: 'ionises, K = 6.4 eV' },
+  { x: 280, tipEv: 1.5, tone: 3, first: '20 eV ionises', second: 'K = 6.4 eV' },
 ] as const;
 
 /** Hydrogen levels with three photons from the ground state. */
 export const AbsorptionLevels = () => (
-  <Sketch caption="Hydrogen from n = 1. An 11 eV photon matches no gap, so it is not absorbed. 10.2 eV matches n = 1 to n = 2 exactly. 20 eV is above the 13.6 eV ionisation energy, so the electron is freed with 6.4 eV left over." viewBox="0 0 400 285">
+  <Sketch caption="Hydrogen from $n = 1$. An 11 eV photon matches no gap, so it is not absorbed. 10.2 eV matches $n = 1$ to $n = 2$ exactly. 20 eV is above the 13.6 eV ionisation energy, so the electron is freed with 6.4 eV left over." viewBox="0 0 400 285">
     {LEVELS.map(({ name, energy, text }) => (
       <g key={name}>
         <line x1={LEVEL_LEFT} y1={levelY(energy)} x2={LEVEL_RIGHT} y2={levelY(energy)} className="c1 thin" />
@@ -95,37 +95,44 @@ export const PhotoelectricEnergy = () => (
   </Sketch>
 );
 
-const KINETIC_FRAME: PlotFrame = { left: 70, right: 330, top: 30, bottom: 190, xMin: 0, xMax: 12, yMin: -3, yMax: 3.5 };
-const KINETIC_MAP = plotMapper(KINETIC_FRAME);
+const KINETIC_GRAPH = createGraph(
+  {
+    min: 0,
+    max: 12,
+    label: (
+      <>
+        f (10<tspan baselineShift="super" fontSize="9">14</tspan> Hz)
+      </>
+    ),
+    ticks: numberTicks([2, 4, 6, 8, 10, 12]),
+  },
+  {
+    min: -3,
+    max: 3.5,
+    label: (
+      <>
+        <Sym main="K" sub="max" /> (eV)
+      </>
+    ),
+    ticks: numberTicks([2]),
+  },
+  { left: 70, right: 330, top: 30, bottom: 190 },
+);
 
 /** K_max against frequency, with the threshold and the gradient h. */
 export const PhotoelectricGraph = () => (
-  <Sketch caption="Maximum kinetic energy against frequency (sodium-like metal, phi = 2.3 eV): a straight line of gradient h that starts at the threshold frequency and meets the K axis at -phi when extended back." viewBox="0 0 400 240">
-    <Axes
-      frame={KINETIC_FRAME}
-      xLabel={
-        <>
-          f (10<tspan baselineShift="super" fontSize="9">14</tspan> Hz)
-        </>
-      }
-      yLabel={
-        <>
-          <Sym main="K" sub="max" /> (eV)
-        </>
-      }
-      xTicks={[[2, '2'], [4, '4'], [6, '6'], [8, '8'], [10, '10'], [12, '12']]}
-      yTicks={[[2, '2']]}
-    />
-    <path d={plotPath(KINETIC_FRAME, 0, thresholdUnits, maxKineticEv)} className="c1 thin dash" />
-    <path d={plotPath(KINETIC_FRAME, thresholdUnits, 12, maxKineticEv)} className="c1 thin" />
-    <circle cx={KINETIC_MAP.x(thresholdUnits)} cy={KINETIC_MAP.y(0)} r={3.5} className="f2" />
-    <Tag x={KINETIC_MAP.x(thresholdUnits) + 4} y={KINETIC_MAP.y(0) - 10} anchor="end">
+  <Sketch caption="Maximum kinetic energy against frequency (sodium-like metal, $\phi = 2.3\ \mathrm{eV}$): a straight line of gradient $h$ that starts at the threshold frequency and meets the $K$ axis at $-\phi$ when extended back." viewBox="0 0 400 240">
+    <Axes graph={KINETIC_GRAPH} crossAt={[0, 0]} />
+    <path d={plotPath(KINETIC_GRAPH, maxKineticEv, 0, thresholdUnits)} className="c1 thin dash" />
+    <path d={plotPath(KINETIC_GRAPH, maxKineticEv, thresholdUnits, 12)} className="c1 thin" />
+    <circle cx={KINETIC_GRAPH.x(thresholdUnits)} cy={KINETIC_GRAPH.y(0)} r={3.5} className="f2" />
+    <Tag x={KINETIC_GRAPH.x(thresholdUnits) - 2} y={KINETIC_GRAPH.y(0) - 12} anchor="end">
       threshold <Sym main="f" sub="0" />
     </Tag>
-    <Tag x={KINETIC_MAP.x(0) - 8} y={KINETIC_MAP.y(maxKineticEv(0)) + 4} anchor="end">
+    <Tag x={KINETIC_GRAPH.x(0) - 8} y={KINETIC_GRAPH.y(maxKineticEv(0)) + 4} anchor="end">
       -φ
     </Tag>
-    <Tag x={KINETIC_MAP.x(9) - 10} y={KINETIC_MAP.y(2.6)} anchor="end">
+    <Tag x={KINETIC_GRAPH.x(9) - 10} y={KINETIC_GRAPH.y(2.6)} anchor="end">
       gradient = h
     </Tag>
   </Sketch>

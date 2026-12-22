@@ -34,28 +34,28 @@ const SideView = ({ isMoving }: SideViewProps) => {
       <Tag x={topX + 10} y={topY - 34} anchor="start" tone={5}>
         N pole
       </Tag>
-      <Arrow from={[topX + 60, topY - 24]} to={[topX + 60, topY + 14]} tone={5} label="B" labelOffset={[8, 4]} />
+      <Arrow from={[topX + 60, topY - 24]} to={[topX + 60, topY + 14]} tone={5} label="B" labelOffset={[8, -14]} />
       <Tag x={topX + 10} y={bottomY + 24} anchor="start" tone={5}>
         S pole
       </Tag>
       <circle cx={centreX} cy={centreY} r={ROLLER_RADIUS_PX} className="f4" fillOpacity={0.5} />
       <PageMark x={centreX} y={centreY} into />
-      <Tag x={centreX - 20} y={centreY - 18} anchor="end">
+      <Tag x={centreX - 20} y={centreY + 44} anchor="end">
         I (into page)
       </Tag>
-      <Arrow from={[centreX, centreY]} to={[centreX, centreY + 56]} tone={2} label="mg" labelOffset={[6, 6]} />
+      <Arrow from={[centreX, centreY]} to={[centreX, centreY + 56]} tone={2} label="mg" labelOffset={[8, -2]} />
       <Arrow from={[centreX, centreY]} to={[centreX + 56 * SLOPE_SIN, centreY - 56 * SLOPE_COS]} tone={3} label="N" labelOffset={[4, -4]} />
       {isMoving ? (
-        <Arrow from={[centreX + 20 * SLOPE_COS, centreY + 20 * SLOPE_SIN]} to={[centreX + 70 * SLOPE_COS, centreY + 70 * SLOPE_SIN]} tone={4} label="v" labelOffset={[6, 18]} />
+        <Arrow from={[centreX + 20 * SLOPE_COS, centreY + 20 * SLOPE_SIN]} to={[centreX + 70 * SLOPE_COS, centreY + 70 * SLOPE_SIN]} tone={4} label="v" labelOffset={[6, -12]} />
       ) : null}
-      <Arrow from={[centreX, centreY]} to={[centreX - 56, centreY]} tone={5} label={<Sym main="F" sub="B" />} labelOffset={[-4, -8]} anchor="end" />
+      <Arrow from={[centreX, centreY]} to={[centreX - 56, centreY]} tone={5} label={<Sym main="F" sub="B" />} labelOffset={[-4, 20]} anchor="end" />
     </g>
   );
 };
 
 export const Q2016_1aDiagram = () => (
   <Sketch
-    caption="End-on view of the rails, which slope down to the right at angle phi, with a metal roller carrying current I into the page. The uniform magnetic field B is vertical (downward, from the north pole above to the south pole below). The force F_B = BIL on the roller is horizontal, pushing it up the slope; it balances the weight mg and the normal force N so the roller stays at rest."
+    caption="End-on view of the rails, which slope down to the right at angle $\phi$, with a metal roller carrying current $I$ into the page. The uniform magnetic field $B$ is vertical (downward, from the north pole above to the south pole below). The force $F_B = BIL$ on the roller is horizontal, pushing it up the slope; it balances the weight $mg$ and the normal force $N$ so the roller stays at rest."
     viewBox="0 0 420 260"
   >
     <SideView isMoving={false} />
@@ -64,7 +64,7 @@ export const Q2016_1aDiagram = () => (
 
 export const Q2016_1bDiagram = () => (
   <Sketch
-    caption="The roller now rolls freely down the slope with speed v in the same vertical field B. The motion induces a current in the roller through the circuit, and the magnetic force F_B on that current opposes the motion. The weight mg and the normal force N also act."
+    caption="The roller now rolls freely down the slope with speed $v$ in the same vertical field $B$. The motion induces a current in the roller through the circuit, and the magnetic force $F_B$ on that current opposes the motion. The weight $mg$ and the normal force $N$ also act."
     viewBox="0 0 420 260"
   >
     <SideView isMoving />
@@ -76,7 +76,7 @@ const RAIL_BOTTOM = 130;
 
 export const Q2016_1dDiagram = () => (
   <Sketch
-    caption="Top view with horizontal rails. The roller of length L lies across the rails, connected to an AC supply through a switch. The magnetic field B points out of the page, so the alternating current gives an alternating force F along the rails."
+    caption="Top view with horizontal rails. The roller of length $L$ lies across the rails, connected to an AC supply through a switch. The magnetic field $B$ points out of the page, so the alternating current gives an alternating force $F$ along the rails."
     viewBox="0 0 420 220"
   >
     <line x1={150} y1={RAIL_TOP} x2={390} y2={RAIL_TOP} className="c1" strokeWidth={4} />
@@ -85,8 +85,8 @@ export const Q2016_1dDiagram = () => (
     <Tag x={282} y={(RAIL_TOP + RAIL_BOTTOM) / 2 + 4} anchor="start" tone={4}>
       roller
     </Tag>
-    <Dimension from={[196, RAIL_TOP]} to={[196, RAIL_BOTTOM]} label="L" labelOffset={[-10, 4]} />
-    <Arrow from={[258, 90]} to={[222, 90]} tone={3} label="F (alternates)" labelOffset={[0, -10]} anchor="middle" />
+    <Dimension from={[176, RAIL_TOP]} to={[176, RAIL_BOTTOM]} label="L" labelOffset={[-10, 4]} />
+    <Arrow from={[258, 90]} to={[222, 90]} tone={3} label="F (alternates)" labelOffset={[10, -10]} anchor="middle" />
     <PageMark x={350} y={90} into={false} />
     <Tag x={350} y={116} tone={5}>
       B (out of page)

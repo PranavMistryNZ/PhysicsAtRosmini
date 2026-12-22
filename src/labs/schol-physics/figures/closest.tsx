@@ -1,5 +1,5 @@
 import { Arrow, Dimension, Sketch, Sym, Tag } from '../papers/diagrams/drawing';
-import { Axes, plotMapper, plotPath, type PlotFrame } from './wavesModernPlot';
+import { Axes, createGraph, numberTicks, plotPath } from './graph';
 
 const COULOMB_MEV_FM = 1.44;
 const ALPHA_CHARGE = 2;
@@ -18,7 +18,7 @@ const STOP_X = 290;
 
 /** The head-on fixed-target situation. */
 export const ClosestSituation = () => (
-  <Sketch caption="An alpha particle (charge +2e) fired at a fixed gold nucleus (+79e). At the closest distance d0 it stops: all its kinetic energy K has become electric potential energy." viewBox="0 0 400 180">
+  <Sketch caption="An alpha particle (charge $+2e$) fired at a fixed gold nucleus ($+79e$). At the closest distance $d_0$ it stops: all its kinetic energy $K$ has become electric potential energy." viewBox="0 0 400 180">
     <circle cx={NUCLEUS_X} cy={ROW_Y} r={12} className="f2" />
     <Tag x={NUCLEUS_X} y={58}>
       gold nucleus, +79e
@@ -45,7 +45,7 @@ const NUCLEUS_DURING_X = 270;
 
 /** Fixed versus recoiling target: the second picture moves together. */
 export const ClosestRecoil = () => (
-  <Sketch caption="A target of mass M that can recoil. At closest approach the alpha and the nucleus move with the same velocity v', so conservation of momentum gives mv = (m + M)v'." viewBox="0 0 400 210">
+  <Sketch caption="A target of mass $M$ that can recoil. At closest approach the alpha and the nucleus move with the same velocity $v'$, so conservation of momentum gives $mv = (m + M)v'$." viewBox="0 0 400 210">
     <Tag x={20} y={26} anchor="start">
       before
     </Tag>
@@ -71,26 +71,28 @@ export const ClosestRecoil = () => (
   </Sketch>
 );
 
-const POTENTIAL_FRAME: PlotFrame = { left: 70, right: 330, top: 30, bottom: 175, xMin: 0, xMax: 120, yMin: 0, yMax: 12 };
-const POTENTIAL_MAP = plotMapper(POTENTIAL_FRAME);
+const POTENTIAL_GRAPH = createGraph(
+  { min: 0, max: 120, label: 'r (fm = 10^-15 m)', ticks: numberTicks([20, 40, 60, 80, 100, 120]) },
+  { min: 0, max: 12, label: 'U (MeV)', ticks: numberTicks([5, 10]) },
+  { left: 70, right: 330, top: 30, bottom: 175 },
+);
 const CURVE_START_FM = 20;
-const DISTANCE_TICKS = [20, 40, 60, 80, 100, 120] as const;
 
 /** Potential energy against distance, and the line of the available kinetic energy. */
 export const ClosestPotentialGraph = () => (
-  <Sketch caption="Potential energy U = kq1q2/r against distance. The alpha climbs the curve until U equals its kinetic energy K (5 MeV here); that crossing is d0. A faster particle has a higher K line and crosses closer in." viewBox="0 0 400 225">
-    <Axes frame={POTENTIAL_FRAME} xLabel="r (fm = 10^-15 m)" yLabel="U (MeV)" xTicks={DISTANCE_TICKS.map((distance) => [distance, String(distance)])} yTicks={[[5, '5'], [10, '10']]} />
-    <path d={plotPath(POTENTIAL_FRAME, CURVE_START_FM, POTENTIAL_FRAME.xMax, potentialMeV)} className="c1 thin" />
-    <line x1={POTENTIAL_FRAME.left} y1={POTENTIAL_MAP.y(ALPHA_KINETIC_MEV)} x2={POTENTIAL_FRAME.right} y2={POTENTIAL_MAP.y(ALPHA_KINETIC_MEV)} className="c4 thin dash" />
-    <Tag x={POTENTIAL_FRAME.right} y={POTENTIAL_MAP.y(ALPHA_KINETIC_MEV) - 6} anchor="end" tone={4}>
+  <Sketch caption="Potential energy $U = kq_1q_2/r$ against distance. The alpha climbs the curve until $U$ equals its kinetic energy $K$ (5 MeV here); that crossing is $d_0$. A faster particle has a higher $K$ line and crosses closer in." viewBox="0 0 400 225">
+    <Axes graph={POTENTIAL_GRAPH} />
+    <path d={plotPath(POTENTIAL_GRAPH, potentialMeV, CURVE_START_FM)} className="c1 thin" />
+    <line x1={POTENTIAL_GRAPH.box.left} y1={POTENTIAL_GRAPH.y(ALPHA_KINETIC_MEV)} x2={POTENTIAL_GRAPH.box.right} y2={POTENTIAL_GRAPH.y(ALPHA_KINETIC_MEV)} className="c4 thin dash" />
+    <Tag x={POTENTIAL_GRAPH.box.right} y={POTENTIAL_GRAPH.y(ALPHA_KINETIC_MEV) - 6} anchor="end" tone={4}>
       K = 5 MeV
     </Tag>
-    <line x1={POTENTIAL_MAP.x(closestApproachFm(ALPHA_KINETIC_MEV))} y1={POTENTIAL_MAP.y(ALPHA_KINETIC_MEV)} x2={POTENTIAL_MAP.x(closestApproachFm(ALPHA_KINETIC_MEV))} y2={POTENTIAL_FRAME.bottom} className="guide" />
-    <circle cx={POTENTIAL_MAP.x(closestApproachFm(ALPHA_KINETIC_MEV))} cy={POTENTIAL_MAP.y(ALPHA_KINETIC_MEV)} r={3.5} className="f2" />
-    <Tag x={POTENTIAL_MAP.x(closestApproachFm(ALPHA_KINETIC_MEV)) + 6} y={POTENTIAL_FRAME.bottom - 8} anchor="start">
+    <line x1={POTENTIAL_GRAPH.x(closestApproachFm(ALPHA_KINETIC_MEV))} y1={POTENTIAL_GRAPH.y(ALPHA_KINETIC_MEV)} x2={POTENTIAL_GRAPH.x(closestApproachFm(ALPHA_KINETIC_MEV))} y2={POTENTIAL_GRAPH.box.bottom} className="guide" />
+    <circle cx={POTENTIAL_GRAPH.x(closestApproachFm(ALPHA_KINETIC_MEV))} cy={POTENTIAL_GRAPH.y(ALPHA_KINETIC_MEV)} r={3.5} className="f2" />
+    <Tag x={POTENTIAL_GRAPH.x(closestApproachFm(ALPHA_KINETIC_MEV)) + 6} y={POTENTIAL_GRAPH.box.bottom - 8} anchor="start">
       d0 = 45.5 fm
     </Tag>
-    <Tag x={POTENTIAL_MAP.x(52)} y={POTENTIAL_MAP.y(8)} anchor="start">
+    <Tag x={POTENTIAL_GRAPH.x(52)} y={POTENTIAL_GRAPH.y(8)} anchor="start">
       U = kq1q2 / r
     </Tag>
   </Sketch>

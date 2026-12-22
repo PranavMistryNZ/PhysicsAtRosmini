@@ -14,7 +14,7 @@ const halfCircle = (radius: number) => `M${CENTRE_X - radius},${BASE_Y} A${radiu
 
 export const Q2025_3Diagram = () => (
   <Sketch
-    caption="Top view of the hemispherical electron energy analyser. X-rays of wavelength 8.30 x 10^-10 m free electrons from the magnesium. Each enters at the entrance slit, travels the semicircle of radius R_mid midway between the hemispheres (R1 = 0.275 m, R2 = 0.325 m) and reaches the detector at the exit slit. At the top of the path the electron feels a force F towards the centre, which is opposite to the electric field E between the plates."
+    caption="Top view of the hemispherical electron energy analyser. X-rays of wavelength $8.30 \times 10^{-10}\ \mathrm{m}$ free electrons from the magnesium. Each enters at the entrance slit, travels the semicircle of radius $R_{\mathrm{mid}}$ midway between the hemispheres ($R_1 = 0.275\ \mathrm{m}$, $R_2 = 0.325\ \mathrm{m}$) and reaches the detector at the exit slit. At the top of the path the electron feels a force $F$ towards the centre, which is opposite to the electric field $E$ between the plates."
     viewBox="0 0 420 262"
   >
     <path d={halfCircle(INNER_RADIUS_PX)} className="c1" />
@@ -32,25 +32,28 @@ export const Q2025_3Diagram = () => (
     <Tag x={90} y={248}>
       magnesium
     </Tag>
-    <Arrow from={[14, 186]} to={[66, 214]} tone={2} label="X-ray" labelOffset={[-2, -10]} anchor="start" />
+    <Arrow from={[6, 224]} to={[53, 224]} tone={2} label="X-ray" labelOffset={[-6, -8]} anchor="end" />
     <Arrow from={[ENTRANCE_X, 214]} to={[ENTRANCE_X, BASE_Y + 4]} tone={4} label="emitted electron" labelOffset={[10, 16]} />
     <Tag x={ENTRANCE_X - 8} y={BASE_Y + 14} anchor="end">
       entrance slit
     </Tag>
 
     <rect x={EXIT_X - 12} y={BASE_Y + 6} width={24} height={14} rx={2} className="f5" />
-    <Tag x={EXIT_X + 6} y={BASE_Y + 36} anchor="start">
-      detector (exit slit)
+    <Tag x={EXIT_X + 18} y={BASE_Y + 11} anchor="start">
+      detector
+    </Tag>
+    <Tag x={EXIT_X + 18} y={BASE_Y + 25} anchor="start">
+      (exit slit)
     </Tag>
 
     <circle cx={CENTRE_X} cy={TOP_Y} r={4.5} className="f4" />
-    <Arrow from={[CENTRE_X, TOP_Y]} to={[CENTRE_X + 56, TOP_Y]} tone={4} label="v" labelOffset={[0, -8]} anchor="end" />
+    <Arrow from={[CENTRE_X, TOP_Y]} to={[CENTRE_X + 56, TOP_Y]} tone={4} label="v" labelOffset={[-2, -8]} anchor="start" />
     <Arrow from={[CENTRE_X, TOP_Y + 4]} to={[CENTRE_X, TOP_Y + 38]} tone={2} label="F" labelOffset={[8, 4]} />
     <Arrow from={[CENTRE_X, TOP_Y - 6]} to={[CENTRE_X, TOP_Y - 36]} tone={5} label="E" labelOffset={[8, 6]} />
 
     <line x1={CENTRE_X + INNER_RADIUS_PX} y1={BASE_Y} x2={CENTRE_X + INNER_RADIUS_PX} y2={BASE_Y + 52} className="guide" />
     <line x1={CENTRE_X + OUTER_RADIUS_PX} y1={BASE_Y} x2={CENTRE_X + OUTER_RADIUS_PX} y2={BASE_Y + 64} className="guide" />
-    <Arrow from={[CENTRE_X, BASE_Y + 48]} to={[CENTRE_X + INNER_RADIUS_PX, BASE_Y + 48]} label={<Sym main="R" sub="1" />} labelOffset={[6, 4]} />
+    <Arrow from={[CENTRE_X, BASE_Y + 48]} to={[CENTRE_X + INNER_RADIUS_PX, BASE_Y + 48]} label={<Sym main="R" sub="1" />} labelOffset={[-36, -12]} />
     <Arrow from={[CENTRE_X, BASE_Y + 62]} to={[CENTRE_X + OUTER_RADIUS_PX, BASE_Y + 62]} label={<Sym main="R" sub="2" />} labelOffset={[6, 4]} />
     <Tag x={CENTRE_X - 14} y={BASE_Y + 62} anchor="end">
       <Sym main="R" sub="mid" /> = r

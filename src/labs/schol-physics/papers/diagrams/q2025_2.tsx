@@ -7,7 +7,7 @@ const STRING_BULGE = 22;
 
 export const Q2025_2aDiagram = () => (
   <Sketch
-    caption="A te ku: one string stretched between the ends of a bent stick and struck with a second stick. Dashed curves show the fundamental vibration, half a wavelength along the string of length L, which is under tension T and has mass per unit length mu."
+    caption="A te ku: one string stretched between the ends of a bent stick and struck with a second stick. Dashed curves show the fundamental vibration, half a wavelength along the string of length $L$, which is under tension $T$ and has mass per unit length $\mu$."
     viewBox="0 0 420 235"
   >
     <path d={`M${STRING_LEFT},${STRING_Y} Q210,-30 ${STRING_RIGHT},${STRING_Y}`} className="c5" strokeWidth={5} />
@@ -23,7 +23,7 @@ export const Q2025_2aDiagram = () => (
     <Arrow from={[STRING_LEFT, STRING_Y]} to={[STRING_LEFT - 40, STRING_Y]} tone={2} label="T" labelOffset={[0, -8]} anchor="middle" />
     <Arrow from={[STRING_RIGHT, STRING_Y]} to={[STRING_RIGHT + 40, STRING_Y]} tone={2} label="T" labelOffset={[0, -8]} anchor="middle" />
     <Arrow from={[210, 218]} to={[210, STRING_Y + STRING_BULGE + 4]} tone={3} label="strike" labelOffset={[10, 8]} />
-    <Dimension from={[STRING_LEFT, 195]} to={[STRING_RIGHT, 195]} label="L" labelOffset={[0, 16]} />
+    <Dimension from={[STRING_LEFT, 195]} to={[STRING_RIGHT, 195]} label="L" labelOffset={[-60, -6]} />
     <Tag x={210} y={92} anchor="middle">
       mass per unit length μ
     </Tag>
@@ -42,7 +42,7 @@ const envelope = (left: number, right: number, sign: 1 | -1) => curve(left, righ
 
 export const Q2025_2bDiagram = () => (
   <Sketch
-    caption="A pipe open at both ends. A sound wave travels along the pipe and reflects at the open end, where the air is free to move. The incident and reflected waves interfere to give a displacement antinode (A) at each open end and a node (N) in the middle for the fundamental."
+    caption="A pipe open at both ends. A sound wave travels along the pipe and reflects at the open end, where the air is free to move. The incident and reflected waves interfere to give a displacement antinode ($A$) at each open end and a node ($N$) in the middle for the fundamental."
     viewBox="0 0 420 230"
   >
     <path d={`M${PIPE_LEFT},${PIPE_TOP} H${PIPE_RIGHT} M${PIPE_LEFT},${PIPE_BOTTOM} H${PIPE_RIGHT}`} className="c1" />
@@ -51,7 +51,7 @@ export const Q2025_2bDiagram = () => (
     <Tag x={PIPE_LEFT - 12} y={PIPE_MIDDLE + 4} anchor="end" tone={3} bold>
       A
     </Tag>
-    <Tag x={PIPE_RIGHT + 12} y={PIPE_MIDDLE + 4} anchor="start" tone={3} bold>
+    <Tag x={PIPE_RIGHT + 36} y={PIPE_MIDDLE + 4} anchor="start" tone={3} bold>
       A
     </Tag>
     <Tag x={(PIPE_LEFT + PIPE_RIGHT) / 2} y={PIPE_MIDDLE - 8} tone={3} bold>
@@ -74,7 +74,7 @@ const CORRECTED_RIGHT = 366;
 
 export const Q2025_2cDiagram = () => (
   <Sketch
-    caption="An open pipe of length L and radius r. The air oscillation reaches a distance e = kr beyond each open end, so the fundamental antinodes sit at the dashed lines and half a wavelength is L + 2e."
+    caption="An open pipe of length $L$ and radius $r$. The air oscillation reaches a distance $e = kr$ beyond each open end, so the fundamental antinodes sit at the dashed lines and half a wavelength is $L + 2e$."
     viewBox="0 0 420 235"
   >
     <path d={`M${PIPE_LEFT},${PIPE_TOP} H${PIPE_RIGHT} M${PIPE_LEFT},${PIPE_BOTTOM} H${PIPE_RIGHT}`} className="c1" />
@@ -84,8 +84,8 @@ export const Q2025_2cDiagram = () => (
     <line x1={CORRECTED_RIGHT} y1={PIPE_TOP - 22} x2={CORRECTED_RIGHT} y2={PIPE_BOTTOM + 22} className="guide" />
     <Dimension from={[PIPE_LEFT, 178]} to={[PIPE_RIGHT, 178]} label="L" labelOffset={[0, -6]} />
     <Dimension from={[CORRECTED_LEFT, 208]} to={[CORRECTED_RIGHT, 208]} label="L + 2e (half a wavelength)" labelOffset={[0, -6]} />
-    <Dimension from={[CORRECTED_LEFT, 60]} to={[PIPE_LEFT, 60]} label="e" labelOffset={[0, -6]} />
-    <Dimension from={[PIPE_RIGHT, 60]} to={[CORRECTED_RIGHT, 60]} label="e" labelOffset={[0, -6]} />
+    <Dimension from={[CORRECTED_LEFT, 60]} to={[PIPE_LEFT, 60]} label="e" labelOffset={[0, -12]} />
+    <Dimension from={[PIPE_RIGHT, 60]} to={[CORRECTED_RIGHT, 60]} label="e" labelOffset={[0, -12]} />
     <Dimension from={[210, PIPE_TOP]} to={[210, PIPE_MIDDLE]} label="r" labelOffset={[10, 4]} />
     <Tag x={CORRECTED_LEFT - 4} y={PIPE_MIDDLE + 4} anchor="end" tone={3} bold>
       A
