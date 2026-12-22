@@ -1,8 +1,12 @@
+import { CellsGraph, CellsNoLoad, CellsSituation } from '../../figures/cells';
+
 ## Cells in parallel
 
 ### Situation
 
 Two cells with different emfs and internal resistances are joined in parallel across a load $R$. Find the voltage across the load and the current in each cell.
+
+<CellsSituation />
 
 ### Principles used
 
@@ -19,6 +23,8 @@ Two cells with different emfs and internal resistances are joined in parallel ac
 **Step 3.** Solve for $V$.
 
 $$V = \frac{\varepsilon_{1}/r_{1} + \varepsilon_{2}/r_{2}}{1/R + 1/r_{1} + 1/r_{2}}$$
+
+<CellsGraph />
 
 ### Check units
 
@@ -37,6 +43,8 @@ Each term is $\mathrm{V\,\Omega^{-1}}$ over $\mathrm{\Omega^{-1}}$, so the resul
 $\varepsilon_{1} = 1.5\ \mathrm{V}$, $r_{1} = 1.0\ \Omega$, $\varepsilon_{2} = 1.2\ \mathrm{V}$, $r_{2} = 0.50\ \Omega$ with no load. The only loop has emf difference $0.30\ \mathrm{V}$ and resistance $1.5\ \Omega$, so
 
 $$I = \frac{0.30}{1.5} = 0.20\ \mathrm{A}$$
+
+<CellsNoLoad />
 
 Check against the formula: $V = (1.5 + 2.4)/(1 + 2) = 1.30\ \mathrm{V}$. Then $I_{1} = (1.5 - 1.3)/1.0 = 0.20\ \mathrm{A}$ out of cell 1. The stronger cell charges the weaker one, which wastes energy as heat.
 

@@ -1,8 +1,12 @@
+import { EfficiencyGraph, PowerGraph, PowerParallelLoads, PowerSituation } from '../../figures/power';
+
 ## Maximum power transfer
 
 ### Situation
 
 A battery of emf $\varepsilon$ and internal resistance $r$ drives a load resistor $R$. Find the load that receives the most power.
+
+<PowerSituation />
 
 ### Principles used
 
@@ -26,6 +30,8 @@ so $R = r$.
 
 $$P_{\max} = \frac{\varepsilon^{2}}{4r}$$
 
+<PowerGraph />
+
 ### Check units
 
 $\varepsilon^{2}/r$ is $\mathrm{V^{2}\,\Omega^{-1}}$, which is watts.
@@ -37,6 +43,8 @@ $\varepsilon^{2}/r$ is $\mathrm{V^{2}\,\Omega^{-1}}$, which is watts.
 - The power is positive and zero at both ends, so a single turning point between must be the maximum.
 - At the maximum, half of the power from the battery is lost in $r$, so the efficiency is $50\%$.
 
+<EfficiencyGraph />
+
 ### Change one thing
 
 <WorkedExample title="Two identical loads">
@@ -44,6 +52,8 @@ $\varepsilon^{2}/r$ is $\mathrm{V^{2}\,\Omega^{-1}}$, which is watts.
 A cell has $\varepsilon = 3.0\ \mathrm{V}$ and $r = 2.0\ \Omega$. The largest power it can deliver is $3.0^{2}/(4 \times 2.0) = 1.125\ \mathrm{W}$ at $R = 2.0\ \Omega$.
 
 Two loads of $4.0\ \Omega$ in parallel make $2.0\ \Omega$, so together they receive $1.125\ \mathrm{W}$ and each gets half of that. Two identical cells in parallel have $\varepsilon = 3.0\ \mathrm{V}$ and $r = 1.0\ \Omega$, so they can supply up to $3.0^{2}/4 = 2.25\ \mathrm{W}$, at $R = 1.0\ \Omega$.
+
+<PowerParallelLoads />
 
 </WorkedExample>
 
