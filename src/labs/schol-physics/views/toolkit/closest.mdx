@@ -1,0 +1,51 @@
+## Closest approach
+
+### Situation
+
+An alpha particle is fired straight at a gold nucleus. Find how close it gets before it stops.
+
+### Principles used
+
+- Electric potential energy of two point charges $U = kq_{1}q_{2}/r$.
+- Energy conservation.
+- Momentum conservation, when the target is free to recoil.
+
+### Derivation
+
+**Step 1.** Fixed target. At the closest distance $d_{0}$ all kinetic energy $K$ has become potential energy.
+
+$$K = \frac{k\,Z_{1}Z_{2}e^{2}}{d_{0}} \quad\Rightarrow\quad d_{0} = \frac{kZ_{1}Z_{2}e^{2}}{K}$$
+
+**Step 2.** Target of mass $M$ that can recoil. At closest approach both move with the same velocity, so by momentum $mv = (m + M)v'$. The kinetic energy that remains is $\tfrac{1}{2}(m + M)v'^{2} = K\,m/(m + M)$.
+
+**Step 3.** The energy available for potential energy is
+
+$$K\,\frac{M}{m + M} = \frac{kZ_{1}Z_{2}e^{2}}{d}$$
+
+so
+
+$$d = d_{0}\,\frac{m + M}{M}$$
+
+### Check units
+
+$k e^{2}/K$ is $\mathrm{N\,m^{2}} / \mathrm{J}$, which is metres.
+
+### Check limits
+
+- $M \to \infty$: $d \to d_{0}$.
+- $M = m$: $d = 2d_{0}$.
+- A faster particle gets closer, with $d \propto 1/K$.
+
+### Change one thing
+
+<WorkedExample title="5 MeV alpha on gold-197">
+
+$d_{0} = 4.55 \times 10^{-14}\ \mathrm{m}$. With recoil the factor is $(4 + 197)/197 = 1.0203$, so $d = 4.64 \times 10^{-14}\ \mathrm{m}$. The nucleus is only about a few $10^{-15}\ \mathrm{m}$ across, so the alpha does not touch it.
+
+</WorkedExample>
+
+### Common mistakes
+
+- Using the mass numbers wrongly in the recoil factor: the heavy mass is in the denominator.
+- Forgetting that the charges are $2e$ and $79e$, not $e$.
+- Treating the closest approach as the nuclear radius.

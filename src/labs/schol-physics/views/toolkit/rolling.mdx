@@ -1,0 +1,62 @@
+## Rolling down a slope
+
+### Situation
+
+A hoop, a solid disc and a solid sphere, all with the same mass and radius, are released together from rest at the top of a ramp of height $h$. They roll without slipping. Find the speed at the bottom and decide the order in which they finish.
+
+### Principles used
+
+- Conservation of energy: the lost gravitational potential energy becomes translational and rotational kinetic energy. Rolling without slipping means static friction does no work.
+- Rolling condition $v = \omega r$.
+- Rotational inertia $I = k m r^{2}$, where $k = 1$ for a hoop, $\tfrac{1}{2}$ for a disc and $\tfrac{2}{5}$ for a solid sphere.
+
+### Derivation
+
+**Step 1.** Energy conservation from rest to the bottom.
+
+$$mgh = \tfrac{1}{2}mv^{2} + \tfrac{1}{2}I\omega^{2}$$
+
+**Step 2.** Replace $\omega$ with $v/r$ and $I$ with $kmr^{2}$.
+
+$$mgh = \tfrac{1}{2}mv^{2} + \tfrac{1}{2}(kmr^{2})\frac{v^{2}}{r^{2}} = \tfrac{1}{2}mv^{2}(1 + k)$$
+
+**Step 3.** Solve for $v$. The mass and the radius cancel.
+
+$$v = \sqrt{\frac{2gh}{1 + I/(mr^{2})}} = \sqrt{\frac{2gh}{1 + k}}$$
+
+**Step 4.** The object with the smallest $k$ is fastest, so the finishing order is sphere ($k = 0.4$), disc ($k = 0.5$), hoop ($k = 1$).
+
+### Check units
+
+$gh$ has units $\mathrm{m^{2}\,s^{-2}}$ and $I/(mr^{2})$ has none, so $v$ is in $\mathrm{m\,s^{-1}}$.
+
+### Check limits
+
+- $I \to 0$ (all the mass at the axis): $v \to \sqrt{2gh}$, the speed of a frictionless slider.
+- $I/(mr^{2}) \to \infty$: $v \to 0$. Almost all the energy is stored in spinning.
+- The mass and radius do not appear, so a heavy small hoop and a light big hoop finish together.
+
+### Change one thing
+
+<WorkedExample title="A thin spherical shell, then the acceleration">
+
+A hollow thin-walled sphere has $I = \tfrac{2}{3}mr^{2}$, so $k = \tfrac{2}{3}$. From a height of $0.80\ \mathrm{m}$:
+
+$$v = \sqrt{\frac{2 \times 9.81 \times 0.80}{1 + 2/3}} = 3.07\ \mathrm{m\,s^{-1}}$$
+
+This is slower than the solid sphere ($3.35\ \mathrm{m\,s^{-1}}$) because more of the mass is far from the axis. The order is now solid sphere, disc, shell, hoop.
+
+For the acceleration down a slope at angle $\theta$, the distance travelled is $s = h/\sin\theta$ and $v^{2} = 2as$. Comparing with $v^{2} = 2gh/(1 + k)$ gives
+
+$$a = \frac{g\sin\theta}{1 + k}$$
+
+so a solid sphere ($k = 0.4$) on a $20^{\circ}$ slope has $a = 2.40\ \mathrm{m\,s^{-2}}$.
+
+</WorkedExample>
+
+### Common mistakes
+
+- Forgetting the rotational energy, or including it for a block that slides.
+- Saying friction "uses up" energy. Static friction on a rolling object does no work. It provides the torque that makes the object turn.
+- Believing a heavier object rolls faster. The mass cancels.
+- Writing $\omega = v r$ instead of $v = \omega r$.

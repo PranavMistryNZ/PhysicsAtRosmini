@@ -22,7 +22,7 @@ export const LabCard = ({ lab }: { readonly lab: LabMeta }) => {
       </Box>
       <Box sx={{ mt: 'auto', display: 'flex', gap: 0.75, flexWrap: 'wrap', alignItems: 'center' }}>
         <Chip size="small" variant="outlined" label={TYPE_NAMES[lab.type]} sx={lab.type === 'ext' ? { borderColor: 'var(--c)', color: 'var(--c)' } : undefined} />
-        <Chip size="small" variant="outlined" label={`${lab.credits} credits`} />
+        {lab.credits > 0 && <Chip size="small" variant="outlined" label={`${lab.credits} credits`} />}
         <Box component="span" sx={{ ml: 'auto', fontSize: 13, fontWeight: isOpen ? 700 : 400, color: isOpen ? 'var(--c)' : 'text.secondary' }}>
           {isOpen ? 'Open lab →' : 'Coming soon'}
         </Box>

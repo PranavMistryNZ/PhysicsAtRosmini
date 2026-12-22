@@ -9,11 +9,14 @@ export type LabId =
   | 'y12mech'
   | 'y12nuc'
   | 'y12elec'
-  | 'y12prac';
+  | 'y12prac'
+  | 'schol';
+
+export type YearId = 12 | 13 | 'schol';
 
 export type LabMeta = {
   readonly id: LabId;
-  readonly year: 12 | 13;
+  readonly year: YearId;
   /** Used in the address, for example 'nuclear'. */
   readonly slug: string;
   readonly title: string;
@@ -31,7 +34,17 @@ export type LabMeta = {
 };
 
 /** The address of a lab, without the base path. */
-export const labPath = (lab: LabMeta) => `/y${lab.year}/${lab.slug}`;
+export const yearSegment = (year: YearId) => (year === 'schol' ? 'scholarship' : `y${year}`);
+
+export const labPath = (lab: LabMeta) => `/${yearSegment(lab.year)}/${lab.slug}`;
+
+/** For example 'Year 12' or 'Scholarship'. */
+export const yearName = (year: YearId) => (year === 'schol' ? 'Scholarship' : `Year ${year}`);
+
+/** Short form for tables and search, for example 'Y12'. */
+export const yearCode = (year: YearId) => (year === 'schol' ? 'SCH' : `Y${year}`);
+
+export const levelOf = (year: YearId) => (year === 'schol' ? 'NZ Scholarship' : `NCEA Level ${year - 10}`);
 
 /** Old progress codes ('W13.' and so on) name the lab and leave the key prefix off for Year 12. */
 export type LegacyCode = {
@@ -163,6 +176,19 @@ export const labs: readonly LabMeta[] = [
     type: 'int',
     ownsKey: prefixed(Y12_PRACTICAL, Y12_PRACTICAL_KEYS),
     load: () => import('./y12-practical'),
+  },
+  {
+    id: 'schol',
+    year: 'schol',
+    slug: 'physics',
+    title: 'Scholarship Physics',
+    standard: '93103',
+    blurb: 'Derivations, unfamiliar contexts and exam technique for NZ Scholarship.',
+    // Scholarship carries no credits, so the home card leaves the credits chip out.
+    credits: 0,
+    type: 'ext',
+    ownsKey: matching(/^schol-(scope|exam-last|exam-hist|ceo|spot|solver)$/),
+    load: () => import('./schol-physics'),
   },
 ];
 

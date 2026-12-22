@@ -1,0 +1,78 @@
+## Projectile range
+
+### Situation
+
+A groundskeeper uses a spring launcher to throw practice balls across a flat field. The ball leaves the ground at speed $v$ and angle $\theta$ above the horizontal. Show that the range is $R = v^{2}\sin 2\theta / g$, then change the launch.
+
+### Principles used
+
+- Horizontal and vertical motion are independent. With no air resistance the horizontal acceleration is zero and the vertical acceleration is $-g$.
+- Constant-acceleration equations for each direction.
+
+### Derivation
+
+**Step 1.** Split the launch velocity into components.
+
+$$v_{x} = v\cos\theta \qquad v_{y} = v\sin\theta$$
+
+**Step 2.** Vertical motion: the ball is back at ground level when its displacement is zero.
+
+$$0 = v\sin\theta \, t - \tfrac{1}{2}g t^{2} \quad\Rightarrow\quad t = \frac{2v\sin\theta}{g}$$
+
+**Step 3.** Horizontal motion at constant speed for that time.
+
+$$R = v\cos\theta \, t = \frac{2v^{2}\sin\theta\cos\theta}{g}$$
+
+**Step 4.** Use $2\sin\theta\cos\theta = \sin 2\theta$.
+
+$$R = \frac{v^{2}\sin 2\theta}{g}$$
+
+### Check units
+
+$v^{2}/g$ has units $\mathrm{m^{2}\,s^{-2}} / \mathrm{m\,s^{-2}} = \mathrm{m}$, and $\sin 2\theta$ has no units, so $R$ is a length.
+
+### Check limits
+
+- $\theta \to 0$ or $\theta \to 90^{\circ}$: $\sin 2\theta \to 0$, so $R \to 0$. The ball never leaves the ground, or goes straight up and down.
+- The maximum range is at $2\theta = 90^{\circ}$, so $\theta = 45^{\circ}$.
+- $g \to 0$: $R \to \infty$, as the ball never comes down.
+
+### Change one thing
+
+Two changes the papers use. Try each before you open its answer.
+
+<WorkedExample title="Launch from a height h above the ground">
+
+The ball now lands on ground that is $h$ below the launch point. Only step 2 changes. The vertical displacement at landing is $-h$:
+
+$$-h = v\sin\theta \, t - \tfrac{1}{2}g t^{2} \quad\Rightarrow\quad t = \frac{v\sin\theta + \sqrt{v^{2}\sin^{2}\theta + 2gh}}{g}$$
+
+We take the positive root because time moves forward. Then
+
+$$R = v\cos\theta \, t = \frac{v\cos\theta}{g}\left(v\sin\theta + \sqrt{v^{2}\sin^{2}\theta + 2gh}\right)$$
+
+Check: $h = 0$ gives $\sqrt{v^{2}\sin^{2}\theta} = v\sin\theta$, so $R = 2v^{2}\sin\theta\cos\theta/g$, the flat-ground result.
+
+Numbers: $v = 15\ \mathrm{m\,s^{-1}}$, $\theta = 30^{\circ}$, $h = 2.0\ \mathrm{m}$, $g = 9.81\ \mathrm{m\,s^{-2}}$ give $R = 22.9\ \mathrm{m}$. On flat ground the range would be $19.9\ \mathrm{m}$.
+
+</WorkedExample>
+
+<WorkedExample title="A constant horizontal force F opposes the motion">
+
+A steady wind pushes back on the ball of mass $m$ with a constant horizontal force $F$. The vertical motion is unchanged, so $t = 2v\sin\theta/g$ still holds. Horizontally the acceleration is now $-F/m$:
+
+$$R = v\cos\theta \, t - \frac{F}{2m}t^{2} = \frac{v^{2}\sin 2\theta}{g} - \frac{2Fv^{2}\sin^{2}\theta}{m g^{2}}$$
+
+This can be written $R = \dfrac{v^{2}}{g}\left(\sin 2\theta - \dfrac{2F}{mg}\sin^{2}\theta\right)$, so the correction depends on the ratio of the force to the weight.
+
+Check: $F \to 0$ gives the flat result. The formula only holds while the ball is still moving forward, so it fails if $F t/m > v\cos\theta$.
+
+Numbers: $m = 0.057\ \mathrm{kg}$, $F = 0.10\ \mathrm{N}$, $v = 20\ \mathrm{m\,s^{-1}}$, $\theta = 35^{\circ}$ give $R = 33.5\ \mathrm{m}$, compared with $38.3\ \mathrm{m}$ with no wind.
+
+</WorkedExample>
+
+### Common mistakes
+
+- Using $R = v^{2}\sin 2\theta / g$ for a launch from a height. It only holds when launch and landing are at the same level.
+- Putting the ball's horizontal speed into the vertical equation.
+- Taking the negative root of the quadratic for the time.

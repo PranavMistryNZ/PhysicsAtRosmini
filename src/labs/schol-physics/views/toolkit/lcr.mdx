@@ -1,0 +1,57 @@
+## Series LCR resonance
+
+### Situation
+
+A coil, capacitor and resistor in series are driven by an alternating supply. You are given the resistance and two frequencies at which the current is the same, and are asked to find $L$ and $C$.
+
+### Principles used
+
+- $X_{L} = \omega L$ and $X_{C} = 1/(\omega C)$.
+- Impedance $Z = \sqrt{R^{2} + (X_{L} - X_{C})^{2}}$.
+- Resonance is when $X_{L} = X_{C}$ and $Z = R$.
+
+### Derivation
+
+**Step 1.** Resonant angular frequency.
+
+$$\omega_{0} = \frac{1}{\sqrt{LC}}$$
+
+**Step 2.** At two frequencies $\omega_{1} < \omega_{0} < \omega_{2}$ the current is the same, so $|X_{L} - X_{C}|$ is the same. Because $X$ is negative below resonance and positive above,
+
+$$\omega_{2}L - \frac{1}{\omega_{2}C} = \frac{1}{\omega_{1}C} - \omega_{1}L$$
+
+**Step 3.** Collect terms.
+
+$$(\omega_{1} + \omega_{2})L = \frac{1}{C}\left(\frac{1}{\omega_{1}} + \frac{1}{\omega_{2}}\right) = \frac{\omega_{1} + \omega_{2}}{C\omega_{1}\omega_{2}}$$
+
+so $\omega_{1}\omega_{2} = 1/(LC) = \omega_{0}^{2}$.
+
+**Step 4.** Reactance at $\omega_{2}$ is $X = \sqrt{Z^{2} - R^{2}}$, and $X = \omega_{2}L - 1/(\omega_{2}C)$. Using $1/C = L\omega_{1}\omega_{2}$:
+
+$$X = L(\omega_{2} - \omega_{1}) \quad\Rightarrow\quad L = \frac{\sqrt{Z^{2} - R^{2}}}{\omega_{2} - \omega_{1}}, \qquad C = \frac{1}{L\omega_{1}\omega_{2}}$$
+
+### Check units
+
+$X/\omega$ is $\mathrm{\Omega\,s} = \mathrm{H}$. $1/(L\omega^{2})$ is $\mathrm{H^{-1}\,s^{-2}}$, which is farads.
+
+### Check limits
+
+- $R \to 0$ at resonance: current becomes limited only by the supply, and the formula for $Z$ gives $Z \to 0$.
+- A narrow resonance, a large $Q = \omega_{0}L/R$, means $\omega_{2} - \omega_{1}$ is small.
+- $\omega_{1}\omega_{2} = \omega_{0}^{2}$ means the resonant frequency is the geometric mean of the two frequencies, not the average.
+
+### Change one thing
+
+<WorkedExample title="L = 0.100 H, C = 2.5 uF, R = 20 ohm">
+
+$\omega_{0} = 2000\ \mathrm{rad\,s^{-1}}$ and $Q = 10$. Two frequencies with equal current: $\omega_{1} = 1500\ \mathrm{rad\,s^{-1}}$ and $\omega_{2} = 2666.7\ \mathrm{rad\,s^{-1}}$. The product is $4.0 \times 10^{6} = \omega_{0}^{2}$.
+
+At these, $X = 116.67\ \Omega$ and $Z = 118.37\ \Omega$. Recover $L = 116.67/(2666.7 - 1500) = 0.100\ \mathrm{H}$.
+
+</WorkedExample>
+
+### Common mistakes
+
+- Taking $\omega_{0}$ as the average of $\omega_{1}$ and $\omega_{2}$.
+- Using $f$ in place of $\omega$ in $X_{L} = \omega L$ without the $2\pi$.
+- Saying the current is largest when $Z$ is largest.

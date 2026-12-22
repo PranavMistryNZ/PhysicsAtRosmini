@@ -1,0 +1,67 @@
+## Elastic collisions
+
+### Situation
+
+In a nuclear reactor, a neutron of mass $m$ moving at speed $v$ hits a stationary nucleus of mass $nm$ head-on. The collision is elastic. Find both speeds afterwards and use the result to explain why a moderator slows neutrons.
+
+### Principles used
+
+- Conservation of momentum (no external force during the collision).
+- Conservation of kinetic energy (elastic).
+
+### Derivation
+
+Take the direction of motion as positive. Let the neutron end with velocity $v_{1}$ and the nucleus with $v_{2}$.
+
+**Step 1.** Momentum conservation.
+
+$$mv = mv_{1} + nm\,v_{2} \quad\Rightarrow\quad v = v_{1} + n v_{2}$$
+
+**Step 2.** Energy conservation.
+
+$$\tfrac{1}{2}mv^{2} = \tfrac{1}{2}mv_{1}^{2} + \tfrac{1}{2}nm\,v_{2}^{2} \quad\Rightarrow\quad v^{2} = v_{1}^{2} + n v_{2}^{2}$$
+
+**Step 3.** Eliminate $v_{1} = v - n v_{2}$ from the energy equation.
+
+$$v^{2} = (v - n v_{2})^{2} + n v_{2}^{2} = v^{2} - 2n v v_{2} + n^{2}v_{2}^{2} + n v_{2}^{2}$$
+
+**Step 4.** Cancel $v^{2}$. The solution $v_{2} = 0$ is the case where nothing happens, so divide it out.
+
+$$0 = v_{2}\left(-2nv + n(n+1)v_{2}\right) \quad\Rightarrow\quad v_{2} = \frac{2v}{1 + n}$$
+
+**Step 5.** Substitute back for the neutron.
+
+$$v_{1} = v - n v_{2} = \frac{(1 - n)}{(1 + n)}\,v$$
+
+### Check units
+
+Both speeds are $v$ times a number with no units.
+
+### Check limits
+
+- $n \to 0$ (a very light target): $v_{1} \to v$ and $v_{2} \to 2v$. A heavy ball hardly slows and flings a light one away at twice its speed.
+- $n = 1$ (equal masses): $v_{1} = 0$ and $v_{2} = v$. The moving mass stops and the target takes over.
+- $n \to \infty$ (a wall): $v_{1} \to -v$ and $v_{2} \to 0$. The neutron bounces back at its original speed.
+
+### Change one thing
+
+<WorkedExample title="How many collisions to slow a neutron?">
+
+The fraction of kinetic energy a neutron keeps in one head-on collision is
+
+$$\frac{v_{1}^{2}}{v^{2}} = \left(\frac{n - 1}{n + 1}\right)^{2}$$
+
+For hydrogen ($n \approx 1$) it keeps almost none. For carbon ($n = 12$) it keeps $(11/13)^{2} = 0.716$. To slow a neutron from $2.0\ \mathrm{MeV}$ to $0.025\ \mathrm{eV}$ in carbon, the energy must fall by a factor of $8 \times 10^{7}$. After $N$ collisions the energy is $0.716^{N}$ of the start, so
+
+$$N = \frac{\ln(8 \times 10^{7})}{\ln(1/0.716)} = 54.5$$
+
+A head-on hit loses the most energy, so a neutron needs **at least 55** collisions. Light nuclei are better moderators for this reason, but hydrogen also absorbs neutrons, which is why heavy water or graphite is used.
+
+</WorkedExample>
+
+### Common mistakes
+
+- Using only conservation of energy, or only momentum. You need both for two unknown speeds.
+- Writing the energy equation with $v$ instead of $v^{2}$.
+- Dropping the sign. $v_{1}$ is negative for $n > 1$: the neutron rebounds.
+- Applying the elastic equations to a collision that is not elastic. Then the kinetic energy that "goes missing" is heat, sound or deformation.

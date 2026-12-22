@@ -10,6 +10,7 @@ import type { ExamRecord } from '../../progress/summary';
 import { ExamQuestion, Level } from './ExamQuestion';
 import { countLevel, gradeFor, parseExamHistory, pickTimedSet, type ExamSetQuestion, type Grade } from './examPractice';
 import { Lines } from './Lines';
+import { MathText } from './MathText';
 
 const MINUTES_PER_QUESTION = 10;
 const SECONDS_PER_MINUTE = 60;
@@ -69,7 +70,7 @@ const Home = <Topic extends string>({ questions, topics, topicNames, lastKey, on
             <Typography component="span" sx={{ mr: 1.5, fontSize: 12, fontWeight: 700 }}>
               {topicNames[question.topic]}
             </Typography>
-            {question.name}
+            <MathText>{question.name}</MathText>
           </Button>
         ))}
       </Box>
@@ -94,7 +95,7 @@ const Marking = ({ question, ticks, onTick }: MarkingProps) => {
           control={<Checkbox checked={ticks[index] ?? false} onChange={(event) => onTick(index, event.target.checked)} />}
           label={
             <>
-              <Level>{point.level}</Level> {point.text}
+              <Level>{point.level}</Level> <MathText>{point.text}</MathText>
             </>
           }
         />
@@ -165,14 +166,16 @@ const Attempt = <Topic extends string>({ run, topicNames, lastKey, historyKey, o
       </Box>
       {questions.map((question, questionIndex) => (
         <ExamQuestion key={question.name} title={`QUESTION ${questionIndex + 1}`} subject={`${topicNames[question.topic]} · ${question.name}`}>
-          <Typography>{question.context}</Typography>
+          <Typography>
+            <MathText>{question.context}</MathText>
+          </Typography>
           {question.parts.map((part, partIndex) => {
             const letter = 'abcd'[partIndex];
 
             return (
               <Box key={part.question} sx={{ mt: 1.5 }}>
                 <Typography>
-                  <strong>({letter})</strong> {part.question}
+                  <strong>({letter})</strong> <MathText>{part.question}</MathText>
                 </Typography>
                 <TextField multiline minRows={3} fullWidth placeholder="Write your answer here, or on paper" slotProps={{ htmlInput: { 'aria-label': `Your answer to part ${letter}` } }} sx={{ mt: 0.75 }} />
                 {isFinished && (

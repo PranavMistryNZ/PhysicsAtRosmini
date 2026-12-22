@@ -1,0 +1,29 @@
+import { UnitsChecker } from '../../sims/UnitsChecker';
+
+## Dimensional analysis
+
+<UnitsChecker />
+
+### The method
+
+Write every quantity in base units: kg, m, s, A. An equation can only be true if both sides have the same units. It takes a minute and catches a missing square or a wrong power of a length.
+
+### Worked check
+
+<WorkedExample title="Is T = 2 pi sqrt(L/g) possible for a pendulum?">
+
+$L/g$ is $\mathrm{m} / \mathrm{m\,s^{-2}} = \mathrm{s^{2}}$. The square root is seconds, as a period must be. The check passes. It cannot tell you the $2\pi$.
+
+</WorkedExample>
+
+<WorkedExample title="Find how the speed on a string depends on T and mu">
+
+Write $v = T^{a}\mu^{b}$ and match kg, m and s, as in the strings view. The answer is $a = \tfrac{1}{2}$, $b = -\tfrac{1}{2}$.
+
+</WorkedExample>
+
+### What it cannot do
+
+- Find pure numbers such as $\tfrac{1}{2}$ or $2\pi$.
+- Tell apart two quantities with the same units, such as torque and energy.
+- Catch a wrong sign.

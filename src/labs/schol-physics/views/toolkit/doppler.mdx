@@ -1,0 +1,67 @@
+## Doppler effect
+
+### Situation
+
+A bat flies toward a cave wall at $5.0\ \mathrm{m\,s^{-1}}$ and calls at $40.0\ \mathrm{kHz}$. Before you can find what it hears in the echo, you need the Doppler shift for a moving source, a moving observer, and both.
+
+### Principles used
+
+- The wave speed $v$ depends only on the medium. It does not depend on how the source or the observer moves.
+- $v = f\lambda$.
+- Wave crests are emitted one period apart, $1/f$, from wherever the source is at that moment.
+
+### Derivation
+
+Let $v_{s}$ be the speed of the source toward the observer and $v_{o}$ be the speed of the observer toward the source. Both are positive for movement toward the other.
+
+**Step 1.** Moving source. In one period $1/f$ the first crest travels $v/f$ while the source follows it by $v_{s}/f$. The gap between crests, the new wavelength, is
+
+$$\lambda' = \frac{v - v_{s}}{f}$$
+
+**Step 2.** A stationary observer receives crests at the wave speed $v$.
+
+$$f' = \frac{v}{\lambda'} = f\,\frac{v}{v - v_{s}}$$
+
+**Step 3.** A moving observer meets the crests at the relative speed $v + v_{o}$, with the wavelength unchanged.
+
+$$f' = \frac{v + v_{o}}{\lambda} = f\,\frac{v + v_{o}}{v}$$
+
+**Step 4.** For both together, use the shortened wavelength from step 1 and the relative speed from step 3.
+
+$$f' = \frac{v + v_{o}}{\lambda'} = f\,\frac{v + v_{o}}{v - v_{s}}$$
+
+### Check units
+
+The factor is a ratio of two speeds, so it has no units and $f'$ is in hertz.
+
+### Check limits
+
+- $v_{s} = v_{o} = 0$ gives $f' = f$.
+- $v_{s} \to v$: $f' \to \infty$. The source keeps up with its own crests, so they pile into a shock wave (a sonic boom). The formula stops being valid.
+- $v_{o} \to v$: $f' \to 2f$. This is finite, because the observer cannot catch up with crests that are not bunched. The two limits are **not** symmetric.
+- A source that moves away has $v_{s} < 0$ and the pitch falls.
+
+### Change one thing
+
+<WorkedExample title="Echo from a wall: the wall as observer, then as source">
+
+The wall is stationary, but for the echo it behaves like a moving observer and then a moving source because the bat approaches at speed $u$.
+
+The wall receives $f_{1} = f\,\dfrac{v}{v - u}$ (moving source, stationary observer). It reflects at that frequency, as a stationary source. The bat, moving toward the wall, hears
+
+$$f_{2} = f_{1}\,\frac{v + u}{v} = f\,\frac{v + u}{v - u}$$
+
+With $v = 343\ \mathrm{m\,s^{-1}}$ in air, $u = 5.0\ \mathrm{m\,s^{-1}}$ and $f = 40.0\ \mathrm{kHz}$:
+
+$$f_{2} = 40.0 \times \frac{348}{338} = 41.18\ \mathrm{kHz}$$
+
+The bat can compare it with its call: the difference is $1.18\ \mathrm{kHz}$. The same two steps explain a radar speed gun.
+
+</WorkedExample>
+
+### Common mistakes
+
+- Putting $v_{s}$ in the numerator, or mixing up which sign is for movement toward the observer. Draw the situation and ask whether the pitch rises.
+- Changing the wave speed $v$ when the source moves. Only the wavelength changes.
+- Treating the source and the observer limits as the same.
+- Forgetting that the wall changes role between receiving and re-emitting.

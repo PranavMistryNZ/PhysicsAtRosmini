@@ -95,6 +95,27 @@ describe('lab address', () => {
   });
 });
 
+describe('the Scholarship address', () => {
+  const scholLab = labMeta('schol');
+
+  afterEach(() => Reflect.deleteProperty(scholLab, 'load'));
+
+  it('opens /scholarship/physics at the first view of the lab', async () => {
+    Object.assign(scholLab, { load: async () => ({ default: fakeDefinition() }) });
+    const router = visit('/scholarship/physics');
+
+    expect(await screen.findByText('Content of Intro')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/scholarship/physics/first/intro');
+  });
+
+  it('shows page not found for the old style /yschol address', async () => {
+    Object.assign(scholLab, { load: async () => ({ default: fakeDefinition() }) });
+    visit('/yschol/physics/first/intro');
+
+    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+  });
+});
+
 describe('leading a new student through the lab', () => {
   it('shows how to use the lab on the first view only', async () => {
     visit('/y13/modern/first/intro');

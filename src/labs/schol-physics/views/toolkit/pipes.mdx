@@ -1,0 +1,65 @@
+## Pipes and end correction
+
+### Situation
+
+A student blows across the end of a pipe and measures the resonant frequency for pipes of different length $L$. The pipe is open at both ends, or closed at one end. Explain the standing waves in terms of pressure and displacement, then find the end correction from a graph.
+
+### Principles used
+
+- A pipe holds a **longitudinal** standing wave. The air moves along the pipe.
+- At a closed end the air cannot move, so there is a displacement node and a pressure antinode.
+- At an open end the air is free to move and the pressure stays at the pressure of the room, so there is a displacement antinode and a pressure node.
+- $v = f\lambda$.
+
+### Derivation
+
+**Step 1.** Open at both ends: an antinode at each end, so $L' = n\lambda/2$.
+
+$$f_{n} = \frac{n v}{2L'} \qquad n = 1, 2, 3, \ldots$$
+
+**Step 2.** Closed at one end: a node at the closed end and an antinode at the open end, so $L' = (2n - 1)\lambda/4$.
+
+$$f_{n} = \frac{(2n - 1)\,v}{4L'}$$
+
+Only odd harmonics appear.
+
+**Step 3.** The antinode is not exactly at the open end. The air just outside the pipe also moves, so the antinode sits a distance $kr$ beyond each open end, where $r$ is the radius of the pipe. The effective length is
+
+$$L' = L + 2kr \ \text{(open at both ends)} \qquad L' = L + kr \ \text{(closed at one end)}$$
+
+**Step 4.** Find $k$ from a graph. For the open pipe's first harmonic, $f = v/(2L')$ gives
+
+$$\frac{1}{f} = \frac{2}{v}L + \frac{4kr}{v}$$
+
+A graph of $1/f$ against $L$ is a straight line with gradient $2/v$ and an intercept $4kr/v$ on the $1/f$ axis. Dividing the intercept by the gradient:
+
+$$\frac{\text{intercept}}{\text{gradient}} = 2kr \quad\Rightarrow\quad k = \frac{\text{intercept}}{2r \times \text{gradient}}$$
+
+### Check units
+
+$v/L$ is in $\mathrm{s^{-1}}$. The gradient of $1/f$ against $L$ has units $\mathrm{s\,m^{-1}}$, and the intercept has units $\mathrm{s}$. Their ratio is a length, as $2kr$ must be, so $k$ has no units.
+
+### Check limits
+
+- If $k = 0$, the line goes through the origin: a pipe of zero length would have an infinite frequency.
+- A longer pipe has a lower frequency, as expected.
+- A wide pipe has a bigger correction. The correction matters most for a short, wide pipe.
+
+### Change one thing
+
+<WorkedExample title="A closed pipe of length 0.300 m">
+
+The pipe has radius $r = 0.020\ \mathrm{m}$ and is closed at one end. Take $k = 0.6$ and $v = 343\ \mathrm{m\,s^{-1}}$. The first harmonic is
+
+$$f_{1} = \frac{v}{4(L + kr)} = \frac{343}{4 \times (0.300 + 0.012)} = 275\ \mathrm{Hz}$$
+
+Without the end correction you would get $286\ \mathrm{Hz}$, which is about $4\%$ too high. The next resonance is the third harmonic at $3 f_{1} = 824\ \mathrm{Hz}$, not the second.
+
+</WorkedExample>
+
+### Common mistakes
+
+- Treating the standing wave in a pipe as transverse. The air moves along the pipe, and a diagram with up and down wiggles is only a graph of displacement.
+- Mixing up the nodes of pressure and displacement. A pressure node is a displacement antinode, and the reverse.
+- Using $L' = L + kr$ for a pipe that is open at both ends.
+- Forgetting that $k$ has no units.

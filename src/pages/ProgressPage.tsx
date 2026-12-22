@@ -2,12 +2,12 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useRef, useState } from 'react';
-import { labs } from '../labs/catalog';
+import { labs, levelOf, yearName } from '../labs/catalog';
 import { collect, encode, NAME_KEY } from '../progress/codes';
 import { isRecord } from '../progress/guards';
 import { usePersistentState } from '../progress/usePersistentState';
 import { HubLayout } from './HubLayout';
-import { levelOf, YEAR_ORDER, yearColor } from './hubColors';
+import { YEAR_ORDER, yearColor } from './hubColors';
 import { LabCardGrid } from './LabCardFrame';
 import { Panel } from './Panel';
 import { RatingKey, Swatch } from './RatingBar';
@@ -77,9 +77,9 @@ export const Component = () => {
 
       {year ? (
         <section>
-          <YearBand color={yearColor(year)} title={`Year ${year} · ${levelOf(year)}`}>
+          <YearBand color={yearColor(year)} title={`${yearName(year)} · ${levelOf(year)}`}>
             <Button size="small" onClick={() => setChosenYear(otherYear)}>
-              Show Year {otherYear} instead
+              Show {yearName(otherYear)} instead
             </Button>
           </YearBand>
           <LabCardGrid>
@@ -96,7 +96,7 @@ export const Component = () => {
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
             {YEAR_ORDER.map((choice) => (
               <Button key={choice} variant="outlined" onClick={() => setChosenYear(choice)}>
-                Year {choice} · {levelOf(choice)}
+                {yearName(choice)} · {levelOf(choice)}
               </Button>
             ))}
           </Box>

@@ -1,0 +1,28 @@
+import { LimitsExplorer } from '../../sims/LimitsExplorer';
+
+## Limiting cases
+
+<LimitsExplorer />
+
+### The method
+
+Push each variable in your answer to zero, to infinity, or to the value where a second quantity equals the first. Ask whether the result makes physical sense before you trust the algebra.
+
+### Worked check
+
+<WorkedExample title="Range from a height: R = (v cos a / g)(v sin a + sqrt(v^2 sin^2 a + 2 g h))">
+
+Put $h = 0$: the root becomes $v\sin\alpha$ and $R = v^{2}\sin 2\alpha / g$, the flat ground range. Put $v \to 0$: the particle falls from height $h$ with no sideways speed, so $R \to 0$. Both limits are right.
+
+</WorkedExample>
+
+<WorkedExample title="Closest approach with recoil: d = d0 (m + M) / M">
+
+For $M \to \infty$ the target is fixed and $d \to d_{0}$. For $M \to 0$ the factor blows up, as a very light target gets knocked away with no resistance. The limits agree with physical sense.
+
+</WorkedExample>
+
+### What it cannot do
+
+- It does not prove the formula. Two wrong formulas can share the same limits.
+- It cannot find numbers such as $\tfrac{1}{2}$.
