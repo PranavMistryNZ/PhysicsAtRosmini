@@ -25,6 +25,7 @@ const RAIL: readonly RailEntry[] = [
   { color: 'y13', to: '/?year=13', code: 'Y13', label: 'Physics', year: '13' },
   { color: 'schol', to: '/?year=schol', code: 'SCH', label: 'Physics', year: 'schol' },
   { color: 'progress', to: '/progress', code: 'MY', label: 'Progress' },
+  { color: 'calculator', to: '/calculator', code: 'CALC', label: 'Calculators' },
   { color: 'teacher', to: '/teacher', code: 'CLASS', label: 'Teacher view' },
 ];
 
