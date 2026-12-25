@@ -95,7 +95,7 @@ test('the keyboard can open the file picker for a progress code', async ({ page 
 });
 
 test('no page scrolls sideways', async ({ page }) => {
-  for (const path of ['./', 'progress', 'teacher', MISSING_PAGE]) {
+  for (const path of ['./', 'progress', 'teacher', 'calculator', MISSING_PAGE]) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 
