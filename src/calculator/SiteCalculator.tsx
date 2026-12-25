@@ -132,7 +132,8 @@ export const SiteCalculator = () => {
       setResult(formatResult(value));
       setIsError(false);
     } catch (error) {
-      setResult(error instanceof CalcError ? error.message : 'Syntax ERROR');
+      if (!(error instanceof CalcError)) throw error;
+      setResult(error.message);
       setIsError(true);
     }
     setJustEvaluated(true);
