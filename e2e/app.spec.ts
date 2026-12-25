@@ -106,3 +106,18 @@ test('no page scrolls sideways', async ({ page }) => {
     expect(scrollWidth, `width of ${path}`).toBeLessThanOrEqual(clientWidth);
   }
 });
+
+test('the calculator button opens the dialog and calculates 1+2=3', async ({ page }) => {
+  await page.goto('./');
+
+  await page.getByRole('button', { name: 'Open calculator' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Calculator' });
+  await expect(dialog).toBeVisible();
+
+  await dialog.getByRole('button', { name: '1', exact: true }).click();
+  await dialog.getByRole('button', { name: 'add' }).click();
+  await dialog.getByRole('button', { name: '2', exact: true }).click();
+  await dialog.getByRole('button', { name: 'equals' }).click();
+
+  await expect(dialog.getByRole('status', { name: 'Result' })).toHaveText('3');
+});
