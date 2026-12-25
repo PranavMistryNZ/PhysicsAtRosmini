@@ -215,7 +215,7 @@ export const SiteCalculator = () => {
 
   return (
     <Box tabIndex={-1} onKeyDown={handleKeyDown} sx={{ outline: 'none' }}>
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
+      <Box sx={{ mb: 1 }}>
         <SegmentedControl
           label="Angle"
           value={angle}
@@ -225,21 +225,6 @@ export const SiteCalculator = () => {
           ]}
           onChange={handleAngleChange}
         />
-        <Typography
-          variant="caption"
-          sx={{
-            px: 0.75,
-            py: 0.25,
-            border: 1,
-            borderColor: 'divider',
-            borderRadius: 1,
-            bgcolor: 'surface.inset',
-            color: 'text.secondary',
-            fontWeight: 700,
-          }}
-        >
-          {angle === 'deg' ? 'D' : 'R'}
-        </Typography>
       </Box>
 
       <Box
@@ -254,6 +239,9 @@ export const SiteCalculator = () => {
           fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
         }}
       >
+        <Typography aria-label={`Angle mode: ${angle === 'deg' ? 'degrees' : 'radians'}`} sx={{ fontSize: 11, fontWeight: 700, lineHeight: 1, color: 'text.secondary', fontFamily: 'inherit' }}>
+          {angle === 'deg' ? 'D' : 'R'}
+        </Typography>
         <Box
           sx={{
             minHeight: '1.5rem',
