@@ -3,7 +3,7 @@ import { MathText } from '../components/content/MathText';
 import type { Guide } from './fxcg50Guides';
 
 /** Labels that are instructions, not printed keys, so they are shown as plain text. */
-const INSTRUCTION = /^(Type|Highlight|Draw|Arrow|or )/;
+const INSTRUCTION = /^(Type|Highlight|Draw|Arrow|Press|or)/;
 
 const Key = ({ label }: { readonly label: string }) =>
   INSTRUCTION.test(label) ? (

@@ -55,14 +55,6 @@ export const RESET_GUIDES: readonly Guide[] = [
   },
 ];
 
-/** SET UP lines that a reset can change, each set by SHIFT MENU (SET UP), ▼ to the line, the F-key, EXIT. */
-export const SETUP_CHECKS: readonly { readonly line: string; readonly want: string; readonly why: string }[] = [
-  { line: 'Angle', want: 'F1 (Deg)', why: 'Trig answers in degrees.' },
-  { line: 'Input/Output', want: 'F1 (Math)', why: 'Fractions, powers and roots look as they do on paper, so brackets are easier to get right.' },
-  { line: 'Frac Result', want: 'F1 (d/c)', why: 'Improper fractions. Mixed numbers (ab/c) are easy to misread.' },
-  { line: 'Complex Mode', want: 'F1 (Real)', why: 'The square root of a negative number gives an error, which tells you a sign is wrong.' },
-];
-
 export const SKILL_GUIDES: readonly Guide[] = [
   {
     id: 'standard-form',

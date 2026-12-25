@@ -1,62 +1,78 @@
+import Accordion from '@mui/material/Accordion';
+import AccordionDetails from '@mui/material/AccordionDetails';
+import AccordionSummary from '@mui/material/AccordionSummary';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import { useState } from 'react';
+import { CALCULATOR_MODELS, type CalculatorModel } from '../calculator/calculatorModels';
+import { SKILL_GUIDES, type Guide } from '../calculator/fxcg50Guides';
 import { KeySteps } from '../calculator/KeySteps';
-import { MANUAL_URL, RESET_GUIDES, SET_DEGREES, SETUP_CHECKS, SKILL_GUIDES, type Guide } from '../calculator/fxcg50Guides';
+import { SimTabs } from '../simulation/SimTabs';
 import { HubLayout } from './HubLayout';
 import { Panel } from './Panel';
 
-const GuidePanel = ({ guide, accent }: { readonly guide: Guide; readonly accent: 'primary' | 'info' | 'secondary' }) => (
-  <Box id={guide.id} sx={{ scrollMarginTop: 16 }}>
-    <Panel accent={accent} title={guide.title}>
-      <KeySteps guide={guide} />
-    </Panel>
+const MODEL_OPTIONS = CALCULATOR_MODELS.map(({ id, name }) => [id, name] as const);
+const GRAPHICS_ID = 'casio-graphics';
+
+const GuideSection = ({ guide }: { readonly guide: Guide }) => (
+  <Box id={guide.id} component="section" sx={{ scrollMarginTop: 16, display: 'flex', flexDirection: 'column', gap: 0.75 }}>
+    <Typography component="h3" sx={{ fontSize: 16, fontWeight: 600 }}>
+      {guide.title}
+    </Typography>
+    <KeySteps guide={guide} />
   </Box>
 );
 
-export const Component = () => (
-  <HubLayout title="fx-CG50 calculator" eyebrow="Casio fx-CG50 · key presses for physics" accent="calculator">
-    <title>fx-CG50 calculator - Physics@Rosmini</title>
-    <Typography sx={{ color: 'text.secondary', maxWidth: '78ch' }}>
-      The key presses on the Casio fx-CG50, the graphics calculator approved for NCEA. Each step names the keys as they are printed on the calculator. A soft key is shown as F1 to F6 with the word above it on the screen.
+const ModelCard = ({ model }: { readonly model: CalculatorModel }) => (
+  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+    <Typography sx={{ color: 'text.secondary' }}>
+      {model.covers}. {model.angleCheck}
     </Typography>
-
-    <Panel accent="secondary" title="After any reset: check the angle">
-      <p>
-        <strong>Look at the bar at the top of the screen before you start.</strong> It shows Deg or Rad. In the Casio manual for software version 3.70, a reset sets the angle to Rad (radians). Calculators on other software
-        versions can behave differently, so never assume: check that it shows Deg, the mode physics uses.
-      </p>
-      <p>If it shows Rad, set degrees as below. A quick test: sin 30 should give 0.5.</p>
-    </Panel>
-
-    <GuidePanel guide={SET_DEGREES} accent="secondary" />
-    {RESET_GUIDES.map((guide) => (
-      <GuidePanel key={guide.id} guide={guide} accent="primary" />
+    <GuideSection guide={model.setDegrees} />
+    {model.resets.map((guide) => (
+      <GuideSection key={guide.id} guide={guide} />
     ))}
-
-    <Panel accent="secondary" title="Other settings to check after a reset">
-      <p>Each is set the same way: SHIFT MENU (SET UP), ▼ to the line, the F-key, then EXIT.</p>
-      <Box component="ul" sx={{ m: 0, pl: 3 }}>
-        {SETUP_CHECKS.map((check) => (
-          <li key={check.line}>
-            <strong>{check.line}:</strong> {check.want}. {check.why}
-          </li>
-        ))}
-      </Box>
-    </Panel>
-
-    <Typography component="h2" sx={{ fontSize: 19, mt: 1 }}>
-      Physics skills
+    <Typography component="h3" sx={{ fontSize: 16, fontWeight: 600 }}>
+      Common problems
     </Typography>
-    {SKILL_GUIDES.map((guide) => (
-      <GuidePanel key={guide.id} guide={guide} accent="info" />
+    {model.problems.map((guide) => (
+      <GuideSection key={guide.id} guide={guide} />
     ))}
-
+    {model.id === GRAPHICS_ID && (
+      <Accordion disableGutters variant="outlined">
+        <AccordionSummary>fx-CG50 key presses for physics skills</AccordionSummary>
+        <AccordionDetails sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          {SKILL_GUIDES.map((guide) => (
+            <GuideSection key={guide.id} guide={guide} />
+          ))}
+        </AccordionDetails>
+      </Accordion>
+    )}
     <Typography sx={{ color: 'text.secondary', fontSize: 14 }}>
       Key presses follow the{' '}
-      <a href={MANUAL_URL} target="_blank" rel="noreferrer">
-        Casio fx-CG50 Software Version 3.70 User&apos;s Guide
+      <a href={model.manual.url} target="_blank" rel="noreferrer">
+        {model.manual.label}
       </a>
-      . Menus can differ slightly on other software versions.
+      . Menus can differ slightly between software versions.
     </Typography>
-  </HubLayout>
+  </Box>
 );
+
+export const Component = () => {
+  const [modelId, setModelId] = useState(GRAPHICS_ID);
+  const model = CALCULATOR_MODELS.find(({ id }) => id === modelId) ?? CALCULATOR_MODELS[0];
+
+  return (
+    <HubLayout title="Calculator check" eyebrow="Set degrees · reset · common problems" accent="calculator">
+      <title>Calculator check - Physics@Rosmini</title>
+      <Panel accent="secondary" title="After any reset: check the angle">
+        <p>
+          <strong>Look at the top of the screen before you start.</strong> Some calculators go to radians after a reset, depending on the model and its software, so never assume. Physics uses degrees. A quick test: sin 30 should give 0.5.
+        </p>
+      </Panel>
+      <SimTabs label="Calculator model" value={modelId} options={MODEL_OPTIONS} onChange={setModelId}>
+        {model && <ModelCard model={model} />}
+      </SimTabs>
+    </HubLayout>
+  );
+};

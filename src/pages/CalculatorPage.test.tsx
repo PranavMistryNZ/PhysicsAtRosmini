@@ -1,40 +1,52 @@
 import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { RESET_GUIDES, SET_DEGREES, SKILL_GUIDES } from '../calculator/fxcg50Guides';
+import { CALCULATOR_MODELS } from '../calculator/calculatorModels';
+import { SKILL_GUIDES } from '../calculator/fxcg50Guides';
 import { visit } from './pageTestHelpers';
 
-describe('fx-CG50 calculator page', () => {
-  it('warns students to check the angle mode after a reset, before the reset steps', async () => {
+const keysIn = (section: HTMLElement) =>
+  within(section)
+    .getAllByText((_, element) => element?.tagName === 'KBD')
+    .map((key) => key.textContent);
+
+describe('calculator check page', () => {
+  it('warns students to check the angle mode before the model cards', async () => {
     visit('/calculator');
 
     const warning = await screen.findByRole('heading', { name: 'After any reset: check the angle' });
-    const reset = screen.getByRole('heading', { name: 'Reset everything (Initialize All)' });
+    const tabs = screen.getByRole('tablist', { name: 'Calculator model' });
 
-    expect(warning.compareDocumentPosition(reset) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(warning.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it('ends every reset with the confirm key and setting degrees again', () => {
-    for (const guide of RESET_GUIDES) {
-      const last = guide.steps.at(-1);
-
-      expect(last?.keys).toEqual(['F1 (Yes)']);
-      expect(last?.then).toMatch(/set degrees again/);
+  it('gives every model a set degrees guide and at least one reset', () => {
+    for (const model of CALCULATOR_MODELS) {
+      expect(model.setDegrees.steps.length, model.id).toBeGreaterThan(0);
+      expect(model.resets.length, model.id).toBeGreaterThan(0);
     }
   });
 
-  it('shows the degree steps as printed keys in order', async () => {
+  it('shows the fx-CG50 degree steps as printed keys in order', async () => {
     visit('/calculator');
 
-    const panel = (await screen.findByRole('heading', { name: SET_DEGREES.title })).closest('section');
-    const keys = within(panel ?? document.body)
-      .getAllByText((_, element) => element?.tagName === 'KBD')
-      .map((key) => key.textContent);
+    const section = (await screen.findByRole('heading', { name: 'Set degrees' })).closest('section');
 
-    expect(keys).toEqual(['SHIFT', 'MENU (SET UP)', '▼', 'F1 (Deg)', 'EXIT']);
+    expect(keysIn(section ?? document.body)).toEqual(['SHIFT', 'MENU (SET UP)', '▼', 'F1 (Deg)', 'EXIT']);
+  });
+
+  it('swaps the card when another model tab is chosen', async () => {
+    const user = userEvent.setup();
+    visit('/calculator');
+
+    await user.click(await screen.findByRole('tab', { name: 'TI-84 Plus CE' }));
+    const section = screen.getByRole('heading', { name: 'Set degrees' }).closest('section');
+
+    expect(keysIn(section ?? document.body)).toContain('mode');
   });
 
   it('gives every guide a unique anchor so lessons can link to it', () => {
-    const ids = [SET_DEGREES, ...RESET_GUIDES, ...SKILL_GUIDES].map((guide) => guide.id);
+    const ids = [...CALCULATOR_MODELS.flatMap((model) => [model.setDegrees, ...model.resets, ...model.problems]), ...SKILL_GUIDES].map((guide) => guide.id);
 
     expect(new Set(ids).size).toBe(ids.length);
   });
