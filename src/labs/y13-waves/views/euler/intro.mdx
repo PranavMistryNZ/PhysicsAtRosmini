@@ -1,0 +1,70 @@
+## Beyond Level 3 · meeting i, e and π
+
+This topic goes past the NCEA Level 3 exam: nothing here is assessed. It explains where the circles and phasors you use for SHM and waves come from. If you take calculus you may have met $i$ and $e$ already. If not, this page gives you just enough of $i$, $e$ and $\pi$ to read the spiral on the next page.
+
+[Watch: The Most Beautiful Equation in the Universe (STEM in Motion by Gaurav) ↗](https://www.youtube.com/watch?v=LkM1ScyROZE)
+
+<IntroStep title="i: a quarter turn">
+
+Picture the numbers on a line. Multiplying by $-1$ flips $1$ over to $-1$: it turns the number line through half a turn.
+
+Now ask: what could you multiply by **twice** to get that half turn? A quarter turn, done twice. Call that quarter turn $i$. Then
+
+$i \times i = -1$, so $i = \sqrt{-1}$.
+
+Keep multiplying by $i$ and you go round in quarter turns: $1 \to i \to -1 \to -i \to 1$. So $i$ cannot live on the number line. It points **up**, off the line. A number such as $3 + 2i$ is a point on a flat plane: 3 across (the **real** part, Re) and 2 up (the **imaginary** part, Im). This is the **complex plane**.
+
+</IntroStep>
+
+<IntroStep title="e: growth that matches its size">
+
+Put one dollar in a bank that pays 100% interest a year. Paid once, you end with 2 dollars. Paid twice (50% each half year) you end with $1.5^{2} = 2.25$ dollars. Pay it more and more often and the total creeps up towards a limit:
+
+$\left(1 + \dfrac{1}{n}\right)^{n} \to 2.718\ldots = e$
+
+That number $e$ has a special property. The graph of $e^{x}$ rises at exactly its own height: its rate of change equals its value.
+
+$\dfrac{d}{dx}\,e^{x} = e^{x}$, and $\dfrac{d}{dx}\,e^{kx} = k\,e^{kx}$
+
+</IntroStep>
+
+<IntroStep title="π: half a turn, measured round the circle">
+
+You know $\pi$ from circles: every circle's circumference is $\pi$ times its diameter, with $\pi = 3.14159\ldots$. So a circle of radius 1 (the **unit circle**) is $2\pi$ round.
+
+Physicists measure angles by that distance round the unit circle. This is the **radian**: an angle in radians is the arc length divided by the radius, $\theta = \dfrac{s}{r}$.
+
+- A whole turn is $2\pi$ rad (360°).
+- Half a turn is $\pi$ rad (180°).
+- A quarter turn is $\dfrac{\pi}{2}$ rad (90°).
+
+You already use this in SHM and waves: $\omega = 2\pi f$ counts how many radians the phasor turns each second. In $e^{i\theta}$ the angle $\theta$ is always in radians, so $\theta$ is also how far the tip has travelled round the unit circle.
+
+[The video explains how π, i and e meet in one equation ↗](https://www.youtube.com/watch?v=LkM1ScyROZE)
+
+</IntroStep>
+
+<IntroStep title="Put them together: e^(iθ)">
+
+Use the second rule with $k = i$:
+
+$\dfrac{d}{d\theta}\,e^{i\theta} = i\,e^{i\theta}$
+
+Read that like a physicist. If $e^{i\theta}$ is a position on the complex plane, its rate of change is the same arrow, the same length, turned a **quarter turn** ahead. A velocity always at right angles to the position and always the same size is steady motion round a circle. Start at $1$ (when $\theta = 0$) and after turning through an angle $\theta$ you are at
+
+$e^{i\theta} = \cos\theta + i\sin\theta$
+
+This is **Euler's formula**: the real part is $\cos\theta$ and the imaginary part is $\sin\theta$. Half a turn, $\theta = \pi$, lands on $-1$, which gives the famous
+
+$e^{i\pi} + 1 = 0$
+
+</IntroStep>
+
+<ContentCard title="Why a physicist cares">
+
+- In SHM, $x = A\sin\omega t$ is the imaginary part of $A\,e^{i\omega t}$: the shadow of a phasor turning at $\omega$.
+- Its rate of change is $i\omega A\,e^{i\omega t}$: the same phasor, $\omega$ times longer and a quarter turn ahead. That is why velocity leads displacement by $\frac{\pi}{2}$ rad (90°).
+- Turn once more and you get $-\omega^{2}A\,e^{i\omega t}$: half a turn ahead, which is $a = -\omega^{2}x$.
+- Compare with the [3D phasor spiral in the SHM lab](/y13/mechanics/osc/shm), then see both spirals on the next page: <SectionLink to="euler/spiral">The e^(iθ) spiral →</SectionLink>
+
+</ContentCard>

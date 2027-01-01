@@ -2,6 +2,7 @@ import { useRef, useState, type PointerEvent } from 'react';
 import { ControlBar, SelectControl, SliderControl } from '../../../simulation/controls';
 import { arrow, clear } from '../../../simulation/drawing';
 import { fixed } from '../../../simulation/format';
+import { dragOrbit, makeCamera, nearestView, polyline, spot, towardViewer, type Camera, type SceneBox, type Vec3 } from '../../../simulation/orbitScene';
 import { palette } from '../../../simulation/palette';
 import { SimLegend } from '../../../simulation/SimLegend';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
@@ -40,76 +41,8 @@ const PHASORS = [
 ] as const;
 
 type Layers = { readonly velocity: boolean; readonly acceleration: boolean; readonly mass: boolean; readonly shadows: boolean; readonly grid: boolean };
-type Camera = { project: (x: number, y: number, z: number) => readonly [number, number] };
-
-const makeCamera = (run: PhasorRun, width: number, height: number, box: readonly number[]): Camera => {
-  const cy = Math.cos(run.yaw);
-  const sy = Math.sin(run.yaw);
-  const cp = Math.cos(run.pitch);
-  const sp = Math.sin(run.pitch);
-  const [bx0 = 0, bx1 = 0, by0 = 0, by1 = 0, bz0 = 0, bz1 = 0] = box;
-  let x0 = Infinity;
-  let x1 = -Infinity;
-  let y0 = Infinity;
-  let y1 = -Infinity;
-  for (const X of [bx0, bx1])
-    for (const Y of [by0, by1])
-      for (const Z of [bz0, bz1]) {
-        const sx = X * cy + Z * sy;
-        const sz = -X * sy + Z * cy;
-        const sv = Y * cp - sz * sp;
-        x0 = Math.min(x0, sx);
-        x1 = Math.max(x1, sx);
-        y0 = Math.min(y0, sv);
-        y1 = Math.max(y1, sv);
-      }
-  const pad = 26;
-  const padRight = Math.min(88, width * 0.12);
-  const scale = Math.min((width - pad - padRight) / Math.max(x1 - x0, 1e-3), (height - 2 * pad) / Math.max(y1 - y0, 1e-3), height * 0.34);
-  const ox = (width - padRight + pad) / 2 - ((x0 + x1) / 2) * scale;
-  const oy = height / 2 + ((y0 + y1) / 2) * scale;
-
-  return { project: (X, Y, Z) => [ox + (X * cy + Z * sy) * scale, oy - (Y * cp - (-X * sy + Z * cy) * sp) * scale] };
-};
-
-const polyline = (context: CanvasRenderingContext2D, camera: Camera, points: readonly (readonly [number, number, number])[], color: string, width: number, alpha = 1, close = false) => {
-  if (points.length < 2) return;
-
-  context.save();
-  context.globalAlpha = alpha;
-  context.strokeStyle = color;
-  context.lineWidth = width;
-  context.lineJoin = 'round';
-  context.beginPath();
-  points.forEach(([x, y, z], i) => {
-    const [sx, sy] = camera.project(x, y, z);
-    if (i) context.lineTo(sx, sy);
-    else context.moveTo(sx, sy);
-  });
-  if (close) context.closePath();
-  context.stroke();
-  context.restore();
-};
-
-const spot = (context: CanvasRenderingContext2D, camera: Camera, point: readonly [number, number, number], radius: number, color: string, alpha = 1) => {
-  const [sx, sy] = camera.project(...point);
-  context.save();
-  context.globalAlpha = alpha;
-  context.fillStyle = color;
-  context.beginPath();
-  context.arc(sx, sy, radius, 0, TAU);
-  context.fill();
-  context.restore();
-
-  return [sx, sy] as const;
-};
-
-type Vec3 = readonly [number, number, number];
 
 const dot3 = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-
-/** Unit vector from the scene toward the viewer, for the same yaw and pitch makeCamera uses. */
-const towardViewer = ({ yaw, pitch }: PhasorRun): Vec3 => [-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];
 
 const SPRING_TURNS = 9;
 const SPRING_RADIUS = 0.1;
@@ -188,7 +121,7 @@ const draw = ({ context, width, height }: CanvasFrame, p: PhasorParams, run: Pha
   const showsMass = layers.mass && !isTopView;
   const showsWall = layers.shadows && !isTopView;
   const hasFloor = layers.shadows || isTopView;
-  const box = showsMass ?[-WALL, 2.5, -WALL, 2.1, z0 - 2.5, z1 + 0.55] : [-WALL, WALL, -WALL, WALL, z0 - 0.35, z1 + 0.55];
+  const box: SceneBox = showsMass ? [-WALL, 2.5, -WALL, 2.1, z0 - 2.5, z1 + 0.55] : [-WALL, WALL, -WALL, WALL, z0 - 0.35, z1 + 0.55];
   const camera = makeCamera(run, width, height, box);
   const zc = z0 + run.t * SECONDS_LENGTH;
   const th = om * run.t + phaseAtZero(p);
@@ -291,8 +224,6 @@ const readoutLines = (p: PhasorParams, run: PhasorRun) => {
 
 type Gesture = { mode: 'grab' | 'orbit' | undefined; x: number; y: number; moved: number };
 
-const clampTo = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
-
 export const PhasorSim = ({ shared, onShared }: { shared: SharedValues; onShared: (values: SharedValues) => void }) => {
   const [own, setOwn] = useState(DEFAULTS);
   const p: PhasorParams = { ...own, ...shared };
@@ -348,20 +279,16 @@ export const PhasorSim = ({ shared, onShared }: { shared: SharedValues; onShared
       Object.assign(g, { x: event.clientX, y: event.clientY, moved: g.moved + Math.abs(dx) + Math.abs(dy) });
       if (g.moved <= DRAG_THRESHOLD) return;
 
-      const r = run.current;
-      Object.assign(r, { yaw: clampTo(r.yaw + dx * 0.009, -Math.PI, Math.PI), pitch: clampTo(r.pitch + dy * 0.009, -Math.PI / 2, Math.PI / 2), goalYaw: undefined, goalPitch: undefined, view: 'free' });
+      dragOrbit(run.current, dx, dy);
+      run.current.view = 'free';
       setViewName('free');
     }
   };
   const onPointerUp = () => {
     const g = gesture.current;
     if (g.mode === 'orbit' && g.moved >= DRAG_THRESHOLD + 1) {
-      const r = run.current;
-      const near = (Object.entries(VIEWS) as [ViewName, { yaw: number; pitch: number }][])
-        .map(([name, v]) => ({ name, distance: Math.abs(v.yaw - r.yaw) + Math.abs(v.pitch - r.pitch) }))
-        .filter((c) => c.distance < SNAP_DISTANCE)
-        .sort((a, b) => a.distance - b.distance)[0];
-      if (near) choose(near.name);
+      const near = nearestView(run.current, VIEWS, SNAP_DISTANCE);
+      if (near) choose(near);
     }
     g.mode = undefined;
   };

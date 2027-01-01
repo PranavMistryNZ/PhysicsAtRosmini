@@ -1,0 +1,25 @@
+import { EulerSpiralSim } from '../../sims/EulerSpiralSim';
+
+## Beyond Level 3 · the $e^{i\theta}$ spiral
+
+<Note>The orange phasor is $e^{i\theta}$: an arrow of length 1 on the complex plane, turned through $\theta$. Here $\theta$ also runs along the axis out of the plane, so the tip traces a spiral. Its shadow on the back wall is the imaginary part, $\sin\theta$, and its shadow on the floor is the real part, $\cos\theta$. The green spiral is a second phasor a set angle ahead. Drag the picture to turn it, or pick a view.</Note>
+
+<EulerSpiralSim />
+
+<ContentCard title="What to look for">
+
+- **Complex plane view:** looking straight down the $\theta$ axis you only see the phasor going round the unit circle.
+- **Side view:** the spiral becomes the graph of $\sin\theta$. **From above** it becomes $\cos\theta$. One spiral holds both graphs, a quarter turn apart.
+- With the green spiral $90°$ ahead it is $i\,e^{i\theta}$. Its side view is the orange spiral's view from above: $\operatorname{Im}(i\,e^{i\theta}) = \cos\theta$.
+- In SHM terms: if the orange side view is the displacement graph, the green side view has the shape of the velocity graph.
+- Set the green spiral $180°$ ahead and it is $-e^{i\theta}$, always opposite the orange one, like acceleration against displacement in SHM.
+
+</ContentCard>
+
+<IntroStep title="Check yourself">
+
+1. Where is $e^{i\pi/2}$ on the complex plane? _A quarter turn from 1: straight up, at $i$._
+2. What is $e^{2\pi i}$? _A whole turn, back to $1$._
+3. A spiral is $90°$ ahead of $e^{i\theta}$. Why does its sine graph look like the cosine graph of the first? _It is $i\,e^{i\theta} = -\sin\theta + i\cos\theta$, so its imaginary part is $\cos\theta$._
+
+</IntroStep>

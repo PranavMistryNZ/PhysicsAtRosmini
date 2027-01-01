@@ -6,7 +6,7 @@ export type TextAlign = 'left' | 'center' | 'right';
 export type TextBase = 'alphabetic' | 'middle' | 'top' | 'bottom';
 
 /** Letter pairs that are products of single symbols, such as 'mv' for m times v. */
-const PRODUCTS = new Set(['mv', 'mg', 'mr', 'GM', 'Fr', 'kx', 'hf', 'hc','mc', 'Iw', 'Mm', 'IR', 'VI', 'LI', 'BA', 'BvL', 'BIL', 'RC', 'LC', 'QV', 'CV', 'iR', 'ir', 'fL', 'fC']);
+const PRODUCTS = new Set(['mv', 'mg', 'mr', 'GM', 'Fr', 'kx', 'hf', 'hc','mc', 'Iw', 'Mm', 'IR', 'VI', 'LI', 'BA', 'BvL', 'BIL', 'RC', 'LC', 'QV', 'CV', 'iR', 'ir', 'fL', 'fC', 'ie']);
 const GREEK_SYMBOLS = 'ετωφπλθ';
 const SUBSCRIPT_DIGITS = '₀₁₂₃₄₅₆₇₈₉';
 const SUPERSCRIPT_CHARS: Readonly<Record<string, string>> = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '−' };
@@ -43,6 +43,12 @@ export const tokenize = (text: string): Token[] => {
       const run = take(text, index + 1, SUBSCRIPT_RUN);
       tokens.push({ text: symbol(run), font: run.length === 1 && /[A-Za-z]/.test(run) ? 'math' : 'main', position: 'sub' });
       index += run.length + 1;
+      afterNumber = false;
+      afterSpace = false;
+    } else if (char === '^' && next === '{' && text.includes('}', index)) {
+      const close = text.indexOf('}', index);
+      tokens.push({ text: text.slice(index + 2, close), font: 'math', position: 'sup' });
+      index = close + 1;
       afterNumber = false;
       afterSpace = false;
     } else if (SUBSCRIPT_DIGITS.includes(char)) {

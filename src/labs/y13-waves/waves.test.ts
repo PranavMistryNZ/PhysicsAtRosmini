@@ -12,10 +12,11 @@ import { termGroups } from './terms';
 describe('Wave systems menu', () => {
   it('keeps the topic and view ids of the old site, with the exam tabs last on the course map', () => {
     expect(lab.topics.map((topic) => [topic.id, topic.views.map((view) => view.id)])).toEqual([
-      ['map', ['scope', 'formulas', 'terms', 'skills', 'challenge', 'explain', 'exam']],
+      ['map', ['scope', 'formulas', 'terms', 'skills', 'challenge', 'explain', 'exam', 'worksheet']],
       ['em', ['basics', 'intro', 'interference', 'grating', 'multi', 'sound', 'clinic', 'check', 'problems']],
       ['standing', ['reflection', 'harmonics', 'resonance', 'beats', 'check', 'problems']],
       ['doppler', ['intro', 'simulation', 'graph', 'clinic', 'check', 'problems', 'beyond']],
+      ['euler', ['intro', 'spiral']],
     ]);
   });
 });

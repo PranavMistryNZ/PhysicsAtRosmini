@@ -37,7 +37,7 @@ export const frequencyOf = (kind: Resonator, length: number, speed: number, harm
 
 const ORDINAL_WORDS = ['Zero', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth'];
 
-const ordinalShort = (n: number) => {
+export const ordinalShort = (n: number) => {
   const lastTwo = n % 100;
   if (lastTwo >= 11 && lastTwo <= 13) return `${n}th`;
 

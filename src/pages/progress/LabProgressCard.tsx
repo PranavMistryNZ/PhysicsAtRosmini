@@ -4,11 +4,10 @@ import Link from '@mui/material/Link';
 import { Link as RouterLink } from 'react-router';
 import { labPath, yearName, type LabMeta } from '../../labs/catalog';
 import { formatDate } from '../../progress/report';
+import { shortQuizName } from '../../progress/reviseNext';
 import { isStarted, type LabSummary } from '../../progress/summary';
 import { LabCardFrame } from '../LabCardFrame';
 import { RatingBar } from '../RatingBar';
-
-const QUICK_CHECK_SUFFIX = / quick check$/;
 
 const smallSx = { fontSize: 12.5, color: 'text.secondary' };
 
@@ -27,7 +26,7 @@ const practiceLines = (summary: LabSummary): string[] => {
   const lines: string[] = [];
   const lastExam = summary.exams.at(-1);
 
-  if (summary.quiz.length) lines.push(`Quiz bests: ${summary.quiz.map(([name, best, outOf]) => `${name.replace(QUICK_CHECK_SUFFIX, '')} ${best}/${outOf}`).join(' · ')}`);
+  if (summary.quiz.length) lines.push(`Quiz bests: ${summary.quiz.map(([name, best, outOf]) => `${shortQuizName(name)} ${best}/${outOf}`).join(' · ')}`);
   if (lastExam) lines.push(`Last exam set (${lastExam.d}): ${lastExam.g.join(', ')}`);
   if (summary.ceo) lines.push(`CEO answers built: ${summary.ceo[0]}`);
 
