@@ -29,6 +29,7 @@ const lab: LabDefinition = {
       view('check', 'Quick Check', lazy(() => import('./views/dc/check.mdx'))),
       view('problems', 'Problems', lazy(() => import('./views/dc/problems.mdx'))),
       view('apps', 'Applications', lazy(() => import('./views/dc/apps.mdx'))),
+      view('worksheet', 'Worksheet', lazy(() => import('./views/dc/worksheet.mdx'))),
     ]),
     topic('cap', 'Capacitors', 'Capacitors', { dark: '#ff9eb5', light: '#a8325a' }, [
       view('intro', 'Introduction', lazy(() => import('./views/cap/intro.mdx'))),
@@ -38,6 +39,7 @@ const lab: LabDefinition = {
       view('check', 'Quick Check', lazy(() => import('./views/cap/check.mdx'))),
       view('problems', 'Problems', lazy(() => import('./views/cap/problems.mdx'))),
       view('apps', 'Applications', lazy(() => import('./views/cap/apps.mdx'))),
+      view('worksheet', 'Worksheet', lazy(() => import('./views/cap/worksheet.mdx'))),
     ]),
     topic('ind', 'Inductors', 'Inductors', { dark: '#78d9f7', light: '#006987' }, [
       view('flux', 'Flux & Faraday', lazy(() => import('./views/ind/flux.mdx'))),
@@ -53,6 +55,7 @@ const lab: LabDefinition = {
       view('check', 'Quick Check', lazy(() => import('./views/ind/check.mdx'))),
       view('problems', 'Problems', lazy(() => import('./views/ind/problems.mdx'))),
       view('apps', 'Applications', lazy(() => import('./views/ind/apps.mdx'))),
+      view('worksheet', 'Worksheet', lazy(() => import('./views/ind/worksheet.mdx'))),
     ]),
     topic('ac', 'AC circuits', 'AC circuits', { dark: '#ff8a7a', light: '#b3261e' }, [
       view('intro', 'Introduction', lazy(() => import('./views/ac/intro.mdx'))),
@@ -62,6 +65,7 @@ const lab: LabDefinition = {
       view('check', 'Quick Check', lazy(() => import('./views/ac/check.mdx'))),
       view('problems', 'Problems', lazy(() => import('./views/ac/problems.mdx'))),
       view('apps', 'Applications', lazy(() => import('./views/ac/apps.mdx'))),
+      view('worksheet', 'Worksheet', lazy(() => import('./views/ac/worksheet.mdx'))),
     ]),
   ],
   snapshot,
