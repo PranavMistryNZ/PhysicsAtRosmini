@@ -11,6 +11,14 @@ import { routes } from './router';
 
 const lab = labMeta('y13modern');
 
+// jsdom applies the rules inside every media query, so it always sees the field behind the short screen icon until that is clicked.
+const openSearchBox = async () => {
+  const icon = await screen.findByRole('button', { name: 'Open search' }).catch(() => undefined);
+  if (icon) await userEvent.click(icon);
+
+  return screen.findByRole('searchbox', { name: 'Search this lab' });
+};
+
 const openLab = (load: () => Promise<{ default: LabDefinition }>) => {
   Object.assign(lab, { load });
 };
@@ -174,11 +182,11 @@ describe('moving to another lab', () => {
     openLab(async () => ({ default: labWith('alpha lesson') }));
     Object.assign(otherLab, { load: async () => ({ default: labWith('beta lesson') }) });
     const router = visit('/y13/modern/first/intro');
-    await userEvent.type(await screen.findByRole('searchbox', { name: 'Search this lab' }), 'lesson');
+    await userEvent.type(await openSearchBox(), 'lesson');
     await screen.findByRole('link', { name: 'First topic: 0.1 Intro' });
 
     await act(() => router.navigate('/y13/mechanics/first/intro'));
-    await userEvent.type(await screen.findByRole('searchbox', { name: 'Search this lab' }), 'beta');
+    await userEvent.type(await openSearchBox(), 'beta');
 
     expect(await screen.findByRole('link', { name: 'First topic: 0.1 Intro' })).toHaveAttribute('href', '/y13/mechanics/first/intro');
   });

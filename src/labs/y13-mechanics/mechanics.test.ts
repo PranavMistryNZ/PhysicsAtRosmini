@@ -11,11 +11,11 @@ import { SCOPE_KEY, snapshot } from './storage';
 describe('Mechanical systems menu', () => {
   it('keeps the topic and view ids of the old site, with the exam tabs last on the course map', () => {
     expect(lab.topics.map((topic) => [topic.id, topic.views.map((view) => view.id)])).toEqual([
-      ['map', ['scope', 'formulas', 'terms', 'skills', 'explain', 'exam']],
-      ['trans', ['intro', 'collide', 'check', 'problems', 'apps', 'com']],
-      ['circ', ['intro', 'loop', 'bank', 'orbit', 'check', 'problems', 'apps', 'cone', 'rise']],
-      ['rot', ['intro', 'torque', 'spin', 'roll', 'check', 'problems', 'apps', 'jump']],
-      ['osc', ['intro', 'shm', 'period', 'check', 'problems', 'apps', 'springs', 'res', 'damp']],
+      ['map', ['scope', 'formulas', 'terms', 'skills', 'explain', 'exam', 'worksheet']],
+      ['trans', ['intro', 'collide', 'check', 'problems', 'apps', 'com', 'worksheet']],
+      ['circ', ['intro', 'loop', 'bank', 'orbit', 'check', 'problems', 'apps', 'cone', 'rise', 'worksheet']],
+      ['rot', ['intro', 'torque', 'spin', 'roll', 'check', 'problems', 'apps', 'jump', 'worksheet']],
+      ['osc', ['intro', 'shm', 'period', 'check', 'problems', 'apps', 'springs', 'res', 'damp', 'worksheet']],
     ]);
   });
 });

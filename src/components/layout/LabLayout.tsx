@@ -14,7 +14,7 @@ import { LabSearch } from './LabSearch';
 import { LabTabs } from './LabTabs';
 import { NextViewLink } from './NextViewLink';
 import { SiteFooter } from './SiteFooter';
-import { FRAME_COLUMN_GAP, PHONE_CORNER_WIDTH, RAIL_WIDTH } from './railStyles';
+import { FRAME_COLUMN_GAP, PHONE_CORNER_WIDTH, RAIL_WIDTH, shortScreen } from './railStyles';
 import { topicVars } from './topicVars';
 
 export type LabLayoutProps = {
@@ -36,7 +36,7 @@ export const LabLayout = ({ lab, definition, topic, view }: LabLayoutProps) => {
   return (
     <LabPathContext value={path}>
       <title>{`${view.title} - ${lab.title} - Physics@Rosmini`}</title>
-      <Box sx={(theme) => ({ ...topicVars(theme, topic.color), p: '16px', [theme.breakpoints.down('md')]: { p: '10px' } })}>
+      <Box sx={(theme) => ({ ...topicVars(theme, topic.color), p: '16px', [shortScreen(theme)]: { p: '8px' }, [theme.breakpoints.down('md')]: { p: '10px' } })}>
         <Box
           sx={(theme) => ({
             display: 'grid',
@@ -49,7 +49,7 @@ export const LabLayout = ({ lab, definition, topic, view }: LabLayoutProps) => {
           <HomeCorner color="var(--topic)" contrast="var(--topic-contrast)" />
           <LabHeader eyebrow={definition.eyebrow} title={lab.title} details={[lab.standard, ...definition.details]} />
           <LabRail labPath={path} label={`${lab.title} topics`} topics={definition.topics} activeTopicId={topic.id} />
-          <Box sx={(theme) => ({ gridColumn: 2, gridRow: 2, minWidth: 0, [theme.breakpoints.down('md')]: { display: 'contents' } })}>
+          <Box sx={(theme) => ({ gridColumn: 2, gridRow: 2, minWidth: 0, [shortScreen(theme)]: { position: 'relative' }, [theme.breakpoints.down('md')]: { display: 'contents' } })}>
             <LabTabs topicPath={`${path}/${topic.id}`} label={`${topic.title} views`} topics={definition.topics} topic={topic} activeViewId={view.id} />
             <LabSearch labPath={path} definition={definition} />
             <Box
@@ -60,6 +60,7 @@ export const LabLayout = ({ lab, definition, topic, view }: LabLayoutProps) => {
                 borderColor: 'divider',
                 borderRadius: 1,
                 p: '18px',
+                [shortScreen(theme)]: { p: '12px' },
                 [theme.breakpoints.down('md')]: { gridColumn: '1 / -1', p: '12px' },
               })}
             >

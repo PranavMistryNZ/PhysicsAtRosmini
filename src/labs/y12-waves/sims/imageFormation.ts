@@ -9,15 +9,12 @@ export type BenchKind = {
   readonly label: string;
 };
 
-export const MIRROR_KINDS: readonly BenchKind[] = [
-  { id: 'concave', isMirror: true, sign: 1, label: 'Concave mirror' },
-  { id: 'convex', isMirror: true, sign: -1, label: 'Convex mirror' },
-];
+export const CONCAVE_MIRROR: BenchKind = { id: 'concave', isMirror: true, sign: 1, label: 'Concave mirror' };
+export const CONVERGING_LENS: BenchKind = { id: 'converging', isMirror: false, sign: 1, label: 'Converging lens' };
 
-export const LENS_KINDS: readonly BenchKind[] = [
-  { id: 'converging', isMirror: false, sign: 1, label: 'Converging lens' },
-  { id: 'diverging', isMirror: false, sign: -1, label: 'Diverging lens' },
-];
+export const MIRROR_KINDS: readonly BenchKind[] = [CONCAVE_MIRROR, { id: 'convex', isMirror: true, sign: -1, label: 'Convex mirror' }];
+
+export const LENS_KINDS: readonly BenchKind[] = [CONVERGING_LENS, { id: 'diverging', isMirror: false, sign: -1, label: 'Diverging lens' }];
 
 export type BenchControls = { readonly objectDistance: number; readonly focalLength: number; readonly objectHeight: number };
 

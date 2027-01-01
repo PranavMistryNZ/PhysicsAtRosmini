@@ -1,5 +1,6 @@
 import { styled } from '@mui/material/styles';
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ComponentProps } from 'react';
+import { FullScreenButton } from './FullScreenButton';
 import { palette } from './palette';
 
 export type CanvasFrame = {
@@ -50,6 +51,19 @@ const Frame = styled('div', { shouldForwardProp: (prop) => prop !== 'canvasHeigh
     ...('aspectRatio' in canvasHeight
       ? { aspectRatio: canvasHeight.aspectRatio }
       : { height: canvasHeight.wide, [`@container (width < ${NARROW_WIDTH_PX}px)`]: { height: canvasHeight.narrow } }),
+  },
+  // Full screen: the frame takes the height the controls leave, and the canvas fills the frame (or keeps its ratio inside it).
+  '*:fullscreen > &': {
+    containerType: 'size',
+    flex: '1 1 0',
+    minHeight: '40vh',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    '& canvas':
+      'aspectRatio' in canvasHeight
+        ? { width: `min(100cqw, calc(100cqh * ${canvasHeight.aspectRatio}))`, height: 'auto' }
+        : { height: '100cqh' },
   },
 }));
 
@@ -188,6 +202,7 @@ export const SimulationCanvas = ({ label, height, onDraw, onAdvance, onReadout, 
   return (
     <Frame ref={frameRef} canvasHeight={height}>
       <canvas ref={canvasRef} role="img" aria-label={label} style={isDraggable ? { touchAction: 'none' } : undefined} {...pointerHandlers} />
+      <FullScreenButton frameRef={frameRef} />
     </Frame>
   );
 };

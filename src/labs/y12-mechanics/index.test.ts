@@ -7,11 +7,11 @@ describe('Y12 Mechanics lab definition', () => {
     const ids = definition.topics.map((topic) => [topic.id, topic.views.map((view) => view.id)]);
 
     expect(ids).toEqual([
-      ['map', ['summary', 'formulas', 'terms', 'rearrange', 'skills', 'challenge', 'explain', 'exam']],
-      ['launch', ['vectors', 'intro', 'graphs', 'vertical', 'stopping', 'projectiles', 'practice']],
-      ['thrust', ['intro', 'forces', 'torque', 'springs', 'practicals', 'practice']],
-      ['orbit', ['intro', 'lab', 'derive', 'practical', 'practice']],
-      ['dock', ['intro', 'collide', 'energy', 'practice']],
+      ['map', ['summary', 'formulas', 'terms', 'rearrange', 'skills', 'challenge', 'explain', 'exam', 'worksheet']],
+      ['launch', ['vectors', 'intro', 'graphs', 'vertical', 'stopping', 'projectiles', 'practice', 'worksheet']],
+      ['thrust', ['intro', 'forces', 'torque', 'springs', 'practicals', 'practice', 'worksheet']],
+      ['orbit', ['intro', 'lab', 'derive', 'practical', 'practice', 'worksheet']],
+      ['dock', ['intro', 'collide', 'energy', 'practice', 'worksheet']],
     ]);
   });
 

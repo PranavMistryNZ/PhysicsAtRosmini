@@ -14,6 +14,7 @@ const Rearrange = lazy(() => import('./views/map/rearrange.mdx'));
 const Challenge = lazy(() => import('./views/map/challenge.mdx'));
 const Explain = lazy(() => import('./views/map/explain.mdx'));
 const Exam = lazy(() => import('./views/map/exam.mdx'));
+const Worksheet = lazy(() => import('./views/map/worksheet.mdx'));
 
 const WaveIntro = lazy(() => import('./views/wave/intro.mdx'));
 const WaveMachine = lazy(() => import('./views/wave/machine.mdx'));
@@ -24,11 +25,13 @@ const WavePulses = lazy(() => import('./views/wave/pulses.mdx'));
 const WaveStanding = lazy(() => import('./views/wave/standing.mdx'));
 const WaveCheck = lazy(() => import('./views/wave/check.mdx'));
 const WaveProblems = lazy(() => import('./views/wave/problems.mdx'));
+const WaveWorksheet = lazy(() => import('./views/wave/worksheet.mdx'));
 
 const MirrorIntro = lazy(() => import('./views/mirror/intro.mdx'));
 const MirrorBench = lazy(() => import('./views/mirror/bench.mdx'));
 const MirrorCheck = lazy(() => import('./views/mirror/check.mdx'));
 const MirrorProblems = lazy(() => import('./views/mirror/problems.mdx'));
+const MirrorWorksheet = lazy(() => import('./views/mirror/worksheet.mdx'));
 
 const RefrIntro = lazy(() => import('./views/refr/intro.mdx'));
 const RefrSnell = lazy(() => import('./views/refr/snell.mdx'));
@@ -37,6 +40,7 @@ const RefrDraw = lazy(() => import('./views/refr/draw.mdx'));
 const RefrDispersion = lazy(() => import('./views/refr/dispersion.mdx'));
 const RefrCheck = lazy(() => import('./views/refr/check.mdx'));
 const RefrProblems = lazy(() => import('./views/refr/problems.mdx'));
+const RefrWorksheet = lazy(() => import('./views/refr/worksheet.mdx'));
 
 const definition: LabDefinition = {
   eyebrow: 'Physics Level 2',
@@ -57,6 +61,7 @@ const definition: LabDefinition = {
         { id: 'challenge', title: 'Mixed challenge', Content: Challenge },
         { id: 'explain', title: 'Answer practice', Content: Explain },
         { id: 'exam', title: 'Exam set', Content: Exam },
+        { id: 'worksheet', title: 'Worksheets', Content: Worksheet },
       ],
     },
     {
@@ -74,6 +79,7 @@ const definition: LabDefinition = {
         { id: 'standing', title: 'Standing waves lab', Content: WaveStanding },
         { id: 'check', title: 'Quick check', Content: WaveCheck },
         { id: 'problems', title: 'Problems', Content: WaveProblems },
+        { id: 'worksheet', title: 'Worksheet', Content: WaveWorksheet },
       ],
     },
     {
@@ -86,6 +92,7 @@ const definition: LabDefinition = {
         { id: 'bench', title: 'Mirror lab', Content: MirrorBench },
         { id: 'check', title: 'Quick check', Content: MirrorCheck },
         { id: 'problems', title: 'Problems', Content: MirrorProblems },
+        { id: 'worksheet', title: 'Worksheet', Content: MirrorWorksheet },
       ],
     },
     {
@@ -101,6 +108,7 @@ const definition: LabDefinition = {
         { id: 'dispersion', title: 'Dispersion prism lab', Content: RefrDispersion },
         { id: 'check', title: 'Quick check', Content: RefrCheck },
         { id: 'problems', title: 'Problems', Content: RefrProblems },
+        { id: 'worksheet', title: 'Worksheet', Content: RefrWorksheet },
       ],
     },
   ],

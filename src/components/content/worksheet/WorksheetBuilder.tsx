@@ -5,7 +5,9 @@ import Typography from '@mui/material/Typography';
 import { useState } from 'react';
 import { Level } from '../ExamQuestion';
 import { MathText } from '../MathText';
-import { makeWorksheet, type WorksheetQuestion, type WorksheetTemplate } from './worksheet';
+import crestUrl from '../../layout/rosmini-crest.svg';
+import nameUrl from '../../layout/rosmini-name.svg';
+import { makeWorksheet, type WorksheetArea, type WorksheetQuestion } from './worksheet';
 
 const SHEET_ID = 'worksheet';
 const NUMBER_WORDS = ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'];
@@ -14,6 +16,7 @@ const LINE_HEIGHT_PX = 30;
 const PAPER = '#fff';
 const INK = '#000';
 const RULE = '#9a9a9a';
+const LOGO_HEIGHT_PX = 56;
 
 /** While this page is open, printing shows only the worksheet. */
 const PRINT_ONLY_SHEET = (
@@ -85,7 +88,7 @@ export type WorksheetBuilderProps = {
   /** For example 'Level 3 Physics · AS91523 · Demonstrate understanding of wave systems'. */
   readonly heading: string;
   /** Each topic gives one question, made by one of its templates. */
-  readonly topics: readonly (readonly [WorksheetTemplate, ...WorksheetTemplate[]])[];
+  readonly topics: readonly WorksheetArea[];
 };
 
 /** A printable exam-style worksheet with fresh numbers and diagrams each time, and its answers on request. */
@@ -113,10 +116,18 @@ export const WorksheetBuilder = ({ heading, topics }: WorksheetBuilderProps) => 
         </Button>
       </Box>
       <Box id={SHEET_ID} sx={{ p: { xs: 2, sm: 4 }, bgcolor: PAPER, color: INK, border: 1, borderColor: 'divider', borderRadius: 1, '@media print': { p: 0, border: 'none' } }}>
-        <Typography component="h2" sx={{ m: 0, fontSize: 18, fontWeight: 800 }}>
-          {heading}
-        </Typography>
-        <Typography sx={{ mt: 0.5 }}>Practice worksheet · Physics@Rosmini</Typography>
+        <Box sx={{ display: 'flex', gap: 2, alignItems: 'flex-start', justifyContent: 'space-between' }}>
+          <Box>
+            <Typography component="h2" sx={{ m: 0, fontSize: 18, fontWeight: 800 }}>
+              {heading}
+            </Typography>
+            <Typography sx={{ mt: 0.5 }}>Practice worksheet · Physics@Rosmini</Typography>
+          </Box>
+          <Box sx={{ display: 'flex', flexShrink: 0, gap: 1, height: LOGO_HEIGHT_PX, '& img': { display: 'block', height: '100%', width: 'auto' } }}>
+            <img src={crestUrl} alt="Rosmini College" />
+            <img src={nameUrl} alt="" />
+          </Box>
+        </Box>
         <Box sx={{ display: 'flex', gap: 2, mt: 2, alignItems: 'flex-end' }}>
           <span>Name:</span>
           <Box sx={{ flex: 1, borderBottom: `1px solid ${INK}` }} />

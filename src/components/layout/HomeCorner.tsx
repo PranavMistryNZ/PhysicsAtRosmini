@@ -1,6 +1,6 @@
 import Box from '@mui/material/Box';
 import { Link as RouterLink, useLocation } from 'react-router';
-import { PHONE_CORNER_WIDTH, RAIL_CORNER_HEIGHT, tabTextSx } from './railStyles';
+import { PHONE_CORNER_WIDTH, RAIL_CORNER_HEIGHT, SHORT_CORNER_HEIGHT, shortScreen, tabTextSx } from './railStyles';
 
 const ICON_STROKE_WIDTH = 1.75;
 
@@ -47,6 +47,7 @@ export const HomeCorner = ({ color, contrast }: HomeCornerProps) => {
           textTransform: 'uppercase',
           displayPrint: 'none',
           transition: 'filter .15s',
+          [shortScreen(theme)]: { height: SHORT_CORNER_HEIGHT, p: '6px 12px', flexDirection: 'row', alignItems: 'center', borderRadius: '30px 0 0 0' },
           '&:hover': { filter: 'brightness(1.12)' },
           '&:focus-visible': { outline: '3px solid', outlineColor: 'text.primary', outlineOffset: -6 },
           [theme.breakpoints.down('md')]: {

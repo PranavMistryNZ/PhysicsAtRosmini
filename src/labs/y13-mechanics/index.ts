@@ -20,6 +20,7 @@ const lab: LabDefinition = {
       view('skills', "Exam Skills", lazy(() => import('./views/map/skills.mdx'))),
       view('explain', 'Answer Practice', lazy(() => import('./views/map/explain.mdx'))),
       view('exam', 'Exam Set', lazy(() => import('./views/map/exam.mdx'))),
+      view('worksheet', 'Worksheets', lazy(() => import('./views/map/worksheet.mdx'))),
     ]),
     topic('trans', "TRANSLATIONAL MOTION", "Translational motion", { dark: '#8fd694', light: '#2d7a37' }, [
       view('intro', "Introduction", lazy(() => import('./views/trans/intro.mdx'))),
@@ -28,6 +29,7 @@ const lab: LabDefinition = {
       view('problems', "Problems", lazy(() => import('./views/trans/problems.mdx'))),
       view('apps', "Applications", lazy(() => import('./views/trans/apps.mdx'))),
       view('com', "Centre of Mass", lazy(() => import('./views/trans/com.mdx'))),
+      view('worksheet', 'Worksheet', lazy(() => import('./views/trans/worksheet.mdx'))),
     ]),
     topic('circ', "CIRCULAR MOTION & GRAVITY", "Circular motion & gravity", { dark: '#f0a66a', light: '#9a4d00' }, [
       view('intro', "Introduction", lazy(() => import('./views/circ/intro.mdx'))),
@@ -39,6 +41,7 @@ const lab: LabDefinition = {
       view('apps', "Applications", lazy(() => import('./views/circ/apps.mdx'))),
       view('cone', "Conical Pendulum", lazy(() => import('./views/circ/cone.mdx'))),
       view('rise', "Rises & Dips", lazy(() => import('./views/circ/rise.mdx'))),
+      view('worksheet', 'Worksheet', lazy(() => import('./views/circ/worksheet.mdx'))),
     ]),
     topic('rot', "ROTATING SYSTEMS", "Rotating systems", { dark: '#78d9f7', light: '#006987' }, [
       view('intro', "Introduction", lazy(() => import('./views/rot/intro.mdx'))),
@@ -49,6 +52,7 @@ const lab: LabDefinition = {
       view('problems', "Problems", lazy(() => import('./views/rot/problems.mdx'))),
       view('apps', "Applications", lazy(() => import('./views/rot/apps.mdx'))),
       view('jump', "Space Station Lab", lazy(() => import('./views/rot/jump.mdx'))),
+      view('worksheet', 'Worksheet', lazy(() => import('./views/rot/worksheet.mdx'))),
     ]),
     topic('osc', "OSCILLATING SYSTEMS", "Oscillating systems", { dark: '#c5a2ff', light: '#68409a' }, [
       view('intro', "Introduction", lazy(() => import('./views/osc/intro.mdx'))),
@@ -60,6 +64,7 @@ const lab: LabDefinition = {
       view('springs', "Spring Combinations", lazy(() => import('./views/osc/springs.mdx'))),
       view('res', "Resonance Lab", lazy(() => import('./views/osc/res.mdx'))),
       view('damp', "Damping Lab", lazy(() => import('./views/osc/damp.mdx'))),
+      view('worksheet', 'Worksheet', lazy(() => import('./views/osc/worksheet.mdx'))),
     ]),
   ],
   snapshot,

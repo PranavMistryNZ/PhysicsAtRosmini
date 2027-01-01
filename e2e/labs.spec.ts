@@ -4,6 +4,7 @@ import { expect, test } from './fixtures';
 
 const LAB_TIMEOUT_MS = 240_000;
 const CLICK_TIMEOUT_MS = 2_000;
+const NOT_FULL_SCREEN = ':not([aria-label="Full screen"])';
 
 /** Labs with so many views and controls that trying them all needs more time. */
 const LARGE_LAB_TIMEOUT_MS: Readonly<Record<string, number>> = { '/y12/mechanics': 480_000 };
@@ -57,7 +58,8 @@ const tryControls = async (main: Locator) => {
   }
 
   // Pressing a button can add or remove others, so each one is looked up again.
-  const buttons = main.getByRole('button');
+  // Full screen would cover every later button; projector.spec.ts tests it.
+  const buttons = main.getByRole('button').and(main.locator(NOT_FULL_SCREEN));
   for (let index = 0; index < (await buttons.count()); index++) {
     const button = buttons.nth(index);
     if ((await button.isVisible()) && (await button.isEnabled())) await button.click({ timeout: CLICK_TIMEOUT_MS });
