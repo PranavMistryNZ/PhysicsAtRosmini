@@ -97,7 +97,7 @@ const RESISTOR_X = 110;
 const ROD_X = 330;
 const ROD_OVERHANG = 10;
 const ROD_FIELD_XS = [170, 240, 410, 480] as const;
-const ROD_FIELD_YS = [100, 160] as const;
+const ROD_FIELD_YS = [90, 170] as const;
 const ROD_MIDDLE_Y = (RAIL_TOP_Y + RAIL_BOTTOM_Y) / 2;
 
 type RodFigureProps = { readonly isFieldIntoPage: boolean; readonly isPushedRight: boolean; readonly fieldT: number; readonly speed: number; readonly lengthM: number; readonly ohms: number };
@@ -120,7 +120,7 @@ const RodFigure = ({ isFieldIntoPage, isPushedRight, fieldT, speed, lengthM, ohm
       <Label x={RESISTOR_X} y={RAIL_TOP_Y - 20}>{`R = ${ohms} Ω`}</Label>
       <line x1={ROD_X} y1={RAIL_TOP_Y - ROD_OVERHANG} x2={ROD_X} y2={RAIL_BOTTOM_Y + ROD_OVERHANG} stroke="currentColor" strokeWidth={5} />
       <Arrow from={[ROD_X + sign * 10, ROD_MIDDLE_Y]} to={[ROD_X + sign * (10 + ARROW_LENGTH), ROD_MIDDLE_Y]} />
-      <Label x={ROD_X + sign * 45} y={ROD_MIDDLE_Y + 20}>{`v = ${speed} m s⁻¹`}</Label>
+      <Label x={ROD_X + sign * 45} y={ROD_MIDDLE_Y + 22}>{`v = ${speed} m s⁻¹`}</Label>
       <Measure from={[measureX, RAIL_TOP_Y]} to={[measureX, RAIL_BOTTOM_Y]} label={`L = ${lengthM} m`} side={measureSide} />
       <Label x={RAIL_RIGHT_X} y={RAIL_TOP_Y - 30} anchor="end">{`B = ${fieldT} T`}</Label>
     </Diagram>
