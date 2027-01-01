@@ -1,9 +1,9 @@
-import { pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
+import { oneQuestionEach, pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
 import { texNumber } from '../../../simulation/texNumber';
 import { batteryReadings, parallelResistance } from '../sims/batteryMaths';
 import { solveCircuit } from '../sims/kirchhoffMaths';
 import { LampsFigure, MeterFigure, NetworkFigure, TwoCellFigure } from './dcFigures';
-import { eachQuestion } from './eachQuestion';
+
 
 const EMFS_VOLT = [6, 9, 12] as const;
 const INTERNAL_OHMS = [0.5, 1, 2] as const;
@@ -187,4 +187,4 @@ const lampsInParallel: WorksheetTemplate = (random) => {
 };
 
 export const dcTopicTemplates = [internalFromReadings, seriesParallel, twoCellBranches, lampsInParallel] as const;
-export const dcTopicQuestions = eachQuestion(dcTopicTemplates);
+export const dcTopicQuestions = oneQuestionEach(dcTopicTemplates);

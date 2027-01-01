@@ -1,8 +1,8 @@
-import { pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
+import { oneQuestionEach, pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
 import { texNumber } from '../../../simulation/texNumber';
 import { lcrAt, resonantHertz, SUPPLY_VOLTS, type LcrParts } from '../sims/acMaths';
 import { acTemplates } from './acTemplates';
-import { eachQuestion } from './eachQuestion';
+
 import { LoopFigure } from './LoopFigure';
 
 const RC_RESISTANCES_OHM = [100, 200, 500] as const;
@@ -129,4 +129,4 @@ const radioTuner: WorksheetTemplate = (random) => {
 };
 
 export const acTopicTemplates = [...acTemplates, seriesRc, radioTuner] as const;
-export const acTopicQuestions = eachQuestion(acTopicTemplates);
+export const acTopicQuestions = oneQuestionEach(acTopicTemplates);

@@ -1,8 +1,8 @@
 import { Arrow, Diagram, Label } from '../../../components/content/worksheet/Diagram';
-import { pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
-import { CoilHorizontal, COIL_EDGE, RESISTOR_EDGE, ResistorHorizontal, Wire } from '../../../components/content/worksheet/circuitParts';
+import { oneQuestionEach, pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
+import { RESISTOR_EDGE, ResistorHorizontal, Wire } from '../../../components/content/worksheet/circuitParts';
 import { texNumber } from '../../../simulation/texNumber';
-import { eachQuestion } from './eachQuestion';
+
 import { inductorTemplates } from './inductorTemplates';
 import { LoopFigure } from './LoopFigure';
 import { backEmf, inductorCurrent, maxCurrent, timeConstant, type LrParts, type LrPhase } from '../sims/lrMaths';
@@ -79,14 +79,19 @@ const MAGNET_LEFT = 60;
 const MAGNET_RIGHT = 140;
 const MAGNET_TOP = 58;
 const MAGNET_HEIGHT = 24;
-const COIL_X = 220;
-const COIL_Y = 70;
+const COIL_X = 222;
+const COIL_Y = (MAGNET_TOP + MAGNET_TOP + MAGNET_HEIGHT) / 2;
+const COIL_LOOPS = 8;
+const LOOP_SPACING = 12;
+const LOOP_HALF_WIDTH = 4;
+const LOOP_HALF_HEIGHT = 16;
+const COIL_FIRST_X = COIL_X - ((COIL_LOOPS - 1) * LOOP_SPACING) / 2;
+const COIL_LAST_X = COIL_X + ((COIL_LOOPS - 1) * LOOP_SPACING) / 2;
 const LOOP_BOTTOM = 160;
-const RIGHT_LEAD_X = 304;
-const RESISTOR_X = 256;
+const loopCentres = Array.from({ length: COIL_LOOPS }, (_, index) => COIL_FIRST_X + index * LOOP_SPACING);
 
 const MagnetFigure = ({ turns, ohms }: { readonly turns: number; readonly ohms: number }) => (
-  <Diagram width={440} height={200} label={`A bar magnet pushed north pole first towards a coil of ${turns} turns that is joined to a ${ohms} ohm resistor.`}>
+  <Diagram width={440} height={200} label={`A bar magnet pushed north pole first along the axis of a solenoid coil of ${turns} turns that is joined to a ${ohms} ohm resistor.`}>
     <rect x={MAGNET_LEFT} y={MAGNET_TOP} width={MAGNET_RIGHT - MAGNET_LEFT} height={MAGNET_HEIGHT} fill="none" stroke="currentColor" strokeWidth={1.6} />
     <line x1={(MAGNET_LEFT + MAGNET_RIGHT) / 2} y1={MAGNET_TOP} x2={(MAGNET_LEFT + MAGNET_RIGHT) / 2} y2={MAGNET_TOP + MAGNET_HEIGHT} stroke="currentColor" strokeWidth={1.6} />
     <Label x={MAGNET_LEFT + 20} y={MAGNET_TOP - 8}>
@@ -99,14 +104,16 @@ const MagnetFigure = ({ turns, ohms }: { readonly turns: number; readonly ohms: 
     <Label x={(MAGNET_LEFT + MAGNET_RIGHT) / 2} y={122}>
       magnet pushed in
     </Label>
-    <CoilHorizontal x={COIL_X} y={COIL_Y} />
-    <Label x={COIL_X} y={COIL_Y - 25}>
+    {loopCentres.map((x) => (
+      <ellipse key={x} cx={x} cy={COIL_Y} rx={LOOP_HALF_WIDTH} ry={LOOP_HALF_HEIGHT} fill="none" stroke="currentColor" strokeWidth={1.6} />
+    ))}
+    <Label x={COIL_X} y={COIL_Y - LOOP_HALF_HEIGHT - 10}>
       {`${turns} turns`}
     </Label>
-    <Wire points={[[COIL_X - COIL_EDGE, COIL_Y], [COIL_X - COIL_EDGE, LOOP_BOTTOM], [RESISTOR_X - RESISTOR_EDGE, LOOP_BOTTOM]]} />
-    <Wire points={[[RESISTOR_X + RESISTOR_EDGE, LOOP_BOTTOM], [RIGHT_LEAD_X, LOOP_BOTTOM], [RIGHT_LEAD_X, COIL_Y], [COIL_X + COIL_EDGE, COIL_Y]]} />
-    <ResistorHorizontal x={RESISTOR_X} y={LOOP_BOTTOM} />
-    <Label x={RESISTOR_X} y={LOOP_BOTTOM + 28}>
+    <Wire points={[[COIL_FIRST_X, COIL_Y + LOOP_HALF_HEIGHT], [COIL_FIRST_X, LOOP_BOTTOM], [COIL_X - RESISTOR_EDGE, LOOP_BOTTOM]]} />
+    <Wire points={[[COIL_X + RESISTOR_EDGE, LOOP_BOTTOM], [COIL_LAST_X, LOOP_BOTTOM], [COIL_LAST_X, COIL_Y + LOOP_HALF_HEIGHT]]} />
+    <ResistorHorizontal x={COIL_X} y={LOOP_BOTTOM} />
+    <Label x={COIL_X} y={LOOP_BOTTOM + 28}>
       {`R = ${ohms} Ω`}
     </Label>
   </Diagram>
@@ -138,15 +145,15 @@ const magnetIntoCoil: WorksheetTemplate = (random) => {
         lines: 3,
       },
       {
-        question: 'Explain fully why the end of the coil nearest the magnet behaves as a north pole while the magnet is moving in, and what happens to the emf if the magnet is pushed in again in half the time.',
-        model: `As the magnet moves in, the flux through the coil **increases**, which induces an emf and a current. By Lenz's law the induced current must **oppose** the change that causes it, so it flows in the direction that makes the near end of the coil a **north** pole, which repels the approaching north pole of the magnet. Work must be done pushing the magnet against this repulsion, and that work is the source of the electrical energy. The induced emf depends on the **rate** of change of flux, $\\varepsilon = N\\dfrac{\\Delta\\Phi}{\\Delta t}$. The same flux change in half the time doubles the rate of change, so the emf doubles to $${n(quickerEmf)}\\,\\text{V}$. When the magnet stops, the flux stops changing and the emf is zero.`,
+        question: 'Explain fully why the face of the coil nearest the magnet behaves as a north pole while the magnet is moving in, and what happens to the emf if the magnet is pushed in again in half the time.',
+        model: `As the magnet moves in, the flux through the coil **increases**, which induces an emf and a current. By Lenz's law the induced current must **oppose** the change that causes it, so it flows in the direction that makes the face of the coil nearest the magnet (its left end in the diagram) a **north** pole, which repels the approaching north pole of the magnet. Work must be done pushing the magnet against this repulsion, and that work is the source of the electrical energy. The induced emf depends on the **rate** of change of flux, $\\varepsilon = N\\dfrac{\\Delta\\Phi}{\\Delta t}$. The same flux change in half the time doubles the rate of change, so the emf doubles to $${n(quickerEmf)}\\,\\text{V}$. When the magnet stops, the flux stops changing and the emf is zero.`,
         lines: 8,
       },
     ],
     points: [
       { level: 'A', text: `$\\varepsilon = N\\Delta\\Phi/\\Delta t = ${n(emf)}\\,\\text{V}$.` },
       { level: 'A', text: `$I = \\varepsilon/R = ${n(amps / MILLI)}\\,\\text{mA}$.` },
-      { level: 'M', text: 'The flux through the coil is increasing, so the induced current opposes the increase and makes the near end a north pole.' },
+      { level: 'M', text: 'The flux through the coil is increasing, so the induced current opposes the increase and makes the face nearest the magnet a north pole.' },
       { level: 'M', text: `In half the time the rate of change of flux is doubled, so the emf is $${n(quickerEmf)}\\,\\text{V}$.` },
       { level: 'E', text: 'Links Lenz\'s law to energy: the repulsion has to be overcome by work on the magnet, and the emf depends on the rate of change of flux so it is zero when the magnet stops.' },
     ],
@@ -154,4 +161,4 @@ const magnetIntoCoil: WorksheetTemplate = (random) => {
 };
 
 export const indTopicTemplates = [...inductorTemplates, lrSwitchOn, magnetIntoCoil] as const;
-export const indTopicQuestions = eachQuestion(indTopicTemplates);
+export const indTopicQuestions = oneQuestionEach(indTopicTemplates);

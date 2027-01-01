@@ -1,9 +1,9 @@
-import { pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
+import { oneQuestionEach, pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
 import { texNumber } from '../../../simulation/texNumber';
 import { combineCapacitors } from '../sims/combineMaths';
 import { capacitorVolts, dischargeTimeConstant, circuitCurrent, rcEnergies, type RcParts, type RcPhase } from '../sims/rcMaths';
 import { capacitorTemplates } from './capacitorTemplates';
-import { eachQuestion } from './eachQuestion';
+
 import { LoopFigure } from './LoopFigure';
 
 const SUPPLY_VOLTS = [6, 9, 12] as const;
@@ -123,4 +123,4 @@ const discharging: WorksheetTemplate = (random) => {
 };
 
 export const capTopicTemplates = [...capacitorTemplates, seriesCapacitors, discharging] as const;
-export const capTopicQuestions = eachQuestion(capTopicTemplates);
+export const capTopicQuestions = oneQuestionEach(capTopicTemplates);

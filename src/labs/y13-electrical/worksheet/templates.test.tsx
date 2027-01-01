@@ -60,6 +60,18 @@ describe('Y13 Electrical worksheet templates', () => {
     expect(volts).toBeLessThan(emf);
   });
 
+  it('keeps every Kirchhoff current in the direction the question states for every number combination', () => {
+    const currentsPattern = /I_1 = (-?[\d.]+)\\,\\text\{A\}\$ and \$I_2 = (-?[\d.]+)\\,\\text\{A\}/;
+
+    for (let seed = 0; seed < 300; seed += 1) {
+      const question = dcTopicTemplates[2](seeded(seed));
+      const [, up, down] = currentsPattern.exec(question.points[3]?.text ?? '') ?? [];
+
+      expect(Number(up)).toBeGreaterThan(0);
+      expect(Number(down)).toBeGreaterThan(0);
+    }
+  });
+
   it('finds the series capacitance from the two capacitors in the question', () => {
     const question = capTopicTemplates[2](seeded(4));
     const [first, second] = [...question.context.matchAll(/\$(\d+)\\,\\mu\\text\{F\}\$/g)].map((match) => Number(match[1]));
