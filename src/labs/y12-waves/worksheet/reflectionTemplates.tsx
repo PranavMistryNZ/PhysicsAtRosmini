@@ -13,30 +13,41 @@ const MIRROR_TOP = 10;
 const MIRROR_BOTTOM = 290;
 const PLANE_PX_PER_CM = 3;
 const REFLECTED_LENGTH = 110;
+const ARC_RADIUS = 40;
+const LABEL_RADIUS = 62;
 const RADIANS_PER_DEGREE = Math.PI / 180;
 
 type PlaneMirrorFigureProps = { readonly distanceCm: number; readonly angleToMirrorDegrees: number };
 
 const PlaneMirrorFigure = ({ distanceCm, angleToMirrorDegrees }: PlaneMirrorFigureProps) => {
-  const angle = angleToMirrorDegrees * RADIANS_PER_DEGREE;
+  const toMirror = angleToMirrorDegrees * RADIANS_PER_DEGREE;
+  const incidence = Math.PI / 2 - toMirror;
   const distancePx = distanceCm * PLANE_PX_PER_CM;
-  const objectY = HIT_Y - distancePx * Math.tan(angle);
+  const objectX = MIRROR_X - distancePx;
+  const objectY = HIT_Y - distancePx * Math.tan(incidence);
   const hit: Point = [MIRROR_X, HIT_Y];
-  const reflectedEnd: Point = [MIRROR_X - REFLECTED_LENGTH * Math.cos(angle), HIT_Y + REFLECTED_LENGTH * Math.sin(angle)];
+  const reflectedEnd: Point = [MIRROR_X - REFLECTED_LENGTH * Math.cos(incidence), HIT_Y + REFLECTED_LENGTH * Math.sin(incidence)];
+  const arcEnd: Point = [MIRROR_X - ARC_RADIUS * Math.sin(toMirror), HIT_Y - ARC_RADIUS * Math.cos(toMirror)];
+  const labelAt: Point = [MIRROR_X - LABEL_RADIUS * Math.sin(toMirror / 2), HIT_Y - LABEL_RADIUS * Math.cos(toMirror / 2) + 4];
 
   return (
-    <Diagram width={640} height={300} label="A plane mirror drawn as a vertical line. An object O stands in front of it, and a ray from O hits the mirror at a marked angle to the mirror surface and reflects away. The distance d from the object to the mirror is marked.">
+    <Diagram width={640} height={300} label="A plane mirror drawn as a vertical line, with a dashed normal at right angles to it. An object O stands in front of it, and a ray from O hits the mirror and reflects away. The angle between the incident ray and the surface of the mirror is marked, and the distance d from O to the mirror is marked at the height of O.">
       <line x1={MIRROR_X} y1={MIRROR_TOP} x2={MIRROR_X} y2={MIRROR_BOTTOM} stroke="currentColor" strokeWidth={3} />
-      <circle cx={MIRROR_X - distancePx} cy={objectY} r={6} fill="currentColor" />
-      <Label x={MIRROR_X - distancePx} y={objectY - 12}>
+      <line x1={MIRROR_X - 200} y1={HIT_Y} x2={MIRROR_X + 60} y2={HIT_Y} stroke="currentColor" strokeWidth={1} strokeDasharray="5 4" />
+      <Label x={MIRROR_X + 64} y={HIT_Y + 4} anchor="start">
+        normal
+      </Label>
+      <circle cx={objectX} cy={objectY} r={6} fill="currentColor" />
+      <Label x={objectX - 10} y={objectY + 18} anchor="end">
         O
       </Label>
-      <Arrow from={[MIRROR_X - distancePx, objectY]} to={hit} />
+      <Arrow from={[objectX, objectY]} to={hit} />
       <Arrow from={hit} to={reflectedEnd} />
-      <Label x={MIRROR_X - 40} y={HIT_Y - 8} anchor="end">
+      <path d={`M ${MIRROR_X} ${HIT_Y - ARC_RADIUS} A ${ARC_RADIUS} ${ARC_RADIUS} 0 0 0 ${arcEnd[0]} ${arcEnd[1]}`} fill="none" stroke="currentColor" strokeWidth={1} />
+      <Label x={labelAt[0]} y={labelAt[1]}>
         {`${angleToMirrorDegrees}°`}
       </Label>
-      <Measure from={[MIRROR_X - distancePx, MIRROR_BOTTOM - 20]} to={[MIRROR_X, MIRROR_BOTTOM - 20]} label={`d = ${distanceCm} cm`} side="above" />
+      <Measure from={[objectX, objectY]} to={[MIRROR_X, objectY]} label={`d = ${distanceCm} cm`} side="above" />
     </Diagram>
   );
 };
@@ -48,7 +59,7 @@ const planeMirror: WorksheetTemplate = (random) => {
 
   return {
     subject: 'Reflection in a plane mirror',
-    context: `A small light O is $${distanceCm}\\,\\text{cm}$ in front of a plane mirror. A ray from O hits the mirror so that it makes an angle of $${angleToMirrorDegrees}^{\\circ}$ with the surface of the mirror, as shown.`,
+    context: `A small light O is $${distanceCm}\\,\\text{cm}$ in front of a plane mirror. A ray from O hits the mirror so that it makes an angle of $${angleToMirrorDegrees}^{\\circ}$ with the surface of the mirror (not with the normal), as shown.`,
     figure: <PlaneMirrorFigure distanceCm={distanceCm} angleToMirrorDegrees={angleToMirrorDegrees} />,
     parts: [
       {
