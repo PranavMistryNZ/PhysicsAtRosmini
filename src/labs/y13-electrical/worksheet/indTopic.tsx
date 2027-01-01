@@ -81,14 +81,29 @@ const MAGNET_TOP = 58;
 const MAGNET_HEIGHT = 24;
 const COIL_X = 222;
 const COIL_Y = (MAGNET_TOP + MAGNET_TOP + MAGNET_HEIGHT) / 2;
-const COIL_LOOPS = 8;
-const LOOP_SPACING = 12;
-const LOOP_HALF_WIDTH = 4;
-const LOOP_HALF_HEIGHT = 16;
-const COIL_FIRST_X = COIL_X - ((COIL_LOOPS - 1) * LOOP_SPACING) / 2;
-const COIL_LAST_X = COIL_X + ((COIL_LOOPS - 1) * LOOP_SPACING) / 2;
+const COIL_TURNS = 8;
+const TURN_PITCH = 14;
+const TURN_RADIUS_X = 8;
+const LOOP_HALF_HEIGHT = 22;
+const COIL_TOP = COIL_Y - LOOP_HALF_HEIGHT;
+const COIL_BOTTOM = COIL_Y + LOOP_HALF_HEIGHT;
+const COIL_FIRST_X = COIL_X - (COIL_TURNS * TURN_PITCH) / 2;
+const COIL_LAST_X = COIL_X + (COIL_TURNS * TURN_PITCH) / 2;
 const LOOP_BOTTOM = 160;
-const loopCentres = Array.from({ length: COIL_LOOPS }, (_, index) => COIL_FIRST_X + index * LOOP_SPACING);
+const turnStarts = Array.from({ length: COIL_TURNS }, (_, index) => COIL_FIRST_X + index * TURN_PITCH);
+const halfTurn = (fromX: number, fromY: number, toY: number) => `M${fromX},${fromY} A${TURN_RADIUS_X},${LOOP_HALF_HEIGHT} 0 0 0 ${fromX + TURN_PITCH / 2},${toY}`;
+
+/** A helix seen side on: each turn rises across the front and drops back behind, dashed. */
+const Solenoid = () => (
+  <>
+    {turnStarts.map((x) => (
+      <g key={x} fill="none" stroke="currentColor">
+        <path d={halfTurn(x, COIL_BOTTOM, COIL_TOP)} strokeWidth={1.6} />
+        <path d={halfTurn(x + TURN_PITCH / 2, COIL_TOP, COIL_BOTTOM)} strokeWidth={1} strokeDasharray="3 2" />
+      </g>
+    ))}
+  </>
+);
 
 const MagnetFigure = ({ turns, ohms }: { readonly turns: number; readonly ohms: number }) => (
   <Diagram width={440} height={200} label={`A bar magnet pushed north pole first along the axis of a solenoid coil of ${turns} turns that is joined to a ${ohms} ohm resistor.`}>
@@ -104,14 +119,12 @@ const MagnetFigure = ({ turns, ohms }: { readonly turns: number; readonly ohms: 
     <Label x={(MAGNET_LEFT + MAGNET_RIGHT) / 2} y={122}>
       magnet pushed in
     </Label>
-    {loopCentres.map((x) => (
-      <ellipse key={x} cx={x} cy={COIL_Y} rx={LOOP_HALF_WIDTH} ry={LOOP_HALF_HEIGHT} fill="none" stroke="currentColor" strokeWidth={1.6} />
-    ))}
-    <Label x={COIL_X} y={COIL_Y - LOOP_HALF_HEIGHT - 10}>
+    <Solenoid />
+    <Label x={COIL_X} y={COIL_TOP - 10}>
       {`${turns} turns`}
     </Label>
-    <Wire points={[[COIL_FIRST_X, COIL_Y + LOOP_HALF_HEIGHT], [COIL_FIRST_X, LOOP_BOTTOM], [COIL_X - RESISTOR_EDGE, LOOP_BOTTOM]]} />
-    <Wire points={[[COIL_X + RESISTOR_EDGE, LOOP_BOTTOM], [COIL_LAST_X, LOOP_BOTTOM], [COIL_LAST_X, COIL_Y + LOOP_HALF_HEIGHT]]} />
+    <Wire points={[[COIL_FIRST_X, COIL_BOTTOM], [COIL_FIRST_X, LOOP_BOTTOM], [COIL_X - RESISTOR_EDGE, LOOP_BOTTOM]]} />
+    <Wire points={[[COIL_X + RESISTOR_EDGE, LOOP_BOTTOM], [COIL_LAST_X, LOOP_BOTTOM], [COIL_LAST_X, COIL_BOTTOM]]} />
     <ResistorHorizontal x={COIL_X} y={LOOP_BOTTOM} />
     <Label x={COIL_X} y={LOOP_BOTTOM + 28}>
       {`R = ${ohms} Ω`}
