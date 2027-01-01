@@ -3,11 +3,22 @@ import { describe, expect, it } from 'vitest';
 import { MathText } from '../../../components/content/MathText';
 import type { WorksheetQuestion } from '../../../components/content/worksheet/worksheet';
 import { seeded } from '../../../simulation/random';
+import { circTopicTemplates } from './circTopic';
 import { circularTemplates } from './circularTemplates';
+import { oscTopicTemplates } from './oscTopic';
 import { oscillationTemplates } from './oscillationTemplates';
+import { rotTopicTemplates } from './rotTopic';
 import { rotationalTemplates } from './rotationalTemplates';
+import { transTopicTemplates } from './transTopic';
 
-const TEMPLATES = [...circularTemplates, ...rotationalTemplates, ...oscillationTemplates];
+const TOPIC_LISTS = [
+  ['trans', transTopicTemplates],
+  ['circ', circTopicTemplates],
+  ['rot', rotTopicTemplates],
+  ['osc', oscTopicTemplates],
+] as const;
+const MIN_TEMPLATES_PER_TOPIC = 4;
+const TEMPLATES = [...new Set([...circularTemplates, ...rotationalTemplates, ...oscillationTemplates, ...TOPIC_LISTS.flatMap(([, list]) => list)])];
 const SEEDS = Array.from({ length: 40 }, (_, seed) => seed);
 
 const questionsFor = (template: (typeof TEMPLATES)[number]) => SEEDS.map((seed) => template(seeded(seed)));
@@ -71,6 +82,47 @@ describe('Y13 Mechanics worksheet templates', () => {
     const period = 2 * Math.PI * Math.sqrt(Number(match?.[1]) / 9.81);
 
     expect(question.points[0]?.text).toContain(String(Number(period.toPrecision(3))));
+  });
+
+  it.each(TOPIC_LISTS)('gives the %s topic worksheet at least four different set-ups', (_topic, list) => {
+    expect(new Set(list).size).toBeGreaterThanOrEqual(MIN_TEMPLATES_PER_TOPIC);
+  });
+
+  it('works out the speed of the joined trolleys from the numbers in the question', () => {
+    const question = transTopicTemplates[0](seeded(7));
+    const match = /mass \$([\d.]+)\\,\\text\{kg\}\$ moves.*?\$(\d+)\\,\\text\{m s\}.*?mass \$([\d.]+)\\,\\text\{kg\}\$/.exec(question.context);
+    const [movingMass, speed, restingMass] = [Number(match?.[1]), Number(match?.[2]), Number(match?.[3])];
+    const joinedSpeed = (movingMass * speed) / (movingMass + restingMass);
+
+    expect(question.points[0]?.text).toContain(String(Number(joinedSpeed.toPrecision(3))));
+  });
+
+  it('works out the banked bend design speed from the numbers in the question', () => {
+    const question = circTopicTemplates[2](seeded(8));
+    const match = /radius \$(\d+)\\,\\text\{m\}\$.*?banked at \$(\d+)\^\{\\circ\}\$/.exec(question.context);
+    const [radius, degrees] = [Number(match?.[1]), Number(match?.[2])];
+    const speed = Math.sqrt(radius * 9.81 * Math.tan((degrees * Math.PI) / 180));
+
+    expect(question.points[0]?.text).toContain(String(Number(speed.toPrecision(3))));
+  });
+
+  it('works out the braked disc stopping time from the numbers in the question', () => {
+    const question = rotTopicTemplates[3](seeded(9));
+    const match = /mass \$(\d+)\\,\\text\{kg\}\$ and radius \$([\d.]+)\\,\\text\{m\}\$ turns at \$(\d+)\$.*?force of \$(\d+)\\,\\text\{N\}\$/.exec(question.context);
+    const [mass, radius, turnsPerMinute, force] = [Number(match?.[1]), Number(match?.[2]), Number(match?.[3]), Number(match?.[4])];
+    const omega = (turnsPerMinute * 2 * Math.PI) / 60;
+    const stopTime = (omega * 0.5 * mass * radius ** 2) / (force * radius);
+
+    expect(question.points[1]?.text).toContain(String(Number(stopTime.toPrecision(3))));
+  });
+
+  it('works out the hanging spring constant from the numbers in the question', () => {
+    const question = oscTopicTemplates[2](seeded(10));
+    const match = /mass of \$([\d.]+)\\,\\text\{kg\}\$.*?stretches it by \$([\d.]+)\\,\\text\{cm\}\$/.exec(question.context);
+    const [mass, extensionCm] = [Number(match?.[1]), Number(match?.[2])];
+    const stiffness = (mass * 9.81) / (extensionCm / 100);
+
+    expect(question.points[0]?.text).toContain(String(Number(stiffness.toPrecision(3))));
   });
 
   it('works out the spring period from the numbers in the question', () => {
