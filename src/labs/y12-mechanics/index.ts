@@ -14,6 +14,7 @@ const MapRearrange = lazy(() => import('./views/map/rearrange.mdx'));
 const MapChallenge = lazy(() => import('./views/map/challenge.mdx'));
 const MapExplain = lazy(() => import('./views/map/explain.mdx'));
 const MapExam = lazy(() => import('./views/map/exam.mdx'));
+const MapWorksheet = lazy(() => import('./views/map/worksheet.mdx'));
 const LaunchVectors = lazy(() => import('./views/launch/vectors.mdx'));
 const LaunchIntro = lazy(() => import('./views/launch/intro.mdx'));
 const LaunchGraphs = lazy(() => import('./views/launch/graphs.mdx'));
@@ -59,6 +60,7 @@ const definition: LabDefinition = {
         { id: 'challenge', title: 'Mixed challenge', Content: MapChallenge },
         { id: 'explain', title: 'Answer practice', Content: MapExplain },
         { id: 'exam', title: 'Exam set', Content: MapExam },
+        { id: 'worksheet', title: 'Worksheets', Content: MapWorksheet },
       ],
     },
     {
