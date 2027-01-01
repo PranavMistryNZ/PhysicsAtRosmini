@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { MathText } from '../../../components/content/MathText';
 import type { WorksheetQuestion } from '../../../components/content/worksheet/worksheet';
 import { seeded } from '../../../simulation/random';
-import { reflectionTemplates } from './reflectionTemplates';
+import { AXIS_MARK_LABEL_Y, objectLabelY } from './BenchParts';
+import { FOCAL_LENGTHS_CM, MIRROR_OBJECT_DISTANCES_CM, MIRROR_PX_PER_CM, MIRROR_VERTEX_X, OBJECT_HEIGHTS_CM, reflectionTemplates } from './reflectionTemplates';
 import { reflectionTopicTemplates, RIGHT_ANGLE_INCIDENCES_DEGREES, rightAngleLayout } from './reflectionTopic';
 import { refractionTopicTemplates } from './refractionTopic';
 import { waveTemplates } from './waveTemplates';
@@ -84,6 +85,25 @@ describe('Y12 Waves worksheet templates', () => {
       expect(x).toBeLessThanOrEqual(640);
       expect(y).toBeGreaterThanOrEqual(0);
       expect(y).toBeLessThanOrEqual(300);
+    }
+  });
+
+  it('keeps the object label clear of the C and F labels for every mirror set-up', () => {
+    const halfLabelWidth = 24;
+    const labelHeight = 13;
+
+    for (const focal of FOCAL_LENGTHS_CM) {
+      for (const distance of MIRROR_OBJECT_DISTANCES_CM) {
+        for (const height of OBJECT_HEIGHTS_CM) {
+          const objectX = MIRROR_VERTEX_X - distance * MIRROR_PX_PER_CM;
+          const objectBottom = objectLabelY(height * MIRROR_PX_PER_CM);
+          const marks = [1, 2].map((multiple) => MIRROR_VERTEX_X - multiple * focal * MIRROR_PX_PER_CM);
+
+          const isClearAbove = objectBottom < AXIS_MARK_LABEL_Y - labelHeight;
+          const isClearSideways = marks.every((markX) => Math.abs(markX - objectX) > 2 * halfLabelWidth);
+          expect(isClearAbove || isClearSideways).toBe(true);
+        }
+      }
     }
   });
 

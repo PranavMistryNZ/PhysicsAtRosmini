@@ -88,12 +88,12 @@ const planeMirror: WorksheetTemplate = (random) => {
   };
 };
 
-const FOCAL_LENGTHS_CM = [8, 10, 12] as const;
-const MIRROR_OBJECT_DISTANCES_CM = [24, 30, 36] as const;
-const OBJECT_HEIGHTS_CM = [2, 3, 4] as const;
+export const FOCAL_LENGTHS_CM = [8, 10, 12] as const;
+export const MIRROR_OBJECT_DISTANCES_CM = [24, 30, 36] as const;
+export const OBJECT_HEIGHTS_CM = [2, 3, 4] as const;
 
-const MIRROR_VERTEX_X = 570;
-const MIRROR_PX_PER_CM = 7;
+export const MIRROR_VERTEX_X = 570;
+export const MIRROR_PX_PER_CM = 7;
 const MIRROR_HALF_HEIGHT = 75;
 const MIRROR_SAG = 16;
 
