@@ -88,6 +88,8 @@ export const theme = createTheme({
         // Form controls take their font from the browser, not the body, so they are set too.
         'body, button, input, select, textarea': { fontVariantNumeric: 'lining-nums' },
         body: { overflowX: 'hidden' },
+        // The block a simulation shows full screen: the simulation (which grows) above its controls.
+        ':fullscreen': { display: 'flex', flexDirection: 'column', gap: 6, padding: 12, overflow: 'auto', backgroundColor: 'var(--mui-palette-background-paper)' },
         'a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible': {
           outline: `${FOCUS_OUTLINE_WIDTH}px solid currentColor`,
           outlineOffset: 3,
