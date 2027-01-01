@@ -1,11 +1,12 @@
 import { LabFigure } from '../../../components/content/LabFigure';
 import { Arrow } from './Arrow';
+import { GeneratorScene, MotorScene } from './EffectScenes';
 import { palmCentre, SLAP_HAND } from './handFaces';
 import { HandModel } from './HandModel';
 import { PanelGrid } from './PanelGrid';
 import { screenOffset, SLAP_DIRECTIONS, SLAP_VIEW, type Vector3 } from './slapRule';
 
-type Variant = 'motor' | 'induction';
+type Variant = 'motor' | 'induction' | 'generator';
 
 type Wording = {
   readonly caption: string;
@@ -36,7 +37,19 @@ const WORDING: Record<Variant, Wording> = {
     axisThumb: 'v (up the page)',
     axesNote: 'F, v and B are all at right angles to each other.',
   },
+  generator: {
+    caption:
+      'Right hand, palm towards you. Fingers point left along the field B. Thumb points up the page along the velocity v of the rod: the + charges inside move with it. The force on those charges comes out of the palm and pushes them to one end of the rod. That end becomes +, so a voltage is induced.',
+    fingers: 'Fingers: field B',
+    thumb: ['Thumb: velocity v', 'of the rod (its +', 'charges move with it)'],
+    palm: ['Palm: force pushes the', '+ charges to one end:', 'a voltage is induced'],
+    axisThumb: 'v (up the page)',
+    axesNote: 'F, v and B are all at right angles to each other.',
+  },
 };
+
+const MOTOR_GENERATOR_CAPTION =
+  "The same right-hand slap rule twice. Motor effect: the thumb is the movement of positive charge (the current I) and the palm is the force that moves the wire. Generator effect: the thumb is the velocity v of the rod, and the palm is the force that pushes the rod's + charges to one end, inducing a voltage.";
 
 const ELECTRON_NOTE = 'For electrons (negative charge) the force is the opposite way.';
 
@@ -74,10 +87,12 @@ const FINGERS_TIP = along(PALM, fingers, 170);
 const THUMB_TIP = along(PALM, thumb, 120);
 const FORCE_TIP = along(PALM, palm, 110);
 
-const HandPanel = ({ wording }: { readonly wording: Wording }) => (
+type HandPanelProps = { readonly wording: Wording; readonly title?: string };
+
+const HandPanel = ({ wording, title = 'Right-hand slap rule' }: HandPanelProps) => (
   <svg viewBox={VIEW_BOX} role="img" aria-label={wording.caption}>
     <text className="t1" x="200" y="16" textAnchor="middle" fontSize="14" fontWeight="700">
-      Right-hand slap rule
+      {title}
     </text>
     <HandModel hand={SLAP_HAND} fingers={fingers} thumb={thumb} x={HAND_X} y={HAND_Y} size={HAND_SIZE} yaw={SLAP_VIEW.yaw} pitch={SLAP_VIEW.pitch} />
 
@@ -166,3 +181,22 @@ export const SlapRuleFigure = ({ variant }: { readonly variant: Variant }) => {
     </LabFigure>
   );
 };
+
+/** Narrow enough for the hand, the axes and the situation to share one row on a wide page. */
+const SCENE_PANEL_PX = 260;
+
+/** The motor effect above the generator effect: for each, the same hand, the bare axes, and the situation it applies to, all drawn from one viewpoint. */
+export const MotorGeneratorFigure = () => (
+  <LabFigure caption={MOTOR_GENERATOR_CAPTION}>
+    <PanelGrid minPanelPx={SCENE_PANEL_PX}>
+      <HandPanel wording={WORDING.motor} title="Motor effect" />
+      <AxesPanel wording={WORDING.motor} />
+      <MotorScene />
+    </PanelGrid>
+    <PanelGrid minPanelPx={SCENE_PANEL_PX}>
+      <HandPanel wording={WORDING.generator} title="Generator effect" />
+      <AxesPanel wording={WORDING.generator} />
+      <GeneratorScene />
+    </PanelGrid>
+  </LabFigure>
+);

@@ -34,12 +34,14 @@ export const SCOPE: Readonly<Record<ScopeTopic, readonly ScopeStatement[]>> = {
     { statement: 'Use $F = BIL$ and find the direction of the force on a wire', to: 'mag/force' },
     { statement: 'Use $F = Bqv$ and find the direction of the force on a positive or negative charge', to: 'mag/force' },
     { statement: 'Explain why a charge moves in a circle at constant speed in a magnetic field', to: 'mag/intro' },
+    { statement: 'Explain why a coil carrying a current turns in a magnetic field, and what the split-ring commutator does', to: 'mag/motor' },
   ],
   induct: [
     { statement: 'Explain why a voltage is induced across a conductor moving through a magnetic field', to: 'induct/intro' },
     { statement: 'Use $V = BvL$ and $\\mathrm{I} = \\frac{V}{R}$ for a moving rod', to: 'induct/rails' },
     { statement: "Use Lenz's law to find the direction of the induced current and the opposing force", to: 'induct/rails' },
     { statement: 'Explain the energy changes when a rod is pushed through a field, or a magnet into a coil', to: 'induct/intro' },
+    { statement: 'Explain how a turning coil induces a voltage, and why slip rings give AC', to: 'induct/coil' },
   ],
 };
 
@@ -83,9 +85,12 @@ const TIPS: Readonly<Record<string, string>> = {
   'dc/problems': 'Brightness means power. Compare the power before and after with a calculation, not just the current or the voltage.',
   'mag/intro': "Do the direction rule for a positive charge first, then reverse it for an electron. Say that you've done this.",
   'mag/force': "State the rule you used ('right-hand slap rule: fingers B, thumb movement of positive charge (I), palm F') so the marker can follow your direction.",
+  'mag/motor': 'State which side you are looking at, the current direction in it and the slap rule; say the commutator reverses the current every half turn.',
   'mag/problems': 'For circular motion in a field, link: force at 90° to velocity → no work → constant speed → constant-size centripetal force → circle.',
   'induct/intro': 'Always explain an induced current with Lenz\'s law and energy: the current opposes the motion, so work must be done.',
-  'induct/rails': 'Find the direction of the current with the slap rule (thumb = movement of positive charge, the velocity of the rod), then check the force on the rod opposes the motion.',
+  'induct/compare': 'Say what the thumb stands for before you use the slap rule: the current for the motor effect, the velocity of the conductor for the generator effect. If the wire is not at 90° to the field, use $F = BIL\\sin\\theta$.',
+  'induct/coil': 'Say the sides cut the field lines; the induced voltage is biggest when the coil plane is along the field.',
+  'induct/rails':'Find the direction of the current with the slap rule (thumb = movement of positive charge, the velocity of the rod), then check the force on the rod opposes the motion.',
   'induct/problems': "Show that the mechanical power $Fv$ equals the electrical power $V\\mathrm{I}$. It's the cleanest way to prove energy is conserved.",
 };
 

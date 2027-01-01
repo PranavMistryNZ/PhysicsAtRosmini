@@ -1,0 +1,54 @@
+import { Misconceptions } from '../../../../components/content/Misconceptions';
+import { MotorCoilLab } from '../../MotorCoilLab';
+import { MotorPartsFigure } from '../../MotorPartsFigure';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 3.4 · Motor coil lab
+
+A DC motor passes a current through a rectangular coil **ABCD** mounted on an axle between the poles of a magnet. Magnetic forces push opposite sides of the coil in opposite directions so it spins, turning electrical energy into kinetic energy.
+
+### Label the coil like an exam paper
+
+- Sides **AB** and **CD** run along the axle, always at right angles to the horizontal field **B**. Both feel the full force $F = NBIL$ at every angle.
+- Side **BC** and the front end at A and D connect across the axle. The forces on BC and the front end are along the axle and cancel, they do not turn the coil.
+
+### Parts of a DC motor
+
+This is the lab's motor held still. Pick a part in the list to highlight it in the drawing.
+
+<MotorPartsFigure />
+
+### Commutator or slip rings
+
+The coil turns, but the supply wires cannot turn with it or they would twist up. Instead, the ends of the coil connect to rings on the axle, and the fixed **brushes** press against the rings. The dashed ring in the lab's 3D view marks them.
+
+- **Split-ring commutator:** one ring cut into two halves, one half joined to each end of the coil. Every half turn the halves swap brushes, so the current in the coil reverses. A DC motor needs this to keep turning the same way.
+- **Slip rings:** two whole rings, one joined to each end of the coil. Each end always touches the same brush, so the current in the coil never reverses.
+
+Drag anywhere on the end-on view to turn the coil by hand, or switch between the split-ring commutator and slip rings while it runs. On a DC supply, expect the slip-ring coil to stop at the vertical: the current never reverses, so past the vertical the forces turn the coil back. To keep a slip-ring coil turning, the current must reverse every half turn, so try the AC supply. A coil resting exactly at the vertical is at a **dead spot**: the forces line up with the axle, so there is no turning effect and even a split-ring motor cannot start by itself. A real motor needs a small push past the dead spot, so the lab gives the coil a nudge when you press Start or change the connector or supply.
+
+The panel above the coil shows the right-hand slap rule for the chosen side: fingers along **B** (left, like the field lines), thumb along the current in that side, and palm giving the force. Match its colours to the dot or cross and the arrows in the end-on view.
+
+<MotorCoilLab />
+
+### Explain it in an exam
+
+<ModelAnswer title="Model answer (NCEA style): why a DC motor coil keeps turning">
+
+- **Opposite currents:** Current flows from A to B on one side of the coil and from C to D (the opposite way) on the other side.
+- **Right-hand slap rule:** Fingers point along the magnetic field **B** (from N to S) and the thumb points along the conventional current **I**. The palm pushes side **AB** up and side **CD** down.
+- **Turning pair:** These two equal and opposite forces act on opposite sides of the axle, creating a turning effect so the coil rotates.
+- **At the vertical:** When the coil reaches the vertical (90°), both forces act along the line through the axle, so there is no turning effect. The coil's momentum carries it just past the vertical.
+- **Split-ring commutator:** Every half turn, as the coil passes the vertical, the split-ring commutator swaps which half-ring touches each brush. This reverses the current inside the coil so the force on whichever side is on the right is always up (and on the left is always down), keeping the coil turning the same way.
+
+</ModelAnswer>
+
+<Misconceptions>
+
+- **The force does not get smaller as the coil turns.** Sides AB and CD stay at 90° to the field, so $F = NBIL$ stays the same at every angle; only the **turning effect** shrinks to zero at the vertical because the forces line up with the axle.
+- **The commutator does not reverse the magnetic field.** The magnets stay fixed; the commutator reverses the **current** in the coil every half turn.
+- **The force is not along the coil.** Use the slap rule: fingers along B, thumb along I in the wire, palm at 90° to both.
+
+</Misconceptions>
+
+<TopicFooter topic="mag" view="motor" />

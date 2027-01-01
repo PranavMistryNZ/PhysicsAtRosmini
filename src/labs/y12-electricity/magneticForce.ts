@@ -41,7 +41,8 @@ export const MAX_CHARGE_FIELD_MT = 1;
 const MEGA = 1e6;
 const MILLI = 1e-3;
 
-export const wireForce = (fieldT: number, amps: number, lengthM: number) => fieldT * amps * lengthM;
+/** `angleDeg` is the angle between the wire (its current) and the field: only the part of B at right angles to the wire, B sin θ, pushes. */
+export const wireForce = (fieldT: number, amps: number, lengthM: number, angleDeg = 90) => fieldT * Math.sin((angleDeg * Math.PI) / 180) * amps * lengthM;
 
 /** The speed is in millions of metres per second and the field in millitesla, as on the sliders. */
 export const chargeReadings = (fieldMilliTesla: number, speedMega: number, particle: Particle) => {

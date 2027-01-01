@@ -15,8 +15,8 @@ describe('Y12 Electricity lab definition', () => {
       ['map', ['summary', 'scope', 'formulas', 'terms', 'rearrange', 'skills', 'challenge', 'explain', 'exam']],
       ['field', ['intro', 'lines', 'plates', 'millikan', 'check', 'problems']],
       ['dc', ['intro', 'meters', 'rules', 'circuit', 'vi', 'divider', 'clinic', 'check', 'problems']],
-      ['mag', ['intro', 'fields', 'force', 'check', 'problems']],
-      ['induct', ['intro', 'rails', 'loop', 'check', 'problems']],
+      ['mag', ['intro', 'fields', 'force', 'motor', 'check', 'problems']],
+      ['induct', ['intro', 'rails', 'compare', 'coil', 'loop', 'check', 'problems']],
     ]);
   });
 

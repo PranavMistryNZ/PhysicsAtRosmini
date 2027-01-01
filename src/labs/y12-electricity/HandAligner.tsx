@@ -6,7 +6,7 @@ import { palette } from '../../simulation/palette';
 import { drawRichText, plain } from '../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { DIRECTION_NAMES, dragPose, forceDirection, PAGE_DIRECTIONS, poseAlong, poseDirections, snapPose, turnPose, type AlignQuestion, type HandPose } from './alignHand';
-import { handFaces, SLAP_HAND } from './figures/handFaces';
+import { drawHand } from './drawHand';
 import { cross, SLAP_VIEW, turnView, type Vector3 } from './figures/slapRule';
 
 const START_POSE = poseAlong('left', 'up');
@@ -56,20 +56,6 @@ const labelledArrow = (context: CanvasRenderingContext2D, origin: ScreenPoint, d
   const [labelX, labelY] = project(origin, direction, length + 16);
   arrow(context, origin[0], origin[1], tip[0], tip[1], colour, 3, 11);
   drawRichText(context, label, labelX, labelY, colour, 13, 'center', 'middle');
-};
-
-const drawHand = (context: CanvasRenderingContext2D, { fingers, thumb }: HandPose, [x, y]: ScreenPoint, size: number) => {
-  context.lineWidth = 0.6;
-  context.lineJoin = 'round';
-  for (const { corners, fill } of handFaces(SLAP_HAND, fingers, thumb, SLAP_VIEW.yaw, SLAP_VIEW.pitch)) {
-    context.beginPath();
-    corners.forEach(([px, py], index) => (index ? context.lineTo(x + px * size, y - py * size) : context.moveTo(x + px * size, y - py * size)));
-    context.closePath();
-    context.fillStyle = fill;
-    context.strokeStyle = fill;
-    context.fill();
-    context.stroke();
-  }
 };
 
 type HandAlignerProps = {
