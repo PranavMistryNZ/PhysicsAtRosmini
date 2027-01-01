@@ -11,7 +11,7 @@ import { SCOPE_KEY, snapshot } from './storage';
 describe('Mechanical systems menu', () => {
   it('keeps the topic and view ids of the old site, with the exam tabs last on the course map', () => {
     expect(lab.topics.map((topic) => [topic.id, topic.views.map((view) => view.id)])).toEqual([
-      ['map', ['scope', 'formulas', 'terms', 'skills', 'explain', 'exam']],
+      ['map', ['scope', 'formulas', 'terms', 'skills', 'explain', 'exam', 'worksheet']],
       ['trans', ['intro', 'collide', 'check', 'problems', 'apps', 'com']],
       ['circ', ['intro', 'loop', 'bank', 'orbit', 'check', 'problems', 'apps', 'cone', 'rise']],
       ['rot', ['intro', 'torque', 'spin', 'roll', 'check', 'problems', 'apps', 'jump']],

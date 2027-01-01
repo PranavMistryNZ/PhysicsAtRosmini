@@ -20,6 +20,7 @@ const lab: LabDefinition = {
       view('skills', "Exam Skills", lazy(() => import('./views/map/skills.mdx'))),
       view('explain', 'Answer Practice', lazy(() => import('./views/map/explain.mdx'))),
       view('exam', 'Exam Set', lazy(() => import('./views/map/exam.mdx'))),
+      view('worksheet', 'Worksheets', lazy(() => import('./views/map/worksheet.mdx'))),
     ]),
     topic('trans', "TRANSLATIONAL MOTION", "Translational motion", { dark: '#8fd694', light: '#2d7a37' }, [
       view('intro', "Introduction", lazy(() => import('./views/trans/intro.mdx'))),
