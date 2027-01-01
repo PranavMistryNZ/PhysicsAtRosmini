@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import { copyFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { Plugin } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 import { lessonSearchTextPlugin } from './lessonSearchText.ts';
 import { mdxOptions } from './mdxOptions.ts';
@@ -40,12 +41,44 @@ const mdxLessons = (): Plugin => {
   };
 };
 
+const BASE_PATH = '/PhysicsAtRosmini/';
+
+// The light scheme colours in src/theme/theme.ts: the config cannot import the MUI theme.
+const LIGHT_PRIMARY = '#5b4cb3';
+const LIGHT_BACKGROUND = '#eef2f7';
+
+// Precaches the whole build on the first visit. Analytics and every other request stay network only, since there is no runtime caching.
+// A new deploy installs in the background and takes over on the next load.
+const offlineSite = () =>
+  VitePWA({
+    registerType: 'autoUpdate',
+    workbox: {
+      navigateFallback: `${BASE_PATH}index.html`,
+      globPatterns: ['**/*.{js,css,html,woff2,png,svg}'],
+    },
+    manifest: {
+      name: 'Physics@Rosmini',
+      short_name: 'Physics',
+      start_url: BASE_PATH,
+      scope: BASE_PATH,
+      display: 'standalone',
+      theme_color: LIGHT_PRIMARY,
+      background_color: LIGHT_BACKGROUND,
+      icons: [
+        { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+        { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+        { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      ],
+    },
+  });
+
 export default defineConfig({
-  base: '/PhysicsAtRosmini/',
+  base: BASE_PATH,
   plugins: [
     lessonSearchTextPlugin(),
     mdxLessons(),
     react(),
+    offlineSite(),
     spaFallback(),
   ],
   test: {
