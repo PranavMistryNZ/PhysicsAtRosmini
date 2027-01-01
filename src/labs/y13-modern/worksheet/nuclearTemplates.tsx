@@ -23,22 +23,24 @@ const AXES_LEFT = 50;
 const AXES_BOTTOM = 220;
 const PX_PER_NUCLEON = 1.25;
 const PX_PER_MEV = 20;
-const CURVE_STEP = 6;
+/** Below this the model gives a negative binding energy, off the bottom of the graph. */
+const CURVE_START = 2;
 const CURVE_END = 238;
 
 const curveX = (nucleons: number) => AXES_LEFT + nucleons * PX_PER_NUCLEON;
-const curveY = (perNucleonMeV: number) => AXES_BOTTOM - perNucleonMeV * PX_PER_MEV;
 
-/** The curve of binding energy per nucleon, drawn from the liquid drop model the lab already has. */
-const CURVE_POINTS = Array.from({ length: Math.floor((CURVE_END - CURVE_STEP) / CURVE_STEP) + 1 }, (_, index) => {
-  const nucleons = CURVE_STEP + index * CURVE_STEP;
+/** The liquid drop model for the most stable nucleus of each nucleon number, not measured values. */
+const curveY = (nucleons: number) => AXES_BOTTOM - bindingPerNucleonUpTo(nucleons, Math.round(stableZ(nucleons)), 'asymmetry') * PX_PER_MEV;
 
-  return `${curveX(nucleons)},${curveY(bindingPerNucleonUpTo(nucleons, Math.round(stableZ(nucleons)), 'asymmetry'))}`;
+const CURVE_POINTS = Array.from({ length: CURVE_END - CURVE_START + 1 }, (_, index) => {
+  const nucleons = CURVE_START + index;
+
+  return `${curveX(nucleons)},${curveY(nucleons)}`;
 }).join(' ');
 
-/** The dot sits on the drawn curve, which is the liquid drop model rather than measured values. */
-const BindingCurveFigure = ({ name, protons, nucleons }: Pick<Nuclide, 'name' | 'protons' | 'nucleons'>) => {
-  const dotY = curveY(bindingPerNucleonUpTo(nucleons, protons, 'asymmetry'));
+/** The dot is put on the drawn curve itself, so it can never sit off the line. */
+const BindingCurveFigure = ({ name, nucleons }: Pick<Nuclide, 'name' | 'nucleons'>) => {
+  const dotY = curveY(nucleons);
 
   return (
   <Diagram width={400} height={260} label={`A graph of binding energy per nucleon against nucleon number. The curve rises steeply for light nuclei, peaks near iron at a nucleon number of about 56, then falls slowly. The nucleus ${name} is marked on the rising part of the curve.`}>
@@ -70,7 +72,7 @@ const bindingEnergy: WorksheetTemplate = (random) => {
   return {
     subject: 'Nuclear reactions',
     context: `The mass of a ${name} nucleus is $${nucleusMassU}\\,\\text{u}$. The mass of a proton is $${PROTON_MASS_U}\\,\\text{u}$ and the mass of a neutron is $${NEUTRON_MASS_U}\\,\\text{u}$. $1\\,\\text{u} \\equiv ${MEV_PER_U}\\,\\text{MeV}$. The graph shows how the binding energy per nucleon changes with nucleon number, with ${name} marked.`,
-    figure: <BindingCurveFigure name={name} protons={protons} nucleons={nucleons} />,
+    figure: <BindingCurveFigure name={name} nucleons={nucleons} />,
     parts: [
       {
         question: `Calculate the mass defect of the ${name} nucleus.`,

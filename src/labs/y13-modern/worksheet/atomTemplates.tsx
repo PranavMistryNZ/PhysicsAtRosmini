@@ -38,8 +38,11 @@ const LevelsFigure = ({ upper, lower }: { readonly upper: number; readonly lower
       </g>
     ))}
     <Arrow from={[ARROW_X, levelY(upper)]} to={[ARROW_X, levelY(lower)]} />
-    <Label x={ARROW_X + 10} y={(levelY(upper) + levelY(lower)) / 2 + 4} anchor="start">
+    <Label x={ARROW_X + 10} y={levelY(upper) + LEVEL_GAP / 2 + 4} anchor="start">
       photon emitted
+    </Label>
+    <Label x={LEVEL_LEFT} y={BOTTOM_LEVEL_Y + 26} anchor="start">
+      (not to scale)
     </Label>
   </Diagram>
 );
