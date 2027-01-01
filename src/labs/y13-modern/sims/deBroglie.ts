@@ -2,7 +2,7 @@ import { texNumber } from '../../../simulation/texNumber';
 import type { WorkingStep } from '../../../simulation/WorkingSteps';
 import { ELECTRON_MASS, NANOMETRES_PER_METRE, PLANCK } from './constants';
 
-const FIRST_ORBIT_RADIUS_NM = 0.0529;
+export const FIRST_ORBIT_RADIUS_NM = 0.0529;
 const FIGURES = 3;
 
 /** Hydrogen orbit radius in nm for energy level n. */

@@ -46,6 +46,26 @@ describe('Y13 Modern Physics worksheet templates', () => {
     expect(question.points[0]?.text).toContain(texNumber(photonJoules, 3));
   });
 
+  it('works out the fission energy from the masses in the question', () => {
+    const question = nuclearTemplates[1](seeded(2));
+    const masses = [...question.context.matchAll(/\$([\d.]+)\\,\\text\{u\}\$/g)].map((match) => Number(match[1]));
+    const [uranium, heavy, light, neutron] = masses;
+    const released = Number(/\$= ([\d.]+)\\,\\text\{MeV\}/.exec(question.points[1]?.text ?? '')?.[1]);
+    const neutrons = Number(/and (\d) neutrons/.exec(question.context)?.[1]);
+    const expected = ((uranium ?? 0) + (neutron ?? 0) - (heavy ?? 0) - (light ?? 0) - neutrons * (neutron ?? 0)) * 931.5;
+
+    expect(Math.abs(released - expected)).toBeLessThan(1);
+  });
+
+  it('gives the electron wavelength as the orbit circumference over n', () => {
+    const question = atomTemplates[1](seeded(4));
+    const level = Number(/level \$n = (\d)\$/.exec(question.context)?.[1]);
+    const radiusNm = 0.0529 * level ** 2;
+    const wavelengthNm = (2 * Math.PI * radiusNm) / level;
+
+    expect(question.points[1]?.text).toContain(texNumber(wavelengthNm, 3));
+  });
+
   it('gives a binding energy of 931.5 MeV for each unit of mass defect', () => {
     const [defectPoint, bindingPoint] = nuclearTemplates[0](seeded(5)).points;
     const defectU = Number(/\$= ([\d.]+)\\,/.exec(defectPoint?.text ?? '')?.[1]);
