@@ -17,11 +17,28 @@ export const PUSH_DIRECTION_OPTIONS: readonly { readonly value: string; readonly
   { value: 'left', label: '← Push left' },
 ];
 
-export const rodReadings = (fieldT: number, speed: number, lengthM: number, ohms: number) => {
-  const volts = fieldT * speed * lengthM;
-  const amps = volts / ohms;
+/**
+ * `open`: the rod moves but the switch is open. `closed`: the switch is closed and the rails and bulb stay still.
+ * `moving`: the whole closed circuit moves through the field with the rod.
+ */
+export type RodStage = 'open' | 'closed' | 'moving';
 
-  return { volts, amps, force: fieldT * amps * lengthM, power: volts * amps };
+export const STAGE_OPTIONS: readonly (readonly [RodStage, string])[] = [
+  ['open', '1 · Switch open'],
+  ['closed', '2 · Switch closed'],
+  ['moving', '3 · Whole circuit moves'],
+];
+
+/**
+ * `volts` is the voltage across the moving rod. `loopVolts` is the total round the circuit: with the switch open there is no
+ * circuit, and when the whole circuit moves its far side has the same voltage induced the other way round the loop.
+ */
+export const rodReadings = (fieldT: number, speed: number, lengthM: number, ohms: number, stage: RodStage = 'closed') => {
+  const volts = fieldT * speed * lengthM;
+  const loopVolts = stage === 'closed' ? volts : 0;
+  const amps = loopVolts / ohms;
+
+  return { volts, loopVolts, amps, force: fieldT * amps * lengthM, power: loopVolts * amps };
 };
 
 /** Whether conventional current runs up the rod, from the slap rule. */
@@ -37,4 +54,14 @@ export const advanceRod = (position: number, isPushedRight: boolean, speed: numb
   if (next > REST_END) return REST_START;
 
   return next < REST_START ? REST_END : next;
+};
+
+/** Keeps a dragged rod on the part of the rails it can reach. */
+export const clampRod = (position: number) => Math.min(REST_END, Math.max(REST_START, position));
+
+/** The speed in m/s and direction of a hand that moved the rod between two positions in `seconds`, at most MAX_SPEED. */
+export const handMotion = (from: number, to: number, seconds: number) => {
+  const speed = seconds > 0 ? Math.abs(to - from) / seconds / SLOWDOWN : 0;
+
+  return { speed: Math.min(MAX_SPEED, speed), isPushedRight: to >= from };
 };

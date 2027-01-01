@@ -1,0 +1,35 @@
+import { Misconceptions } from '../../../../components/content/Misconceptions';
+import { GeneratorCoilLab } from '../../GeneratorCoilLab';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 4.4 · Generator coil lab
+
+It is the same coil **ABCD** in the same magnetic field, except now **you** turn the coil (no battery). Turning the coil forces the charges inside sides **AB** and **CD** to move through the magnetic field, inducing a voltage that lights the bulb.
+
+Turn the coil steadily with Start, or drag the end-on view yourself to see how the speed across the field sets the size of the output voltage. Switch between slip rings and a split-ring commutator to compare AC and bumpy DC on the graph.
+
+The panel above the coil shows the right-hand slap rule for the chosen side: fingers along **B** (left, like the field lines), thumb along that side's movement across the field, and palm giving the force on the positive charges. Match its colours to the dot or cross and the arrows in the end-on view.
+
+<GeneratorCoilLab />
+
+### Explain it in an exam
+
+<ModelAnswer title="Model answer (NCEA style): how a turning coil induces a voltage">
+
+- **Cutting field lines:** As the coil turns, sides **AB** and **CD** move through and cut the magnetic field lines.
+- **Right-hand slap rule:** The free charges inside each side move with the wire. With fingers along **B** and thumb along the velocity **v** of positive charge across the field, the palm pushes positive charges along the wire (electrons the opposite way). Charge separates between the ends of each side, inducing a voltage.
+- **Two sides add round the coil:** Side AB and side CD move in opposite directions across the field, so their charges are pushed in opposite directions along the two sides. Going round the loop A → B → C → D, both voltages add together.
+- **Biggest and zero voltage:** The induced voltage is biggest when the coil plane lies along the field (0° and 180°), because AB and CD cut straight across the field lines. It is zero when the coil is vertical (90° and 270°), because the sides are moving along the field lines without cutting them.
+- **Slip rings vs split-ring commutator:** With **slip rings**, each brush stays joined to the same end of the coil, so the output at the brushes reverses every half turn (**AC**). With a **split-ring commutator**, the brushes swap halves at the vertical just as the coil voltage reverses, so the output keeps the same sign (**bumpy DC**).
+
+</ModelAnswer>
+
+<Misconceptions>
+
+- **Zero voltage does not mean the coil stopped.** At the vertical (90°), the sides are moving at full speed, but along the field lines instead of across them, so no voltage is induced at that instant.
+- **The current inside the coil still alternates even with a split-ring commutator.** The commutator only reverses the external connection at the brushes so the bulb sees one direction.
+- **Do not confuse thumb = I (motor) with thumb = v (generator).** In a generator you supply the motion **v**, so the thumb follows **v** across the field and the palm shows which way positive charges are pushed along the wire.
+
+</Misconceptions>
+
+<TopicFooter topic="induct" view="coil" />

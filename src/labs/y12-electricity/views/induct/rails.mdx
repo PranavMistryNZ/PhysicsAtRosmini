@@ -1,17 +1,49 @@
 import { SlidingRodLab } from '../../SlidingRodLab';
 import { TopicFooter } from '../../TopicFooter';
-import { SlidingRodFigure } from '../../figures/SlidingRodFigure';
+import { InducedChargeFigure } from '../../figures/InducedChargeFigure';
 
 ## Phase 4.2 · Sliding rod lab
 
-A metal rod is pushed along two rails in a magnetic field. The rails are joined by a resistor, so a current can flow. Watch which way the current goes and which way the magnetic force on the rod points.
+This page is about one idea: **a rod moving through a magnetic field has a voltage induced across it**, $V = BvL$. This is the generator effect. First find which end of the rod is +, then use the lab to see when that voltage can drive a current.
 
-**Which end of the rod is +?** Imagine the rod is full of positive charges and use the right-hand slap rule: fingers along B, thumb along the rod's velocity, and the palm points to the end where the positive charges pile up. That end is +. Check your answer in the lab: the rod is the battery, so inside it the current I flows towards its + end. Then reverse the field or the motion and predict again. The [foundations page](/y12/electricity/induct/intro) has the four-step explanation.
+### Which end of the rod is +?
 
-The induced voltage is $V = BvL$. The rod is the battery: current leaves it at its + end. The magnetic force on that current points left, opposing the motion (Lenz's law).
+Imagine the rod is full of positive charges that move with it. Use the right-hand slap rule: fingers along B, thumb along the rod's velocity v. The palm points to the end where the positive charges are pushed, and that end is +.
 
-<SlidingRodFigure />
+<InducedChargeFigure />
+
+This is the same set-up as the lab below: fingers into the screen (B into the page), thumb to the right (the rod moves right), palm faces up, so the top end of the rod is +. Check against the + and − on the rod, then push the rod the other way and predict again.
+
+### The lab: three stages
+
+A metal rod slides along two rails in a field into the page. The rails are joined through a switch and a bulb, outside the field. Work through the stages in order. Drag the rod to push it yourself, or use the speed slider. Tap the switch to open and close it.
 
 <SlidingRodLab />
+
+**Stage 1: switch open.** The rod has a voltage $V = BvL$ across it, but the circuit is not complete. No current flows and the bulb stays dark.
+
+**Stage 2: switch closed.** The rails and the bulb stay still, outside the field. Only the rod cuts the field lines, so the rod acts like a battery. Current leaves the rod at its + end, goes round through the bulb, and the bulb lights. Push faster and the bulb gets brighter.
+
+**Stage 3: the whole circuit moves.** Now the rails and the bulb move through the field with the rod. The wire on the far side of the loop has the same voltage induced in it, with its + end at the same end as the rod's. Going round the loop, the two voltages cancel, so no current flows.
+
+For example, a plane flying through the Earth's magnetic field has a voltage between its wingtips. A wire run from one wingtip to a meter and back to the other moves through the same field, so the same voltage is induced in it the other way round. The meter reads zero and the plane cannot use this voltage.
+
+<ContentCard title="The rule">
+
+An induced voltage drives a current only if the rest of the circuit stays still, outside the field, while the rod cuts through it.
+
+</ContentCard>
+
+### After the current flows: the opposing force
+
+In stage 2 there is now a current in the rod, and the rod is still in the field. A current in a field feels a force, $F = BIL$: this is the motor effect, a second use of the slap rule with the thumb along the current. The force points against the push (Lenz's law), so you must keep pushing, and your work becomes the bulb's light and heat. The lab shows this force as the red arrow labelled F = BIL.
+
+<SectionLink to="induct/compare">The motor effect and the generator effect side by side →</SectionLink>
+
+#### Videos
+
+[Khan Academy · Emf induced in rod traveling through magnetic field ($V = BvL$) ↗](https://www.youtube.com/watch?v=rqq11Id_x5E)
+
+[The Organic Chemistry Tutor · Induced EMF in a moving conductor, sliding bar generator (voltage, current and opposing force) ↗](https://www.youtube.com/watch?v=ogPT-Py-ss0)
 
 <TopicFooter topic="induct" view="rails" />

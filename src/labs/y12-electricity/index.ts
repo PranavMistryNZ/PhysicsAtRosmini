@@ -35,11 +35,14 @@ const DcProblems = lazy(() => import('./views/dc/problems.mdx'));
 const MagIntro = lazy(() => import('./views/mag/intro.mdx'));
 const MagFields = lazy(() => import('./views/mag/fields.mdx'));
 const MagForce = lazy(() => import('./views/mag/force.mdx'));
+const MagMotor = lazy(() => import('./views/mag/motor.mdx'));
 const MagCheck = lazy(() => import('./views/mag/check.mdx'));
 const MagProblems = lazy(() => import('./views/mag/problems.mdx'));
 
 const InductIntro = lazy(() => import('./views/induct/intro.mdx'));
 const InductRails = lazy(() => import('./views/induct/rails.mdx'));
+const InductCompare = lazy(() => import('./views/induct/compare.mdx'));
+const InductCoil = lazy(() => import('./views/induct/coil.mdx'));
 const InductLoop = lazy(() => import('./views/induct/loop.mdx'));
 const InductCheck = lazy(() => import('./views/induct/check.mdx'));
 const InductProblems = lazy(() => import('./views/induct/problems.mdx'));
@@ -105,6 +108,7 @@ const definition: LabDefinition = {
         { id: 'intro', title: 'Foundations', Content: MagIntro },
         { id: 'fields', title: 'Fields around currents', Content: MagFields },
         { id: 'force', title: 'Magnetic force lab', Content: MagForce },
+        { id: 'motor', title: 'Motor coil lab', Content: MagMotor },
         { id: 'check', title: 'Quick check', Content: MagCheck },
         { id: 'problems', title: 'Problems', Content: MagProblems },
       ],
@@ -117,6 +121,8 @@ const definition: LabDefinition = {
       views: [
         { id: 'intro', title: 'Foundations', Content: InductIntro },
         { id: 'rails', title: 'Sliding rod lab', Content: InductRails },
+        { id: 'compare', title: 'Motor or generator?', Content: InductCompare },
+        { id: 'coil', title: 'Generator coil lab', Content: InductCoil },
         { id: 'loop', title: 'Loop through a field', Content: InductLoop },
         { id: 'check', title: 'Quick check', Content: InductCheck },
         { id: 'problems', title: 'Problems', Content: InductProblems },

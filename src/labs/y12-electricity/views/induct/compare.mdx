@@ -1,0 +1,81 @@
+import { Misconceptions } from '../../../../components/content/Misconceptions';
+import { AngledWireLab } from '../../AngledWireLab';
+import { TopicFooter } from '../../TopicFooter';
+import { MotorGeneratorFigure } from '../../figures/SlapRuleFigure';
+
+## Phase 4.3 · Motor or generator?
+
+The motor effect and the generator effect use the same right-hand slap rule: fingers along the field B, thumb along the movement of positive charge, force out of the palm. What changes is **why** the positive charges move and **what** the force does.
+
+<MotorGeneratorFigure />
+
+| | Motor effect | Generator effect |
+| --- | --- | --- |
+| What you supply | A current, from a battery or power supply | Motion: you push the rod through the field |
+| Thumb | Movement of positive charge: the current I | Velocity v of the rod (its + charges move with it) |
+| Palm | Force F on the wire: the wire moves | Force on the + charges: they pile up at one end of the rod |
+| Result | $F = BIL$, force F in newtons (N) | $V = BvL$, voltage V in volts (V) |
+| Energy change | Electrical energy to kinetic energy | Kinetic energy to electrical energy |
+| Examples | Electric motor, loudspeaker | Generator, bike dynamo, sliding rod |
+
+<CardGrid columns={2}>
+<ContentCard title="Motor effect">
+
+A current flows along a wire in a field. The charges move along the wire, so the thumb points along the current. The force on all those charges pushes the **whole wire** sideways. A motor turns electrical energy into movement.
+
+</ContentCard>
+<ContentCard title="Generator effect">
+
+When a conductor moves through a magnetic field, the charges inside it move with it, so a force acts on each charge. The charges in a metal are free to move, so the force pushes them **along the conductor** to one side. Opposite charges build up at the two ends of the moving metal. This charge separation is a voltage, and the process is called **electromagnetic induction**. Close the circuit and a current flows, and then the motor effect acts on that current and opposes the motion (Lenz's law).
+
+**Model answer (NCEA style):** The rod contains electrons, which move with the rod as it cuts the magnetic field. Each electron feels a force along the rod, so electrons build up at one end, which becomes negative, and the other end is left positive. This charge separation is the induced voltage.
+
+</ContentCard>
+</CardGrid>
+
+<SectionLink to="induct/rails">See both at once in the sliding rod lab →</SectionLink>
+
+<SectionLink to="induct/coil">A whole generator: the turning coil →</SectionLink>
+
+### When the wire is not at 90° to the field
+
+$F = BIL$ is for a wire **at right angles** to the field. A wire at any other angle feels a smaller force, and a wire along the field feels none. Only the part of the field at right angles to the wire pushes on it.
+
+<ContentCard title="What to do">
+
+1. Find the angle θ between the wire (the direction of the current) and the field.
+2. Split B into two parts: $B\cos\theta$ along the wire, which does nothing, and $B\sin\theta$ at right angles to the wire, which pushes.
+3. Use the part that pushes: $F = BIL\sin\theta$.
+4. Find the direction with the slap rule, using the part of B at right angles to the wire. The force is still at right angles to both the wire and the field.
+
+</ContentCard>
+
+<Formula>$F = BIL\sin\theta$</Formula>
+
+**Example.** 0.20 m of wire carrying 5.0 A at 30° to a 0.30 T field: $F = 0.30 \times 5.0 \times 0.20 \times \sin 30^\circ = 0.15\,\mathrm{N}$. At 90° the same wire would feel 0.30 N, so at 30° it feels half.
+
+The generator effect works the same way: a rod moving at angle θ to the field has $V = BvL\sin\theta$, where θ is the angle between the velocity and the field. Only the part of the motion that cuts across the field lines counts.
+
+<Misconceptions>
+
+- Check **which** angle the question gives. θ must be the angle between the wire and the field. If the question gives the angle between the wire and a line at right angles to the field, take it from 90° first (or use $\cos$ of the given angle).
+- At 0° or 180° the wire runs along the field: $\sin\theta = 0$, so there is no force, however big the current.
+- The force is not along the $B\sin\theta$ arrow. It is at right angles to both the wire and the field, into or out of the page here.
+
+</Misconceptions>
+
+Change the angle and watch the two parts of B. The green part, at right angles to the wire, is the only one that pushes.
+
+<AngledWireLab />
+
+#### Videos
+
+[PhysicsHigh · Never Confuse Physics Hand Rules Again (motor and generator hand rules compared) ↗](https://www.youtube.com/watch?v=3v8QW8j6VgY)
+
+#### Interactive simulations
+
+[Walter Fendt · Direct current electrical motor (the motor effect) ↗](https://www.walter-fendt.de/html5/phen/electricmotor_en.htm)
+
+[Walter Fendt · Generator (the generator effect: open it beside the motor and compare) ↗](https://www.walter-fendt.de/html5/phen/generator_en.htm)
+
+<TopicFooter topic="induct" view="compare" />
