@@ -25,7 +25,7 @@ const BendFigure = () => {
     <Diagram width={620} height={260} label={BEND_DESCRIPTION}>
       <circle cx={centreX} cy={centreY} r={BEND_RADIUS_PX} fill="none" stroke="currentColor" strokeWidth={1.4} strokeDasharray="7 5" />
       <circle cx={centreX} cy={centreY} r={3} fill="currentColor" />
-      <Measure from={CENTRE} to={[carX, centreY]} label="r" side="above" />
+      <Measure from={CENTRE} to={[carX - CAR_HEIGHT / 2, centreY]} label="r" side="above" />
       <rect x={carX - CAR_HEIGHT / 2} y={centreY - CAR_WIDTH / 2} width={CAR_HEIGHT} height={CAR_WIDTH} fill="none" stroke="currentColor" strokeWidth={2} />
       <Arrow from={[carX, centreY - CAR_WIDTH / 2]} to={[carX, centreY - 75]} />
       <Label x={carX + 12} y={centreY - 60} anchor="start">

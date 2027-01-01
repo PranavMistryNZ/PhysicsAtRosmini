@@ -5,9 +5,14 @@ import type { WorksheetQuestion } from '../../../components/content/worksheet/wo
 import { seeded } from '../../../simulation/random';
 import { circularMomentumTemplates } from './circularMomentumTemplates';
 import { forcesTemplates } from './forcesTemplates';
+import { dockTopicTemplates } from './dockTopic';
+import { launchTopicTemplates } from './launchTopic';
 import { motionTemplates } from './motionTemplates';
+import { orbitTopicTemplates } from './orbitTopic';
+import { thrustTopicTemplates } from './thrustTopic';
 
-const TEMPLATES = [...motionTemplates, ...forcesTemplates, ...circularMomentumTemplates];
+const TOPIC_TEMPLATES = [launchTopicTemplates, thrustTopicTemplates, orbitTopicTemplates, dockTopicTemplates];
+const TEMPLATES = [...new Set([...motionTemplates, ...forcesTemplates, ...circularMomentumTemplates, ...TOPIC_TEMPLATES.flat()])];
 const SEEDS = Array.from({ length: 40 }, (_, seed) => seed);
 const GRAVITY_MS2 = 9.8;
 
@@ -55,5 +60,42 @@ describe('Y12 Mechanics worksheet templates', () => {
     const [mass, speed, radius] = [Number(match?.[1]), Number(match?.[2]), Number(match?.[3])];
 
     expect(question.points[1]?.text).toContain(shown((mass * speed * speed) / radius));
+  });
+
+  it.each(TOPIC_TEMPLATES.map((templates) => [templates[0].name, templates] as const))('gives the %s topic at least four different set-ups', (_name, templates) => {
+    expect(new Set(templates.map((template) => template.name)).size).toBeGreaterThanOrEqual(4);
+  });
+
+  it('works out the angled kick time of flight from the speed and angle in the question', () => {
+    const question = launchTopicTemplates[2](seeded(4));
+    const match = /u = (\d+).*?theta = (\d+)/.exec(question.context);
+    const [speed, angle] = [Number(match?.[1]), Number(match?.[2])];
+    const flight = (2 * speed * Math.sin((angle * Math.PI) / 180)) / GRAVITY_MS2;
+
+    expect(question.points[1]?.text).toContain(shown(flight));
+  });
+
+  it('works out the slope block friction from the mass, angle and coefficient in the question', () => {
+    const question = thrustTopicTemplates[2](seeded(6));
+    const match = /mass \$([\d.]+).*?theta = (\d+).*?mu = ([\d.]+)/.exec(question.context);
+    const [mass, angle, friction] = [Number(match?.[1]), Number(match?.[2]), Number(match?.[3])];
+
+    expect(question.points[1]?.text).toContain(shown(friction * mass * GRAVITY_MS2 * Math.cos((angle * Math.PI) / 180)));
+  });
+
+  it('works out the tension on the whirled ball from the mass, speed and string length in the question', () => {
+    const question = orbitTopicTemplates[1](seeded(2));
+    const match = /mass \$([\d.]+).*?speed of \$(\d+).*?r = ([\d.]+)/.exec(question.context);
+    const [mass, speed, radius] = [Number(match?.[1]), Number(match?.[2]), Number(match?.[3])];
+
+    expect(question.points[2]?.text).toContain(shown((mass * speed * speed) / radius));
+  });
+
+  it('works out the catching force from the mass, speed and time in the question', () => {
+    const question = dockTopicTemplates[1](seeded(7));
+    const match = /mass \$([\d.]+).*?v = (\d+).*?in \$([\d.]+)/.exec(question.context);
+    const [mass, speed, time] = [Number(match?.[1]), Number(match?.[2]), Number(match?.[3])];
+
+    expect(question.points[1]?.text).toContain(shown((mass * speed) / time));
   });
 });
