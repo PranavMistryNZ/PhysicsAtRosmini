@@ -11,6 +11,7 @@ const Skills = lazy(() => import('./views/map/skills.mdx'));
 const Formulas = lazy(() => import('./views/map/formulas.mdx'));
 const Terms = lazy(() => import('./views/map/terms.mdx'));
 const Challenge = lazy(() => import('./views/map/challenge.mdx'));
+const Worksheet = lazy(() => import('./views/map/worksheet.mdx'));
 
 const AtomIntro = lazy(() => import('./views/atom/intro.mdx'));
 const AtomFoil = lazy(() => import('./views/atom/foil.mdx'));
@@ -51,6 +52,7 @@ const definition: LabDefinition = {
         { id: 'terms', title: 'Key terms', Content: Terms },
         { id: 'skills', title: 'Assessment skills', Content: Skills },
         { id: 'challenge', title: 'Mixed challenge', Content: Challenge },
+        { id: 'worksheet', title: 'Worksheets', Content: Worksheet },
       ],
     },
     {

@@ -6,7 +6,7 @@ describe('Y12 Nuclear lab definition', () => {
     const ids = definition.topics.map((topic) => [topic.id, topic.views.map((view) => view.id)]);
 
     expect(ids).toEqual([
-      ['map', ['summary', 'scope', 'formulas', 'terms', 'skills', 'challenge']],
+      ['map', ['summary', 'scope', 'formulas', 'terms', 'skills', 'challenge', 'worksheet']],
       ['atom', ['intro', 'foil', 'isotopes', 'check', 'problems']],
       ['radio', ['intro', 'pen', 'uses', 'equations', 'halflife', 'graph', 'check', 'problems']],
       ['energy', ['intro', 'chain', 'clinic', 'bind', 'station', 'check', 'problems']],
