@@ -2,7 +2,7 @@ import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { fakeDefinition, labMeta } from '../test/fakeLab';
-import { visit } from './pageTestHelpers';
+import { mechSummary, saveJson, visit } from './pageTestHelpers';
 
 const openLabs = ['y13modern', 'y12mech'] as const;
 
@@ -120,6 +120,30 @@ describe('the year in the address', () => {
     await userEvent.click(await screen.findByRole('link', { name: new RegExp(link) }));
 
     expect(localStorage.getItem('hub-year')).toBe(saved);
+  });
+});
+
+describe('revise next', () => {
+  const panel = () => screen.getByRole('heading', { name: 'Revise next', level: 2 }).closest('section') as HTMLElement;
+
+  it('lists the weak statements and low quizzes of a started lab, linking to the lab', async () => {
+    saveJson('site-sum-y12mech', { ...mechSummary, weak: ['Projectile range'], quiz: [['Forces quick check', 2, 10]], t: Date.now() });
+
+    visit('/?year=all');
+
+    await screen.findByRole('heading', { name: 'Revise next', level: 2 });
+    expect(within(panel()).getByRole('link', { name: /Mechanics/ })).toHaveAttribute('href', '/y12/mechanics');
+    expect(within(panel()).getByText('Projectile range')).toBeInTheDocument();
+    expect(within(panel()).getByText('Retry the Forces quiz (best 2/10)')).toBeInTheDocument();
+  });
+
+  it('keeps to the year picked', async () => {
+    saveJson('site-sum-y12mech', { ...mechSummary, weak: ['Projectile range'], t: Date.now() });
+
+    visit('/?year=13');
+
+    await screen.findByRole('heading', { name: 'Year 13 Physics', level: 1 });
+    expect(screen.queryByRole('heading', { name: 'Revise next' })).toBeNull();
   });
 });
 

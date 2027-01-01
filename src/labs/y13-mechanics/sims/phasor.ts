@@ -1,14 +1,13 @@
+import { aimOrbit, easeOrbit, type Orbit } from '../../../simulation/orbitScene';
 import { TAU } from './mechCommon';
 
 export const WINDOW_SECONDS = 4;
 export const SECONDS_LENGTH = 1.4;
 const SLOW_SCALE = 0.25;
-const VIEW_EASE = 0.16;
-const VIEW_DONE = 0.002;
 
 export type StartKind = 'sin' | 'cos';
 export type PhasorParams = { readonly m: number; readonly k: number; readonly A: number; readonly start: StartKind };
-export type PhasorRun = { t: number; playing: boolean; slow: boolean; yaw: number; pitch: number; goalYaw: number | undefined; goalPitch: number | undefined; view: ViewName | 'free' };
+export type PhasorRun = Orbit & { t: number; playing: boolean; slow: boolean; view: ViewName | 'free' };
 
 export const VIEWS = { circle: { yaw: 0, pitch: 0 }, side: { yaw: Math.PI / 2, pitch: 0 }, '3d': { yaw: 0.85, pitch: 0.36 }, top: { yaw: Math.PI / 2, pitch: Math.PI / 2 } } as const;
 export type ViewName = keyof typeof VIEWS;
@@ -27,27 +26,12 @@ export const readingsAt = (p: PhasorParams, t: number) => {
 };
 
 export const setView = (run: PhasorRun, view: ViewName) => {
-  run.goalYaw = VIEWS[view].yaw;
-  run.goalPitch = VIEWS[view].pitch;
+  aimOrbit(run, VIEWS[view]);
   run.view = view;
 };
 
-/** Moves the camera a step towards the chosen view. */
-export const easeView = (run: PhasorRun) => {
-  if (run.goalYaw === undefined || run.goalPitch === undefined) return;
-
-  run.yaw += (run.goalYaw - run.yaw) * VIEW_EASE;
-  run.pitch += (run.goalPitch - run.pitch) * VIEW_EASE;
-  if (Math.abs(run.goalYaw - run.yaw) < VIEW_DONE && Math.abs(run.goalPitch - run.pitch) < VIEW_DONE) {
-    run.yaw = run.goalYaw;
-    run.pitch = run.goalPitch;
-    run.goalYaw = undefined;
-    run.goalPitch = undefined;
-  }
-};
-
 export const advance = (run: PhasorRun, seconds: number) => {
-  easeView(run);
+  easeOrbit(run);
   if (run.playing) run.t += seconds * (run.slow ? SLOW_SCALE : 1);
   if (run.t >= WINDOW_SECONDS) run.t = 0;
 };

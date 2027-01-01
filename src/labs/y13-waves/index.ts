@@ -21,6 +21,7 @@ const lab: LabDefinition = {
       view('challenge', 'Mixed Challenge', lazy(() => import('./views/map/challenge.mdx'))),
       view('explain', 'Answer Practice', lazy(() => import('./views/map/explain.mdx'))),
       view('exam', 'Exam Set', lazy(() => import('./views/map/exam.mdx'))),
+      view('worksheet', 'Worksheets', lazy(() => import('./views/map/worksheet.mdx'))),
     ]),
     topic('em', 'WAVE SYSTEMS & INTERFERENCE', 'Waves & interference', { dark: '#78d9f7', light: '#006987' }, [
       view('basics', 'Wave Foundations', lazy(() => import('./views/em/basics.mdx'))),
@@ -49,6 +50,10 @@ const lab: LabDefinition = {
       view('check', 'Quick Check', lazy(() => import('./views/doppler/check.mdx'))),
       view('problems', 'Problems', lazy(() => import('./views/doppler/problems.mdx'))),
       view('beyond', 'Beyond the Exam', lazy(() => import('./views/doppler/beyond.mdx'))),
+    ]),
+    topic('euler', 'BEYOND LEVEL 3: e^(iθ)', 'Beyond: e^(iθ)', { dark: '#5fd39a', light: '#1f7a4d' }, [
+      view('intro', 'Meet i, e and π', lazy(() => import('./views/euler/intro.mdx'))),
+      view('spiral', 'The e^(iθ) Spiral', lazy(() => import('./views/euler/spiral.mdx'))),
     ]),
   ],
   snapshot,
