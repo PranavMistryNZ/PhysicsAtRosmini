@@ -112,6 +112,14 @@ export const GuidedProblem = ({ createProblem }: GuidedProblemProps) => {
         const state = states[index] ?? EMPTY_STEP;
         const done = isDone(state);
         const check = () => update(index, { verdict: markStep(state.typed, step.answer) });
+        const workingLead = state.revealed && state.verdict?.isRight !== true ? 'Worked step: ' : 'Correct. ';
+        const doneStatus = (
+          <>
+            {workingLead}
+            <MathText>{step.working}</MathText>
+          </>
+        );
+        const verdictStatus = state.verdict ? <MathText>{state.verdict.message}</MathText> : null;
 
         return (
           <Box key={`${problem.question}-${index}`} component="section" aria-label={`Step ${index + 1}`} sx={{ mt: 1.25, pl: 1.5, borderLeft: 2, borderColor: 'divider' }}>
@@ -147,14 +155,7 @@ export const GuidedProblem = ({ createProblem }: GuidedProblemProps) => {
             ) : null}
             {/* Always rendered, so a screen reader is already watching it when the verdict arrives. */}
             <Typography role="status" sx={{ mt: 0.75, fontSize: 14 }}>
-              {done ? (
-                <>
-                  {state.revealed && state.verdict?.isRight !== true ? 'Worked step: ' : 'Correct. '}
-                  <MathText>{step.working}</MathText>
-                </>
-              ) : state.verdict ? (
-                <MathText>{state.verdict.message}</MathText>
-              ) : null}
+              {done ? doneStatus : verdictStatus}
             </Typography>
           </Box>
         );
