@@ -15,53 +15,83 @@ const CORE_RIGHT = 290;
 const CORE_TOP = 50;
 const CORE_BOTTOM = 170;
 const LEG_WIDTH = 30;
-const WINDING_SEGMENTS = 8;
-const WINDING_GAP = 11;
-const WINDING_OVERHANG = 5;
-const WINDING_TOP = 66;
 const CORE_MIDDLE_Y = (CORE_TOP + CORE_BOTTOM) / 2;
+const TURN_PITCH = 12;
+const TURN_OVERHANG = 6;
+// Every question steps down, so the primary is drawn with more turns than the secondary.
+const PRIMARY_DRAWN_TURNS = 7;
+const SECONDARY_DRAWN_TURNS = 3;
 const SOURCE_X = 100;
 const SOURCE_RADIUS = 16;
-const LOAD_X = 350;
-const LOAD_RIGHT = 400;
+const LOAD_X = 355;
+const LOAD_RIGHT = 405;
 const LABEL_Y = 196;
 
-/** A zig-zag coil wrapped on one limb. Both ends sit on the outer side, where the leads leave. */
-const windingPoints = (outerX: number, innerX: number): Point[] =>
-  Array.from({ length: WINDING_SEGMENTS + 1 }, (_, index): Point => [index % 2 === 0 ? outerX : innerX, WINDING_TOP + index * WINDING_GAP]);
+const CORE_OUTLINE = `M${CORE_LEFT},${CORE_TOP} H${CORE_RIGHT} V${CORE_BOTTOM} H${CORE_LEFT} Z`;
+const CORE_WINDOW = `M${CORE_LEFT + LEG_WIDTH},${CORE_TOP + LEG_WIDTH} V${CORE_BOTTOM - LEG_WIDTH} H${CORE_RIGHT - LEG_WIDTH} V${CORE_TOP + LEG_WIDTH} Z`;
 
-const PRIMARY_OUTER_X = CORE_LEFT - WINDING_OVERHANG;
-const SECONDARY_OUTER_X = CORE_RIGHT + WINDING_OVERHANG;
-const primaryWinding = windingPoints(PRIMARY_OUTER_X, CORE_LEFT + LEG_WIDTH + WINDING_OVERHANG);
-const secondaryWinding = windingPoints(SECONDARY_OUTER_X, CORE_RIGHT - LEG_WIDTH - WINDING_OVERHANG);
-const WINDING_BOTTOM = WINDING_TOP + WINDING_SEGMENTS * WINDING_GAP;
+type Coil = { readonly turns: readonly (readonly [Point, Point])[]; readonly top: Point; readonly bottom: Point };
 
-const TransformerFigure = ({ primaryTurns, secondaryTurns, loadOhms }: { readonly primaryTurns: number; readonly secondaryTurns: number; readonly loadOhms: number }) => (
-  <Diagram width={440} height={210} label={`A transformer: an iron core with a primary coil of ${primaryTurns} turns on the left limb connected to a ${PRESET_SUPPLY_VOLTS} volt AC source, and a secondary coil of ${secondaryTurns} turns on the right limb connected to a ${loadOhms} ohm load resistor.`}>
-    <rect x={CORE_LEFT} y={CORE_TOP} width={CORE_RIGHT - CORE_LEFT} height={CORE_BOTTOM - CORE_TOP} fill="none" stroke="currentColor" strokeWidth={1.6} />
-    <rect x={CORE_LEFT + LEG_WIDTH} y={CORE_TOP + LEG_WIDTH} width={CORE_RIGHT - CORE_LEFT - 2 * LEG_WIDTH} height={CORE_BOTTOM - CORE_TOP - 2 * LEG_WIDTH} fill="none" stroke="currentColor" strokeWidth={1.6} />
-    <Wire points={primaryWinding} />
-    <Wire points={secondaryWinding} />
-    <Wire points={[[PRIMARY_OUTER_X, WINDING_TOP], [SOURCE_X, WINDING_TOP], [SOURCE_X, CORE_MIDDLE_Y - SOURCE_RADIUS]]} />
-    <Wire points={[[PRIMARY_OUTER_X, WINDING_BOTTOM], [SOURCE_X, WINDING_BOTTOM], [SOURCE_X, CORE_MIDDLE_Y + SOURCE_RADIUS]]} />
-    <AcSource x={SOURCE_X} y={CORE_MIDDLE_Y} />
-    <Wire points={[[SECONDARY_OUTER_X, WINDING_TOP], [LOAD_X - RESISTOR_EDGE, WINDING_TOP]]} />
-    <Wire points={[[LOAD_X + RESISTOR_EDGE, WINDING_TOP], [LOAD_RIGHT, WINDING_TOP], [LOAD_RIGHT, WINDING_BOTTOM], [SECONDARY_OUTER_X, WINDING_BOTTOM]]} />
-    <ResistorHorizontal x={LOAD_X} y={WINDING_TOP} />
-    <Label x={SOURCE_X - SOURCE_RADIUS - 6} y={CORE_MIDDLE_Y + 4} anchor="end">
-      {`${PRESET_SUPPLY_VOLTS} V AC`}
-    </Label>
-    <Label x={LOAD_X} y={WINDING_TOP - 18}>
-      {`load ${loadOhms} Ω`}
-    </Label>
-    <Label x={CORE_LEFT + LEG_WIDTH} y={LABEL_Y} anchor="end">
-      {`primary Nₚ =${primaryTurns}`}
-    </Label>
-    <Label x={CORE_RIGHT - LEG_WIDTH} y={LABEL_Y} anchor="start">
-      {`secondary Nₛ =${secondaryTurns}`}
-    </Label>
-  </Diagram>
+/**
+ * Turns wound round one limb, centred on the core's middle. Only the front of each turn shows, slanting
+ * down across the limb; the back passes behind the core to the start of the next turn.
+ */
+const coilOnLimb = (outerX: number, innerX: number, turnCount: number): Coil => {
+  const top = CORE_MIDDLE_Y - (turnCount * TURN_PITCH) / 2;
+  const turns = Array.from({ length: turnCount }, (_, index): readonly [Point, Point] => {
+    const y = top + index * TURN_PITCH;
+    return [[outerX, y], [innerX, y + TURN_PITCH / 2]];
+  });
+
+  return { turns, top: [outerX, top], bottom: [outerX, top + turnCount * TURN_PITCH] };
+};
+
+const PRIMARY = coilOnLimb(CORE_LEFT - TURN_OVERHANG, CORE_LEFT + LEG_WIDTH + TURN_OVERHANG, PRIMARY_DRAWN_TURNS);
+const SECONDARY = coilOnLimb(CORE_RIGHT + TURN_OVERHANG, CORE_RIGHT - LEG_WIDTH - TURN_OVERHANG, SECONDARY_DRAWN_TURNS);
+
+const CoilTurns = ({ coil }: { readonly coil: Coil }) => (
+  <>
+    {coil.turns.map(([from, to]) => (
+      <Wire key={from[1]} points={[from, to]} />
+    ))}
+  </>
 );
+
+const TransformerFigure = ({ primaryTurns, secondaryTurns, loadOhms }: { readonly primaryTurns: number; readonly secondaryTurns: number; readonly loadOhms: number }) => {
+  const [primaryX, primaryTop] = PRIMARY.top;
+  const primaryBottom = PRIMARY.bottom[1];
+  const [secondaryX, secondaryTop] = SECONDARY.top;
+  const secondaryBottom = SECONDARY.bottom[1];
+
+  return (
+    <Diagram width={440} height={210} label={`A transformer: a square iron core with a primary coil of ${primaryTurns} turns wound on the left limb and connected to a ${PRESET_SUPPLY_VOLTS} volt AC source, and a secondary coil of ${secondaryTurns} turns wound on the right limb and connected to a ${loadOhms} ohm load resistor.`}>
+      <path d={`${CORE_OUTLINE} ${CORE_WINDOW}`} fill="currentColor" fillOpacity={0.12} stroke="currentColor" strokeWidth={1.6} />
+      <CoilTurns coil={PRIMARY} />
+      <CoilTurns coil={SECONDARY} />
+      <Wire points={[PRIMARY.top, [SOURCE_X, primaryTop], [SOURCE_X, CORE_MIDDLE_Y - SOURCE_RADIUS]]} />
+      <Wire points={[PRIMARY.bottom, [SOURCE_X, primaryBottom], [SOURCE_X, CORE_MIDDLE_Y + SOURCE_RADIUS]]} />
+      <AcSource x={SOURCE_X} y={CORE_MIDDLE_Y} />
+      <Wire points={[SECONDARY.top, [LOAD_X - RESISTOR_EDGE, secondaryTop]]} />
+      <Wire points={[[LOAD_X + RESISTOR_EDGE, secondaryTop], [LOAD_RIGHT, secondaryTop], [LOAD_RIGHT, secondaryBottom], SECONDARY.bottom]} />
+      <ResistorHorizontal x={LOAD_X} y={secondaryTop} />
+      <Label x={SOURCE_X - SOURCE_RADIUS - 6} y={CORE_MIDDLE_Y + 4} anchor="end">
+        {`${PRESET_SUPPLY_VOLTS} V AC`}
+      </Label>
+      <Label x={LOAD_X} y={secondaryTop - 14}>
+        {`load ${loadOhms} Ω`}
+      </Label>
+      <Label x={(CORE_LEFT + CORE_RIGHT) / 2} y={CORE_TOP - 8}>
+        iron core
+      </Label>
+      <Label x={primaryX} y={LABEL_Y} anchor="end">
+        {`primary Nₚ = ${primaryTurns}`}
+      </Label>
+      <Label x={secondaryX} y={LABEL_Y} anchor="start">
+        {`secondary Nₛ = ${secondaryTurns}`}
+      </Label>
+    </Diagram>
+  );
+};
 
 const stepDownTransformer: WorksheetTemplate = (random) => {
   const primaryTurns = pick(PRIMARY_TURNS, random);

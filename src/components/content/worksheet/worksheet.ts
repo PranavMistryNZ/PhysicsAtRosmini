@@ -25,5 +25,11 @@ export type WorksheetTemplate = (random: Random) => WorksheetQuestion;
 /** One item of a list that is never empty. */
 export const pick = <T>(items: readonly [T, ...T[]], random: Random): T => items[Math.floor(random() * items.length)] ?? items[0];
 
+/** The templates one question of a worksheet picks from. */
+export type WorksheetArea = readonly [WorksheetTemplate, ...WorksheetTemplate[]];
+
 /** One question from a random template of each topic, in topic order. */
-export const makeWorksheet = (topics: readonly (readonly [WorksheetTemplate, ...WorksheetTemplate[]])[], random: Random) => topics.map((templates) => pick(templates, random)(random));
+export const makeWorksheet = (topics: readonly WorksheetArea[], random: Random) => topics.map((templates) => pick(templates, random)(random));
+
+/** One question per template, so a topic sheet holds every set-up of that topic. */
+export const oneQuestionEach = (templates: readonly WorksheetTemplate[]) => templates.map((template): WorksheetArea => [template]);
