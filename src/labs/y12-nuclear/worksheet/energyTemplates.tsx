@@ -28,10 +28,10 @@ const FissionFigure = () => (
     <Arrow from={[200, FISSION_Y]} to={[250, FISSION_Y]} />
     <circle cx={330} cy={FISSION_Y - 40} r={FRAGMENT_RADIUS + 6} fill="none" stroke="currentColor" strokeWidth={1.6} />
     <circle cx={330} cy={FISSION_Y + 50} r={FRAGMENT_RADIUS} fill="none" stroke="currentColor" strokeWidth={1.6} />
-    <Label x={330} y={FISSION_Y - 35}>
+    <Label x={292} y={FISSION_Y - 35} anchor="end">
       fragment
     </Label>
-    <Label x={330} y={FISSION_Y + 55}>
+    <Label x={302} y={FISSION_Y + 55} anchor="end">
       fragment
     </Label>
     <Arrow from={[365, FISSION_Y - 20]} to={[440, FISSION_Y - 50]} />

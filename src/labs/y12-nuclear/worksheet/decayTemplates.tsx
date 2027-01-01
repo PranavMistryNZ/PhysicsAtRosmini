@@ -12,7 +12,7 @@ const SAFE_HALF_LIVES = 5;
 const SAFE_LIMIT_SHARE = 1.5;
 
 const ORIGIN_X = 70;
-const ORIGIN_Y = 230;
+const ORIGIN_Y = 260;
 const AXIS_WIDTH = 360;
 const AXIS_HEIGHT = 200;
 const CURVE_STEPS = 60;
@@ -28,7 +28,7 @@ const curvePoints = (halfLife: number) =>
 type DecayGraphProps = { readonly startActivity: number; readonly halfLife: number };
 
 const DecayGraph = ({ startActivity, halfLife }: DecayGraphProps) => (
-  <Diagram width={500} height={290} label={`Graph of the activity of a radioactive sample against time in hours. The activity starts at ${startActivity} counts per minute and falls in a decay curve towards zero.`}>
+  <Diagram width={500} height={320}label={`Graph of the activity of a radioactive sample against time in hours. The activity starts at ${startActivity} counts per minute and falls in a decay curve towards zero.`}>
     <Arrow from={[ORIGIN_X, ORIGIN_Y]} to={[ORIGIN_X + AXIS_WIDTH + 20, ORIGIN_Y]} />
     <Arrow from={[ORIGIN_X, ORIGIN_Y]} to={[ORIGIN_X, ORIGIN_Y - AXIS_HEIGHT - 20]} />
     <polyline points={curvePoints(halfLife)} fill="none" stroke="currentColor" strokeWidth={1.8} />
@@ -95,11 +95,9 @@ const halfLifeGraph: WorksheetTemplate = (random) => {
 /** Mass number and proton number. */
 const ALPHA_PARENTS: readonly [readonly [number, number], ...(readonly [number, number])[]] = [
   [238, 92],
-  [226, 88],
-  [222, 86],
-  [210, 84],
-  [241, 95],
-  [239, 94],
+  [235, 92],
+  [232, 90],
+  [216, 84],
 ];
 
 const BOX_WIDTH = 120;

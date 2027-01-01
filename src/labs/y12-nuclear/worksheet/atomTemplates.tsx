@@ -28,7 +28,7 @@ const FoilFigure = () => (
     <Arrow from={[FOIL_X - 6, NUCLEUS_Y - 14]} to={[380, NUCLEUS_Y - 60]} />
     <polyline points={`56,${NUCLEUS_Y} ${FOIL_X - 8},${NUCLEUS_Y}`} fill="none" stroke="currentColor" strokeWidth={1.6} />
     <Arrow from={[FOIL_X - 8, NUCLEUS_Y]} to={[110, NUCLEUS_Y + 40]} />
-    <Label x={FOIL_X + 70} y={NUCLEUS_Y + 16} anchor="start">
+    <Label x={FOIL_X + 10} y={NUCLEUS_Y + 18} anchor="start">
       nucleus
     </Label>
   </Diagram>
