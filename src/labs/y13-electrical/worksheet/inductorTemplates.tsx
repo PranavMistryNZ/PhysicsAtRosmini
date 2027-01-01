@@ -34,20 +34,21 @@ type Coil = { readonly turns: readonly (readonly [Point, Point])[]; readonly top
 
 /**
  * Turns wound round one limb, centred on the core's middle. Only the front of each turn shows, slanting
- * down across the limb; the back passes behind the core to the start of the next turn.
+ * down across the limb; the back passes behind the core to the start of the next turn. The last turn's
+ * back comes out from behind the limb's outer edge, so the bottom lead starts on that edge.
  */
-const coilOnLimb = (outerX: number, innerX: number, turnCount: number): Coil => {
+const coilOnLimb = (edgeX: number, outerX: number, innerX: number, turnCount: number): Coil => {
   const top = CORE_MIDDLE_Y - (turnCount * TURN_PITCH) / 2;
   const turns = Array.from({ length: turnCount }, (_, index): readonly [Point, Point] => {
     const y = top + index * TURN_PITCH;
     return [[outerX, y], [innerX, y + TURN_PITCH / 2]];
   });
 
-  return { turns, top: [outerX, top], bottom: [outerX, top + turnCount * TURN_PITCH] };
+  return { turns, top: [outerX, top], bottom: [edgeX, top + turnCount * TURN_PITCH] };
 };
 
-const PRIMARY = coilOnLimb(CORE_LEFT - TURN_OVERHANG, CORE_LEFT + LEG_WIDTH + TURN_OVERHANG, PRIMARY_DRAWN_TURNS);
-const SECONDARY = coilOnLimb(CORE_RIGHT + TURN_OVERHANG, CORE_RIGHT - LEG_WIDTH - TURN_OVERHANG, SECONDARY_DRAWN_TURNS);
+const PRIMARY = coilOnLimb(CORE_LEFT, CORE_LEFT - TURN_OVERHANG, CORE_LEFT + LEG_WIDTH + TURN_OVERHANG, PRIMARY_DRAWN_TURNS);
+const SECONDARY = coilOnLimb(CORE_RIGHT, CORE_RIGHT + TURN_OVERHANG, CORE_RIGHT - LEG_WIDTH - TURN_OVERHANG, SECONDARY_DRAWN_TURNS);
 
 const CoilTurns = ({ coil }: { readonly coil: Coil }) => (
   <>
