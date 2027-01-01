@@ -2,6 +2,7 @@ import { Arrow, Diagram, Label, Measure } from '../../../components/content/work
 import { pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
 import { texNumber } from '../../../simulation/texNumber';
 import { G0 } from '../sims/mechCommon';
+import { ARM_KG, BODY_INERTIA, MAX_REACH, angularMomentumOf, inertiaAt, kineticAt, omegaAt } from '../sims/spin';
 import { BRASS_MASS, WHEEL_INERTIA, accelerationOf, inertia, newRun, toMetres } from '../sims/torque';
 
 const HANGING_MASSES_KG = [0.1, 0.15, 0.2] as const;
@@ -82,4 +83,82 @@ const hangingMassOnWheel: WorksheetTemplate = (random) => {
   };
 };
 
-export const rotationalTemplates = [hangingMassOnWheel] as const;
+const START_TURNS_PER_SECOND = [0.5, 0.8, 1, 1.2] as const;
+const PULLED_IN_REACHES_M = [0.2, 0.25, 0.3, 0.4] as const;
+
+const SKATER_PANEL_Y = 130;
+const SKATER_PANELS = [
+  { x: 170, title: 'arms out' },
+  { x: 470, title: 'arms in' },
+] as const;
+const BODY_RADIUS_PX = 22;
+const HAND_RADIUS_PX = 7;
+const SKATER_PX_PER_M = 140;
+
+const SkaterFigure = ({ reachInM }: { readonly reachInM: number }) => (
+  <Diagram width={640} height={260} label="Two views from above of a skater spinning on ice. On the left the arms are stretched out to a distance r1 from the axis. On the right the arms are pulled in to a smaller distance r2. A curved arrow shows the spin.">
+    {SKATER_PANELS.map(({ x, title }, index) => {
+      const reachPx = (index === 0 ? MAX_REACH : reachInM) * SKATER_PX_PER_M;
+
+      return (
+        <g key={title}>
+          <circle cx={x} cy={SKATER_PANEL_Y} r={BODY_RADIUS_PX} fill="none" stroke="currentColor" strokeWidth={1.8} />
+          <line x1={x - reachPx} y1={SKATER_PANEL_Y} x2={x + reachPx} y2={SKATER_PANEL_Y} stroke="currentColor" strokeWidth={2} />
+          <circle cx={x - reachPx} cy={SKATER_PANEL_Y} r={HAND_RADIUS_PX} fill="currentColor" />
+          <circle cx={x + reachPx} cy={SKATER_PANEL_Y} r={HAND_RADIUS_PX} fill="currentColor" />
+          <path d={`M ${x - 40} ${SKATER_PANEL_Y - 60} A 40 40 0 0 1 ${x + 40} ${SKATER_PANEL_Y - 60}`} fill="none" stroke="currentColor" strokeWidth={1.4} />
+          <Arrow from={[x + 30, SKATER_PANEL_Y - 87]} to={[x + 40, SKATER_PANEL_Y - 60]} />
+          <Measure from={[x, SKATER_PANEL_Y + 40]} to={[x + reachPx, SKATER_PANEL_Y + 40]} label={index === 0 ? 'r₁' : 'r₂'} side="below" />
+          <Label x={x} y={SKATER_PANEL_Y + 90}>
+            {title}
+          </Label>
+        </g>
+      );
+    })}
+  </Diagram>
+);
+
+const spinningSkater: WorksheetTemplate = (random) => {
+  const turnsPerSecond = pick(START_TURNS_PER_SECOND, random);
+  const reach = pick(PULLED_IN_REACHES_M, random);
+  const skater = { startRevs: turnsPerSecond, hasWeights: false };
+  const inertiaOut = inertiaAt(MAX_REACH, skater);
+  const inertiaIn = inertiaAt(reach, skater);
+  const momentum = angularMomentumOf(skater);
+  const omegaOut = turnsPerSecond * 2 * Math.PI;
+  const omegaIn = omegaAt(reach, skater);
+  const energyOut = kineticAt(MAX_REACH, skater);
+  const energyIn = kineticAt(reach, skater);
+
+  return {
+    subject: 'Rotational motion',
+    context: `A skater spins on smooth ice with no external torque. The skater's body and legs have a rotational inertia of $${texNumber(BODY_INERTIA)}\\,\\text{kg m}^{2}$ about the spin axis. Each arm can be treated as a mass of $${texNumber(ARM_KG)}\\,\\text{kg}$ at the hand. With the arms stretched out, the hands are $${texNumber(MAX_REACH)}\\,\\text{m}$ from the axis and the skater turns at $${texNumber(turnsPerSecond)}$ turns per second. The skater then pulls the hands in to $${texNumber(reach)}\\,\\text{m}$ from the axis.`,
+    figure: <SkaterFigure reachInM={reach} />,
+    parts: [
+      {
+        question: 'Calculate the rotational inertia of the skater with the arms out and with the arms pulled in.',
+        model: `$I = I_{\\text{body}} + 2mr^{2}$. Arms out: $I_1 = ${texNumber(BODY_INERTIA)} + 2 \\times ${texNumber(ARM_KG)} \\times ${texNumber(MAX_REACH)}^{2} = ${texNumber(inertiaOut, 3)}\\,\\text{kg m}^{2}$. Arms in: $I_2 = ${texNumber(BODY_INERTIA)} + 2 \\times ${texNumber(ARM_KG)} \\times ${texNumber(reach)}^{2} = ${texNumber(inertiaIn, 3)}\\,\\text{kg m}^{2}$`,
+        lines: 5,
+      },
+      {
+        question: 'Calculate the angular speed of the skater once the arms are pulled in.',
+        model: `$\\omega_1 = 2\\pi f = ${texNumber(omegaOut, 3)}\\,\\text{rad s}^{-1}$. Angular momentum is conserved: $I_1\\omega_1 = I_2\\omega_2$, so $\\omega_2 = \\dfrac{${texNumber(inertiaOut, 3)} \\times ${texNumber(omegaOut, 3)}}{${texNumber(inertiaIn, 3)}} = ${texNumber(omegaIn, 3)}\\,\\text{rad s}^{-1}$`,
+        lines: 4,
+      },
+      {
+        question: 'Calculate the change in the skater\'s kinetic energy. Explain why the kinetic energy changes when no external torque acts, and why the angular speed increases.',
+        model: `Arms out: $E_k = \\tfrac{1}{2}I_1\\omega_1^{2} = ${texNumber(energyOut, 3)}\\,\\text{J}$. Arms in: $E_k = \\tfrac{1}{2}I_2\\omega_2^{2} = ${texNumber(energyIn, 3)}\\,\\text{J}$. The change is $${texNumber(energyIn - energyOut, 3)}\\,\\text{J}$. With **no external torque**, the angular momentum $L = I\\omega = ${texNumber(momentum, 3)}\\,\\text{kg m}^{2}\\text{s}^{-1}$ is **conserved**. Pulling the arms in moves mass closer to the axis, so $I$ **falls**, and since $L$ is constant $\\omega$ must **rise**. Kinetic energy is not conserved: the skater's muscles do **work** pulling the arms inwards, and this work becomes extra rotational kinetic energy.`,
+        lines: 9,
+      },
+    ],
+    points: [
+      { level: 'A', text: `Rotational inertia $I_1 = ${texNumber(inertiaOut, 3)}\\,\\text{kg m}^{2}$ and $I_2 = ${texNumber(inertiaIn, 3)}\\,\\text{kg m}^{2}$.` },
+      { level: 'A', text: `Angular speed $\\omega_2 = ${texNumber(omegaIn, 3)}\\,\\text{rad s}^{-1}$ from $I_1\\omega_1 = I_2\\omega_2$.` },
+      { level: 'M', text: `Kinetic energy rises from $${texNumber(energyOut, 3)}\\,\\text{J}$ to $${texNumber(energyIn, 3)}\\,\\text{J}$.` },
+      { level: 'M', text: 'No external torque, so $L = I\\omega$ is conserved; $I$ falls so $\\omega$ rises.' },
+      { level: 'E', text: 'Complete answer: the extra kinetic energy comes from the work the skater does pulling the arms in, so energy is not conserved although angular momentum is.' },
+    ],
+  };
+};
+
+export const rotationalTemplates = [hangingMassOnWheel, spinningSkater] as const;

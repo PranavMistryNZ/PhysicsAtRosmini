@@ -46,6 +46,33 @@ describe('Y13 Mechanics worksheet templates', () => {
     expect(question.points[1]?.text).toContain(String(Number(support.toPrecision(3))));
   });
 
+  it('works out the conical pendulum tension from the numbers in the question', () => {
+    const question = circularTemplates[1](seeded(4));
+    const match = /\$([\d.]+)\\,\\text\{kg\}\$.*?(\d+)\^\{\\circ\}/.exec(question.context);
+    const [mass, degrees] = [Number(match?.[1]), Number(match?.[2])];
+    const tension = (mass * 9.81) / Math.cos((degrees * Math.PI) / 180);
+
+    expect(question.points[0]?.text).toContain(String(Number(tension.toPrecision(3))));
+  });
+
+  it('keeps the skater angular momentum: omega falls out of I1 w1 = I2 w2', () => {
+    const question = rotationalTemplates[1](seeded(6));
+    const match = /\$([\d.]+)\$ turns per second.*?\$([\d.]+)\\,\\text\{m\}\$ from the axis\.$/.exec(question.context);
+    const [turns, reach] = [Number(match?.[1]), Number(match?.[2])];
+    const [inertiaOut, inertiaIn] = [1 + 2 * 2.5 * 0.8 ** 2, 1 + 2 * 2.5 * reach ** 2];
+    const omegaIn = (inertiaOut * turns * 2 * Math.PI) / inertiaIn;
+
+    expect(question.points[1]?.text).toContain(String(Number(omegaIn.toPrecision(3))));
+  });
+
+  it('works out the pendulum period from the length in the question', () => {
+    const question = oscillationTemplates[1](seeded(2));
+    const match = /string of length \$([\d.]+)\\,\\text\{m\}\$/.exec(question.context);
+    const period = 2 * Math.PI * Math.sqrt(Number(match?.[1]) / 9.81);
+
+    expect(question.points[0]?.text).toContain(String(Number(period.toPrecision(3))));
+  });
+
   it('works out the spring period from the numbers in the question', () => {
     const question = oscillationTemplates[0](seeded(5));
     const match = /\$([\d.]+)\\,\\text\{kg\}\$.*?\$(\d+)\\,\\text\{N m\}/.exec(question.context);
