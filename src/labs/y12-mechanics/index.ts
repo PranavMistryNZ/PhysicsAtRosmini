@@ -22,6 +22,10 @@ const LaunchVertical = lazy(() => import('./views/launch/vertical.mdx'));
 const LaunchStopping = lazy(() => import('./views/launch/stopping.mdx'));
 const LaunchProjectiles = lazy(() => import('./views/launch/projectiles.mdx'));
 const LaunchPractice = lazy(() => import('./views/launch/practice.mdx'));
+const LaunchWorksheet = lazy(() => import('./views/launch/worksheet.mdx'));
+const ThrustWorksheet = lazy(() => import('./views/thrust/worksheet.mdx'));
+const OrbitWorksheet = lazy(() => import('./views/orbit/worksheet.mdx'));
+const DockWorksheet = lazy(() => import('./views/dock/worksheet.mdx'));
 const ThrustIntro = lazy(() => import('./views/thrust/intro.mdx'));
 const ThrustForces = lazy(() => import('./views/thrust/forces.mdx'));
 const ThrustTorque = lazy(() => import('./views/thrust/torque.mdx'));
@@ -76,6 +80,7 @@ const definition: LabDefinition = {
         { id: 'stopping', title: 'Stopping distance', Content: LaunchStopping },
         { id: 'projectiles', title: 'Projectiles', Content: LaunchProjectiles },
         { id: 'practice', title: 'Practice', Content: LaunchPractice },
+        { id: 'worksheet', title: 'Worksheet', Content: LaunchWorksheet },
       ],
     },
     {
@@ -90,6 +95,7 @@ const definition: LabDefinition = {
         { id: 'springs', title: 'Springs', Content: ThrustSprings },
         { id: 'practicals', title: 'Practicals', Content: ThrustPracticals },
         { id: 'practice', title: 'Practice', Content: ThrustPractice },
+        { id: 'worksheet', title: 'Worksheet', Content: ThrustWorksheet },
       ],
     },
     {
@@ -103,6 +109,7 @@ const definition: LabDefinition = {
         { id: 'derive', title: 'Derivation', Content: OrbitDerive },
         { id: 'practical', title: 'Practical', Content: OrbitPractical },
         { id: 'practice', title: 'Practice', Content: OrbitPractice },
+        { id: 'worksheet', title: 'Worksheet', Content: OrbitWorksheet },
       ],
     },
     {
@@ -115,6 +122,7 @@ const definition: LabDefinition = {
         { id: 'collide', title: 'Collisions & impulse', Content: DockCollide },
         { id: 'energy', title: 'Energy & power', Content: DockEnergy },
         { id: 'practice', title: 'Practice', Content: DockPractice },
+        { id: 'worksheet', title: 'Worksheet', Content: DockWorksheet },
       ],
     },
   ],
