@@ -8,14 +8,14 @@ import { BoundaryDiagram } from './BoundaryDiagram';
 
 type BlockMaterial = { readonly name: string; readonly index: number };
 
-const BLOCK_MATERIALS: readonly [BlockMaterial, ...BlockMaterial[]] = [
+export const BLOCK_MATERIALS: readonly [BlockMaterial, ...BlockMaterial[]] = [
   { name: 'water', index: 1.33 },
   { name: 'glass', index: 1.5 },
   { name: 'clear plastic', index: 1.6 },
 ];
-const AIR_ANGLES_DEGREES = [30, 40, 50, 60] as const;
+export const AIR_ANGLES_DEGREES = [30, 40, 50, 60] as const;
 const INSIDE_ANGLES_DEGREES = [65, 70, 75] as const;
-const AIR_INDEX = 1;
+export const AIR_INDEX = 1;
 
 const lightInMaterial: WorksheetTemplate = (random) => {
   const { name, index } = pick(BLOCK_MATERIALS, random);
