@@ -1,9 +1,11 @@
 import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
 import TextField from '@mui/material/TextField';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link as RouterLink } from 'react-router';
 import type { LabDefinition } from '../../labs/LabDefinition';
 import { viewNumber } from '../../labs/viewNumber';
+import { shortScreen } from './railStyles';
 
 export type LabSearchProps = {
   readonly labPath: string;
@@ -40,7 +42,15 @@ export const LabSearch = ({ labPath, definition }: LabSearchProps) => {
   const [sources, setSources] = useState<SearchSources>();
   const [loadError, setLoadError] = useState(false);
 
+  const [isOpen, setIsOpen] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+
   const download = useRef<Promise<void>>(undefined);
+
+  // The field is hidden until it opens, and a hidden field cannot take focus.
+  useEffect(() => {
+    if (isOpen) input.current?.focus();
+  }, [isOpen]);
 
   const onChange = (value: string) => {
     setQuery(value);
@@ -60,29 +70,63 @@ export const LabSearch = ({ labPath, definition }: LabSearchProps) => {
   const results = sources ? search(definition, sources, query) : [];
   const hasQuery = query.trim() !== '';
 
+  const close = () => {
+    setQuery('');
+    setIsOpen(false);
+  };
+
   return (
-    <Box sx={(theme) => ({ mb: 1.5, [theme.breakpoints.down('md')]: { gridColumn: '1 / -1' } })}>
-      <TextField
-        type="search"
-        size="small"
-        fullWidth
-        label="Search this lab"
-        value={query}
-        onChange={(event) => onChange(event.target.value)}
-      />
-      {loadError && <Box role="alert">Search could not load. Check your connection and try again.</Box>}
-      {hasQuery && sources && (
-        <Box component="ul" aria-live="polite" sx={{ listStyle: 'none', m: 0, mt: 0.75, p: 0 }}>
-          {results.length === 0 && <li>No matches.</li>}
-          {results.map((result) => (
-            <li key={result.path}>
-              <Box component={RouterLink} to={`${labPath}/${result.path}`} onClick={() => setQuery('')} sx={{ color: 'info.main' }}>
-                {result.label}
-              </Box>
-            </li>
-          ))}
-        </Box>
-      )}
+    <Box
+      sx={(theme) => ({
+        mb: 1.5,
+        // A short screen shows an icon in the tab row, and the field opens over the page below it.
+        [shortScreen(theme)]: {
+          position: 'absolute',
+          top: 0,
+          right: 0,
+          zIndex: 2,
+          mb: 0,
+          ...(isOpen && { width: 'min(420px, 100%)', p: 1, bgcolor: 'background.paper', border: 1, borderColor: 'divider', borderRadius: 1, boxShadow: 3 }),
+        },
+        [theme.breakpoints.down('md')]: { gridColumn: '1 / -1' },
+      })}
+    >
+      <IconButton
+        aria-label="Open search"
+        onClick={() => setIsOpen(true)}
+        sx={(theme) => ({ display: 'none', color: 'text.primary', [shortScreen(theme)]: { display: isOpen ? 'none' : 'inline-flex' } })}
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="M15.5 15.5 21 21" />
+        </svg>
+      </IconButton>
+      <Box sx={(theme) => ({ [shortScreen(theme)]: { display: isOpen ? 'block' : 'none' } })}>
+        <TextField
+          type="search"
+          size="small"
+          fullWidth
+          label="Search this lab"
+          value={query}
+          inputRef={input}
+          onChange={(event) => onChange(event.target.value)}
+          onBlur={() => query === '' && setIsOpen(false)}
+          onKeyDown={(event) => event.key === 'Escape' && close()}
+        />
+        {loadError && <Box role="alert">Search could not load. Check your connection and try again.</Box>}
+        {hasQuery && sources && (
+          <Box component="ul" aria-live="polite" sx={{ listStyle: 'none', m: 0, mt: 0.75, p: 0 }}>
+            {results.length === 0 && <li>No matches.</li>}
+            {results.map((result) => (
+              <li key={result.path}>
+                <Box component={RouterLink} to={`${labPath}/${result.path}`} onClick={close} sx={{ color: 'info.main' }}>
+                  {result.label}
+                </Box>
+              </li>
+            ))}
+          </Box>
+        )}
+      </Box>
     </Box>
   );
 };
