@@ -1,5 +1,5 @@
 import { Arrow, Diagram, Label } from '../../../components/content/worksheet/Diagram';
-import { pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
+import { oneQuestionEach, pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
 import { texNumber } from '../../../simulation/texNumber';
 import { forcesOn, FRICTION, PUSH_SECONDS, runPhases } from '../sims/newtonMaths';
 import { rampForces } from '../sims/rampMaths';
@@ -151,4 +151,4 @@ const pushedCrate: WorksheetTemplate = (random) => {
 
 export const thrustTopicTemplates = [...forcesTemplates, slopeBlock, pushedCrate] as const;
 
-export const thrustTopicQuestions = thrustTopicTemplates.map((template) => [template] as const);
+export const thrustTopicQuestions = oneQuestionEach(thrustTopicTemplates);

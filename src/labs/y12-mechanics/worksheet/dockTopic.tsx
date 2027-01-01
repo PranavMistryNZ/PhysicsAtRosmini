@@ -1,5 +1,5 @@
 import { Arrow, Diagram, Label, Measure } from '../../../components/content/worksheet/Diagram';
-import { pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
+import { oneQuestionEach, pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
 import { texNumber } from '../../../simulation/texNumber';
 import { impact } from '../sims/impulseMaths';
 import { launchSpeed, predictedHeight, RAMP_ANGLE, storedEnergy } from '../sims/launcherMaths';
@@ -241,4 +241,4 @@ const craneLift: WorksheetTemplate = (random) => {
 
 export const dockTopicTemplates = [circularMomentumTemplates[1], caughtBall, springLauncher, craneLift] as const;
 
-export const dockTopicQuestions = dockTopicTemplates.map((template) => [template] as const);
+export const dockTopicQuestions = oneQuestionEach(dockTopicTemplates);

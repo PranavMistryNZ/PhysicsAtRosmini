@@ -1,5 +1,5 @@
 import { Arrow, Diagram, Label, Measure } from '../../../components/content/worksheet/Diagram';
-import { pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
+import { oneQuestionEach, pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
 import { texNumber } from '../../../simulation/texNumber';
 import { circularFigures, EARTH_GM, EARTH_RADIUS } from '../sims/circularMaths';
 import { circularMomentumTemplates } from './circularMomentumTemplates';
@@ -36,7 +36,7 @@ const StringFigure = () => {
       <Label x={ballX + 12} y={centreY - 60} anchor="start">
         v
       </Label>
-      <Label x={ballX} y={centreY + 32}>
+      <Label x={ballX + BALL_RADIUS_PX + 8} y={centreY + 5} anchor="start">
         ball
       </Label>
     </Diagram>
@@ -225,4 +225,4 @@ const satelliteOrbit: WorksheetTemplate = (random) => {
 
 export const orbitTopicTemplates = [circularMomentumTemplates[0], ballOnString, turntableBlock, satelliteOrbit] as const;
 
-export const orbitTopicQuestions = orbitTopicTemplates.map((template) => [template] as const);
+export const orbitTopicQuestions = oneQuestionEach(orbitTopicTemplates);

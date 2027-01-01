@@ -1,5 +1,5 @@
 import { Arrow, Diagram, Label, Measure } from '../../../components/content/worksheet/Diagram';
-import { pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
+import { oneQuestionEach, pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
 import { texNumber } from '../../../simulation/texNumber';
 import { launchOf, xAt, yAt, type Launch } from '../sims/projectileMaths';
 import { GRAVITY } from '../sims/signed';
@@ -146,4 +146,4 @@ const verticalThrow: WorksheetTemplate = (random) => {
 
 export const launchTopicTemplates = [...motionTemplates, angledKick, verticalThrow] as const;
 
-export const launchTopicQuestions = launchTopicTemplates.map((template) => [template] as const);
+export const launchTopicQuestions = oneQuestionEach(launchTopicTemplates);
