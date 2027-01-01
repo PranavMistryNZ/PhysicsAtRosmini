@@ -49,7 +49,7 @@ export const LabLayout = ({ lab, definition, topic, view }: LabLayoutProps) => {
           <HomeCorner color="var(--topic)" contrast="var(--topic-contrast)" />
           <LabHeader eyebrow={definition.eyebrow} title={lab.title} details={[lab.standard, ...definition.details]} />
           <LabRail labPath={path} label={`${lab.title} topics`} topics={definition.topics} activeTopicId={topic.id} />
-          <Box sx={(theme) => ({ gridColumn: 2, gridRow: 2, minWidth: 0, position: 'relative', [theme.breakpoints.down('md')]: { display: 'contents' } })}>
+          <Box sx={(theme) => ({ gridColumn: 2, gridRow: 2, minWidth: 0, [shortScreen(theme)]: { position: 'relative' }, [theme.breakpoints.down('md')]: { display: 'contents' } })}>
             <LabTabs topicPath={`${path}/${topic.id}`} label={`${topic.title} views`} topics={definition.topics} topic={topic} activeViewId={view.id} />
             <LabSearch labPath={path} definition={definition} />
             <Box
