@@ -23,8 +23,8 @@ const AXES_LEFT = 50;
 const AXES_BOTTOM = 220;
 const PX_PER_NUCLEON = 1.25;
 const PX_PER_MEV = 20;
-/** Below this the model gives a negative binding energy, off the bottom of the graph. */
-const CURVE_START = 2;
+/** Helium-4, the lightest nuclide a question uses: the model plunges towards the axis below it. */
+const CURVE_START = 4;
 const CURVE_END = 238;
 
 const curveX = (nucleons: number) => AXES_LEFT + nucleons * PX_PER_NUCLEON;
