@@ -5,7 +5,7 @@ import Typography from '@mui/material/Typography';
 import { useState } from 'react';
 import { Level } from '../ExamQuestion';
 import { MathText } from '../MathText';
-import { makeWorksheet, type WorksheetQuestion, type WorksheetTemplate } from './worksheet';
+import { makeWorksheet, type WorksheetArea, type WorksheetQuestion } from './worksheet';
 
 const SHEET_ID = 'worksheet';
 const NUMBER_WORDS = ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'];
@@ -85,7 +85,7 @@ export type WorksheetBuilderProps = {
   /** For example 'Level 3 Physics · AS91523 · Demonstrate understanding of wave systems'. */
   readonly heading: string;
   /** Each topic gives one question, made by one of its templates. */
-  readonly topics: readonly (readonly [WorksheetTemplate, ...WorksheetTemplate[]])[];
+  readonly topics: readonly WorksheetArea[];
 };
 
 /** A printable exam-style worksheet with fresh numbers and diagrams each time, and its answers on request. */
