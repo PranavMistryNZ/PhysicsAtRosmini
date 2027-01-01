@@ -14,6 +14,7 @@ const Rearrange = lazy(() => import('./views/map/rearrange.mdx'));
 const Challenge = lazy(() => import('./views/map/challenge.mdx'));
 const Explain = lazy(() => import('./views/map/explain.mdx'));
 const Exam = lazy(() => import('./views/map/exam.mdx'));
+const Worksheet = lazy(() => import('./views/map/worksheet.mdx'));
 
 const FieldIntro = lazy(() => import('./views/field/intro.mdx'));
 const FieldLines = lazy(() => import('./views/field/lines.mdx'));
@@ -66,6 +67,7 @@ const definition: LabDefinition = {
         { id: 'challenge', title: 'Mixed challenge', Content: Challenge },
         { id: 'explain', title: 'Answer practice', Content: Explain },
         { id: 'exam', title: 'Exam set', Content: Exam },
+        { id: 'worksheet', title: 'Worksheets', Content: Worksheet },
       ],
     },
     {
