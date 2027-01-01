@@ -1,49 +1,64 @@
-import { Arrow, Diagram, Label } from '../../../components/content/worksheet/Diagram';
+import { Arrow, Diagram, Label, type Point } from '../../../components/content/worksheet/Diagram';
 import { pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
 import { texNumber } from '../../../simulation/texNumber';
 import { lineCurrent, lineLoss, lossPercent } from '../sims/gridMaths';
 import { PRESET_SUPPLY_VOLTS, transformerOutputs, type TxParams } from '../sims/txMaths';
-import { ResistorHorizontal, RESISTOR_EDGE, Wire } from './circuitParts';
+import { AcSource, ResistorHorizontal, RESISTOR_EDGE, Wire } from './circuitParts';
 
 const PRIMARY_TURNS = [500, 1000, 2000] as const;
 const SECONDARY_TURNS = [50, 100, 200] as const;
 const LOAD_OHMS = [2, 5, 10] as const;
 const EFFICIENCIES = [0.9, 0.95] as const;
 
-const CORE_LEFT = 130;
+const CORE_LEFT = 150;
 const CORE_RIGHT = 290;
-const CORE_TOP = 40;
-const CORE_BOTTOM = 160;
+const CORE_TOP = 50;
+const CORE_BOTTOM = 170;
 const LEG_WIDTH = 30;
-const WINDINGS = 7;
-const WINDING_GAP = 12;
-const WINDING_OVERHANG = 10;
-const FIRST_WINDING_Y = 64;
+const WINDING_SEGMENTS = 8;
+const WINDING_GAP = 11;
+const WINDING_OVERHANG = 5;
+const WINDING_TOP = 66;
+const CORE_MIDDLE_Y = (CORE_TOP + CORE_BOTTOM) / 2;
+const SOURCE_X = 100;
+const SOURCE_RADIUS = 16;
+const LOAD_X = 350;
+const LOAD_RIGHT = 400;
+const LABEL_Y = 196;
 
-const Winding = ({ legX }: { readonly legX: number }) =>
-  Array.from({ length: WINDINGS }, (_, index) => {
-    const y = FIRST_WINDING_Y + index * WINDING_GAP;
+/** A zig-zag coil wrapped on one limb. Both ends sit on the outer side, where the leads leave. */
+const windingPoints = (outerX: number, innerX: number): Point[] =>
+  Array.from({ length: WINDING_SEGMENTS + 1 }, (_, index): Point => [index % 2 === 0 ? outerX : innerX, WINDING_TOP + index * WINDING_GAP]);
 
-    return <line key={y} x1={legX - WINDING_OVERHANG} y1={y} x2={legX + LEG_WIDTH + WINDING_OVERHANG} y2={y + WINDING_GAP / 2} stroke="currentColor" strokeWidth={1.6} />;
-  });
+const PRIMARY_OUTER_X = CORE_LEFT - WINDING_OVERHANG;
+const SECONDARY_OUTER_X = CORE_RIGHT + WINDING_OVERHANG;
+const primaryWinding = windingPoints(PRIMARY_OUTER_X, CORE_LEFT + LEG_WIDTH + WINDING_OVERHANG);
+const secondaryWinding = windingPoints(SECONDARY_OUTER_X, CORE_RIGHT - LEG_WIDTH - WINDING_OVERHANG);
+const WINDING_BOTTOM = WINDING_TOP + WINDING_SEGMENTS * WINDING_GAP;
 
 const TransformerFigure = ({ primaryTurns, secondaryTurns, loadOhms }: { readonly primaryTurns: number; readonly secondaryTurns: number; readonly loadOhms: number }) => (
-  <Diagram width={440} height={200} label={`A transformer: an iron core with a primary coil of ${primaryTurns} turns connected to the ${PRESET_SUPPLY_VOLTS} volt AC mains on the left, and a secondary coil of ${secondaryTurns} turns connected to a ${loadOhms} ohm load on the right.`}>
+  <Diagram width={440} height={210} label={`A transformer: an iron core with a primary coil of ${primaryTurns} turns on the left limb connected to a ${PRESET_SUPPLY_VOLTS} volt AC source, and a secondary coil of ${secondaryTurns} turns on the right limb connected to a ${loadOhms} ohm load resistor.`}>
     <rect x={CORE_LEFT} y={CORE_TOP} width={CORE_RIGHT - CORE_LEFT} height={CORE_BOTTOM - CORE_TOP} fill="none" stroke="currentColor" strokeWidth={1.6} />
     <rect x={CORE_LEFT + LEG_WIDTH} y={CORE_TOP + LEG_WIDTH} width={CORE_RIGHT - CORE_LEFT - 2 * LEG_WIDTH} height={CORE_BOTTOM - CORE_TOP - 2 * LEG_WIDTH} fill="none" stroke="currentColor" strokeWidth={1.6} />
-    <Winding legX={CORE_LEFT} />
-    <Winding legX={CORE_RIGHT - LEG_WIDTH} />
-    <Label x={CORE_LEFT - 20} y={CORE_TOP + 20} anchor="end">
+    <Wire points={primaryWinding} />
+    <Wire points={secondaryWinding} />
+    <Wire points={[[PRIMARY_OUTER_X, WINDING_TOP], [SOURCE_X, WINDING_TOP], [SOURCE_X, CORE_MIDDLE_Y - SOURCE_RADIUS]]} />
+    <Wire points={[[PRIMARY_OUTER_X, WINDING_BOTTOM], [SOURCE_X, WINDING_BOTTOM], [SOURCE_X, CORE_MIDDLE_Y + SOURCE_RADIUS]]} />
+    <AcSource x={SOURCE_X} y={CORE_MIDDLE_Y} />
+    <Wire points={[[SECONDARY_OUTER_X, WINDING_TOP], [LOAD_X - RESISTOR_EDGE, WINDING_TOP]]} />
+    <Wire points={[[LOAD_X + RESISTOR_EDGE, WINDING_TOP], [LOAD_RIGHT, WINDING_TOP], [LOAD_RIGHT, WINDING_BOTTOM], [SECONDARY_OUTER_X, WINDING_BOTTOM]]} />
+    <ResistorHorizontal x={LOAD_X} y={WINDING_TOP} />
+    <Label x={SOURCE_X - SOURCE_RADIUS - 6} y={CORE_MIDDLE_Y + 4} anchor="end">
       {`${PRESET_SUPPLY_VOLTS} V AC`}
     </Label>
-    <Label x={CORE_LEFT - 20} y={CORE_BOTTOM - 20} anchor="end">
-      {`primary: ${primaryTurns} turns`}
-    </Label>
-    <Label x={CORE_RIGHT + 20} y={CORE_TOP + 20} anchor="start">
+    <Label x={LOAD_X} y={WINDING_TOP - 18}>
       {`load ${loadOhms} Ω`}
     </Label>
-    <Label x={CORE_RIGHT + 20} y={CORE_BOTTOM - 20} anchor="start">
-      {`secondary: ${secondaryTurns} turns`}
+    <Label x={CORE_LEFT + LEG_WIDTH} y={LABEL_Y} anchor="end">
+      {`primary Nₚ =${primaryTurns}`}
+    </Label>
+    <Label x={CORE_RIGHT - LEG_WIDTH} y={LABEL_Y} anchor="start">
+      {`secondary Nₛ =${secondaryTurns}`}
     </Label>
   </Diagram>
 );
