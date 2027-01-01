@@ -18,6 +18,7 @@ const AtomFoil = lazy(() => import('./views/atom/foil.mdx'));
 const AtomIsotopes = lazy(() => import('./views/atom/isotopes.mdx'));
 const AtomCheck = lazy(() => import('./views/atom/check.mdx'));
 const AtomProblems = lazy(() => import('./views/atom/problems.mdx'));
+const AtomWorksheet = lazy(() => import('./views/atom/worksheet.mdx'));
 
 const RadioIntro = lazy(() => import('./views/radio/intro.mdx'));
 const RadioPen = lazy(() => import('./views/radio/pen.mdx'));
@@ -27,6 +28,7 @@ const RadioHalfLife = lazy(() => import('./views/radio/halflife.mdx'));
 const RadioGraph = lazy(() => import('./views/radio/graph.mdx'));
 const RadioCheck = lazy(() => import('./views/radio/check.mdx'));
 const RadioProblems = lazy(() => import('./views/radio/problems.mdx'));
+const RadioWorksheet = lazy(() => import('./views/radio/worksheet.mdx'));
 
 const EnergyIntro = lazy(() => import('./views/energy/intro.mdx'));
 const EnergyChain = lazy(() => import('./views/energy/chain.mdx'));
@@ -35,6 +37,7 @@ const EnergyBind = lazy(() => import('./views/energy/bind.mdx'));
 const EnergyStation = lazy(() => import('./views/energy/station.mdx'));
 const EnergyCheck = lazy(() => import('./views/energy/check.mdx'));
 const EnergyProblems = lazy(() => import('./views/energy/problems.mdx'));
+const EnergyWorksheet = lazy(() => import('./views/energy/worksheet.mdx'));
 
 const definition: LabDefinition = {
   eyebrow: 'Physics Level 2',
@@ -66,6 +69,7 @@ const definition: LabDefinition = {
         { id: 'isotopes', title: 'Isotope builder', Content: AtomIsotopes },
         { id: 'check', title: 'Quick check', Content: AtomCheck },
         { id: 'problems', title: 'Problems', Content: AtomProblems },
+        { id: 'worksheet', title: 'Worksheets', Content: AtomWorksheet },
       ],
     },
     {
@@ -82,6 +86,7 @@ const definition: LabDefinition = {
         { id: 'graph', title: 'Half-life graph reader', Content: RadioGraph },
         { id: 'check', title: 'Quick check', Content: RadioCheck },
         { id: 'problems', title: 'Problems', Content: RadioProblems },
+        { id: 'worksheet', title: 'Worksheets', Content: RadioWorksheet },
       ],
     },
     {
@@ -97,6 +102,7 @@ const definition: LabDefinition = {
         { id: 'station', title: 'Power station lab', Content: EnergyStation },
         { id: 'check', title: 'Quick check', Content: EnergyCheck },
         { id: 'problems', title: 'Problems', Content: EnergyProblems },
+        { id: 'worksheet', title: 'Worksheets', Content: EnergyWorksheet },
       ],
     },
   ],
