@@ -4,10 +4,12 @@ import { MathText } from '../../../components/content/MathText';
 import type { WorksheetQuestion } from '../../../components/content/worksheet/worksheet';
 import { seeded } from '../../../simulation/random';
 import { reflectionTemplates } from './reflectionTemplates';
-import { refractionTemplates } from './refractionTemplates';
+import { reflectionTopicTemplates } from './reflectionTopic';
+import { refractionTopicTemplates } from './refractionTopic';
 import { waveTemplates } from './waveTemplates';
+import { waveTopicTemplates } from './waveTopic';
 
-const TEMPLATES = [...waveTemplates, ...reflectionTemplates, ...refractionTemplates];
+const TEMPLATES = [...waveTopicTemplates, ...reflectionTopicTemplates, ...refractionTopicTemplates];
 const SEEDS = Array.from({ length: 40 }, (_, seed) => seed);
 
 const questionsFor = (template: (typeof TEMPLATES)[number]) => SEEDS.map((seed) => template(seeded(seed)));
@@ -52,5 +54,29 @@ describe('Y12 Waves worksheet templates', () => {
     const imageDistance = 1 / (1 / focal - 1 / distance);
 
     expect(question.points[0]?.text).toContain(String(Number(imageDistance.toPrecision(3))));
+  });
+
+  it('works out the sound wavelength from the frequency in the question', () => {
+    const question = waveTopicTemplates[3](seeded(2));
+    const frequency = Number(/(\d+)\\,\\text\{Hz\}/.exec(question.context)?.[1]);
+
+    expect(question.points[0]?.text).toContain(`= ${340 / frequency}\\,`);
+  });
+
+  it('adds the mirror turn to the angle of incidence in the question', () => {
+    const question = reflectionTopicTemplates[2](seeded(4));
+    const incidence = Number(/is \$(\d+)\^/.exec(question.context)?.[1]);
+    const turn = Number(/turned through \$(\d+)/.exec(question.parts[1]?.question ?? '')?.[1]);
+
+    expect(question.points[2]?.text).toContain(`= ${incidence + turn}^`);
+  });
+
+  it('works out the angle inside the block from the index and angle in the question', () => {
+    const question = refractionTopicTemplates[2](seeded(6));
+    const match = /refractive index \$([\d.]+)\$\. The angle of incidence is \$(\d+)\^/.exec(question.context);
+    const [index, incidence] = [Number(match?.[1]), Number(match?.[2])];
+    const refraction = (Math.asin(Math.sin((incidence * Math.PI) / 180) / index) * 180) / Math.PI;
+
+    expect(question.points[0]?.text).toContain(String(Number(refraction.toPrecision(3))));
   });
 });

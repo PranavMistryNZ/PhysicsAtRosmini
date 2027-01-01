@@ -7,9 +7,9 @@ describe('Y12 Waves lab definition', () => {
 
     expect(ids).toEqual([
       ['map', ['summary', 'scope', 'formulas', 'terms', 'rearrange', 'skills', 'challenge', 'explain', 'exam', 'worksheet']],
-      ['wave', ['intro', 'machine', 'ripple', 'interfere', 'refract', 'pulses', 'standing', 'check', 'problems']],
-      ['mirror', ['intro', 'bench', 'check', 'problems']],
-      ['refr', ['intro', 'snell', 'lens', 'draw', 'dispersion', 'check', 'problems']],
+      ['wave', ['intro', 'machine', 'ripple', 'interfere', 'refract', 'pulses', 'standing', 'check', 'problems', 'worksheet']],
+      ['mirror', ['intro', 'bench', 'check', 'problems', 'worksheet']],
+      ['refr', ['intro', 'snell', 'lens', 'draw', 'dispersion', 'check', 'problems', 'worksheet']],
     ]);
   });
 
