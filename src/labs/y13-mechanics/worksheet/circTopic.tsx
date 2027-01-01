@@ -1,11 +1,10 @@
 import { Arrow, Diagram, Label, Measure } from '../../../components/content/worksheet/Diagram';
-import { pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
+import { oneQuestionEach, pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
 import { texNumber } from '../../../simulation/texNumber';
 import { radiansOf, designSpeed } from '../sims/bank';
 import { G0 } from '../sims/mechCommon';
 import { EARTH, GRAV, orbitOf } from '../sims/orbit';
 import { circularTemplates } from './circularTemplates';
-import { oneQuestionEach } from './topicQuestions';
 
 const BEND_RADII_M = [60, 80, 100, 120] as const;
 const BANK_ANGLES_DEG = [10, 12, 15, 18] as const;
@@ -108,6 +107,7 @@ const FORCE_ARROW_PX = 58;
 
 const OrbitFigure = () => {
   const satelliteY = EARTH_CENTRE.y - ORBIT_RADIUS_PX;
+  const radiusEnd = { x: EARTH_CENTRE.x + ORBIT_RADIUS_PX * Math.SQRT1_2, y: EARTH_CENTRE.y + ORBIT_RADIUS_PX * Math.SQRT1_2 };
 
   return (
     <Diagram width={640} height={320} label="A satellite in a circular orbit around the Earth. The orbit is a dashed circle. An arrow from the satellite points towards the centre of the Earth and is labelled Fg. The orbital radius r is marked from the centre of the Earth to the orbit.">
@@ -118,14 +118,17 @@ const OrbitFigure = () => {
         Earth
       </Label>
       <rect x={EARTH_CENTRE.x - SATELLITE_SIZE_PX / 2} y={satelliteY - SATELLITE_SIZE_PX / 2} width={SATELLITE_SIZE_PX} height={SATELLITE_SIZE_PX} fill="currentColor" />
-      <Label x={EARTH_CENTRE.x + 14} y={satelliteY + 4} anchor="start">
+      <Label x={EARTH_CENTRE.x} y={satelliteY - SATELLITE_SIZE_PX - 4}>
         satellite
       </Label>
       <Arrow from={[EARTH_CENTRE.x, satelliteY + SATELLITE_SIZE_PX]} to={[EARTH_CENTRE.x, satelliteY + SATELLITE_SIZE_PX + FORCE_ARROW_PX]} />
       <Label x={EARTH_CENTRE.x + 10} y={satelliteY + 50} anchor="start">
         Fg
       </Label>
-      <Measure from={[EARTH_CENTRE.x, EARTH_CENTRE.y]} to={[EARTH_CENTRE.x + ORBIT_RADIUS_PX, EARTH_CENTRE.y]} label="r" side="above" />
+      <Measure from={[EARTH_CENTRE.x, EARTH_CENTRE.y]} to={[radiusEnd.x, radiusEnd.y]} label="" />
+      <Label x={radiusEnd.x + 10} y={radiusEnd.y + 6} anchor="start">
+        r
+      </Label>
     </Diagram>
   );
 };

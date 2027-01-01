@@ -11,7 +11,8 @@ const BRASS_DISTANCES_CM = [10, 15, 20, 25] as const;
 
 const WHEEL = { x: 200, y: 140 } as const;
 const RIM_RADIUS_PX = 100;
-const REEL_RADIUS_PX = 30;
+const REEL_RADIUS_PX = 50;
+const DISTANCE_MEASURE_X = WHEEL.x - RIM_RADIUS_PX - 25;
 const PX_PER_CM = 3.5;
 const BRASS_RADIUS_PX = 8;
 const MASS_TOP_Y = 260;
@@ -28,7 +29,9 @@ const WheelFigure = ({ distanceCm }: { readonly distanceCm: number }) => {
       <circle cx={WHEEL.x} cy={WHEEL.y} r={3} fill="currentColor" />
       <circle cx={WHEEL.x} cy={brassY} r={BRASS_RADIUS_PX} fill="currentColor" />
       <circle cx={WHEEL.x} cy={2 * WHEEL.y - brassY} r={BRASS_RADIUS_PX} fill="currentColor" />
-      <Measure from={[WHEEL.x - 25, WHEEL.y]} to={[WHEEL.x - 25, brassY]} label="d" side="left" />
+      <line x1={WHEEL.x - BRASS_RADIUS_PX} y1={brassY} x2={DISTANCE_MEASURE_X} y2={brassY} stroke="currentColor" strokeWidth={1} strokeDasharray="5 4" />
+      <line x1={WHEEL.x} y1={WHEEL.y} x2={DISTANCE_MEASURE_X} y2={WHEEL.y} stroke="currentColor" strokeWidth={1} strokeDasharray="5 4" />
+      <Measure from={[DISTANCE_MEASURE_X, WHEEL.y]} to={[DISTANCE_MEASURE_X, brassY]} label="d" side="left" />
       <Measure from={[WHEEL.x, WHEEL.y + 14]} to={[stringX, WHEEL.y + 14]} label="r" side="below" />
       <line x1={stringX} y1={WHEEL.y} x2={stringX} y2={MASS_TOP_Y} stroke="currentColor" strokeWidth={1.4} />
       <rect x={stringX - MASS_SIZE_PX / 2} y={MASS_TOP_Y} width={MASS_SIZE_PX} height={MASS_SIZE_PX} fill="none" stroke="currentColor" strokeWidth={1.6} />

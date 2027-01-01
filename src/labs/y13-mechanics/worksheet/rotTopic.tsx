@@ -1,10 +1,9 @@
 import { Arrow, Diagram, Label, Measure } from '../../../components/content/worksheet/Diagram';
-import { pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
+import { oneQuestionEach, pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
 import { texNumber } from '../../../simulation/texNumber';
 import { G0 } from '../sims/mechCommon';
 import { RAMP_ANGLE, SHAPES, bottomSpeed, type Shape } from '../sims/roll';
 import { rotationalTemplates } from './rotationalTemplates';
-import { oneQuestionEach } from './topicQuestions';
 
 const ROLLING_SHAPES = [SHAPES[0], SHAPES[1], SHAPES[2], SHAPES[3]] as const;
 const ROLLING_MASSES_KG = [0.5, 1, 2] as const;

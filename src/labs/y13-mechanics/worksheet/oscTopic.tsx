@@ -1,10 +1,9 @@
 import { Diagram, Label, Measure } from '../../../components/content/worksheet/Diagram';
-import { pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
+import { oneQuestionEach, pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
 import { texNumber } from '../../../simulation/texNumber';
 import { G0 } from '../sims/mechCommon';
 import { derive, periodOf } from '../sims/shm';
 import { oscillationTemplates } from './oscillationTemplates';
-import { oneQuestionEach } from './topicQuestions';
 
 const HANGING_MASSES_KG = [0.2, 0.3, 0.4, 0.5] as const;
 const EXTENSIONS_M = [0.04, 0.05, 0.06, 0.08] as const;

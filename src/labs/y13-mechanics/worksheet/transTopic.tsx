@@ -1,9 +1,8 @@
 import { Arrow, Diagram, Label, Measure } from '../../../components/content/worksheet/Diagram';
-import { pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
+import { oneQuestionEach, pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
 import { texNumber } from '../../../simulation/texNumber';
 import { centreOf, type GridPoint } from '../sims/centreOfMass';
 import { G0 } from '../sims/mechCommon';
-import { oneQuestionEach } from './topicQuestions';
 
 const TRACK_LEFT_PX = 40;
 const TRACK_RIGHT_PX = 600;
