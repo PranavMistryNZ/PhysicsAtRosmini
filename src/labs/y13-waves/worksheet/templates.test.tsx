@@ -4,10 +4,16 @@ import { MathText } from '../../../components/content/MathText';
 import type { WorksheetQuestion } from '../../../components/content/worksheet/worksheet';
 import { seeded } from '../../../simulation/random';
 import { dopplerTemplates } from './dopplerTemplates';
-import { interferenceTemplates } from './interferenceTemplates';
-import { standingTemplates } from './standingTemplates';
+import { dopplerTopicTemplates } from './dopplerTopic';
+import { emTopicTemplates } from './emTopic';
+import { standingTopicTemplates } from './standingTopic';
 
-const TEMPLATES = [...interferenceTemplates, ...standingTemplates, ...dopplerTemplates];
+const TEMPLATES = [...emTopicTemplates, ...standingTopicTemplates, ...dopplerTopicTemplates];
+const MIN_TEMPLATES_PER_TOPIC = 4;
+const SOUND_SPEED = 340;
+
+const hertzIn = (context: string) => Array.from(context.matchAll(/(\d+)\\,\\text\{Hz\}/g), (match) => Number(match[1]));
+const threeFigures = (value: number) => String(Number(value.toPrecision(3)));
 const SEEDS = Array.from({ length: 40 }, (_, seed) => seed);
 
 const questionsFor = (template: (typeof TEMPLATES)[number]) => SEEDS.map((seed) => template(seeded(seed)));
@@ -35,6 +41,36 @@ describe('Y13 Waves worksheet templates', () => {
 
   it('makes different numbers for different seeds', () => {
     for (const template of TEMPLATES) expect(new Set(questionsFor(template).map((question) => question.context)).size).toBeGreaterThan(1);
+  });
+
+  it.each([
+    ['interference', emTopicTemplates],
+    ['standing waves', standingTopicTemplates],
+    ['Doppler', dopplerTopicTemplates],
+  ])('gives the %s worksheet enough different set-ups', (_topic, templates) => {
+    expect(templates.length).toBeGreaterThanOrEqual(MIN_TEMPLATES_PER_TOPIC);
+  });
+
+  it('works out the speaker wavelength from the frequency in the question', () => {
+    const question = emTopicTemplates[2](seeded(5));
+    const [frequency = 0] = hertzIn(question.context);
+
+    expect(question.points[0]?.text).toContain(threeFigures(SOUND_SPEED / frequency));
+  });
+
+  it('works out the beat frequency from the two strings in the question', () => {
+    const question = standingTopicTemplates[2](seeded(5));
+    const [lower = 0, higher = 0] = hertzIn(question.context);
+
+    expect(question.points[0]?.text).toContain(`${higher - lower}`);
+  });
+
+  it('works out the train speed from the two frequencies in the question', () => {
+    const question = dopplerTopicTemplates[1](seeded(5));
+    const [approaching = 0, receding = 0] = hertzIn(question.context);
+    const speed = (SOUND_SPEED * (approaching - receding)) / (approaching + receding);
+
+    expect(question.points[0]?.text).toContain(threeFigures(speed));
   });
 
   it('works out the Doppler answers from the numbers in the question', () => {

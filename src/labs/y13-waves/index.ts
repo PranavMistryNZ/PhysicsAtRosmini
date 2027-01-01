@@ -33,6 +33,7 @@ const lab: LabDefinition = {
       view('clinic', 'Calc Clinic', lazy(() => import('./views/em/clinic.mdx'))),
       view('check', 'Quick Check', lazy(() => import('./views/em/check.mdx'))),
       view('problems', 'Problems', lazy(() => import('./views/em/problems.mdx'))),
+      view('worksheet', 'Worksheet', lazy(() => import('./views/em/worksheet.mdx'))),
     ]),
     topic('standing', 'STANDING WAVES & MUSIC', 'Standing waves & music', { dark: '#f0a66a', light: '#9a4d00' }, [
       view('reflection', 'Reflection', lazy(() => import('./views/standing/reflection.mdx'))),
@@ -41,6 +42,7 @@ const lab: LabDefinition = {
       view('beats', 'Beats', lazy(() => import('./views/standing/beats.mdx'))),
       view('check', 'Quick Check', lazy(() => import('./views/standing/check.mdx'))),
       view('problems', 'Problems', lazy(() => import('./views/standing/problems.mdx'))),
+      view('worksheet', 'Worksheet', lazy(() => import('./views/standing/worksheet.mdx'))),
     ]),
     topic('doppler', 'DOPPLER EFFECT', 'Doppler', { dark: '#c5a2ff', light: '#68409a' }, [
       view('intro', 'Introduction', lazy(() => import('./views/doppler/intro.mdx'))),
@@ -50,6 +52,7 @@ const lab: LabDefinition = {
       view('check', 'Quick Check', lazy(() => import('./views/doppler/check.mdx'))),
       view('problems', 'Problems', lazy(() => import('./views/doppler/problems.mdx'))),
       view('beyond', 'Beyond the Exam', lazy(() => import('./views/doppler/beyond.mdx'))),
+      view('worksheet', 'Worksheet', lazy(() => import('./views/doppler/worksheet.mdx'))),
     ]),
     topic('euler', 'BEYOND LEVEL 3: e^(iθ)', 'Beyond: e^(iθ)', { dark: '#5fd39a', light: '#1f7a4d' }, [
       view('intro', 'Meet i, e and π', lazy(() => import('./views/euler/intro.mdx'))),
