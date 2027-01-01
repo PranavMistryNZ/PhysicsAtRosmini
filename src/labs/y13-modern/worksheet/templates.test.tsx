@@ -51,6 +51,20 @@ describe('Y13 Modern Physics worksheet templates', () => {
     expect(count).toBeGreaterThanOrEqual(4);
   });
 
+  it('keeps every work function the photoelectric worksheets give or work out at caesium or above', () => {
+    const CAESIUM_E19_J = 3.4;
+    const workFunction = /(?:work function of the metal is \$|Work function \$= (?:hf_0 = |hf - E_k = )?|\(\w+\) \$)([\d.]+) \\times 10\^\{-19\}/g;
+
+    for (const template of photoTopicTemplates) {
+      for (const question of questionsFor(template)) {
+        const found = [...[question.context, ...question.points.map((point) => point.text)].join(' ').matchAll(workFunction)].map((match) => Number(match[1]));
+
+        expect(found.length).toBeGreaterThan(0);
+        for (const value of found) expect(value).toBeGreaterThanOrEqual(CAESIUM_E19_J);
+      }
+    }
+  });
+
   it('works out the maximum kinetic energy from the stopping voltage in the question', () => {
     const question = photoTopicTemplates[2](seeded(6));
     const stoppingVolts = Number(/is \$-([\d.]+)\\,\\text\{V\}/.exec(question.context)?.[1]);

@@ -7,8 +7,9 @@ import { photoelectricTemplates } from './photoelectricTemplates';
 const E19 = 1e-19;
 const E14 = 1e14;
 
-const STOPPING_VOLTAGES_V = [0.8, 1.2, 1.6, 2.0] as const;
-const GRAPH_LIGHT_FREQUENCIES_E14_HZ = [7.0, 7.5, 8.0, 8.5] as const;
+/** Chosen so the work function that follows stays above caesium's, the lowest of any real metal. */
+const STOPPING_VOLTAGES_V = [0.8, 1.0, 1.2] as const;
+const GRAPH_LIGHT_FREQUENCIES_E14_HZ = [8.5, 9.0] as const;
 
 const CURRENT_BASE_Y = 200;
 const CURRENT_ZERO_X = 190;
@@ -98,45 +99,55 @@ const stoppingVoltageGraph: WorksheetTemplate = (random) => {
   };
 };
 
-const THREE_METALS_LIGHT_E14_HZ = [6.0, 7.0, 8.0] as const;
-const LOW_WORK_FUNCTIONS_E19_J = [2.0, 2.4, 2.8] as const;
-const MIDDLE_WORK_FUNCTIONS_E19_J = [3.2, 3.6] as const;
-const HIGH_WORK_FUNCTIONS_E19_J = [5.6, 6.0, 6.4] as const;
+const THREE_METALS_LIGHT_E14_HZ = [7.5, 8.0] as const;
+
+type Metal = { readonly letter: string; readonly name: string; readonly workFunctionE19: number };
+
+/** Work functions of real metals, in units of 1e-19 J. */
+const CAESIUM = { name: 'caesium', workFunctionE19: 3.4 } as const;
+const SODIUM = { name: 'sodium', workFunctionE19: 3.7 } as const;
+const CALCIUM = { name: 'calcium', workFunctionE19: 4.6 } as const;
+const MAGNESIUM = { name: 'magnesium', workFunctionE19: 5.9 } as const;
+const ZINC = { name: 'zinc', workFunctionE19: 6.9 } as const;
+const COPPER = { name: 'copper', workFunctionE19: 7.5 } as const;
+
+type RealMetal = Omit<Metal, 'letter'>;
+
+const LOW_METALS: readonly [RealMetal, ...RealMetal[]] = [CAESIUM, SODIUM];
+const HIGH_METALS: readonly [RealMetal, ...RealMetal[]] = [MAGNESIUM, ZINC, COPPER];
 
 const ENERGY_BASE_Y = 220;
 const ENERGY_AXIS_X = 50;
-const PX_PER_E19_J = 30;
+const PX_PER_E19_J = 24;
 const METAL_CENTRES_X = [110, 220, 330] as const;
 const METAL_BAR_WIDTH = 60;
 const PHOTON_LINE_END_X = 385;
 
-const energyY = (energy: number) => ENERGY_BASE_Y - (energy / E19) * PX_PER_E19_J;
+const energyY = (energyE19: number) => ENERGY_BASE_Y - energyE19 * PX_PER_E19_J;
 
-type Metal = { readonly name: string; readonly workFunction: number };
-
-const ThreeMetalsFigure = ({ metals, photonEnergy }: { readonly metals: readonly Metal[]; readonly photonEnergy: number }) => (
+const ThreeMetalsFigure = ({ metals, photonEnergyE19 }: { readonly metals: readonly Metal[]; readonly photonEnergyE19: number }) => (
   <Diagram width={480} height={270} label="A bar chart of the work functions of three metals, P, Q and R, with a dashed horizontal line across the bars showing the energy of one photon of the light used. A bar taller than the dashed line is a metal whose work function is larger than the photon energy.">
     <Arrow from={[ENERGY_AXIS_X, ENERGY_BASE_Y]} to={[ENERGY_AXIS_X, 16]} />
     <Label x={ENERGY_AXIS_X + 8} y={16} anchor="start">
       energy
     </Label>
-    {metals.map(({ name, workFunction }, index) => {
+    {metals.map(({ letter, workFunctionE19 }, index) => {
       const centre = METAL_CENTRES_X[index] ?? 0;
 
       return (
-        <g key={name}>
-          <rect x={centre - METAL_BAR_WIDTH / 2} y={energyY(workFunction)} width={METAL_BAR_WIDTH} height={ENERGY_BASE_Y - energyY(workFunction)} fill="none" stroke="currentColor" strokeWidth={1.6} />
+        <g key={letter}>
+          <rect x={centre - METAL_BAR_WIDTH / 2} y={energyY(workFunctionE19)} width={METAL_BAR_WIDTH} height={ENERGY_BASE_Y - energyY(workFunctionE19)} fill="none" stroke="currentColor" strokeWidth={1.6} />
           <Label x={centre} y={ENERGY_BASE_Y + 18}>
-            {`metal ${name}`}
+            {`metal ${letter}`}
           </Label>
           <Label x={centre} y={ENERGY_BASE_Y + 36}>
-            {`${workFunction / E19} × 10⁻¹⁹ J`}
+            {`${workFunctionE19} × 10⁻¹⁹ J`}
           </Label>
         </g>
       );
     })}
-    <line x1={ENERGY_AXIS_X} y1={energyY(photonEnergy)} x2={PHOTON_LINE_END_X} y2={energyY(photonEnergy)} stroke="currentColor" strokeWidth={1.2} strokeDasharray="6 4" />
-    <Label x={PHOTON_LINE_END_X + 6} y={energyY(photonEnergy) + 4} anchor="start">
+    <line x1={ENERGY_AXIS_X} y1={energyY(photonEnergyE19)} x2={PHOTON_LINE_END_X} y2={energyY(photonEnergyE19)} stroke="currentColor" strokeWidth={1.2} strokeDasharray="6 4" />
+    <Label x={PHOTON_LINE_END_X + 6} y={energyY(photonEnergyE19) + 4} anchor="start">
       photon, hf
     </Label>
   </Diagram>
@@ -144,21 +155,21 @@ const ThreeMetalsFigure = ({ metals, photonEnergy }: { readonly metals: readonly
 
 const threeMetals: WorksheetTemplate = (random) => {
   const lightE14 = pick(THREE_METALS_LIGHT_E14_HZ, random);
-  const metals: readonly Metal[] = [
-    { name: 'P', workFunction: pick(LOW_WORK_FUNCTIONS_E19_J, random) * E19 },
-    { name: 'Q', workFunction: pick(HIGH_WORK_FUNCTIONS_E19_J, random) * E19 },
-    { name: 'R', workFunction: pick(MIDDLE_WORK_FUNCTIONS_E19_J, random) * E19 },
-  ];
-  const [metalP, metalQ, metalR] = metals;
+  const metalP: Metal = { letter: 'P', ...pick(LOW_METALS, random) };
+  const metalQ: Metal = { letter: 'Q', ...pick(HIGH_METALS, random) };
+  const metalR: Metal = { letter: 'R', ...CALCIUM };
+  const metals = [metalP, metalQ, metalR];
   const photonEnergy = PLANCK * lightE14 * E14;
-  const kineticP = photonEnergy - (metalP?.workFunction ?? 0);
-  const kineticR = photonEnergy - (metalR?.workFunction ?? 0);
-  const workFunctionsText = metals.map(({ name, workFunction }) => `metal ${name} $${texNumber(workFunction, 3)}\\,\\text{J}$`).join(', ');
+  const workFunctionP = metalP.workFunctionE19 * E19;
+  const workFunctionR = metalR.workFunctionE19 * E19;
+  const kineticP = photonEnergy - workFunctionP;
+  const kineticR = photonEnergy - workFunctionR;
+  const workFunctionsText = metals.map(({ letter, name, workFunctionE19 }) => `metal ${letter} (${name}) $${texNumber(workFunctionE19 * E19, 3)}\\,\\text{J}$`).join(', ');
 
   return {
     subject: 'The photoelectric effect',
     context: `Light of frequency $${lightE14}\\times 10^{14}\\,\\text{Hz}$ is shone, in turn, on three clean metals. Their work functions are: ${workFunctionsText}. The bar chart compares each work function with the energy of one photon of the light.`,
-    figure: <ThreeMetalsFigure metals={metals} photonEnergy={photonEnergy} />,
+    figure: <ThreeMetalsFigure metals={metals} photonEnergyE19={photonEnergy / E19} />,
     parts: [
       {
         question: 'Calculate the energy of one photon of this light.',
@@ -167,7 +178,7 @@ const threeMetals: WorksheetTemplate = (random) => {
       },
       {
         question: 'State which metals emit electrons with this light. Calculate the maximum kinetic energy of the electrons from metal P and from metal R.',
-        model: `Electrons are emitted when $hf > \\phi$, which is true for metals P and R. Metal Q has a work function larger than the photon energy, so it emits none. For P: $E_{k(\\max)} = ${texNumber(photonEnergy, 3)} - ${texNumber(metalP?.workFunction ?? 0, 3)} = ${texNumber(kineticP, 3)}\\,\\text{J}$. For R: $E_{k(\\max)} = ${texNumber(photonEnergy, 3)} - ${texNumber(metalR?.workFunction ?? 0, 3)} = ${texNumber(kineticR, 3)}\\,\\text{J}$`,
+        model: `Electrons are emitted when $hf > \\phi$, which is true for metals P and R. Metal Q has a work function larger than the photon energy, so it emits none. For P: $E_{k(\\max)} = ${texNumber(photonEnergy, 3)} - ${texNumber(workFunctionP, 3)} = ${texNumber(kineticP, 3)}\\,\\text{J}$. For R: $E_{k(\\max)} = ${texNumber(photonEnergy, 3)} - ${texNumber(workFunctionR, 3)} = ${texNumber(kineticR, 3)}\\,\\text{J}$`,
         lines: 6,
       },
       {
