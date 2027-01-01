@@ -13,10 +13,10 @@ describe('Y12 Electricity lab definition', () => {
 
     expect(ids).toEqual([
       ['map', ['summary', 'scope', 'formulas', 'terms', 'rearrange', 'skills', 'challenge', 'explain', 'exam', 'worksheet']],
-      ['field', ['intro', 'lines', 'plates', 'millikan', 'check', 'problems']],
-      ['dc', ['intro', 'meters', 'rules', 'circuit', 'vi', 'divider', 'clinic', 'check', 'problems']],
-      ['mag', ['intro', 'fields', 'force', 'motor', 'check', 'problems']],
-      ['induct', ['intro', 'rails', 'compare', 'coil', 'loop', 'check', 'problems']],
+      ['field', ['intro', 'lines', 'plates', 'millikan', 'check', 'problems', 'worksheet']],
+      ['dc', ['intro', 'meters', 'rules', 'circuit', 'vi', 'divider', 'clinic', 'check', 'problems', 'worksheet']],
+      ['mag', ['intro', 'fields', 'force', 'motor', 'check', 'problems', 'worksheet']],
+      ['induct', ['intro', 'rails', 'compare', 'coil', 'loop', 'check', 'problems', 'worksheet']],
     ]);
   });
 

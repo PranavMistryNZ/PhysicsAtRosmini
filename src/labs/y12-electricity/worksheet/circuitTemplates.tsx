@@ -48,7 +48,7 @@ const CombinationFigure = ({ volts, r1, r2, r3 }: { readonly volts: number; read
   </Diagram>
 );
 
-const combinationCircuit: WorksheetTemplate = (random) => {
+export const combinationCircuit:WorksheetTemplate = (random) => {
   const volts = pick(SUPPLY_VOLTS, random);
   const r1 = pick(COMBINATION_R1_OHMS, random);
   const r2 = pick(COMBINATION_R2_OHMS, random);
@@ -127,7 +127,7 @@ const SeriesFigure = ({ volts, r1, r2, lampOhms }: { readonly volts: number; rea
   </Diagram>
 );
 
-const meterCircuit: WorksheetTemplate = (random) => {
+export const meterCircuit:WorksheetTemplate = (random) => {
   const volts = pick(SUPPLY_VOLTS, random);
   const r1 = pick(SERIES_R1_OHMS, random);
   const r2 = pick(SERIES_R2_OHMS, random);

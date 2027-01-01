@@ -40,7 +40,7 @@ const WireFigure = ({ isFieldIntoPage, direction, fieldT, amps, lengthM }: { rea
   );
 };
 
-const forceOnWire: WorksheetTemplate = (random) => {
+export const forceOnWire:WorksheetTemplate = (random) => {
   const fieldT = pick(FIELDS_T, random);
   const amps = pick(WIRE_CURRENTS_A, random);
   const lengthM = pick(WIRE_LENGTHS_M, random);
@@ -127,7 +127,7 @@ const RodFigure = ({ isFieldIntoPage, isPushedRight, fieldT, speed, lengthM, ohm
   );
 };
 
-const slidingRod: WorksheetTemplate = (random) => {
+export const slidingRod:WorksheetTemplate = (random) => {
   const fieldT = pick(FIELDS_T, random);
   const speed = pick(ROD_SPEEDS, random);
   const lengthM = pick(ROD_LENGTHS_M, random);
