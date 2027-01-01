@@ -2,7 +2,7 @@ import { Diagram, Label, Measure } from '../../../components/content/worksheet/D
 import { pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
 import { texNumber } from '../../../simulation/texNumber';
 import { lcrAt, resonantHertz, rmsValues, SUPPLY_VOLTS, type LcrParts } from '../sims/acMaths';
-import { AcSource, COIL_EDGE, CoilHorizontal, HALF_GAP, PlatesHorizontal, RESISTOR_EDGE, ResistorHorizontal, Wire } from './circuitParts';
+import { AcSource, COIL_EDGE, CoilHorizontal, HALF_GAP, PlatesHorizontal, RESISTOR_EDGE, ResistorHorizontal, Wire } from '../../../components/content/worksheet/circuitParts';
 
 const RESISTANCES_OHM = [50, 100, 200] as const;
 const INDUCTANCES_HENRY = [0.1, 0.2, 0.5] as const;

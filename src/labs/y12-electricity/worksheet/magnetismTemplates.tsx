@@ -105,6 +105,9 @@ type RodFigureProps = { readonly isFieldIntoPage: boolean; readonly isPushedRigh
 const RodFigure = ({ isFieldIntoPage, isPushedRight, fieldT, speed, lengthM, ohms }: RodFigureProps) => {
   const direction = isPushedRight ? 'right' : 'left';
   const sign = isPushedRight ? 1 : -1;
+  // L goes on the trailing side of the rod so it never crosses the velocity arrow.
+  const measureX = ROD_X - sign * 20;
+  const measureSide = isPushedRight ? 'left' : 'right';
 
   return (
     <Diagram width={600} height={250} label={`Two horizontal rails joined at the left end through a ${ohms} ohm resistor. A metal rod of length ${lengthM} metres rests across the rails and moves to the ${direction} at ${speed} metres per second in a uniform magnetic field of ${fieldT} tesla that points ${isFieldIntoPage ? 'into' : 'out of'} the page.`}>
@@ -118,7 +121,7 @@ const RodFigure = ({ isFieldIntoPage, isPushedRight, fieldT, speed, lengthM, ohm
       <line x1={ROD_X} y1={RAIL_TOP_Y - ROD_OVERHANG} x2={ROD_X} y2={RAIL_BOTTOM_Y + ROD_OVERHANG} stroke="currentColor" strokeWidth={5} />
       <Arrow from={[ROD_X + sign * 10, ROD_MIDDLE_Y]} to={[ROD_X + sign * (10 + ARROW_LENGTH), ROD_MIDDLE_Y]} />
       <Label x={ROD_X + sign * 45} y={ROD_MIDDLE_Y + 20}>{`v = ${speed} m s⁻¹`}</Label>
-      <Measure from={[ROD_X + 20, RAIL_TOP_Y]} to={[ROD_X + 20, RAIL_BOTTOM_Y]} label={`L = ${lengthM} m`} side="right" />
+      <Measure from={[measureX, RAIL_TOP_Y]} to={[measureX, RAIL_BOTTOM_Y]} label={`L = ${lengthM} m`} side={measureSide} />
       <Label x={RAIL_RIGHT_X} y={RAIL_TOP_Y - 30} anchor="end">{`B = ${fieldT} T`}</Label>
     </Diagram>
   );

@@ -3,7 +3,7 @@ import { pick, type WorksheetTemplate } from '../../../components/content/worksh
 import { texNumber } from '../../../simulation/texNumber';
 import { plateReadings, type PlateSetup } from '../sims/plateMaths';
 import { capacitorVolts, timeConstant, type RcParts } from '../sims/rcMaths';
-import { CellVertical, HALF_GAP, PlatesVertical, RESISTOR_EDGE, ResistorHorizontal, Wire } from './circuitParts';
+import { CellVertical, HALF_GAP, PlatesVertical, RESISTOR_EDGE, ResistorHorizontal, Wire } from '../../../components/content/worksheet/circuitParts';
 
 const EPSILON_0_TEX = '8.85\\times 10^{-12}';
 

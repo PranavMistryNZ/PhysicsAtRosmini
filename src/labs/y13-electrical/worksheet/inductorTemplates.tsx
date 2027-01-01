@@ -3,7 +3,7 @@ import { pick, type WorksheetTemplate } from '../../../components/content/worksh
 import { texNumber } from '../../../simulation/texNumber';
 import { lineCurrent, lineLoss, lossPercent } from '../sims/gridMaths';
 import { PRESET_SUPPLY_VOLTS, transformerOutputs, type TxParams } from '../sims/txMaths';
-import { AcSource, ResistorHorizontal, RESISTOR_EDGE, Wire } from './circuitParts';
+import { AcSource, ResistorHorizontal, RESISTOR_EDGE, Wire } from '../../../components/content/worksheet/circuitParts';
 
 const PRIMARY_TURNS = [500, 1000, 2000] as const;
 const SECONDARY_TURNS = [50, 100, 200] as const;
