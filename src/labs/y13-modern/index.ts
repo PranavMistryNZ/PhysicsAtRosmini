@@ -20,6 +20,7 @@ const lab: LabDefinition = {
       view('skills', 'Skills', lazy(() => import('./views/map/skills.mdx'))),
       view('explain', 'Answer Practice', lazy(() => import('./views/map/explain.mdx'))),
       view('exam', 'Exam Set', lazy(() => import('./views/map/exam.mdx'))),
+      view('worksheet', 'Worksheets', lazy(() => import('./views/map/worksheet.mdx'))),
     ]),
     topic('photo', 'The photoelectric effect', 'Photoelectric', { dark: '#78d9f7', light: '#0b6e8f' }, [
       view('intro', 'Overview', lazy(() => import('./views/photo/intro.mdx'))),
