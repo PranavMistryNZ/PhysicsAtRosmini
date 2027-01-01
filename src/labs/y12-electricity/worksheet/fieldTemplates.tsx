@@ -19,7 +19,7 @@ const PARTICLES: readonly [ReleasedParticle, ...ReleasedParticle[]] = [
 const VOLTAGES_V = [200, 400, 600, 800] as const;
 const GAPS_MM = [20, 25, 40, 50] as const;
 
-const acceleratedParticle: WorksheetTemplate = (random) => {
+export const acceleratedParticle:WorksheetTemplate = (random) => {
   const particle = pick(PARTICLES, random);
   const volts = pick(VOLTAGES_V, random);
   const gapMm = pick(GAPS_MM, random);
@@ -79,7 +79,7 @@ const DROP_Y = 130;
 const DROP_RADIUS = 7;
 const RAISED_VOLTAGE_FACTOR = 1.2;
 
-const oilDrop: WorksheetTemplate = (random) => {
+export const oilDrop:WorksheetTemplate = (random) => {
   const electrons = pick(DROP_ELECTRONS, random);
   const massUnits = pick(DROP_MASS_UNITS, random);
   const gapMm = pick(DROP_GAPS_MM, random);

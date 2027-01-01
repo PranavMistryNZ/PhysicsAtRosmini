@@ -22,6 +22,7 @@ const FieldPlates = lazy(() => import('./views/field/plates.mdx'));
 const FieldMillikan = lazy(() => import('./views/field/millikan.mdx'));
 const FieldCheck = lazy(() => import('./views/field/check.mdx'));
 const FieldProblems = lazy(() => import('./views/field/problems.mdx'));
+const FieldWorksheet = lazy(() => import('./views/field/worksheet.mdx'));
 
 const DcIntro = lazy(() => import('./views/dc/intro.mdx'));
 const DcMeters = lazy(() => import('./views/dc/meters.mdx'));
@@ -32,6 +33,7 @@ const DcDivider = lazy(() => import('./views/dc/divider.mdx'));
 const DcClinic = lazy(() => import('./views/dc/clinic.mdx'));
 const DcCheck = lazy(() => import('./views/dc/check.mdx'));
 const DcProblems = lazy(() => import('./views/dc/problems.mdx'));
+const DcWorksheet = lazy(() => import('./views/dc/worksheet.mdx'));
 
 const MagIntro = lazy(() => import('./views/mag/intro.mdx'));
 const MagFields = lazy(() => import('./views/mag/fields.mdx'));
@@ -39,6 +41,7 @@ const MagForce = lazy(() => import('./views/mag/force.mdx'));
 const MagMotor = lazy(() => import('./views/mag/motor.mdx'));
 const MagCheck = lazy(() => import('./views/mag/check.mdx'));
 const MagProblems = lazy(() => import('./views/mag/problems.mdx'));
+const MagWorksheet = lazy(() => import('./views/mag/worksheet.mdx'));
 
 const InductIntro = lazy(() => import('./views/induct/intro.mdx'));
 const InductRails = lazy(() => import('./views/induct/rails.mdx'));
@@ -47,6 +50,7 @@ const InductCoil = lazy(() => import('./views/induct/coil.mdx'));
 const InductLoop = lazy(() => import('./views/induct/loop.mdx'));
 const InductCheck = lazy(() => import('./views/induct/check.mdx'));
 const InductProblems = lazy(() => import('./views/induct/problems.mdx'));
+const InductWorksheet = lazy(() => import('./views/induct/worksheet.mdx'));
 
 const definition: LabDefinition = {
   eyebrow: 'Physics Level 2',
@@ -82,6 +86,7 @@ const definition: LabDefinition = {
         { id: 'millikan', title: 'Floating charge', Content: FieldMillikan },
         { id: 'check', title: 'Quick check', Content: FieldCheck },
         { id: 'problems', title: 'Problems', Content: FieldProblems },
+        { id: 'worksheet', title: 'Worksheets', Content: FieldWorksheet },
       ],
     },
     {
@@ -99,6 +104,7 @@ const definition: LabDefinition = {
         { id: 'clinic', title: 'Clinic', Content: DcClinic },
         { id: 'check', title: 'Quick check', Content: DcCheck },
         { id: 'problems', title: 'Problems', Content: DcProblems },
+        { id: 'worksheet', title: 'Worksheets', Content: DcWorksheet },
       ],
     },
     {
@@ -113,6 +119,7 @@ const definition: LabDefinition = {
         { id: 'motor', title: 'Motor coil lab', Content: MagMotor },
         { id: 'check', title: 'Quick check', Content: MagCheck },
         { id: 'problems', title: 'Problems', Content: MagProblems },
+        { id: 'worksheet', title: 'Worksheets', Content: MagWorksheet },
       ],
     },
     {
@@ -128,6 +135,7 @@ const definition: LabDefinition = {
         { id: 'loop', title: 'Loop through a field', Content: InductLoop },
         { id: 'check', title: 'Quick check', Content: InductCheck },
         { id: 'problems', title: 'Problems', Content: InductProblems },
+        { id: 'worksheet', title: 'Worksheets', Content: InductWorksheet },
       ],
     },
   ],
