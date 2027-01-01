@@ -4,11 +4,20 @@ import { MathText } from '../../../components/content/MathText';
 import type { WorksheetQuestion } from '../../../components/content/worksheet/worksheet';
 import { seeded } from '../../../simulation/random';
 import { texNumber } from '../../../simulation/texNumber';
+import { fixed } from '../../../simulation/format';
 import { atomTemplates } from './atomTemplates';
+import { atomTopicTemplates } from './atomTopic';
 import { nuclearTemplates } from './nuclearTemplates';
+import { nucTopicTemplates } from './nucTopic';
 import { photoelectricTemplates } from './photoelectricTemplates';
+import { photoTopicTemplates } from './photoTopic';
 
-const TEMPLATES = [...photoelectricTemplates, ...atomTemplates, ...nuclearTemplates];
+const TEMPLATES = [...new Set([...photoelectricTemplates, ...atomTemplates, ...nuclearTemplates, ...photoTopicTemplates, ...atomTopicTemplates, ...nucTopicTemplates])];
+const TOPIC_LISTS = [photoTopicTemplates, atomTopicTemplates, nucTopicTemplates];
+
+const UNIT_MASS = /\$([\d.]+)\\,\\text\{u\}\$/g;
+
+const massesIn = (context: string) => [...context.matchAll(UNIT_MASS)].map((match) => Number(match[1]));
 const SEEDS = Array.from({ length: 40 }, (_, seed) => seed);
 
 const questionsFor = (template: (typeof TEMPLATES)[number]) => SEEDS.map((seed) => template(seeded(seed)));
@@ -36,6 +45,53 @@ describe('Y13 Modern Physics worksheet templates', () => {
 
   it('makes different numbers for different seeds', () => {
     for (const template of TEMPLATES) expect(new Set(questionsFor(template).map((question) => question.context)).size).toBeGreaterThan(1);
+  });
+
+  it.each(TOPIC_LISTS.map((list) => [list[0].name, list.length] as const))('%s topic worksheet holds at least four set-ups', (_name, count) => {
+    expect(count).toBeGreaterThanOrEqual(4);
+  });
+
+  it('works out the maximum kinetic energy from the stopping voltage in the question', () => {
+    const question = photoTopicTemplates[2](seeded(6));
+    const stoppingVolts = Number(/is \$-([\d.]+)\\,\\text\{V\}/.exec(question.context)?.[1]);
+
+    expect(question.points[0]?.text).toContain(texNumber(1.6e-19 * stoppingVolts, 3));
+  });
+
+  it('works out the photon energy for the three metals from the frequency in the question', () => {
+    const question = photoTopicTemplates[3](seeded(7));
+    const frequencyE14 = Number(/frequency \$([\d.]+)\\times/.exec(question.context)?.[1]);
+
+    expect(question.points[0]?.text).toContain(texNumber(6.63e-34 * frequencyE14 * 1e14, 3));
+  });
+
+  it('gives the ionisation energy of the level in the question', () => {
+    const question = atomTopicTemplates[2](seeded(8));
+    const level = Number(/level \$n = (\d)\$/.exec(question.context)?.[1]);
+
+    expect(question.points[0]?.text).toContain(fixed(13.6 / level ** 2, 2));
+  });
+
+  it('finds the level of a Balmer line that fits the Rydberg formula', () => {
+    const question = atomTopicTemplates[3](seeded(9));
+    const wavelengthNm = Number(/wavelength of \$(\d+)\\,\\text\{nm\}/.exec(question.context)?.[1]);
+    const level = Number(/level \$n = (\d)\$\.$/.exec(question.points[0]?.text ?? '')?.[1]);
+
+    expect(1 / (1.097e7 * wavelengthNm * 1e-9)).toBeCloseTo(0.25 - 1 / level ** 2, 3);
+  });
+
+  it('works out the alpha decay mass defect from the masses in the question', () => {
+    const question = nucTopicTemplates[2](seeded(10));
+    const [parent = 0, daughter = 0, alpha = 0] = massesIn(question.context);
+
+    expect(question.points[1]?.text).toContain(texNumber(parent - daughter - alpha, 3));
+  });
+
+  it('works out the fusion mass defect from the masses in the question', () => {
+    const question = nucTopicTemplates[3](seeded(11));
+    const [first = 0, second = 0, heavy = 0, neutron = 0] = massesIn(question.context);
+
+    expect(question.points[1]?.text).toContain(texNumber(first + second - heavy - neutron, 3));
   });
 
   it('works out the photon energy from the wavelength in the question', () => {
