@@ -4,13 +4,15 @@ import { MathText } from '../../../components/content/MathText';
 import type { WorksheetQuestion } from '../../../components/content/worksheet/worksheet';
 import { seeded } from '../../../simulation/random';
 import { reflectionTemplates } from './reflectionTemplates';
-import { reflectionTopicTemplates } from './reflectionTopic';
+import { reflectionTopicTemplates, RIGHT_ANGLE_INCIDENCES_DEGREES, rightAngleLayout } from './reflectionTopic';
 import { refractionTopicTemplates } from './refractionTopic';
 import { waveTemplates } from './waveTemplates';
 import { waveTopicTemplates } from './waveTopic';
 
 const TEMPLATES = [...waveTopicTemplates, ...reflectionTopicTemplates, ...refractionTopicTemplates];
-const SEEDS = Array.from({ length: 40 }, (_, seed) => seed);
+/** Where mirror 1 is drawn from. */
+const FLOOR_LEFT_X = 40;
+const SEEDS =Array.from({ length: 40 }, (_, seed) => seed);
 
 const questionsFor = (template: (typeof TEMPLATES)[number]) => SEEDS.map((seed) => template(seeded(seed)));
 
@@ -69,6 +71,20 @@ describe('Y12 Waves worksheet templates', () => {
     const turn = Number(/turned through \$(\d+)/.exec(question.parts[1]?.question ?? '')?.[1]);
 
     expect(question.points[2]?.text).toContain(`= ${incidence + turn}^`);
+  });
+
+  it.each(RIGHT_ANGLE_INCIDENCES_DEGREES)('keeps the normal labels apart and the first hit on the mirror at %d degrees', (degrees) => {
+    const { floorLabelAt, wallLabelAt, firstHit, start, leaving } = rightAngleLayout(degrees);
+    const labelDistance = Math.hypot(floorLabelAt[0] - wallLabelAt[0], floorLabelAt[1] - wallLabelAt[1]);
+
+    expect(labelDistance).toBeGreaterThanOrEqual(60);
+    expect(firstHit[0]).toBeGreaterThan(FLOOR_LEFT_X);
+    for (const [x, y] of [firstHit, start, leaving]) {
+      expect(x).toBeGreaterThanOrEqual(0);
+      expect(x).toBeLessThanOrEqual(640);
+      expect(y).toBeGreaterThanOrEqual(0);
+      expect(y).toBeLessThanOrEqual(300);
+    }
   });
 
   it('works out the angle inside the block from the index and angle in the question', () => {

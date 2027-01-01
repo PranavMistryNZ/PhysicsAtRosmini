@@ -82,21 +82,32 @@ const turningMirror: WorksheetTemplate = (random) => {
   };
 };
 
-const RIGHT_ANGLE_INCIDENCES_DEGREES = [30, 40, 50, 60] as const;
+export const RIGHT_ANGLE_INCIDENCES_DEGREES = [30, 40, 50, 60] as const;
 
 const CORNER_X = 520;
 const FLOOR_Y = 280;
 const WALL_TOP_Y = 20;
-const FIRST_HIT_GAP_PX = 90;
+/** The ray always hits mirror 2 this high above the corner, so the labels keep the same room at every angle. */
+const SECOND_HIT_HEIGHT_PX = 150;
+const NORMAL_LABEL_GAP_PX = 6;
 
-const RightAngleFigure = ({ incidenceDegrees }: { readonly incidenceDegrees: number }) => {
+/** Mirror 1 is hit as far from the corner as the reflected ray needs to climb the fixed height. */
+export const rightAngleLayout = (incidenceDegrees: number) => {
   const incidence = incidenceDegrees * RADIANS_PER_DEGREE;
-  const firstHit: Point = [CORNER_X - FIRST_HIT_GAP_PX, FLOOR_Y];
-  const secondHit: Point = [CORNER_X, FLOOR_Y - FIRST_HIT_GAP_PX / Math.tan(incidence)];
+  const firstHit: Point = [CORNER_X - SECOND_HIT_HEIGHT_PX * Math.tan(incidence), FLOOR_Y];
+  const secondHit: Point = [CORNER_X, FLOOR_Y - SECOND_HIT_HEIGHT_PX];
   const start: Point = [firstHit[0] - RAY_LENGTH_PX * Math.sin(incidence), FLOOR_Y - RAY_LENGTH_PX * Math.cos(incidence)];
   const leaving: Point = [CORNER_X - RAY_LENGTH_PX * Math.sin(incidence), secondHit[1] - RAY_LENGTH_PX * Math.cos(incidence)];
   const floorNormalTop: Point = [firstHit[0], FLOOR_Y - NORMAL_LENGTH_PX];
   const wallNormalEnd: Point = [CORNER_X - NORMAL_LENGTH_PX, secondHit[1]];
+  const floorLabelAt: Point = [floorNormalTop[0], floorNormalTop[1] - NORMAL_LABEL_GAP_PX];
+  const wallLabelAt: Point = [wallNormalEnd[0] - NORMAL_LABEL_GAP_PX, wallNormalEnd[1] + 4];
+
+  return { firstHit, secondHit, start, leaving, floorNormalTop, wallNormalEnd, floorLabelAt, wallLabelAt };
+};
+
+const RightAngleFigure = ({ incidenceDegrees }: { readonly incidenceDegrees: number }) => {
+  const { firstHit, secondHit, start, leaving, floorNormalTop, wallNormalEnd, floorLabelAt, wallLabelAt } = rightAngleLayout(incidenceDegrees);
 
   return (
     <Diagram width={640} height={300} label={`Two plane mirrors at right angles: mirror 1 is the floor and mirror 2 is the wall on the right. A ray arrives from the upper left, reflects off mirror 1 at ${incidenceDegrees} degrees to its dashed normal, hits mirror 2 and reflects away again. The dashed normal is drawn at each mirror, and the angle of incidence at mirror 2 is marked x.`}>
@@ -113,10 +124,10 @@ const RightAngleFigure = ({ incidenceDegrees }: { readonly incidenceDegrees: num
       <AngleMark center={secondHit} first={wallNormalEnd} second={firstHit}>
         x
       </AngleMark>
-      <Label x={floorNormalTop[0]} y={floorNormalTop[1] - 6}>
+      <Label x={floorLabelAt[0]} y={floorLabelAt[1]}>
         normal
       </Label>
-      <Label x={wallNormalEnd[0] - 6} y={wallNormalEnd[1] + 4} anchor="end">
+      <Label x={wallLabelAt[0]} y={wallLabelAt[1]} anchor="end">
         normal
       </Label>
       <Label x={40} y={298} anchor="start">
