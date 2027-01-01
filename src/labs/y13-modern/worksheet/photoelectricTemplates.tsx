@@ -4,8 +4,8 @@ import { texNumber } from '../../../simulation/texNumber';
 import { ELEMENTARY_CHARGE, LIGHT_SPEED, NANOMETRES_PER_METRE, PLANCK } from '../sims/constants';
 
 const WAVELENGTHS_NM = [350, 380, 400, 420] as const;
-const WORK_FUNCTIONS_E19_J = [2.4, 3.0, 3.3, 3.6] as const;
-const THRESHOLD_FREQUENCIES_E14_HZ = [4.5, 5.0, 5.5, 6.0] as const;
+const WORK_FUNCTIONS_E19_J = [3.4, 3.6, 4.0, 4.5] as const;
+const THRESHOLD_FREQUENCIES_E14_HZ = [5.2, 5.5, 5.8, 6.0] as const;
 const LIGHT_FREQUENCIES_E14_HZ = [7.0, 7.5, 8.0, 8.5] as const;
 
 const E19 = 1e-19;

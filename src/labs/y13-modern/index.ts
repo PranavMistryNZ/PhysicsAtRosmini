@@ -30,6 +30,7 @@ const lab: LabDefinition = {
       view('problems', 'Problems', lazy(() => import('./views/photo/problems.mdx'))),
       view('apps', 'Applications', lazy(() => import('./views/photo/apps.mdx'))),
       view('history', 'Beyond the Exam', lazy(() => import('./views/photo/history.mdx'))),
+      view('worksheet', 'Worksheet', lazy(() => import('./views/photo/worksheet.mdx'))),
     ]),
     topic('atom', 'Models of the atom and spectra', 'Atom', { dark: '#c5a2ff', light: '#6b3fb5' }, [
       view('intro', 'Overview', lazy(() => import('./views/atom/intro.mdx'))),
@@ -38,6 +39,7 @@ const lab: LabDefinition = {
       view('problems', 'Problems', lazy(() => import('./views/atom/problems.mdx'))),
       view('apps', 'Applications', lazy(() => import('./views/atom/apps.mdx'))),
       view('debroglie', 'Beyond the Exam', lazy(() => import('./views/atom/debroglie.mdx'))),
+      view('worksheet', 'Worksheet', lazy(() => import('./views/atom/worksheet.mdx'))),
     ]),
     topic('nuc', 'Nuclear reactions', 'Nuclear', { dark: '#ff8a7a', light: '#b3361f' }, [
       view('intro', 'Overview', lazy(() => import('./views/nuc/intro.mdx'))),
@@ -47,6 +49,7 @@ const lab: LabDefinition = {
       view('problems', 'Problems', lazy(() => import('./views/nuc/problems.mdx'))),
       view('apps', 'Applications', lazy(() => import('./views/nuc/apps.mdx'))),
       view('quarks', 'Beyond the Exam', lazy(() => import('./views/nuc/quarks.mdx'))),
+      view('worksheet', 'Worksheet', lazy(() => import('./views/nuc/worksheet.mdx'))),
     ]),
   ],
   snapshot,
