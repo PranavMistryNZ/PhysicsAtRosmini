@@ -3,7 +3,7 @@ import { oneQuestionEach, pick, type WorksheetTemplate } from '../../../componen
 import { texNumber } from '../../../simulation/texNumber';
 import { bindingPerNucleon, MAX_MASS_NUMBER } from '../bindingEnergy';
 import { symbolOf } from '../decayEquations';
-import { C_SQUARED, FUSION_ENERGY_J, FUSION_MASS_DEFECT_KG, JOULES_PER_MEV } from '../physics';
+import { C_SQUARED, FUSION_ENERGY_J, FUSION_MASS_DEFECT_KG, FUSION_MASSES_E27, JOULES_PER_MEV } from '../physics';
 import { energyTemplates } from './energyTemplates';
 
 type Nucleus = { readonly massNumber: number; readonly protons: number };
@@ -105,9 +105,6 @@ const bindingEnergy: WorksheetTemplate = (random) => {
   };
 };
 
-/** Masses in units of 10^-27 kg: deuteron, triton, helium-4 nucleus and neutron. */
-const FUSION_BEFORE_E27 = [3.34358, 5.00736] as const;
-const FUSION_AFTER_E27 = [6.64466, 1.67493] as const;
 const FUSION_POWERS_MW = [100, 300, 500, 1000] as const;
 const WATTS_PER_MEGAWATT = 1e6;
 
@@ -143,8 +140,7 @@ const FusionFigure = () => (
 
 const fusionReaction: WorksheetTemplate = (random) => {
   const powerMw = pick(FUSION_POWERS_MW, random);
-  const [deuteron, triton] = FUSION_BEFORE_E27;
-  const [helium, neutron] = FUSION_AFTER_E27;
+  const { deuteron, triton, helium, neutron } = FUSION_MASSES_E27;
   const before = deuteron + triton;
   const after = helium + neutron;
   const reactionsPerSecond = (powerMw * WATTS_PER_MEGAWATT) / FUSION_ENERGY_J;

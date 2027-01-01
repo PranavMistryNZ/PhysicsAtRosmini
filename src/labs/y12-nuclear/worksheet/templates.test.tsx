@@ -87,7 +87,8 @@ describe('Y12 Nuclear worksheet templates', () => {
     const question = radioTopicTemplates.at(-1)?.(seeded(5));
     const living = Number(/living things have a carbon-14 activity of \$([\d.]+)\$/i.exec(question?.context ?? '')?.[1]);
     const sample = Number(/activity of \$([\d.]+)\$ becquerels per gram of carbon\. The half-life/.exec(question?.context ?? '')?.[1]);
-    const years = Math.log2(living / sample) * 5730;
+    // The sample is printed to 3 figures, so round to the whole half-life it came from.
+    const years = Math.round(Math.log2(living / sample)) * 5730;
 
     expect(question?.points[1]?.text).toContain(`$= ${years}$ years`);
   });

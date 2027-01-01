@@ -1,5 +1,6 @@
 import { Arrow, Diagram, Label } from '../../../components/content/worksheet/Diagram';
 import { oneQuestionEach, pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
+import { fmt } from '../../../simulation/format';
 import { texNumber } from '../../../simulation/texNumber';
 import { C14_HALF_LIFE_YEARS, LIVING_ACTIVITY_BQ_PER_G } from '../carbonDating';
 import { amountLeft } from '../physics';
@@ -125,14 +126,16 @@ const AXIS_HEIGHT_PX = 150;
 const BAR_WIDTH = 80;
 const LIVING_BAR_X = 130;
 const SAMPLE_BAR_X = 270;
+const ACTIVITY_FIGURES = 3;
 
 type BarsProps = { readonly name: string; readonly sampleActivity: number };
 
 const ActivityBars = ({ name, sampleActivity }: BarsProps) => {
   const sampleHeight = (AXIS_HEIGHT_PX * sampleActivity) / LIVING_ACTIVITY_BQ_PER_G;
+  const activityText = fmt(sampleActivity, ACTIVITY_FIGURES);
 
   return (
-    <Diagram width={440} height={270} label={`A bar chart of carbon-14 activity per gram of carbon. The living tree bar is ${LIVING_ACTIVITY_BQ_PER_G} becquerels per gram and the ${name} bar is ${sampleActivity} becquerels per gram.`}>
+    <Diagram width={440} height={270} label={`A bar chart of carbon-14 activity per gram of carbon. The living tree bar is ${LIVING_ACTIVITY_BQ_PER_G} becquerels per gram and the ${name} bar is ${activityText} becquerels per gram.`}>
       <Arrow from={[AXIS_X, AXIS_Y]} to={[AXIS_X, AXIS_Y - AXIS_HEIGHT_PX - 30]} />
       <Arrow from={[AXIS_X, AXIS_Y]} to={[AXIS_X + 340, AXIS_Y]} />
       <Label x={AXIS_X} y={30} anchor="start">
@@ -147,7 +150,7 @@ const ActivityBars = ({ name, sampleActivity }: BarsProps) => {
       </Label>
       <rect x={SAMPLE_BAR_X} y={AXIS_Y - sampleHeight} width={BAR_WIDTH} height={sampleHeight} fill="none" stroke="currentColor" strokeWidth={1.6} />
       <Label x={SAMPLE_BAR_X + BAR_WIDTH / 2} y={AXIS_Y - sampleHeight - 8}>
-        {sampleActivity}
+        {activityText}
       </Label>
       <Label x={SAMPLE_BAR_X + BAR_WIDTH / 2} y={AXIS_Y + 20}>
         {name}
@@ -162,15 +165,15 @@ const carbonAge: WorksheetTemplate = (random) => {
   const ageYears = halfLives * C14_HALF_LIFE_YEARS;
   const sampleActivity = amountLeft(LIVING_ACTIVITY_BQ_PER_G, ageYears, C14_HALF_LIFE_YEARS);
   const fraction = sampleActivity / LIVING_ACTIVITY_BQ_PER_G;
+  const activityText = fmt(sampleActivity, ACTIVITY_FIGURES);
 
   return {
     subject: 'Radioactive decay',
-    context: `A ${name} is found at a dig site. Living things have a carbon-14 activity of $${LIVING_ACTIVITY_BQ_PER_G}$ becquerels per gram of carbon. The ${name} has a carbon-14 activity of $${sampleActivity}$ becquerels per gram of carbon. The half-life of carbon-14 is $${C14_HALF_LIFE_YEARS}$ years.`,
-    figure: <ActivityBars name={name} sampleActivity={sampleActivity} />,
-    parts: [
+    context: `A ${name} is found at a dig site. Living things have a carbon-14 activity of $${LIVING_ACTIVITY_BQ_PER_G}$ becquerels per gram of carbon. The ${name} has a carbon-14 activity of $${activityText}$ becquerels per gram of carbon. The half-life of carbon-14 is $${C14_HALF_LIFE_YEARS}$ years.`,
+    figure: <ActivityBars name={name} sampleActivity={sampleActivity} />,    parts: [
       {
         question: `Calculate how many half-lives of carbon-14 have passed since the tree that made the ${name} died.`,
-        model: `Fraction left $= \\dfrac{${sampleActivity}}{${LIVING_ACTIVITY_BQ_PER_G}} = ${texNumber(fraction, 3)} = \\left(\\dfrac{1}{2}\\right)^{${halfLives}}$, so $${halfLives}$ half-lives have passed.`,
+        model: `Fraction left $= \\dfrac{${activityText}}{${LIVING_ACTIVITY_BQ_PER_G}} \\approx ${texNumber(fraction, 3)} =\\left(\\dfrac{1}{2}\\right)^{${halfLives}}$, so $${halfLives}$ half-lives have passed.`,
         lines: 4,
       },
       {
