@@ -113,7 +113,7 @@ const StoppingGraph = ({ reaction, totalTime }: { readonly reaction: number; rea
       <Label x={reactionX} y={GRAPH_BOTTOM + 20}>
         brakes applied
       </Label>
-      <Label x={stopX} y={GRAPH_BOTTOM + 20}>
+      <Label x={stopX} y={GRAPH_BOTTOM - 8}>
         stopped
       </Label>
     </Diagram>

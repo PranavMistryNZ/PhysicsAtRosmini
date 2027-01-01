@@ -116,7 +116,10 @@ const SpringFigure = () => {
     <Diagram width={620} height={250} label={SPRING_DESCRIPTION}>
       <line x1={SPRING_X - 60} y1={SPRING_TOP} x2={SPRING_X + 60} y2={SPRING_TOP} stroke="currentColor" strokeWidth={4} />
       <path d={springPath(SPRING_TOP, stretchedEnd)} fill="none" stroke="currentColor" strokeWidth={1.8} />
-      <line x1={SPRING_X - 60} y1={naturalEnd} x2={SPRING_X - 30} y2={naturalEnd} stroke="currentColor" strokeWidth={1} strokeDasharray="5 4" />
+      <line x1={SPRING_X - 60} y1={naturalEnd} x2={SPRING_X + 60} y2={naturalEnd} stroke="currentColor" strokeWidth={1} strokeDasharray="5 4" />
+      <Label x={SPRING_X + 66} y={naturalEnd + 4} anchor="start">
+        natural length
+      </Label>
       <rect x={SPRING_X - MASS_BOX_SIZE / 2} y={stretchedEnd} width={MASS_BOX_SIZE} height={MASS_BOX_SIZE} fill="none" stroke="currentColor" strokeWidth={2} />
       <Label x={SPRING_X} y={stretchedEnd + MASS_BOX_SIZE / 2 + 5}>
         m
