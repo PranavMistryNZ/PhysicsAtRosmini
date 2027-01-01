@@ -1,0 +1,339 @@
+import { VectorViews } from '../../sims/VectorViews';
+import { TopicFooter } from '../../TopicFooter';
+import { ScalarVectorSorter } from '../../sims/ScalarVectorSorter';
+
+## Phase 1.1 · Vectors
+
+Vectors are the language of the rest of mechanics: forces, momentum and projectiles all need them. Open each panel for the detail you need.
+
+<IntroStep title="Vectors">
+
+### Scalars and vectors
+
+<CardGrid columns={2}>
+
+<ContentCard title="Scalar: size only">
+
+A number with a unit. Scalars add like ordinary numbers.
+
+<Note>
+
+Examples: distance, speed, mass, time, energy, power, work, temperature.
+
+</Note>
+
+$40 \,\mathrm{m},\ 12 \,\mathrm{m\,s^{-1}},\ 65 \,\mathrm{kg},\ 3.0 \,\mathrm{s}$
+
+</ContentCard>
+
+<ContentCard title="Vector: size and direction">
+
+A number, a unit and a direction. Drawn as an arrow: its length shows the size and it points in the direction.
+
+<Note>
+
+Examples: displacement, velocity, acceleration, force, weight, momentum, impulse.
+
+</Note>
+
+$40 \,\mathrm{m}\ \text{north},\ 12 \,\mathrm{m\,s^{-1}}\ \text{left},\ 590 \,\mathrm{N}\ \text{down}$
+
+</ContentCard>
+
+</CardGrid>
+
+Many quantities come in pairs: **distance** (scalar) and **displacement** (vector), **speed** and **velocity**, **mass** and **weight**. A runner who completes one 400 m lap has run a distance of 400 m but has a displacement of zero, because they finish where they started.
+
+### Two different jobs: combining vectors and splitting into components
+
+Students often mix these up. They go in opposite directions.
+
+<CardGrid columns={2}>
+
+<ContentCard title="Adding or subtracting: many → one">
+
+<Figure caption="Two vectors A and B drawn tip to tail with the resultant from the start of A to the tip of B, marked with a double arrowhead">
+<svg viewBox="0 0 240 130" role="img" aria-label="Two vectors A and B drawn tip to tail with the resultant from the start of A to the tip of B, marked with a double arrowhead" style={{"width": "100%", "maxWidth": "280px", "height": "auto"}}>
+            <g fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M30 110h120" style={{"stroke": "var(--topic)"}}></path><path d="M140 103l10 7-10 7" style={{"stroke": "var(--topic)"}}></path>
+              <path d="M150 110V30" style={{"stroke": "#f0a66a"}}></path><path d="M143 40l7-10 7 10" style={{"stroke": "#f0a66a"}}></path>
+              <path d="M30 110L150 30" style={{"stroke": "var(--topic)"}}></path><path d="M93.1 76.4L97.5 65.0L85.3 64.7M85.6 81.4L90.0 70.0L77.8 69.7" style={{"stroke": "var(--topic)"}}></path>
+            </g>
+            <g fontFamily="JetBrains Mono" fontSize="12"><text x="80" y="126" style={{"fill": "var(--topic)"}}>A</text><text x="158" y="74" style={{"fill": "#f0a66a"}}>B</text><text x="50" y="66" style={{"fill": "var(--topic)"}}>A + B</text></g>
+          </svg>
+</Figure>
+
+Two or more **separate** vectors act together, and you combine them into **one resultant**. Draw them nose to tail. The resultant goes from the tail of the first to the nose of the last, and is marked with two arrowheads.
+
+<Note>
+
+Use it for: two forces pulling on the same object; a walk made of several legs; a boat's velocity plus the river current. Subtracting ($A - B = A + (-B)$) gives a **change**, such as $\Delta v = v_{f} + (-v_{i})$: flip the second vector, label it with a minus sign, and add it nose to tail.
+
+</Note>
+
+</ContentCard>
+
+<ContentCard title="Components: one → two">
+
+<Figure caption="One vector F at an angle, with its horizontal and vertical components both drawn from the same starting point, completing a rectangle">
+<svg viewBox="0 0 240 130" role="img" aria-label="One vector F at an angle, with its horizontal and vertical components both drawn from the same starting point, completing a rectangle" style={{"width": "100%", "maxWidth": "280px", "height": "auto"}}>
+            <g fill="none" strokeWidth="1.2" style={{"stroke": "currentColor"}} strokeDasharray="2 4"><path d="M200 110V30M80 30H200"></path></g>
+            <g fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M80 110H200" style={{"stroke": "var(--topic)"}} strokeDasharray="7 5"></path><path d="M190.0 117.0L200.0 110.0L190.0 103.0" style={{"stroke": "var(--topic)"}}></path>
+              <path d="M80 110V30" style={{"stroke": "#f0a66a"}} strokeDasharray="7 5"></path><path d="M87.0 40.0L80.0 30.0L73.0 40.0" style={{"stroke": "#f0a66a"}}></path>
+              <path d="M80 110L200 30" style={{"stroke": "var(--topic)"}}></path><path d="M195.6 41.4L200.0 30.0L187.8 29.7" style={{"stroke": "var(--topic)"}}></path>
+              <path d="M120 110a40 40 0 0 0-6-22" style={{"stroke": "currentColor"}} strokeWidth="1.5"></path>
+            </g>
+            <g fontFamily="JetBrains Mono" fontSize="12"><text x="118" y="126" style={{"fill": "var(--topic)"}}>F cos θ</text><text x="72" y="74" textAnchor="end" style={{"fill": "#f0a66a"}}>F sin θ</text><text x="124" y="62" style={{"fill": "var(--topic)"}}>F</text><text x="126" y="104" style={{"fill": "currentColor"}}>θ</text></g>
+          </svg>
+</Figure>
+
+**One** vector is split into **two perpendicular parts**, usually horizontal and vertical. Together the components have exactly the same effect as the original vector.
+
+<Note>
+
+Use it for: a projectile's launch velocity (horizontal and vertical motion are worked out separately); a rope pulling a crate at an angle; a force meter held at an angle.
+
+</Note>
+
+</ContentCard>
+
+</CardGrid>
+
+|  | Adding / subtracting | Components |
+| --- | --- | --- |
+| Starts with | two or more vectors | one vector |
+| Ends with | one resultant | two perpendicular parts |
+| Diagram | arrows tip to tail; the resultant closes the triangle | the original vector is the diagonal; the components are the sides of the right-angled triangle |
+| Maths | $R = \sqrt{A^{2} + B^{2}}$, $\tan\theta = \frac{B}{A}$ (at right angles) | horizontal $= V\cos\theta$, vertical $= V\sin\theta$ |
+
+<ContentCard title="Watch out">
+
+Components **replace** the vector, they don't add to it. Once you have split a 150 N pull into 130 N horizontal and 75 N vertical, use those two parts **or** the 150 N, never all three, or you will count the same force twice.
+
+</ContentCard>
+
+### Examples
+
+<ContentCard title="Adding at right angles">
+
+Forces of 3.0 N east and 4.0 N north act on a box.
+
+$R = \sqrt{3.0^{2} + 4.0^{2}} = 5.0 \,\mathrm{N},\ \tan \theta = 4.0 \div 3.0,\ \theta = 53^\circ$
+
+Resultant: **5.0 N at 53° north of east**.
+
+</ContentCard>
+
+<ContentCard title="Adding in a line">
+
+A 600 N push forwards and 250 N of friction backwards. Take forwards as +.
+
+$(+600) + (-250) = +350 \,\mathrm{N}$
+
+Net force: **350 N forwards**.
+
+</ContentCard>
+
+<ContentCard title="Subtracting: change in velocity">
+
+A ball hits a wall at 6.0 m s⁻¹ right and bounces back at 4.0 m s⁻¹ left. Take right as +.
+
+$\Delta v = v_{f} + (-v_{i}) = (-4.0) - (+6.0) = -10 \,\mathrm{m\,s^{-1}}$
+
+Change in velocity: **10 m s⁻¹ to the left**, much bigger than the 2 m s⁻¹ drop in speed.
+
+</ContentCard>
+
+<ContentCard title="Components">
+
+A ball is kicked at 20 m s⁻¹ at 40° above the horizontal.
+
+$v_{x} = 20 \cos 40^\circ = 15.3 \,\mathrm{m\,s^{-1}},\ v_{y} = 20 \sin 40^\circ = 12.9 \,\mathrm{m\,s^{-1}}$
+
+The ball moves sideways at 15.3 m s⁻¹ while it rises and falls as if thrown straight up at 12.9 m s⁻¹.
+
+</ContentCard>
+
+</IntroStep>
+
+<IntroStep title="Relative velocity">
+
+Every velocity is measured relative to something. The velocity of A as seen from B is a vector subtraction: $v_{A\,\text{rel}\,B} = v_{A} - v_{B}$. Two cars travelling north at 25 m s⁻¹ and 20 m s⁻¹ see each other moving at 5 m s⁻¹.
+
+A boat in a current or a plane in a crosswind moves with its own velocity **plus** the velocity of the water or air. Add them tip to tail. The crossing time uses only the velocity component straight across; the drift is the sideways velocity × that time.
+
+</IntroStep>
+
+## Scalars & vectors lab
+
+Every quantity in physics is either a scalar or a vector. Before you can describe motion or forces, you need to know which is which and how to add vectors together.
+
+### 1 · What is the difference?
+
+<CardGrid columns={2}>
+
+<ContentCard title="Scalar">
+
+Has **size only** (a number and a unit).
+
+$\text{mass} = 65 \,\mathrm{kg}$
+
+<Note>
+
+Scalars add like ordinary numbers: 2 kg + 3 kg = 5 kg, always.
+
+</Note>
+
+</ContentCard>
+
+<ContentCard title="Vector">
+
+Has **size and direction**. Drawn as an arrow: its length shows the size, and it points in the direction.
+
+$\text{velocity} = 12 \,\mathrm{m\,s^{-1}}\ \text{north}$
+
+<Note>
+
+Vectors add by direction too: 3 N east + 4 N north is 5 N, not 7 N.
+
+</Note>
+
+</ContentCard>
+
+</CardGrid>
+
+| Scalar | Matching vector | Example |
+| --- | --- | --- |
+| distance (m) | displacement (m) | A runner does one 400 m lap: distance 400 m, displacement 0 m, because they finish where they started. |
+| speed (m s⁻¹) | velocity (m s⁻¹) | A car rounding a bend at a steady 50 km h⁻¹ has constant speed but a changing velocity. |
+| mass (kg) | weight (N) | A 2.0 kg bag has a weight of 19.6 N, directed downwards. |
+| time, energy, power, work, temperature | acceleration, force, momentum, impulse | Energy has no direction. A force always pushes or pulls a particular way. |
+
+### 2 · Sort these quantities
+
+Decide whether each quantity is a scalar or a vector. You get feedback straight away.
+
+<ScalarVectorSorter />
+
+### 3 · Vectors in a straight line
+
+In one dimension there are only two directions, so we use a sign. Choose one direction as positive, and the other is negative. Then vectors add like signed numbers.
+
+<Figure caption="Number line: an arrow of +5 metres followed by an arrow of minus 3 metres gives a resultant of +2 metres">
+<svg viewBox="0 0 640 150" role="img" aria-label="Number line: an arrow of +5 metres followed by an arrow of minus 3 metres gives a resultant of +2 metres" style={{"width": "100%", "maxWidth": "640px", "height": "auto"}}>
+    <path d="M40 110h560" style={{"stroke": "currentColor"}} strokeWidth="2"></path>
+    <g style={{"fill": "currentColor"}} fontFamily="JetBrains Mono" fontSize="11" textAnchor="middle">
+      <text x="80" y="128">−1</text><text x="140" y="128">0</text><text x="200" y="128">1</text><text x="260" y="128">2</text><text x="320" y="128">3</text><text x="380" y="128">4</text><text x="440" y="128">5</text><text x="500" y="128">6 m</text>
+    </g>
+    <g style={{"stroke": "currentColor"}}><path d="M80 105v10M140 105v10M200 105v10M260 105v10M320 105v10M380 105v10M440 105v10M500 105v10"></path></g>
+    <g strokeWidth="3" strokeLinecap="round" fill="none">
+      <path d="M140 40h292" style={{"stroke": "var(--topic)"}}></path><path d="M430 33l10 7-10 7" style={{"stroke": "var(--topic)"}}></path>
+      <path d="M440 64H268" style={{"stroke": "#f0a66a"}}></path><path d="M270 57l-10 7 10 7" style={{"stroke": "#f0a66a"}}></path>
+      <path d="M140 90h120" style={{"stroke": "var(--topic)"}}></path><path d="M194 83l10 7-10 7M203 83l10 7-10 7" style={{"stroke": "var(--topic)"}} strokeLinejoin="round"></path>
+    </g>
+    <g fontFamily="JetBrains Mono" fontSize="12"><text x="290" y="30" style={{"fill": "var(--topic)"}}>A = +5 m</text><text x="452" y="68" style={{"fill": "#f0a66a"}}>B = −3 m</text><text x="270" y="94" style={{"fill": "var(--topic)"}}>A + B = +2 m</text></g>
+  </svg>
+</Figure>
+
+<CardGrid columns={3}>
+
+<ContentCard title="Same direction">
+
+Add the sizes: 5 m right + 3 m right = **8 m right**.
+
+</ContentCard>
+
+<ContentCard title="Opposite directions">
+
+Subtract: 5 m right + 3 m left = **2 m right**, the way the bigger one points.
+
+</ContentCard>
+
+<ContentCard title="Using signs">
+
+Right is +: (+5) + (−3) = **+2 m**. The sign tells you the direction.
+
+</ContentCard>
+
+</CardGrid>
+
+### 4 · Adding vectors at an angle: nose to tail
+
+To add vectors in two dimensions, draw them **nose to tail**: start the second arrow at the nose of the first. The **resultant** runs from the tail of the first arrow to the nose of the last, and is drawn with a **double arrowhead in the middle** so it isn't mistaken for one of the vectors being added. Its size comes from Pythagoras when the vectors are at right angles, and its direction from trigonometry.
+
+<VectorViews />
+
+### 5 · Working it out on paper
+
+<CardGrid columns={2}>
+
+<ContentCard title="Right angles: Pythagoras and tan">
+
+A drone flies 3.0 m east then 4.0 m north.
+
+$R = \sqrt{3.0^{2} + 4.0^{2}} = 5.0 \,\mathrm{m}$
+
+$\tan \theta = 4.0 \div 3.0,\ \text{so}\ \theta = 53^\circ$
+
+Resultant: **5.0 m at 53° north of east**. Always give a direction with a vector answer.
+
+</ContentCard>
+
+<ContentCard title="Subtracting: flip it, then add">
+
+$A - B = A + (-B)$. Flip B round so it points the other way, label it **−B**, then add it nose to tail after A. The resultant runs from the tail of A to the nose of −B.
+
+You need this for a **change** in a vector, such as $\Delta v = v_{f} + (-v_{i})$. A ball moving at 4 m s⁻¹ east that ends up moving 3 m s⁻¹ north has $\Delta v = 5\,\mathrm{m\,s^{-1}}$ towards the north-west, even though its speed only dropped by 1 m s⁻¹.
+
+</ContentCard>
+
+</CardGrid>
+
+<ContentCard title="Splitting a vector into components">
+
+Any vector can be split into two perpendicular parts that add back to it: $\text{horizontal} = V \cos \theta$ and $\text{vertical} = V \sin \theta$, with θ measured from the horizontal. You'll use this for projectiles (phase 1.6) and for forces (phase 2.2).
+
+</ContentCard>
+
+## Relative velocity: river crossings & crosswinds
+
+A boat on a river is carried along by the current while it moves through the water. Its actual velocity is the vector sum of the two: $v_{\text{boat}} + v_{\text{current}} = v_{\text{resultant}}$. A plane in a crosswind works the same way.
+
+### Two classic questions
+
+<CardGrid columns={2}>
+
+<ContentCard title="Quickest crossing: point straight across">
+
+Only the part of the velocity across the river gets you to the other side. Pointing straight across puts all of the boat's speed into crossing, so $t = \text{width} \div \text{boat speed}$. The current doesn't change the time, but it carries the boat downstream by $\text{current} \times t$.
+
+<Note>
+
+Example: 60 m wide, boat 4.0 m s⁻¹, current 3.0 m s⁻¹. $t = \frac{60}{4.0} = 15\,\mathrm{s}$; drift $= 3.0 \times 15 = 45\,\mathrm{m}$; resultant $= \sqrt{4.0^{2} + 3.0^{2}} = 5.0\,\mathrm{m\,s^{-1}}$.
+
+</Note>
+
+</ContentCard>
+
+<ContentCard title="Land directly opposite: aim upstream">
+
+Aim upstream so the upstream part of the boat's velocity cancels the current: $\sin \theta = \text{current} \div \text{boat speed}$. The crossing takes longer because only $\text{boat speed} \times \cos \theta$ is left for crossing.
+
+<Note>
+
+Same river: $\sin\theta = \frac{3.0}{4.0}$, so $\theta = 49^\circ$ upstream. Speed across $= \sqrt{4.0^{2} - 3.0^{2}} = 2.6\,\mathrm{m\,s^{-1}}$, so $t = \frac{60}{2.6} = 23\,\mathrm{s}$. If the current is faster than the boat, it can't be done.
+
+</Note>
+
+</ContentCard>
+
+</CardGrid>
+
+<ContentCard title="Relative velocity in general">
+
+The velocity of A relative to B is $v_{A} - v_{B}$. Two cars on a motorway at 100 km h⁻¹ and 90 km h⁻¹ in the same direction have a relative velocity of 10 km h⁻¹. If they drive towards each other, it is 190 km h⁻¹. This is vector subtraction (above).
+
+</ContentCard>
+
+<TopicFooter topic="vec" view="lab" />

@@ -4,7 +4,7 @@ import { useRef, useState, type PointerEvent } from 'react';
 import { MathText } from '../../../components/content/MathText';
 import { ControlBar, Readout, SelectControl, SliderControl } from '../../../simulation/controls';
 import type { PlotArea, Point } from '../../../simulation/drawing';
-import { SimTabs } from '../../../simulation/SimTabs';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimulationCanvas, NARROW_WIDTH_PX } from '../../../simulation/SimulationCanvas';
 import { palette } from '../../../simulation/palette';
 import { fixed, sci } from '../../../simulation/format';
@@ -26,6 +26,7 @@ import {
   dragVoltage,
   maxKineticEnergy,
   photocurrent,
+  photoelectricWorking,
   photonEnergy,
   stoppingVoltage,
   thresholdFrequency,
@@ -44,6 +45,7 @@ import {
   type YAxisQuantity,
 } from './photoelectricDrawing';
 import { SimLegend } from '../../../simulation/SimLegend';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
 
 const DEFAULT_FREQUENCY_UNITS = 7.5;
 const DEFAULT_INTENSITY = 60;
@@ -55,6 +57,10 @@ const CURRENT_SMOOTHING_PER_SECOND = 10;
 const RECORD_SCATTER = 0.008;
 const FADED_METAL_NOTE = 'Faded: caesium, zinc, platinum (same slope, different threshold)';
 
+const GRAPH_MODES = [
+  ['frequency', 'Energy against frequency'],
+  ['voltage', 'Current against voltage'],
+] as const;
 const Y_AXIS_OPTIONS = [
   // Native dropdown options are plain text, so subscripts are Unicode characters.
   { value: 'ev', label: 'Eₖ₍ₘₐₓ₎ in eV' },
@@ -271,15 +277,7 @@ export const PhotoelectricSim = () => {
   };
 
   return (
-    <SimTabs<GraphMode>
-      label="Graph"
-      value={graphMode}
-      options={[
-        ['frequency', 'Energy against frequency'],
-        ['voltage', 'Current against voltage'],
-      ]}
-      onChange={setGraphMode}
-    >
+    <>
       <SimulationCanvas
         label="Circuit diagram of a vacuum photocell: a lamp shines on a curved emitter plate, electrons cross to the collector plate, a microammeter is in series with the tube, a voltmeter is across it and a variable d.c. supply completes the circuit. Drag the lamp to change frequency and brightness, or drag the variable d.c. supply to change collector voltage. Beside it is a graph of maximum kinetic energy or stopping voltage versus frequency, or photocurrent versus collector voltage."
         height={{ wide: 470, narrow: 770 }}
@@ -310,6 +308,7 @@ export const PhotoelectricSim = () => {
       />
       <SimLegend items={LEGEND} />
       <ControlBar>
+        <SegmentedControl<GraphMode> label="Graph" value={graphMode} options={GRAPH_MODES} onChange={setGraphMode} />
         <SelectControl
           label="Emitter plate metal"
           value={String(workFunction)}
@@ -385,12 +384,13 @@ export const PhotoelectricSim = () => {
             </>
           )}
         </Readout>
+        <WorkingSteps steps={photoelectricWorking(frequency, workFunction)} />
         {graphMode === 'frequency' && (
           <Readout sx={{ borderLeftColor: palette.yellow }}>
             <FitReadout points={points} workFunction={workFunction} yAxis={yAxis} />
           </Readout>
         )}
       </ControlBar>
-    </SimTabs>
+    </>
   );
 };

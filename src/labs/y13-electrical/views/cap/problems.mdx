@@ -69,3 +69,55 @@ A <strong>2.0 µF</strong> and a <strong>6.0 µF</strong> capacitor are connecte
 </ModelAnswer>
 
 </ExamQuestion>
+
+<ExamQuestion title="QUESTION FOUR" subject="Charge, then discharge through a bulb">
+
+An uncharged <strong>1000 µF</strong> capacitor is charged from a <strong>9.0 V</strong> supply through a <strong>2.0 kΩ</strong> resistor (switch S1). When it is fully charged, S1 is opened and S2 is closed, so the capacitor discharges through the same resistor and a <strong>3.0 kΩ</strong> bulb in series.
+
+<strong>(a)</strong> Calculate the time constant for charging and the initial charging current. <Level>Achievement</Level>
+
+<strong>(b)</strong> Calculate the capacitor voltage after 1, 2 and 3 time constants of charging. <Level>Merit</Level>
+
+<strong>(c)</strong> Calculate the energy stored in the fully charged capacitor and the energy supplied by the supply. Explain the difference. <Level>Merit</Level>
+
+<strong>(d)</strong> Calculate the time constant and the initial voltage across the 2.0 kΩ resistor during the discharge through the bulb, and explain why both differ from charging. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Four">
+
+<strong>(a)</strong> $\tau = RC = 2.0 \times 10^{3} \times 1000 \times 10^{-6} = 2.0 \,\mathrm{s}$; $\mathrm{I}_{0} = \varepsilon /R = 9.0/2000 = 4.5 \times 10^{-3} \,\mathrm{A}$
+
+<strong>(b)</strong> Each time constant covers 63% of the remaining difference to 9.0 V. After $1\tau$ (2.0 s): $V_{1} = 0.63 \times 9.0 = 5.7 \,\mathrm{V}$. After $2\tau$ (4.0 s): $V_{2} = 5.67 + 0.63 \times (9.0 - 5.67) = 7.8 \,\mathrm{V}$. After $3\tau$ (6.0 s): $V_{3} = 7.77 + 0.63 \times (9.0 - 7.77) = 8.5 \,\mathrm{V}$.
+
+<strong>(c)</strong> Stored: $\tfrac{1}{2}CV^{2} = \tfrac{1}{2} \times 1.0 \times 10^{-3} \times 9.0^{2} = 4.1 \times 10^{-2} \,\mathrm{J}$. Supplied: $Q = CV = 9.0 \times 10^{-3} \,\mathrm{C}$, so $QV = 9.0 \times 10^{-3} \times 9.0 = 8.1 \times 10^{-2} \,\mathrm{J}$. The supply gives twice what the capacitor keeps. The other half, $4.1 \times 10^{-2} \,\mathrm{J}$, is converted to heat in the resistor while the current flows.
+
+<strong>(d)</strong> The resistance in the path is now $2.0 + 3.0 = 5.0 \,\mathrm{k\Omega}$, so $\tau' = (R + R_{bulb})C = 5.0 \times 10^{3} \times 1000 \times 10^{-6} = 5.0 \,\mathrm{s}$. The capacitor starts at 9.0 V, shared between the resistor and the bulb in proportion to their resistances: $V_{R} = 9.0 \times 2.0/5.0 = 3.6 \,\mathrm{V}$.
+
+The time constant is longer because the total resistance is larger, so the same voltage drives a smaller current and the charge leaves more slowly. $V_{R}$ starts below the 9.0 V supply voltage because the bulb takes part of the capacitor voltage ($9.0 - 3.6 = 5.4 \,\mathrm{V}$). In charging, the resistor alone took all 9.0 V at the start.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION FIVE" subject="Series capacitors charged by two cells">
+
+Two cells, each of emf <strong>1.5 V</strong> and internal resistance <strong>0.50 Ω</strong>, are connected in series with a <strong>49 Ω</strong> resistor and two capacitors in series, of <strong>3.0 mF</strong> and <strong>6.0 mF</strong>. The capacitors start uncharged.
+
+<strong>(a)</strong> Calculate the total emf of the cells and the total capacitance. <Level>Achievement</Level>
+
+<strong>(b)</strong> Calculate the charge on each capacitor when fully charged and the voltage across each. <Level>Merit</Level>
+
+<strong>(c)</strong> Calculate the time constant and the time for the capacitors to be fully charged. Explain how the answers would change if the capacitors were connected in parallel instead. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Five">
+
+<strong>(a)</strong> Cells in series: $\varepsilon = 1.5 + 1.5 = 3.0 \,\mathrm{V}$. Capacitors in series: $1/C = 1/3.0 + 1/6.0 \Rightarrow C = 2.0 \,\mathrm{mF}$.
+
+<strong>(b)</strong> When full, the capacitors' total voltage equals the emf: $Q = CV = 2.0 \times 10^{-3} \times 3.0 = 6.0 \times 10^{-3} \,\mathrm{C}$ on each (series capacitors share the same charge). $V_{1} = Q/C_{1} = 6.0/3.0 = 2.0 \,\mathrm{V}$ and $V_{2} = 6.0/6.0 = 1.0 \,\mathrm{V}$. Check: $2.0 + 1.0 = 3.0 \,\mathrm{V}$ ✓.
+
+<strong>(c)</strong> The charging resistance includes the cells' internal resistances: $R = 49 + 0.50 + 0.50 = 50 \,\mathrm{\Omega}$. $\tau = RC = 50 \times 2.0 \times 10^{-3} = 0.10 \,\mathrm{s}$. A capacitor is fully charged after $5\tau$, which is $0.50 \,\mathrm{s}$.
+
+In parallel the capacitances add: $C = 9.0 \,\mathrm{mF}$, more than any single capacitor. By $Q = CV$ the supply would move more charge ($27 \times 10^{-3} \,\mathrm{C}$ in total), and $\tau = 50 \times 9.0 \times 10^{-3} = 0.45 \,\mathrm{s}$ is longer, so full charge takes about $2.3 \,\mathrm{s}$. The series arrangement has the smaller total capacitance, so it holds less charge and charges faster.
+
+</ModelAnswer>
+
+</ExamQuestion>

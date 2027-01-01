@@ -5,9 +5,9 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { SUPPLY_VOLTS, lcrAt, type LcrAt } from './acMaths';
-import { GREEN, ROSE } from './circuitDrawing';
+import { GREEN, ROSE } from '../../../simulation/circuitDrawing';
 import type { LcrLab } from './LcrLab';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 
 type Context = CanvasRenderingContext2D;
 type Point = readonly [number, number];

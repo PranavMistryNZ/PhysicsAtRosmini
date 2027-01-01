@@ -24,6 +24,8 @@ export type LabDefinition = {
   /** Header lines on the right. */
   readonly details: readonly string[];
   readonly topics: readonly [LabTopic, ...LabTopic[]];
+  /** Old 'topic/view' or 'topic' addresses to their new 'topic/view', so links made before a reshuffle still open. */
+  readonly moved?: Readonly<Record<string, string>>;
   /** Reads saved data, with the same fields as SiteLab.snapshot() in the old site. */
   readonly snapshot: () => LabSnapshot;
   /**

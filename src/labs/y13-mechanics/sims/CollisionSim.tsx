@@ -5,7 +5,8 @@ import { fixed } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { SimLegend } from '../../../simulation/SimLegend';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
-import { advance, centreOfMass, newRun, pucksOf, PUCK_RADIUS, TABLE_HEIGHT, TABLE_WIDTH, type CollisionMode, type CollisionParams, type CollisionRun, type Momentum } from './collision';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
+import { advance, centreOfMass, collisionWorking, newRun, pucksOf, PUCK_RADIUS, TABLE_HEIGHT, TABLE_WIDTH, type CollisionMode, type CollisionParams, type CollisionRun, type Momentum } from './collision';
 import { ActionButton, ButtonRow, MechReadout, ToggleBox } from './MechControls';
 import { isNarrow, panel, plain, TAU } from './mechCommon';
 
@@ -200,6 +201,7 @@ export const CollisionSim = () => {
         <ToggleBox label="Show momentum vectors" checked={showVectors} onChange={setShowVectors} />
         <ToggleBox label="Show centre of mass" checked={showCentre} onChange={setShowCentre} />
         <MechReadout lines={readoutLines(run.current, p)} />
+        <WorkingSteps steps={collisionWorking(run.current, p)} />
       </ControlBar>
     </div>
   );

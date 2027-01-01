@@ -1,0 +1,9 @@
+import { ExamSet } from '../../../../components/content/ExamSet';
+import { EXAM_TOPICS, EXAM_TOPIC_NAMES, examQuestions } from '../../examQuestions';
+import { EXAM_HISTORY_KEY, EXAM_LAST_KEY } from '../../storage';
+
+## Phase 0.9 · Exam set: timed questions you mark yourself
+
+Exam-style questions with the marking points a marker looks for. They are original practice questions, not NZQA questions. The real exam has three questions, one on waves and interference, one on reflection and lenses and one on refraction, each with parts that rise from Achieved to Excellence. Allow 10 minutes for each question here. Take the speed of sound as $340\,\mathrm{m\,s^{-1}}$ and the speed of light in air as $3.00\times10^{8}\,\mathrm{m\,s^{-1}}$. What you type in the answer boxes is not saved or sent anywhere.
+
+<ExamSet questions={examQuestions} topics={EXAM_TOPICS} topicNames={EXAM_TOPIC_NAMES} lastKey={EXAM_LAST_KEY} historyKey={EXAM_HISTORY_KEY} />

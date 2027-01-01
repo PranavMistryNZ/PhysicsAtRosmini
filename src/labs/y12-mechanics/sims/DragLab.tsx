@@ -6,16 +6,18 @@ import { clear, line } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { TeachingToggle } from '../../../simulation/TeachingToggle';
 import { bestAngle, runDrag, type DragFlight } from './dragMaths';
+import { EXAM_INK, STROKE_PX, TEACHING_TOGGLE_LABEL } from './mechanicsStyle';
 
 const WORKED = { kOverMass: 0.02, speed: 20, angle: 30 } as const;
 const PAD = 36;
 const one = (value: number) => value.toFixed(1);
 const two = (value: number) => value.toFixed(2);
 
-const drawPath = (context: CanvasRenderingContext2D, flight: DragFlight, toX: (x: number) => number, toY: (y: number) => number, color: string, dash: number[]) => {
+const drawPath = (context: CanvasRenderingContext2D, flight: DragFlight, toX: (x: number) => number, toY: (y: number) => number, color: string, dash: number[], lineWidth: number) => {
   context.strokeStyle = color;
-  context.lineWidth = 3;
+  context.lineWidth = lineWidth;
   context.setLineDash(dash);
   context.beginPath();
   flight.points.forEach(([x, y], index) => (index ? context.lineTo(toX(x), toY(y)) : context.moveTo(toX(x), toY(y))));
@@ -27,6 +29,7 @@ export const DragLab = () => {
   const [kOverMass, setKOverMass] = useState<number>(WORKED.kOverMass);
   const [speed, setSpeed] = useState<number>(WORKED.speed);
   const [angle, setAngle] = useState<number>(WORKED.angle);
+  const [isTeaching, setIsTeaching] = useState(true);
   const ideal = runDrag(speed, angle, 0);
   const real = runDrag(speed, angle, kOverMass);
   const best = bestAngle(speed, kOverMass);
@@ -36,11 +39,16 @@ export const DragLab = () => {
     const scale = Math.min((width - 2 * PAD) / Math.max(ideal.range, 1), (height - 2 * PAD) / Math.max(ideal.maxHeight, 1));
     const toX = (x: number) => PAD + x * scale;
     const toY = (y: number) => height - PAD - y * scale;
-    line(context, 10, toY(0), width - 10, toY(0), palette.axis, 2);
-    drawPath(context, ideal, toX, toY, palette.muted, [7, 6]);
-    drawPath(context, real, toX, toY, palette.blue, []);
-    drawRichText(context, `​no friction ${one(ideal.range)} m`, toX(ideal.range), toY(0) + 16, palette.muted, 11, 'center');
-    drawRichText(context, `​with friction ${one(real.range)} m`, toX(real.range), toY(0) + 30, palette.blue, 11, 'center');
+    const groundColor = isTeaching ? palette.axis : EXAM_INK;
+    const idealColor = isTeaching ? palette.muted : EXAM_INK;
+    const realColor = isTeaching ? palette.blue : EXAM_INK;
+    const pathWidth = isTeaching ? 3 : STROKE_PX;
+    const rangeText = (label: string, range: number) => (isTeaching ? `​${label} ${one(range)} m` : label);
+    line(context, 10, toY(0), width - 10, toY(0), groundColor, isTeaching ? 2 : STROKE_PX);
+    drawPath(context, ideal, toX, toY, idealColor, [7, 6], pathWidth);
+    drawPath(context, real, toX, toY, realColor, [], pathWidth);
+    drawRichText(context, rangeText('no friction', ideal.range), toX(ideal.range), toY(0) + 16, idealColor, 11, 'center');
+    drawRichText(context, rangeText('with friction', real.range), toX(real.range), toY(0) + 30, realColor, 11, 'center');
   };
 
   const note =
@@ -53,6 +61,7 @@ export const DragLab = () => {
       <SimulationCanvas label="Two projectile paths: without air resistance (dashed) and with air resistance (solid)" height={{ wide: 320, narrow: 240 }} onDraw={draw} />
       <ControlBar>
         <Typography sx={{ gridColumn: '1 / -1', fontSize: 12, color: 'text.secondary' }}>FRICTION MODEL</Typography>
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <SliderControl label="Air resistance, k/m" value={kOverMass} text={kOverMass === 0 ? '0 (none)' : `${kOverMass.toFixed(3)} m⁻¹`} min={0} max={0.1} step={0.002} onChange={setKOverMass} />
         <SliderControl label="Launch speed" value={speed} text={`${speed} m s⁻¹`} min={5} max={40} step={1} onChange={setSpeed} />
         <SliderControl label="Launch angle" value={angle} text={`${angle}°`} min={5} max={85} step={1} onChange={setAngle} />

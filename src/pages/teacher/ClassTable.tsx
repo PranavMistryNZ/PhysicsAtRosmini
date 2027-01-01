@@ -5,7 +5,7 @@ import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
-import type { LabMeta } from '../../labs/catalog';
+import { yearCode, type LabMeta } from '../../labs/catalog';
 import { studentKey, type StudentRecord } from '../../progress/classList';
 import { isStarted } from '../../progress/summary';
 import { hubColor, yearColor } from '../hubColors';
@@ -57,7 +57,7 @@ export const ClassTable = ({ students, labs, showYear, openName, onToggle }: Cla
           {labs.map((lab) => (
             <TableCell key={lab.id} title={lab.standard} sx={(theme) => ({ ...headerSx, color: hubColor(theme, yearColor(lab.year)) })}>
               {lab.title}
-              {showYear && ` (Y${lab.year})`}
+              {showYear && ` (${yearCode(lab.year)})`}
             </TableCell>
           ))}
         </TableRow>

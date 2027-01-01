@@ -1,4 +1,7 @@
 import { fixed } from '../../../simulation/format';
+import { texNumber } from '../../../simulation/texNumber';
+import type { WorkingStep } from '../../../simulation/WorkingSteps';
+import { LIGHT_SPEED } from './constants';
 
 /** Energy equal to one atomic mass unit, in MeV. */
 export const MEV_PER_U = 931.5;
@@ -84,4 +87,31 @@ export const summarise = ({ a, z, bindingPerNucleon }: Nuclide): BindingSummary 
   const totalBinding = a * bindingPerNucleon;
 
   return { neutrons, totalBinding, massDefect: totalBinding / MEV_PER_U, separateMass: z * PROTON_MASS_U + neutrons * NEUTRON_MASS_U };
+};
+
+const MASS_PLACES = 5;
+const IRON_NUCLEON_NUMBER = 56;
+
+const sideOfPeak = (a: number) => {
+  if (a === IRON_NUCLEON_NUMBER) return 'at the peak, the most tightly bound, so neither fusion nor fission releases energy';
+
+  return a < IRON_NUCLEON_NUMBER ? 'lighter than iron, so fusion moves it up the curve and releases energy' : 'heavier than iron, so fission moves it up the curve and releases energy';
+};
+
+/** Exam working for the chosen nuclide, from the same summary the sim reads out. */
+export const bindingWorking = (nuclide: Nuclide): readonly WorkingStep[] => {
+  const { a, z, bindingPerNucleon } = nuclide;
+  const { neutrons, totalBinding, massDefect, separateMass } = summarise(nuclide);
+  const nucleusMass = separateMass - massDefect;
+  const kilograms = massDefect * KG_PER_U;
+  const joules = kilograms * LIGHT_SPEED ** 2;
+
+  return [
+    { title: 'Count nucleons', text: `${nuclideName(nuclide)}: $Z = ${z}$, $A = ${a}$, so $N = A - Z = ${a} - ${z} = ${neutrons}$.` },
+    { title: 'Separate nucleons', text: `$m_{\\mathrm{separate}} = Zm_p + Nm_n = ${z} \\times ${PROTON_MASS_U} + ${neutrons} \\times ${NEUTRON_MASS_U} = ${fixed(separateMass, MASS_PLACES)}\\,\\mathrm{u}$. The sim uses the bare proton mass $${PROTON_MASS_U}\\,\\mathrm{u}$, not the hydrogen atom, because the nucleus has no electrons.` },
+    { title: 'Mass defect', text: `The nucleus has mass $${fixed(nucleusMass, MASS_PLACES)}\\,\\mathrm{u}$. $\\Delta m = m_{\\mathrm{separate}} - m_{\\mathrm{nucleus}} = ${fixed(separateMass, MASS_PLACES)} - ${fixed(nucleusMass, MASS_PLACES)} = ${texNumber(massDefect, 3)}\\,\\mathrm{u}$.` },
+    { title: 'Binding energy', text: `$E = \\Delta m c^{2} = ${texNumber(kilograms, 3)} \\times (${texNumber(LIGHT_SPEED)})^{2} = ${texNumber(joules, 3)}\\,\\mathrm{J}$. In MeV: $${texNumber(massDefect, 3)} \\times ${MEV_PER_U} = ${fixed(totalBinding, 1)}\\,\\mathrm{MeV}$.` },
+    { title: 'Per nucleon', text: `$\\frac{E}{A} = \\frac{${fixed(totalBinding, 1)}}{${a}} = ${fixed(bindingPerNucleon, 3)}\\,\\mathrm{MeV}$ per nucleon.` },
+    { title: 'Sense check', text: `The curve peaks near iron-${IRON_NUCLEON_NUMBER}, at about 8.8 MeV per nucleon. ${nuclideName(nuclide)} is ${sideOfPeak(a)}. Trap: use $Z$ protons and $N$ neutrons, not $A$ of each.` },
+  ];
 };

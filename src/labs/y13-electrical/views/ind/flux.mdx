@@ -1,4 +1,5 @@
 import { LabFigure } from '../../../../components/content/LabFigure';
+import { PipeSim } from '../../sims/PipeSim';
 
 <SectionIdentity number="3.1" title="Flux & Faraday">Where induced emfs come from, how big they are, and which way they push.</SectionIdentity>
 
@@ -75,6 +76,12 @@ A faster magnet, a stronger magnet, or more turns all give a bigger emf. A faste
 
 <strong>Why it must be so (conservation of energy):</strong> if the induced current <em>helped</em> the change, the magnet would be pulled in faster, inducing more current, pulling harder… electrical energy would appear from nothing. Because the induced current opposes the motion, you must do work to move the magnet, and that work becomes the electrical energy in the circuit.
 
+<strong>Demonstration: a magnet falling down a copper pipe.</strong> Drop two identical magnets together, one down a plastic pipe and one down a copper pipe. As the magnet falls, the flux through the rings of pipe below it increases and the flux through the rings above it decreases, so eddy currents are induced in the copper. By Lenz's law they oppose the change: the current below repels the magnet and the current above attracts it, so both push up and oppose the fall. The magnet speeds up until this force equals its weight, then falls at a slow, steady speed. Plastic is an insulator, so no current flows and that magnet falls freely.
+
+<PipeSim />
+
+<SectionLink to="ind/magnet">Step-by-step diagram of the eddy currents in 3.2 Magnet and coil</SectionLink>
+
 </IntroStep>
 
 <IntroStep title="3.1.5 · Induction in the real world">
@@ -90,5 +97,7 @@ Generators, regenerative braking, eddy-current brakes, guitar pickups, microphon
 Induction doesn't need a coil. When a block of metal moves through a non-uniform field, or sits in a changing field, emfs are induced inside the metal itself. These drive loops of current called <strong>eddy currents</strong> that circulate within the metal.
 
 <ul><li>By Lenz's law, eddy currents <strong>oppose the motion</strong> that causes them. This is the basis of magnetic brakes, and why a magnet falls slowly down a copper pipe.</li><li>Eddy currents <strong>heat</strong> the metal $(\mathrm{I}^{2}R)$. This is useful in induction cooktops but wasteful in transformer cores, which is why cores are laminated (see 3.8.5).</li><li>Cutting slots in the metal breaks up the current loops and reduces the effect.</li></ul>
+
+<SectionLink to="ind/magnet">Try the falling magnet demonstration in 3.2 Magnet and coil</SectionLink>
 
 </IntroStep>

@@ -8,8 +8,9 @@ import { eng, nice } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
-import { COMPARE_CELLS, batteryReadings, dotSpeed, fitLine, mysteryCell, type Point } from './batteryMaths';
-import { CORAL, GREEN, WIRE, arrowHead, cellV, chevron, dot, energyDots, resistorV } from './circuitDrawing';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
+import { COMPARE_CELLS, batteryReadings, batteryWorking, dotSpeed, fitLine, mysteryCell, parallelResistance, type Point } from './batteryMaths';
+import { CORAL, GREEN, WIRE, arrowHead, cellV, chevron, dot, energyDots, meter, resistorV } from '../../../simulation/circuitDrawing';
 
 const YELLOW = '#ffd76a';
 const DOT_GAP_PX = 24;
@@ -21,13 +22,16 @@ export const BatSim = () => {
   const [emf, setEmf] = useState(6);
   const [internal, setInternal] = useState(1.5);
   const [load, setLoad] = useState(5);
+  const [load2, setLoad2] = useState(10);
+  const [hasSecond, setHasSecond] = useState(false);
   const [compare, setCompare] = useState(false);
   const [points, setPoints] = useState<readonly Point[]>([]);
   const [mystery, setMystery] = useState<Mystery | undefined>();
   const [answer, setAnswer] = useState('');
   const phase = useRef(0);
 
-  const cell = { emf: mystery?.emf ?? emf, internal: mystery?.internal ?? internal, load };
+  const externalLoad = hasSecond ? parallelResistance(load, load2) : load;
+  const cell = { emf: mystery?.emf ?? emf, internal: mystery?.internal ?? internal, load: externalLoad };
   const { current, volts, lost } = batteryReadings(cell);
   const fit = fitLine(points);
 
@@ -91,12 +95,7 @@ export const BatSim = () => {
     // ammeter
     const ax = (L0 + R0) / 2 + 10;
     line(c, bx, T0, ax - 14, T0, WIRE, 2);
-    c.strokeStyle = palette.ink;
-    c.lineWidth = 2;
-    c.beginPath();
-    c.arc(ax, T0, 14, 0, Math.PI * 2);
-    c.stroke();
-    drawRichText(c, 'A', ax, T0, palette.ink, 13, 'center', 'middle');
+    meter(c, ax, T0, 'A');
     line(c, ax + 14, T0, R0, T0, WIRE, 2);
 
     // load
@@ -108,19 +107,28 @@ export const BatSim = () => {
     line(c, R0, mid + 30, R0, B0, WIRE, 2);
     line(c, R0, B0, bx, B0, WIRE, 2);
 
+    // second load behind a switch, in parallel with the first
+    const x2 = ax + 14 + (R0 - ax - 14) * 0.4;
+    const switchTop = T0 + 14;
+    const switchBottom = T0 + 34;
+    dot(c, x2, T0, 3.5, WIRE);
+    line(c, x2, T0, x2, switchTop, WIRE, 2);
+    line(c, x2, switchTop, hasSecond ? x2 : x2 + 14, hasSecond ? switchBottom : switchBottom - 4, hasSecond ? GREEN : CORAL, 2.4);
+    line(c, x2, switchBottom, x2, mid - 30, WIRE, 2);
+    resistorV(c, x2, mid - 30, 60, '', GREEN);
+    drawRichText(c, 'R₂', x2 - 10, mid, GREEN, 12, 'right', 'middle');
+    drawRichText(c, hasSecond ? 'closed' : 'open', x2 + 8, switchBottom - 14, palette.muted, 10);
+    line(c, x2, mid + 30, x2, B0, WIRE, 2);
+    dot(c, x2, B0, 3.5, WIRE);
+
     // voltmeter
     const vx = bx + 58;
-    const meter = '#6f7f9a';
-    line(c, bx, by1 - 6, vx, by1 - 6, meter, 1.4);
-    line(c, bx, by2 + 6, vx, by2 + 6, meter, 1.4);
-    line(c, vx, by1 - 6, vx, mid - 14, meter, 1.4);
-    line(c, vx, mid + 14, vx, by2 + 6, meter, 1.4);
-    c.strokeStyle = palette.ink;
-    c.lineWidth = 2;
-    c.beginPath();
-    c.arc(vx, mid, 14, 0, Math.PI * 2);
-    c.stroke();
-    drawRichText(c, 'V', vx, mid, palette.ink, 13, 'center', 'middle');
+    const voltmeterWire = '#6f7f9a';
+    line(c, bx, by1 - 6, vx, by1 - 6, voltmeterWire, 1.4);
+    line(c, bx, by2 + 6, vx, by2 + 6, voltmeterWire, 1.4);
+    line(c, vx, by1 - 6, vx, mid - 14, voltmeterWire, 1.4);
+    line(c, vx, mid + 14, vx, by2 + 6, voltmeterWire, 1.4);
+    meter(c, vx, mid, 'V');
     drawRichText(c, `${current.toFixed(2)} A`, ax, T0 - 22, YELLOW, 12, 'center');
     drawRichText(c, `${volts.toFixed(2)} V`, vx + 20, mid + 4, YELLOW, 12);
 
@@ -225,6 +233,8 @@ export const BatSim = () => {
         {!mystery && <SliderControl label="emf ε" value={emf} text={`${emf.toFixed(1)} V`} min={1.5} max={12} step={0.5} onChange={changeEmf} />}
         {!mystery && <SliderControl label="Internal resistance r" value={internal} text={`${internal.toFixed(1)} Ω`} min={0.1} max={5} step={0.1} onChange={changeInternal} />}
         <SliderControl label="Load resistance R" value={load} text={`${load.toFixed(1)} Ω`} min={0.2} max={30} step={0.2} onChange={setLoad} />
+        <SliderControl label="Second load R₂" value={load2} text={`${load2.toFixed(1)} Ω`} min={0.2} max={30} step={0.2} onChange={setLoad2} />
+        <FormControlLabel control={<Checkbox checked={hasSecond} onChange={(event) => setHasSecond(event.target.checked)} />} label="Close switch: R₂ in parallel" />
         <Button variant="outlined" onClick={() => setPoints([...points, [current, volts]])}>
           Record reading
         </Button>
@@ -236,6 +246,9 @@ export const BatSim = () => {
         </Button>
         <FormControlLabel control={<Checkbox checked={compare} onChange={(event) => setCompare(event.target.checked)} />} label="Compare batteries" />
         <Readout>
+          Total external R = <strong>{externalLoad.toFixed(2)} Ω</strong>
+          {hasSecond ? ' (R and R₂ in parallel)' : ''} · total R with r = {(externalLoad + cell.internal).toFixed(2)} Ω
+          <br />
           Current I = <strong>{current.toFixed(3)} A</strong> · terminal voltage V = <strong>{volts.toFixed(2)} V</strong>
           <br />
           {mystery ? 'Lost volts Ir = ? (find r first)' : `Lost volts Ir = ${lost.toFixed(2)} V (ε = ${cell.emf.toFixed(1)} V = V + Ir ✓)`}
@@ -270,6 +283,7 @@ export const BatSim = () => {
             </>
           )}
         </Readout>
+        {!mystery && <WorkingSteps steps={batteryWorking(emf, internal, load, load2)} />}
       </ControlBar>
     </div>
   );

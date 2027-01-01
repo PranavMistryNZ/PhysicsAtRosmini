@@ -5,6 +5,9 @@ import { expect, test } from './fixtures';
 const LAB_TIMEOUT_MS = 240_000;
 const CLICK_TIMEOUT_MS = 2_000;
 
+/** Labs with so many views and controls that trying them all needs more time. */
+const LARGE_LAB_TIMEOUT_MS: Readonly<Record<string, number>> = { '/y12/mechanics': 480_000 };
+
 const openView = async (page: Page, path: string) => {
   await page.goto(path);
 
@@ -63,7 +66,7 @@ const tryControls = async (main: Locator) => {
 
 for (const lab of labs.filter(({ load }) => load)) {
   test.describe(labPath(lab), () => {
-    test.describe.configure({ timeout: LAB_TIMEOUT_MS });
+    test.describe.configure({ timeout: LARGE_LAB_TIMEOUT_MS[labPath(lab)] ?? LAB_TIMEOUT_MS });
 
     test('every view opens and its controls work', async ({ page }) => {
       for (const view of await viewsOf(page, lab)) {

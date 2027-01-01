@@ -11,11 +11,11 @@ import { CardGrid } from './CardGrid';
 import { Chain } from './Chain';
 import { ContentCard } from './ContentCard';
 import { Disclosure } from './Disclosure';
+import { Equations } from './Equations';
 import { Fact, FactGrid } from './FactGrid';
 import { Figure } from './Figure';
 import { Formula } from './Formula';
 import { Handwritten } from './Handwritten';
-import { IntroStep } from './IntroStep';
 import { MdxLink } from './MdxLink';
 import { Note } from './Note';
 import { PlainWords } from './PlainWords';
@@ -41,9 +41,10 @@ const components = {
   th: TableCell,
   td: TableCell,
   SectionIdentity,
-  IntroStep,
+  IntroStep: Disclosure,
   Figure,
   Formula,
+  Equations,
   Chain,
   Note,
   Handwritten,

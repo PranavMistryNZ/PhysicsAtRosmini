@@ -25,6 +25,7 @@ const VIEW_BUTTONS: readonly { view: ViewName; label: string }[] = [
   { view: 'circle', label: 'Circle view' },
   { view: 'side', label: 'SHM graph view' },
   { view: '3d', label: '3D view' },
+  { view: 'top', label: 'Velocity graph view' },
 ];
 const GRAB_RADIUS = 18;
 const DRAG_THRESHOLD = 4;
@@ -103,6 +104,77 @@ const spot = (context: CanvasRenderingContext2D, camera: Camera, point: readonly
   return [sx, sy] as const;
 };
 
+type Vec3 = readonly [number, number, number];
+
+const dot3 = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+/** Unit vector from the scene toward the viewer, for the same yaw and pitch makeCamera uses. */
+const towardViewer = ({ yaw, pitch }: PhasorRun): Vec3 => [-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];
+
+const SPRING_TURNS = 9;
+const SPRING_RADIUS = 0.1;
+const SPRING_POINTS_PER_TURN = 20;
+/** Straight wire at each end of the coil, in scene units. */
+const SPRING_LEAD = 0.08;
+const SPRING_BACK_ALPHA = 0.35;
+
+/** A coil spring hanging from `top` down to `bottom` along the vertical through (x, z). The half of each turn behind the axis is drawn fainter. */
+const drawSpring = (context: CanvasRenderingContext2D, camera: Camera, viewer: Vec3, x: number, z: number, top: number, bottom: number) => {
+  const coilTop = top - SPRING_LEAD;
+  const coilBottom = bottom + SPRING_LEAD;
+  const count = SPRING_TURNS * SPRING_POINTS_PER_TURN;
+  const coil = Array.from({ length: count + 1 }, (_, i): Vec3 => {
+    const angle = (i / SPRING_POINTS_PER_TURN) * TAU;
+
+    return [x + SPRING_RADIUS * Math.cos(angle), coilTop + ((coilBottom - coilTop) * i) / count, z + SPRING_RADIUS * Math.sin(angle)];
+  });
+  const isInFront = ([px, , pz]: Vec3) => dot3([px - x, 0, pz - z], viewer) >= 0;
+  const segments = coil.slice(1).map((point, i) => [coil[i] ?? point, point] as const);
+
+  segments.filter(([from]) => !isInFront(from)).forEach((segment) => polyline(context, camera, segment, palette.muted, 1.6, SPRING_BACK_ALPHA));
+  polyline(context, camera, [[x, top, z], coil[0] ?? [x, coilTop, z]], palette.muted, 1.8);
+  polyline(context, camera, [coil[count] ?? [x, coilBottom, z], [x, bottom, z]], palette.muted, 1.8);
+  segments.filter(([from]) => isInFront(from)).forEach((segment) => polyline(context, camera, segment, palette.muted, 1.8));
+};
+
+/** Faces of a unit cube as outward normals and corner signs, corners in order round each face. */
+const CUBE_FACES: readonly { normal: Vec3; corners: readonly Vec3[] }[] = [
+  { normal: [1, 0, 0], corners: [[1, -1, -1], [1, 1, -1], [1, 1, 1], [1, -1, 1]] },
+  { normal: [-1, 0, 0], corners: [[-1, -1, -1], [-1, -1, 1], [-1, 1, 1], [-1, 1, -1]] },
+  { normal: [0, 1, 0], corners: [[-1, 1, -1], [-1, 1, 1], [1, 1, 1], [1, 1, -1]] },
+  { normal: [0, -1, 0], corners: [[-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1]] },
+  { normal: [0, 0, 1], corners: [[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]] },
+  { normal: [0, 0, -1], corners: [[-1, -1, -1], [-1, 1, -1], [1, 1, -1], [1, -1, -1]] },
+];
+const FACE_FILL_MIN = 0.2;
+const FACE_FILL_RANGE = 0.45;
+
+/** A solid cube: only the faces turned toward the viewer, each shaded by how squarely it faces them. */
+const drawBlock = (context: CanvasRenderingContext2D, camera: Camera, viewer: Vec3, [cx, cy, cz]: Vec3, half: number) => {
+  CUBE_FACES.forEach(({ normal, corners }) => {
+    const facing = dot3(normal, viewer);
+    if (facing <= 0) return;
+
+    context.save();
+    context.beginPath();
+    corners.forEach(([sx, sy, sz], i) => {
+      const [x, y] = camera.project(cx + sx * half, cy + sy * half, cz + sz * half);
+      if (i) context.lineTo(x, y);
+      else context.moveTo(x, y);
+    });
+    context.closePath();
+    context.globalAlpha = FACE_FILL_MIN + FACE_FILL_RANGE * facing;
+    context.fillStyle = palette.violet;
+    context.fill();
+    context.globalAlpha = 1;
+    context.strokeStyle = palette.violet;
+    context.lineWidth = 1.6;
+    context.lineJoin = 'round';
+    context.stroke();
+    context.restore();
+  });
+};
+
 type Screen = { tip: readonly [number, number] | undefined; axis: readonly [number, number] | undefined };
 
 const draw = ({ context, width, height }: CanvasFrame, p: PhasorParams, run: PhasorRun, layers: Layers, screen: Screen) => {
@@ -111,7 +183,12 @@ const draw = ({ context, width, height }: CanvasFrame, p: PhasorParams, run: Pha
   const T = TAU / om;
   const z0 = (-WINDOW_SECONDS * SECONDS_LENGTH) / 2;
   const z1 = (WINDOW_SECONDS * SECONDS_LENGTH) / 2;
-  const box = layers.mass ? [-WALL, 2.5, -WALL, 2.1, z0 - 2.5, z1 + 0.55] : [-WALL, WALL, -WALL, WALL, z0 - 0.35, z1 + 0.55];
+  // From above, the mass and the wall shadow collapse to clutter beside the v-t graph.
+  const isTopView = run.view === 'top';
+  const showsMass = layers.mass && !isTopView;
+  const showsWall = layers.shadows && !isTopView;
+  const hasFloor = layers.shadows || isTopView;
+  const box = showsMass ?[-WALL, 2.5, -WALL, 2.1, z0 - 2.5, z1 + 0.55] : [-WALL, WALL, -WALL, WALL, z0 - 0.35, z1 + 0.55];
   const camera = makeCamera(run, width, height, box);
   const zc = z0 + run.t * SECONDS_LENGTH;
   const th = om * run.t + phaseAtZero(p);
@@ -123,14 +200,27 @@ const draw = ({ context, width, height }: CanvasFrame, p: PhasorParams, run: Pha
     for (let s = 0; s <= WINDOW_SECONDS; s += 0.5) polyline(context, camera, [[0, -WALL, z0 + s * SECONDS_LENGTH], [0, WALL, z0 + s * SECONDS_LENGTH]], GRID_COLOR, 1);
     for (const y of [-1, -0.5, 0.5, 1]) polyline(context, camera, [[0, y, z0], [0, y, z1 + 0.3]], GRID_COLOR, 1);
   }
-  if (layers.shadows) active.forEach((q, i) => polyline(context, camera, (spirals[i] ?? []).map(([, y, z]) => [WALL, y, z] as const), q.color, i ? 1.6 : 2.2, 0.6));
+  if (showsWall) active.forEach((q, i) => polyline(context, camera, (spirals[i] ?? []).map(([, y, z]) => [WALL, y, z] as const), q.color, i ? 1.6 : 2.2, 0.6));
+  // The displacement tip's X is cos of its angle, v / (A omega), so its shadow on the floor is the v-t graph.
+  if (hasFloor) {
+    const vmax = p.A * om;
+    polyline(context, camera, [[0, -WALL, z0], [0, -WALL, z1 + 0.3]], AXIS_COLOR, 1, 0.7);
+    polyline(context, camera, [[-1.3, -WALL, z0], [1.3, -WALL, z0]], palette.green, 1.2, 0.8);
+    for (const unit of [-1, 1]) {
+      polyline(context, camera, [[unit, -WALL, z0 - 0.07], [unit, -WALL, z0 + 0.07]], palette.green, 1.4);
+      const [tx, ty] = camera.project(unit, -WALL, z0);
+      plain(context, fixed(unit * vmax, 2), tx - 8, ty + 4, palette.green, 11, 'right');
+    }
+    const [vx, vy] = camera.project(1.3, -WALL, z0);
+    plain(context, 'v (m s⁻¹)', vx + 6, vy, palette.green, 12);
+  }
 
   polyline(context, camera, [[0, 0, z0], [0, 0, z1 + 0.55]], AXIS_COLOR, 1.6);
   polyline(context, camera, [[0, -1.3, z0], [0, 1.3, z0]], AXIS_COLOR, 1.2, 0.8);
   const [lx, ly] = camera.project(0, 0, z1 + 0.55);
   plain(context, 'time, t (s)', Math.min(lx + 8, width - 70), ly, palette.muted, 12);
   const [yx, yy] = camera.project(0, 1.3, z0);
-  plain(context, 'x', yx + 6, yy, palette.muted, 13);
+  if (!isTopView) plain(context, 'x', yx + 6, yy, palette.muted, 13);
   for (let s = 1; s <= WINDOW_SECONDS; s++) {
     polyline(context, camera, [[0, -0.07, z0 + s * SECONDS_LENGTH], [0, 0.07, z0 + s * SECONDS_LENGTH]], AXIS_COLOR, 1.4);
     const [tx, ty] = camera.project(0, 0, z0 + s * SECONDS_LENGTH);
@@ -148,13 +238,22 @@ const draw = ({ context, width, height }: CanvasFrame, p: PhasorParams, run: Pha
 
   const tips = active.map((q) => [q.radius * Math.cos(th + q.offset), q.radius * Math.sin(th + q.offset), zc] as const);
   const displacementTip = tips[0] ?? [0, 0, zc];
-  if (layers.mass) {
+  if (hasFloor) {
+    // Drawn over the spiral, which lies on top of its own shadow in the top view.
+    polyline(context, camera, (spirals[0] ?? []).map(([x, , z]) => [x, -WALL, z] as const), palette.green, 2.4, isTopView ? 1 : 0.7);
+    context.setLineDash([4, 4]);
+    polyline(context, camera, [displacementTip, [displacementTip[0], -WALL, zc]], palette.green, 1.2, 0.7);
+    context.setLineDash([]);
+    spot(context, camera, [displacementTip[0], -WALL, zc], 4, palette.green);
+  }
+  if (showsMass) {
     const mx = 1.9;
     const zm = z0 - 2;
     const my = displacementTip[1];
     const half = 0.17;
-    polyline(context, camera, [[mx, 1.85, zm], [mx, my + half, zm]], palette.muted, 1.8);
-    polyline(context, camera, [[mx - half, my - half, zm], [mx + half, my - half, zm], [mx + half, my + half, zm], [mx - half, my + half, zm]], palette.violet, 3, 1, true);
+    const viewer = towardViewer(run);
+    drawSpring(context, camera, viewer, mx, zm, 1.85, my + half);
+    drawBlock(context, camera, viewer, [mx, my, zm], half);
     polyline(context, camera, [[mx - 0.3, 1.85, zm], [mx + 0.3, 1.85, zm]], palette.muted, 3);
     polyline(context, camera, [[mx, my, zm], displacementTip], palette.orange, 1.4);
   }
@@ -167,7 +266,7 @@ const draw = ({ context, width, height }: CanvasFrame, p: PhasorParams, run: Pha
     arrow(context, ax, ay, tx, ty, q.color, i ? 2.4 : 3.2);
     plain(context, q.label, tx + 8, ty - 8, q.color, 14);
   });
-  if (layers.shadows) spot(context, camera, [WALL, displacementTip[1], zc], 4, palette.orange, 0.7);
+  if (showsWall) spot(context, camera, [WALL, displacementTip[1], zc], 4, palette.orange, 0.7);
   screen.tip = spot(context, camera, displacementTip, 6, palette.orange);
   screen.axis = camera.project(0, 0, zc);
 };
@@ -270,7 +369,7 @@ export const PhasorSim = ({ shared, onShared }: { shared: SharedValues; onShared
   return (
     <div>
       <SimulationCanvas
-        label="Displacement, velocity and acceleration phasors with a mass on a spring and the spirals they trace along a time axis"
+        label="Displacement, velocity and acceleration phasors with a mass on a spring and the spirals they trace along a time axis, with the velocity-time graph as a shadow on the floor"
         height={{ wide: 560, narrow: 520 }}
         onAdvance={(seconds) => advance(run.current, seconds)}
         onReadout={refresh}
@@ -311,7 +410,7 @@ export const PhasorSim = ({ shared, onShared }: { shared: SharedValues; onShared
         <ToggleBox label="Velocity phasor and spiral" checked={layers.velocity} onChange={(velocity) => setLayers({ ...layers, velocity })} />
         <ToggleBox label="Acceleration phasor and spiral" checked={layers.acceleration} onChange={(acceleration) => setLayers({ ...layers, acceleration })} />
         <ToggleBox label="Mass on a spring" checked={layers.mass} onChange={(mass) => setLayers({ ...layers, mass })} />
-        <ToggleBox label="Shadows on the wall" checked={layers.shadows} onChange={(shadows) => setLayers({ ...layers, shadows })} />
+        <ToggleBox label="Shadows: x on the wall, v on the floor" checked={layers.shadows} onChange={(shadows) => setLayers({ ...layers, shadows })} />
         <ToggleBox label="Grid" checked={layers.grid} onChange={(grid) => setLayers({ ...layers, grid })} />
         <MechReadout lines={readoutLines(p, run.current)} />
       </ControlBar>

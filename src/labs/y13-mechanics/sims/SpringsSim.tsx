@@ -4,10 +4,12 @@ import { clear, line } from '../../../simulation/drawing';
 import { fixed } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { SimLegend } from '../../../simulation/SimLegend';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { ActionButton, ButtonRow, MechReadout } from './MechControls';
 import { plain, TAU } from './mechCommon';
-import { arrangements, NATURAL_LENGTH, type SpringParams } from './springs';
+import { arrangements, NATURAL_LENGTH, springsWorking, type SpringParams } from './springs';
 
 const LEGEND = [
   { color: palette.cyan, label: 'Spring' },
@@ -15,6 +17,11 @@ const LEGEND = [
   { color: palette.green, label: 'Period' },
 ];
 const DEFAULTS: SpringParams = { k: 20, m: 0.5, A: 0.05 };
+const WORKING_OPTIONS = [
+  ['0', 'One spring'],
+  ['1', 'Parallel'],
+  ['2', 'Series'],
+] as const;
 
 const spring = (context: CanvasRenderingContext2D, x: number, y1: number, y2: number, color: string) => {
   const coils = 9;
@@ -85,6 +92,7 @@ const draw = ({ context, width, height }: CanvasFrame, p: SpringParams, t: numbe
 export const SpringsSim = () => {
   const [p, setP] = useState(DEFAULTS);
   const [running, setRunning] = useState(true);
+  const [which, setWhich] = useState<0 | 1 | 2>(1);
   const time = useRef(0);
   const [, setTick] = useState(0);
 
@@ -108,6 +116,8 @@ export const SpringsSim = () => {
           <ActionButton label="Release together" onClick={() => (time.current = 0)} />
         </ButtonRow>
         <MechReadout lines={readoutLines(p, time.current)} />
+        <SegmentedControl label="Show working for" value={String(which)} options={WORKING_OPTIONS} onChange={(index) => setWhich(Number(index) as 0 | 1 | 2)} />
+        <WorkingSteps steps={springsWorking(p, which)} />
       </ControlBar>
     </div>
   );

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { currentPhase, lcrAt, lcrRegion, opposition, phasorSum, resonanceExponent, resonantHertz, rmsValues, type LcrParts } from './acMaths';
+import { currentPhase, lcrAt, lcrRegion, opposition, phasorSum, resonanceExponent, resonantHertz, rmsValues, rmsWorking, type LcrParts } from './acMaths';
 
 const parts: LcrParts = { ohms: 20, henries: 0.1, farads: 10e-6 };
 
@@ -10,6 +10,16 @@ describe('rms maths', () => {
     expect(peakVolts).toBeCloseTo(325.27, 2);
     expect(averagePower).toBeCloseTo(1058, 6);
     expect(peakPower).toBeCloseTo(2 * averagePower, 9);
+  });
+});
+
+describe('rms working', () => {
+  it('shows the peak voltage, rms current and average power for the lamp', () => {
+    const text = rmsWorking(230, 50).map((step) => step.text).join('\n');
+
+    expect(text).toContain('325');
+    expect(text).toContain('4.6');
+    expect(text).toContain('= 1060$ W');
   });
 });
 

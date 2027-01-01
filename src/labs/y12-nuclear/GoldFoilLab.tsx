@@ -1,18 +1,18 @@
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import { useRef, useState } from 'react';
 import { ControlBar, Readout, SliderControl } from '../../simulation/controls';
 import { clear } from '../../simulation/drawing';
 import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
+import { SegmentedControl } from '../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { NO_COUNTS, atomPositions, countLeaver, hasLeft, launch, moveAlpha, verdict, type Alpha, type AtomModel, type FoilCounts } from './goldFoil';
 
 const DEFAULT_RATE = 20;
 const ATOM_RADIUS = 38;
+const MODELS = [['rutherford', 'Rutherford: tiny nucleus'], ['thomson', 'Thomson: plum pudding']] as const;
 
 type FoilRun = { alphas: Alpha[]; counts: FoilCounts; pending: number };
 
@@ -62,8 +62,7 @@ export const GoldFoilLab = () => {
     setCounts(NO_COUNTS);
   };
 
-  const chooseModel = (next: AtomModel | null) => {
-    if (!next) return;
+  const chooseModel = (next: AtomModel) => {
     setModel(next);
     reset();
   };
@@ -121,10 +120,7 @@ export const GoldFoilLab = () => {
 
   return (
     <div>
-      <ToggleButtonGroup exclusive size="small" value={model} onChange={(_event, next: AtomModel | null) => chooseModel(next)} aria-label="Model of the atom" sx={{ mb: 1 }}>
-        <ToggleButton value="rutherford">Rutherford: tiny nucleus</ToggleButton>
-        <ToggleButton value="thomson">Thomson: plum pudding</ToggleButton>
-      </ToggleButtonGroup>
+      <SegmentedControl label="Model of the atom" value={model} options={MODELS} onChange={chooseModel} />
       <SimulationCanvas
         label="Alpha particles fired at a layer of gold atoms"
         height={{ wide: 420, narrow: 320 }}

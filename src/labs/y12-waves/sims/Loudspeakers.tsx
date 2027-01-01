@@ -1,12 +1,11 @@
 import Alert from '@mui/material/Alert';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import { useMemo, useRef, useState, type PointerEvent } from 'react';
 import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
 import { clear, line } from '../../../simulation/drawing';
 import { fixed, fmt } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { dot, hexToRgb, mixRgb, polyline } from './canvasKit';
 import {
@@ -25,7 +24,10 @@ import {
   speakerPositions,
 } from './loudspeakersMaths';
 
-type View = 'live' | 'avg';
+const VIEWS = [['live', 'Sound waves moving'], ['avg', 'Loud and quiet regions']] as const;
+const WIRINGS = [['normal', 'S2 wired normally'], ['swapped', 'S2 wires swapped']] as const;
+
+type View = (typeof VIEWS)[number][0];
 type Room = { readonly view: View; readonly flip: 0 | 1; readonly frequency: number; readonly separation: number; readonly x: number; readonly y: number };
 
 const BACKGROUND = hexToRgb(palette.background);
@@ -126,14 +128,8 @@ export const Loudspeakers = () => {
 
   return (
     <div>
-      <ToggleButtonGroup exclusive size="small" value={room.view} aria-label="View" onChange={(_, view: View | null) => view && update({ view })} sx={{ mr: 1 }}>
-        <ToggleButton value="live">Sound waves moving</ToggleButton>
-        <ToggleButton value="avg">Loud and quiet regions</ToggleButton>
-      </ToggleButtonGroup>
-      <ToggleButtonGroup exclusive size="small" value={room.flip} aria-label="Wiring" onChange={(_, flip: 0 | 1 | null) => flip != null && update({ flip })}>
-        <ToggleButton value={0}>S2 wired normally</ToggleButton>
-        <ToggleButton value={1}>S2 wires swapped</ToggleButton>
-      </ToggleButtonGroup>
+      <SegmentedControl label="View" value={room.view} options={VIEWS} onChange={(view) => update({ view })} />
+      <SegmentedControl label="Wiring" value={room.flip === 0 ? 'normal' : 'swapped'} options={WIRINGS} onChange={(wiring) => update({ flip: wiring === 'normal' ? 0 : 1 })} />
       <SimulationCanvas
         label="Top view of two loudspeakers in a room"
         height={{ wide: 460, narrow: 340 }}

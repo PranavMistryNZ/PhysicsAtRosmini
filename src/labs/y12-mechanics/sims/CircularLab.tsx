@@ -9,6 +9,7 @@ import { fmt } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { texNumber } from '../../../simulation/texNumber';
 import {
   circularFigures,
   circularNote,
@@ -24,8 +25,10 @@ import {
   type Context,
   type Fractions,
 } from './circularMaths';
+import { drawArrowLabel, EXAM_INK, examArrow, STROKE_PX, TEACHING_TOGGLE_LABEL } from './mechanicsStyle';
 import { resultantArrow } from './resultantArrow';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
+import { TeachingToggle } from '../../../simulation/TeachingToggle';
 
 const NARROW_CANVAS = 620;
 const OFF_SCREEN_MARGIN = 40;
@@ -33,15 +36,23 @@ const RELEASE_LINGER_SECONDS = 2.5;
 const GHOST_STEP = 0.55;
 const TRAIL_SEGMENTS = 28;
 const TRAIL_SPAN = 1.2;
+const EXAM_BODY_PX = 5;
+const EXAM_VELOCITY_PX = 70;
+const EXAM_FORCE_PX = 45;
 
 type Ride = { angle: number; releasedAt: { angle: number; seconds: number } | null; width: number; height: number };
 
-const drawBody = (context: CanvasRenderingContext2D, kind: Context, x: number, y: number, vx: number, vy: number, alpha: number, massFraction: number) => {
+const drawBody = (context: CanvasRenderingContext2D, kind: Context, x: number, y: number, vx: number, vy: number, alpha: number, massFraction: number, isTeaching: boolean) => {
   context.save();
   context.globalAlpha = alpha;
   context.translate(x, y);
   context.fillStyle = palette.cyan;
-  if (kind === 'string') {
+  if (!isTeaching) {
+    context.fillStyle = EXAM_INK;
+    context.beginPath();
+    context.arc(0, 0, EXAM_BODY_PX, 0, Math.PI * 2);
+    context.fill();
+  } else if (kind === 'string') {
     context.beginPath();
     context.arc(0, 0, 9 + 4 * massFraction, 0, Math.PI * 2);
     context.fill();
@@ -67,6 +78,7 @@ export const CircularLab = () => {
   const [fractions, setFractions] = useState<Fractions>(() => startFractions('string'));
   const [isPaused, setIsPaused] = useState(false);
   const [showsChange, setShowsChange] = useState(false);
+  const [isTeaching, setIsTeaching] = useState(true);
   const [, redraw] = useState(0);
   const ride = useRef<Ride>({ angle: 0, releasedAt: null, width: 900, height: 420 });
   const mass = valueOf(kind, 'm', fractions.m);
@@ -103,7 +115,7 @@ export const CircularLab = () => {
     const spinRate = turnRate(kind, radius, speed);
     const released = state.releasedAt;
 
-    if (kind === 'car') {
+    if (kind === 'car' && isTeaching) {
       context.strokeStyle = palette.grid;
       context.lineWidth = 30;
       context.beginPath();
@@ -111,14 +123,14 @@ export const CircularLab = () => {
       context.stroke();
     }
     context.save();
-    context.strokeStyle = palette.axis;
-    context.lineWidth = 1.2;
-    context.setLineDash([5, 6]);
+    context.strokeStyle = isTeaching ? palette.axis : EXAM_INK;
+    context.lineWidth = isTeaching ? 1.2 : STROKE_PX;
+    context.setLineDash(isTeaching ? [5, 6] : []);
     context.beginPath();
     context.arc(cx, cy, radiusPx, 0, Math.PI * 2);
     context.stroke();
     context.restore();
-    if (kind === 'sat') {
+    if (kind === 'sat' && isTeaching) {
       const planet = Math.max(8, (EARTH_RADIUS / radius) * radiusPx);
       context.fillStyle = palette.blue;
       context.beginPath();
@@ -157,7 +169,7 @@ export const CircularLab = () => {
       context.lineCap = 'round';
       context.strokeStyle = kind === 'car' ? palette.orange : palette.cyan;
       context.lineWidth = kind === 'car' ? 6 : 3;
-      for (let i = 0; i < TRAIL_SEGMENTS; i++) {
+      for (let i = 0; i < (isTeaching ? TRAIL_SEGMENTS : 0); i++) {
         context.globalAlpha = 0.5 * (1 - i / TRAIL_SEGMENTS) ** 2;
         context.beginPath();
         context.arc(cx, cy, radiusPx, -(state.angle - (TRAIL_SPAN * i) / TRAIL_SEGMENTS), -(state.angle - (TRAIL_SPAN * (i + 1)) / TRAIL_SEGMENTS));
@@ -166,25 +178,35 @@ export const CircularLab = () => {
       context.restore();
     }
 
-    drawBody(context, kind, x, y, vx, vy, 1, fractions.m);
-    const velocityLength = 34 + 60 * fractions.v;
-    arrow(context, x, y, x + vx * velocityLength, y + vy * velocityLength, palette.cyan, 3, 10);
-    drawRichText(context, 'v', x + vx * (velocityLength + 12), y + vy * (velocityLength + 12) + 4, palette.cyan, 12, 'center');
+    drawBody(context, kind, x, y, vx, vy, 1, fractions.m, isTeaching);
+    const velocityLength = isTeaching ? 34 + 60 * fractions.v : EXAM_VELOCITY_PX;
+    if (isTeaching) {
+      arrow(context, x, y, x + vx * velocityLength, y + vy * velocityLength, palette.cyan, 3, 10);
+      drawRichText(context, 'v', x + vx * (velocityLength + 12), y + vy * (velocityLength + 12) + 4, palette.cyan, 12, 'center');
+    } else {
+      examArrow(context, x, y, x + vx * velocityLength, y + vy * velocityLength);
+      drawArrowLabel(context, 'v', x, y, vx, vy, velocityLength);
+    }
     if (released) return;
 
-    const forceLength = 16 + 74 * Math.sqrt(Math.min(1, force / maxForce(kind)));
+    const forceLength = isTeaching ? 16 + 74 * Math.sqrt(Math.min(1, force / maxForce(kind))) : EXAM_FORCE_PX;
     const ux = (cx - x) / radiusPx;
     const uy = (cy - y) / radiusPx;
-    arrow(context, x, y, x + ux * forceLength, y + uy * forceLength, palette.orange, 3, 10);
-    drawRichText(context, 'F꜀', x + ux * (forceLength + 14), y + uy * (forceLength + 14) + 4, palette.orange, 12, 'center');
-    if (!showsChange) return;
+    if (isTeaching) {
+      arrow(context, x, y, x + ux * forceLength, y + uy * forceLength, palette.orange, 3, 10);
+      drawRichText(context, 'F꜀', x + ux * (forceLength + 14), y + uy * (forceLength + 14) + 4, palette.orange, 12, 'center');
+    } else {
+      examArrow(context, x, y, x + ux * forceLength, y + uy * forceLength);
+      drawArrowLabel(context, 'F_c', x, y, ux, uy, forceLength);
+    }
+    if (!showsChange || !isTeaching) return;
 
     const earlier = state.angle - GHOST_STEP;
     const ex = cx + radiusPx * Math.cos(earlier);
     const ey = cy - radiusPx * Math.sin(earlier);
     const evx = -Math.sin(earlier);
     const evy = -Math.cos(earlier);
-    drawBody(context, kind, ex, ey, evx, evy, 0.3, fractions.m);
+    drawBody(context, kind, ex, ey, evx, evy, 0.3, fractions.m, isTeaching);
     context.save();
     context.globalAlpha = 0.5;
     arrow(context, ex, ey, ex + evx * velocityLength, ey + evy * velocityLength, palette.cyan, 2.5, 9);
@@ -218,7 +240,10 @@ export const CircularLab = () => {
     drawRichText(context, 'Δv = v₂ + (−v₁)', bx + box / 2, by + box + 12, palette.violet, 10, 'center');
   };
 
-  const hud = ride.current.releasedAt ? 'RELEASED · NO NET FORCE · STRAIGHT LINE' : (note.warning ?? 'UNIFORM CIRCULAR MOTION');
+  const [massTex, speedTex, radiusTex, accelerationTex, forceTex] = [mass, speed, radius, acceleration, force].map((value) => texNumber(value));
+  const working = `Working: $a = \\dfrac{v^{2}}{r} = \\dfrac{(${speedTex})^{2}}{${radiusTex}} = ${accelerationTex}\\,\\mathrm{m\\,s^{-2}}$, $F = ma = ${massTex} \\times ${accelerationTex} = ${forceTex}\\,\\mathrm{N}$.`;
+
+  const hud =ride.current.releasedAt ? 'RELEASED · NO NET FORCE · STRAIGHT LINE' : (note.warning ?? 'UNIFORM CIRCULAR MOTION');
 
   return (
     <div>
@@ -241,6 +266,7 @@ export const CircularLab = () => {
       />
       <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>{hud}</Typography>
       <ControlBar>
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <SliderControl label="Mass, m" value={fractions.m} text={texts.m} min={0} max={1} step={0.001} onChange={(next) => setFraction('m', next)} />
         <SliderControl label="Radius, r" value={fractions.r} text={texts.r} min={0} max={1} step={0.001} onChange={(next) => setFraction('r', next)} />
         <SliderControl label="Speed, v" value={fractions.v} text={texts.v} min={0} max={1} step={0.001} onChange={(next) => setFraction('v', next)} />
@@ -271,7 +297,10 @@ export const CircularLab = () => {
           Centripetal acceleration <strong>{fmt(acceleration)} m s⁻²</strong> · Centripetal force <strong>{fmt(force)} N</strong> · Period, T <strong>{periodText(period)}</strong> · Force provided by{' '}
           <strong>{{ string: 'Tension', car: 'Friction', sat: 'Gravity' }[kind]}</strong>
         </Readout>
-        <Typography role="status" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
+        <Typography role="status" component="div" sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
+          <MathText>{working}</MathText>
+        </Typography>
+        <Typography sx={{ gridColumn: '1 / -1', fontSize: 13 }}>
           <MathText>{note.text}</MathText>
         </Typography>
       </ControlBar>

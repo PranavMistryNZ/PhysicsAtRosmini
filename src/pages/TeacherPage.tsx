@@ -19,12 +19,13 @@ const CLASS_KEY = 'teacher-class';
 const CSV_FILENAME = 'class-progress.csv';
 const NO_STUDENTS: StudentRecord[] = [];
 
-type YearChoice = '13' | '12' | 'all';
+type YearChoice = '13' | '12' | 'schol' | 'all';
 
 const YEAR_CHOICES: readonly { readonly id: YearChoice; readonly label: string }[] = [
   { id: '13', label: 'Year 13' },
   { id: '12', label: 'Year 12' },
-  { id: 'all', label: 'Both' },
+  { id: 'schol', label: 'Scholarship' },
+  { id: 'all', label: 'All' },
 ];
 
 export const Component = () => {
@@ -69,7 +70,7 @@ export const Component = () => {
             Class table · {students.length} student{students.length === 1 ? '' : 's'}
           </Box>
           <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: 'wrap', displayPrint: 'none' }}>
-            <Box role="group" aria-label="Year level" sx={{ display: 'flex', gap: 0.75 }}>
+            <Box role="group" aria-label="Year level" sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
               {YEAR_CHOICES.map(({ id, label }) => (
                 <Chip
                   key={id}

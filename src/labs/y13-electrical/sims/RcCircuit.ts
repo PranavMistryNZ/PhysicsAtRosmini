@@ -1,4 +1,4 @@
-import { capacitorVolts, circuitCurrent, timeConstant, type SwitchPosition } from './rcMaths';
+import { capacitorVolts, circuitCurrent, phaseTimeConstant, type SwitchPosition } from './rcMaths';
 
 type Sample = readonly [time: number, capacitorVolts: number, resistorVolts: number, current: number];
 type Event = readonly [time: number, pos: SwitchPosition];
@@ -13,6 +13,8 @@ export class RcCircuit {
   emf = 12;
   kiloOhms = 10;
   microFarads = 470;
+  bulbKiloOhms = 20;
+  hasBulb = false;
   slow = 1;
   hasMarkers = true;
   pos: SwitchPosition = 'none';
@@ -31,16 +33,20 @@ export class RcCircuit {
   private readonly listeners = new Set<() => void>();
 
   get parts() {
-    return { emf: this.emf, ohms: this.kiloOhms * 1e3, farads: this.microFarads * 1e-6 };
+    return { emf: this.emf, ohms: this.kiloOhms * 1e3, farads: this.microFarads * 1e-6, bulbOhms: this.hasBulb ? this.bulbKiloOhms * 1e3 : 0 };
   }
+  /** The time constant of the current switch position: the discharge path (with the bulb) at B. */
   get tau() {
-    return timeConstant(this.parts);
+    return phaseTimeConstant(this.pos, this.parts);
+  }
+  get phase() {
+    return { pos: this.pos, t: this.t, startVolts: this.startVolts };
   }
   get volts() {
-    return capacitorVolts({ pos: this.pos, t: this.t, startVolts: this.startVolts }, this.parts);
+    return capacitorVolts(this.phase, this.parts);
   }
   get current() {
-    return circuitCurrent({ pos: this.pos, t: this.t, startVolts: this.startVolts }, this.parts);
+    return circuitCurrent(this.phase, this.parts);
   }
 
   subscribe = (listener: () => void) => {
@@ -97,10 +103,23 @@ export class RcCircuit {
   };
 
   /** Changing a part keeps the charge already on the capacitor and carries on from there. */
-  setPart = (part: 'emf' | 'kiloOhms' | 'microFarads', value: number) => {
+  setPart = (part: 'emf' | 'kiloOhms' | 'microFarads' | 'bulbKiloOhms', value: number) => {
+    this.carryOn(() => {
+      this[part] = value;
+    });
+  };
+
+  /** Whether S2 discharges through R and a bulb in series, or through R alone. */
+  setBulb = (hasBulb: boolean) => {
+    this.carryOn(() => {
+      this.hasBulb = hasBulb;
+    });
+  };
+
+  private carryOn = (change: () => void) => {
     const wasStarted = this.started;
     const volts = this.volts;
-    this[part] = value;
+    change();
     if (wasStarted) {
       this.startVolts = volts;
       this.t = 0;

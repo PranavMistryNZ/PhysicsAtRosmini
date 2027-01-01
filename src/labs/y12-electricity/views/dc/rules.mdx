@@ -1,0 +1,101 @@
+import { Quiz } from '../../../../components/content/Quiz';
+import { RulesLab } from '../../RulesLab';
+import { BulbCircuitsFigure } from '../../figures/BulbCircuitsFigure';
+import { RULE_QUESTIONS } from '../../ruleQuestions';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 2.3 · Series and parallel: the rules and where they come from
+
+Every rule on this page comes from two ideas.
+
+1. **Charge is conserved.** It is not used up and it does not pile up. The charge arriving at any point each second equals the charge leaving it.
+2. **Energy is conserved.** Each coulomb is given energy by the supply, and it gives all of it to the components on the way round. Energy per coulomb given = energy per coulomb taken, round any loop.
+
+<IntroStep title="Series: one path">
+
+**Current is the same through every component.** There is one path, so charge cannot pile up or vanish between components. The same coulombs per second pass every point, so the current is the same everywhere.
+
+**Voltages add up to the supply.** Each coulomb gives some of its energy to each component in turn, and gives all of it by the time it gets back to the supply:
+
+$$V = V_{1} + V_{2} + V_{3}$$
+
+**Total resistance.** Use $V = \mathrm{I}R$ on each component. The current $\mathrm{I}$ is the same in all of them:
+
+$$V = V_{1} + V_{2} + V_{3} = \mathrm{I}R_{1} + \mathrm{I}R_{2} + \mathrm{I}R_{3} = \mathrm{I}(R_{1} + R_{2} + R_{3})$$
+
+The whole circuit also obeys $V = \mathrm{I}R_{T}$. Comparing the two,
+
+$$R_{T} = R_{1} + R_{2} + R_{3}$$
+
+**What it means.**
+
+- Adding a resistor in series raises $R_{T}$, so the current falls.
+- The bigger resistor takes the bigger share of the supply voltage: $V_{1} = \mathrm{I}R_{1}$ and $V_{2} = \mathrm{I}R_{2}$ with the same $\mathrm{I}$, so $\frac{V_{1}}{V_{2}} = \frac{R_{1}}{R_{2}}$.
+
+**Worked example.** $4.0\,\Omega$, $6.0\,\Omega$ and $12\,\Omega$ in series on 11 V. $R_{T} = 4.0 + 6.0 + 12 = 22\,\Omega$, so $\mathrm{I} = \frac{11}{22} = 0.50\,\mathrm{A}$ everywhere. The voltages are $0.50 \times 4.0 = 2.0\,\mathrm{V}$, $0.50 \times 6.0 = 3.0\,\mathrm{V}$ and $0.50 \times 12 = 6.0\,\mathrm{V}$, and $2.0 + 3.0 + 6.0 = 11\,\mathrm{V}$, the supply.
+
+</IntroStep>
+
+<IntroStep title="Parallel: branches">
+
+**Voltage is the same across every branch.** Each branch connects to the same two points. A coulomb that goes through any branch gives up the same energy, because it goes from the same starting point to the same finishing point. So every branch has the same voltage.
+
+**Currents add up.** At a junction, charge in equals charge out, so the supply current splits between the branches and the branch currents add up:
+
+$$\mathrm{I} = \mathrm{I}_{1} + \mathrm{I}_{2} + \mathrm{I}_{3}$$
+
+**Total resistance.** Use $\mathrm{I} = \frac{V}{R}$ on each branch. The voltage $V$ is the same across all of them:
+
+$$\mathrm{I} = \frac{V}{R_{1}} + \frac{V}{R_{2}} + \frac{V}{R_{3}}$$
+
+The whole circuit also obeys $\mathrm{I} = \frac{V}{R_{T}}$. Setting the two equal and dividing by $V$,
+
+$$\frac{1}{R_{T}} = \frac{1}{R_{1}} + \frac{1}{R_{2}} + \frac{1}{R_{3}}$$
+
+**Two resistors.** $\frac{1}{R_{T}} = \frac{1}{R_{1}} + \frac{1}{R_{2}} = \frac{R_{2} + R_{1}}{R_{1}R_{2}}$, and turning it upside down,
+
+$$R_{T} = \frac{R_{1}R_{2}}{R_{1} + R_{2}}$$
+
+Two identical resistors give $R_{T} = \frac{R^{2}}{2R} = \frac{R}{2}$. $n$ identical resistors give $\frac{R}{n}$.
+
+**What it means.**
+
+- $R_{T}$ is always **less than the smallest branch**: every branch is another path for the current.
+- Adding a branch lowers $R_{T}$ and **raises** the supply current. The existing branches are unchanged for an ideal supply, because each is still across the same voltage.
+
+**Worked example.** $6.0\,\Omega$ and $12\,\Omega$ in parallel on 12 V. $R_{T} = \frac{6.0 \times 12}{6.0 + 12} = 4.0\,\Omega$. The branch currents are $\frac{12}{6.0} = 2.0\,\mathrm{A}$ and $\frac{12}{12} = 1.0\,\mathrm{A}$, and they add to $3.0\,\mathrm{A}$, which is $\frac{12}{4.0}$, the supply current.
+
+</IntroStep>
+
+<IntroStep title="Two lamps, two ways">
+
+Two identical lamps show the difference. In series they share the supply voltage, so each is dim. In parallel each lamp is connected straight across the supply, so each gets the full voltage and is bright. Houses are wired in parallel so every appliance gets the full voltage and can be switched separately.
+
+<BulbCircuitsFigure />
+
+</IntroStep>
+
+#### Summary
+
+| | Series | Parallel |
+| --- | --- | --- |
+| Current | Same through every component | Splits: $\mathrm{I} = \mathrm{I}_{1} + \mathrm{I}_{2} + \ldots$ |
+| Voltage | Shared: $V = V_{1} + V_{2} + \ldots$ | Same across every branch |
+| Total resistance | $R_{T} = R_{1} + R_{2} + \ldots$ | $\frac{1}{R_{T}} = \frac{1}{R_{1}} + \frac{1}{R_{2}} + \ldots$ |
+| Adding a component | $R_{T}$ rises, current falls | $R_{T}$ falls, supply current rises |
+
+#### Rules lab
+
+Choose series or parallel. An ammeter sits next to every resistor and a voltmeter is across every resistor. In series, every ammeter reads the same. In parallel, every voltmeter reads the same. Change the supply and the resistances, and watch the sums.
+
+<RulesLab />
+
+The arrows show the size of each voltage and which end is at higher potential. Voltage is not a vector: the arrows are a drawing aid, not a direction in space.
+
+#### Quick check: series and parallel
+
+<Quiz questions={RULE_QUESTIONS} />
+
+<SectionLink to="dc/circuit">Try the circuit lab →</SectionLink>
+
+<TopicFooter topic="dc" view="rules" />

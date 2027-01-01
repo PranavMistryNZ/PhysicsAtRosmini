@@ -6,7 +6,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { TRANSMISSION_VOLTS, lineCurrent, lineLoss, lossPercent, percentLabel } from './gridMaths';
-import { Lines } from './Lines';
+import { Lines } from '../../../components/content/Lines';
 
 const BAR_COLOR = '#4a5578';
 const OPTIONS = TRANSMISSION_VOLTS.map((volts) => ({ value: String(volts), label: `${volts / 1e3} kV` }));

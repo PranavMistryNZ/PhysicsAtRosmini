@@ -9,6 +9,9 @@ import { drawGrip } from '../../simulation/grip';
 import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
+import { METER_RADIUS_PX, CELL_LONG_PLATE_PX, CELL_PLATE_OFFSET_PX, CELL_PLATE_THICKNESS_PX, CELL_SHORT_PLATE_PX, LABEL_TEXT_PX, RESISTOR_LENGTH_PX, TEACHING_MINUS_COLOR, TEACHING_PLUS_COLOR, TEACHING_TOGGLE_LABEL } from './circuitStyle';
+import { ammeterColor, drawLamp, drawMeter, drawResistor, strokeWire, voltmeterBelow } from './meterDrawing';
+import { TeachingToggle } from '../../simulation/TeachingToggle';
 import { COMPONENT_OPTIONS, MAX_RESISTOR_OHMS, MIN_RESISTOR_OHMS, MIN_VOLTS, currentAt, graphMaxVolts, isComponent, maxVolts, type Component } from './voltageCurrent';
 
 const DEFAULT_VOLTS = 6;
@@ -35,6 +38,7 @@ export const VoltageCurrentLab = () => {
   const [volts, setVolts] = useState(DEFAULT_VOLTS);
   const [ohms, setOhms] = useState(DEFAULT_OHMS);
   const [showCurve, setShowCurve] = useState(false);
+  const [isTeaching, setIsTeaching] = useState(true);
   const [points, setPoints] = useState<Readings>({ resistor: [], lamp: [], diode: [] });
   const graph = useRef<Graph>({ x: 0, y: 0, width: 0, height: 0 });
   const isDragging = useRef(false);
@@ -58,45 +62,32 @@ export const VoltageCurrentLab = () => {
     const left = 20;
     const circuitWidth = isNarrow ? width - 40 : width * 0.34;
     const right = left + circuitWidth;
-    const top = 44;
-    const bottom = isNarrow ? height * 0.3 : height - 70;
+    const top = 92;
+    const bottom = isNarrow ? height * 0.38 : height - 70;
     const middleX = (left + right) / 2;
     const middleY = (top + bottom) / 2;
 
     // Circuit loop with supply, ammeter, component and voltmeter.
-    context.strokeStyle = palette.muted;
-    context.lineWidth = 2;
     context.setLineDash([]);
-    context.strokeRect(left + 20, top, circuitWidth - 40, bottom - top);
-    const blank = (x: number, y: number, boxWidth: number, boxHeight: number) => {
-      context.fillStyle = palette.background;
-      context.fillRect(x - boxWidth / 2, y - boxHeight / 2, boxWidth, boxHeight);
-    };
-    blank(middleX, bottom, 40, 24);
-    line(context, middleX - 6, bottom - 14, middleX - 6, bottom + 14, palette.ink, 3);
-    line(context, middleX + 6, bottom - 7, middleX + 6, bottom + 7, palette.ink, 5);
-    drawRichText(context, `supply ${volts.toFixed(1)} V`, middleX, bottom + 30, palette.muted, 10, 'center');
+    const wireLeft = left + 20;
+    const wireRight = right - 20;
+    strokeWire(context, [[middleX - CELL_PLATE_OFFSET_PX, bottom], [wireLeft, bottom], [wireLeft, top], [wireRight, top], [wireRight, bottom], [middleX + CELL_PLATE_OFFSET_PX, bottom]]);
 
-    const meter = (x: number, y: number, letter: string, reading: string, color: string) => {
-      context.fillStyle = palette.background;
-      context.strokeStyle = color;
-      context.lineWidth = 2;
-      context.beginPath();
-      context.arc(x, y, 15, 0, Math.PI * 2);
-      context.fill();
-      context.stroke();
-      drawRichText(context, letter, x, y + 5, color, 13, 'center');
-      drawRichText(context, reading, x, y - 21, color, 10, 'center');
-    };
-    meter(left + 20, middleY, 'A', `${fmt(amps, 3)} A`, palette.cyan);
+    // The cell: the long plate is the + side, on the right where the current leaves.
+    line(context, middleX + CELL_PLATE_OFFSET_PX, bottom - CELL_LONG_PLATE_PX / 2, middleX + CELL_PLATE_OFFSET_PX, bottom + CELL_LONG_PLATE_PX / 2, palette.ink, CELL_PLATE_THICKNESS_PX);
+    line(context, middleX - CELL_PLATE_OFFSET_PX, bottom - CELL_SHORT_PLATE_PX / 2, middleX - CELL_PLATE_OFFSET_PX, bottom + CELL_SHORT_PLATE_PX / 2, palette.ink, CELL_PLATE_THICKNESS_PX);
+    drawRichText(context, `supply ${volts.toFixed(1)} V`, middleX, bottom + 30, palette.ink, LABEL_TEXT_PX, 'center');
+    if (isTeaching) {
+      drawRichText(context, '+', middleX + 20, bottom - 14, TEACHING_PLUS_COLOR, 14, 'center', 'middle');
+      drawRichText(context, '−', middleX - 20, bottom - 14, TEACHING_MINUS_COLOR, 14, 'center', 'middle');
+    }
 
-    blank(middleX, top, 64, 30);
-    context.lineWidth = 2;
+    drawMeter(context, wireLeft, middleY, 'A', ammeterColor(isTeaching));
+    drawRichText(context, `${fmt(amps, 3)} A`, wireLeft + METER_RADIUS_PX + 6, middleY, ammeterColor(isTeaching), LABEL_TEXT_PX, 'left', 'middle');
+
+    const halfPart = RESISTOR_LENGTH_PX / 2;
     if (component === 'resistor') {
-      context.fillStyle = palette.background;
-      context.strokeStyle = palette.ink;
-      context.fillRect(middleX - 28, top - 9, 56, 18);
-      context.strokeRect(middleX - 28, top - 9, 56, 18);
+      drawResistor(context, middleX, top, RESISTOR_LENGTH_PX, false);
     } else if (component === 'lamp') {
       const glow = Math.min(1, Math.max(0, Math.abs(power) / LAMP_GLOW_WATTS));
       if (glow > 0.02) {
@@ -105,22 +96,8 @@ export const VoltageCurrentLab = () => {
         context.arc(middleX, top, 16 + 14 * glow, 0, Math.PI * 2);
         context.fill();
       }
-      context.fillStyle = palette.background;
-      context.strokeStyle = palette.ink;
-      context.beginPath();
-      context.arc(middleX, top, 14, 0, Math.PI * 2);
-      context.fill();
-      context.stroke();
-      context.beginPath();
-      context.moveTo(middleX - 10, top - 10);
-      context.lineTo(middleX + 10, top + 10);
-      context.moveTo(middleX + 10, top - 10);
-      context.lineTo(middleX - 10, top + 10);
-      context.stroke();
-      line(context, middleX - 32, top, middleX - 14, top, palette.muted, 2);
-      line(context, middleX + 14, top, middleX + 32, top, palette.muted, 2);
+      drawLamp(context, middleX, top);
     } else {
-      line(context, middleX - 32, top, middleX + 32, top, palette.muted, 2);
       context.fillStyle = palette.ink;
       context.beginPath();
       context.moveTo(middleX + 10, top - 12);
@@ -130,23 +107,15 @@ export const VoltageCurrentLab = () => {
       context.fill();
       line(context, middleX - 10, top - 12, middleX - 10, top + 12, palette.ink, 3);
     }
-    drawRichText(context, COMPONENT_NAMES[component], middleX, top + 30, palette.muted, 10, 'center');
+    drawRichText(context, COMPONENT_NAMES[component], middleX, top - 26, palette.ink, LABEL_TEXT_PX, 'center');
 
-    context.strokeStyle = palette.orange;
-    context.lineWidth = 1.5;
-    context.beginPath();
-    context.moveTo(middleX - 44, top);
-    context.lineTo(middleX - 44, top - 26);
-    context.lineTo(middleX + 44, top - 26);
-    context.lineTo(middleX + 44, top);
-    context.stroke();
-    meter(middleX, top - 26, 'V', '', palette.orange);
-    drawRichText(context, `${volts.toFixed(1)} V`, middleX + 22, top - 30, palette.orange, 10);
+    voltmeterBelow(context, middleX - halfPart, middleX + halfPart, top, isTeaching, `${volts.toFixed(1)} V`);
 
     if (Math.abs(amps) > 0.002) {
       const direction = amps > 0 ? 1 : -1;
-      arrow(context, right - 20, middleY + direction * 16, right - 20, middleY - direction * 16, palette.cyan, 2.5, 9);
-      drawRichText(context, 'I', right - 12, middleY + 4, palette.cyan, 12);
+      const currentColor = isTeaching ? palette.cyan : palette.ink;
+      arrow(context, right - 20, middleY + direction * 16, right - 20, middleY - direction * 16, currentColor, 2.5, 9);
+      drawRichText(context, 'I', right - 12, middleY + 4, currentColor, 12);
     } else if (component === 'diode' && volts < 0.6) {
       drawRichText(context, 'no current', right - 26, middleY + 4, palette.muted, 10, 'right');
     }
@@ -266,6 +235,7 @@ export const VoltageCurrentLab = () => {
         <Button size="small" aria-pressed={showCurve} onClick={() => setShowCurve((shown) => !shown)}>
           Show the full curve
         </Button>
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <Readout>
           Voltage <strong>{volts.toFixed(1)} V</strong> · Current <strong>{fmt(amps, 3)} A</strong> · Resistance, <MathText>{'$\\frac{V}{\\mathrm{I}}$'}</MathText>{' '}
           <strong>{resistance === undefined ? 'very large' : `${fmt(resistance, 3)} Ω`}</strong> · Power, <MathText>{'$V\\mathrm{I}$'}</MathText> <strong>{fmt(power, 3)} W</strong>

@@ -165,7 +165,7 @@ describe('the class table', () => {
     expect(screen.getByRole('columnheader', { name: 'Mechanics' })).toBeInTheDocument();
     expect(screen.queryByRole('columnheader', { name: 'Wave Systems' })).toBeNull();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Both' }));
+    await userEvent.click(screen.getByRole('button', { name: 'All'}));
     expect(screen.getByRole('columnheader', { name: 'Wave Systems (Y13)' })).toBeInTheDocument();
   });
 });
@@ -226,7 +226,7 @@ describe('class CSV', () => {
     const rows = csv.split('\r\n');
     const [head = '', row = ''] = rows;
     expect(csv.startsWith('﻿"Student","Sent","Y13 Wave Systems confident"')).toBe(true);
-    expect(head.split('","')).toHaveLength(56);
+    expect(head.split('","')).toHaveLength(62);
     expect(row.startsWith(`"'=SUM(A1)","2026-03-14","8","6","2","20","2026-02-01: Excellence, Merit","Doppler effect | beats"`)).toBe(true);
     expect(rows).toHaveLength(2);
     expect(links.followed).toEqual([{ href: 'blob:fake', download: 'class-progress.csv' }]);

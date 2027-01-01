@@ -2,6 +2,7 @@ import Slider from '@mui/material/Slider';
 import TextField from '@mui/material/TextField';
 import { styled } from '@mui/material/styles';
 import { useId } from 'react';
+import { MathText } from '../components/content/MathText';
 
 /** Panel under a canvas. Put SliderControl, SelectControl, buttons and a Readout inside. */
 export const ControlBar = styled('div')(({ theme }) => ({
@@ -15,6 +16,8 @@ export const ControlBar = styled('div')(({ theme }) => ({
   border: `1px solid ${theme.vars.palette.divider}`,
   borderTop: '3px solid var(--topic)',
   borderRadius: 8,
+  // A message is a sentence, too long to read in one control's column.
+  '& > .MuiAlert-root': { gridColumn: '1 / -1' },
 }));
 
 export const Readout = styled('div')(({ theme }) => ({
@@ -42,6 +45,7 @@ const ControlLabel = styled('label')({
 const ControlCell = styled('div')({ minWidth: 0 });
 
 export type SliderControlProps = {
+  /** May hold `$...$` maths. */
   readonly label: string;
   readonly value: number;
   /** The current value as shown, with its unit. */
@@ -59,7 +63,9 @@ export const SliderControl = ({ label, value, text, min, max, step, isDisabled =
   return (
     <ControlCell>
       <ControlLabel id={labelId}>
-        <span>{label}</span>
+        <span>
+          <MathText>{label}</MathText>
+        </span>
         <output>{text}</output>
       </ControlLabel>
       <Slider

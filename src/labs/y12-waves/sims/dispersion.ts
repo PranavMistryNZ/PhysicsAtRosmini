@@ -2,16 +2,28 @@ import { clamp } from './canvasKit';
 
 export type Vec = readonly [number, number];
 
+/** `index` is for crown glass, CROWN_GLASS_INDEX for green. */
 export type SpectrumColour = { readonly name: string; readonly color: string; readonly index: number };
 
+export const RED: SpectrumColour = { name: 'red', color: '#e0313b', index: 1.51 };
+export const VIOLET: SpectrumColour = { name: 'violet', color: '#8a3ffc', index: 1.535 };
+
 export const SPECTRUM: readonly SpectrumColour[] = [
-  { name: 'red', color: '#e0313b', index: 1.51 },
+  RED,
   { name: 'orange', color: '#f08a24', index: 1.513 },
   { name: 'yellow', color: '#f4d03f', index: 1.516 },
   { name: 'green', color: '#2db35a', index: 1.52 },
   { name: 'blue', color: '#2d7ff0', index: 1.527 },
-  { name: 'violet', color: '#8a3ffc', index: 1.535 },
+  VIOLET,
 ];
+
+/** Refractive index of the prism for green light, the middle of the spectrum. */
+export const CROWN_GLASS_INDEX = 1.52;
+export const MIN_INDEX = 1.3;
+export const MAX_INDEX = 1.9;
+
+/** Each colour keeps its share of n - 1, so a higher-index glass also spreads the colours more, as real glasses do. */
+export const indexFor =(colour: SpectrumColour, greenIndex: number) => 1 + ((colour.index - 1) * (greenIndex - 1)) / (CROWN_GLASS_INDEX - 1);
 
 export const MIN_ANGLE_DEG = 10;
 export const MAX_ANGLE_DEG = 70;
@@ -51,31 +63,53 @@ const refractVector = (direction: Vec, normal: Vec, eta: number): Vec | undefine
   return [eta * direction[0] + factor * normal[0], eta * direction[1] + factor * normal[1]];
 };
 
+/** Degrees between two unit vectors. */
+const angleBetween = (a: Vec, b: Vec) => (Math.acos(clamp(dotProduct(a, b), -1, 1)) * 180) / Math.PI;
+
+/** Angles in degrees, each measured from the normal to the face, as students are taught to measure them. */
+export type FaceAngles = {
+  /** Inside the glass after the first face. */
+  readonly refraction: number;
+  /** Inside the glass, arriving at the second face. */
+  readonly exitIncidence: number;
+  /** Outside the glass after the second face; undefined under total internal reflection. */
+  readonly emergence: number | undefined;
+};
+
 export type ColourPath = {
   readonly colour: SpectrumColour;
   readonly inside: Vec;
+  /** Unit direction of the ray inside the glass. */
+  readonly inner: Vec;
   /** Where the ray meets the second face. */
   readonly exit: Vec;
   readonly emerging: Vec | undefined;
   /** Degrees between the incident and emerging rays. */
   readonly deviation: number | undefined;
+  readonly angles: FaceAngles;
 };
 
 export type Dispersion = { readonly incoming: Vec; readonly start: Vec; readonly paths: readonly ColourPath[] };
 
-export const disperse = (angleDeg: number): Dispersion => {
+export const disperse = (angleDeg: number, greenIndex = CROWN_GLASS_INDEX): Dispersion => {
   const incoming = rotate([-FACE1_NORMAL[0], -FACE1_NORMAL[1]], (-angleDeg * Math.PI) / 180);
   const start: Vec = [FACE1_MID[0] - incoming[0] * BEAM_LENGTH, FACE1_MID[1] - incoming[1] * BEAM_LENGTH];
   const paths = SPECTRUM.flatMap((colour): ColourPath[] => {
-    const inner = refractVector(incoming, FACE1_NORMAL, 1 / colour.index);
+    const index = indexFor(colour, greenIndex);
+    const inner = refractVector(incoming, FACE1_NORMAL, 1 / index);
     if (!inner) return [];
 
     const along = dotProduct([FACE2_MID[0] - FACE1_MID[0], FACE2_MID[1] - FACE1_MID[1]], FACE2_NORMAL) / dotProduct(inner, FACE2_NORMAL);
     const exit: Vec = [FACE1_MID[0] + along * inner[0], FACE1_MID[1] + along * inner[1]];
-    const emerging = refractVector(inner, [-FACE2_NORMAL[0], -FACE2_NORMAL[1]], colour.index);
-    const deviation = emerging ? (Math.acos(clamp(dotProduct(incoming, emerging), -1, 1)) * 180) / Math.PI : undefined;
+    const emerging = refractVector(inner, [-FACE2_NORMAL[0], -FACE2_NORMAL[1]], index);
+    const deviation = emerging ? angleBetween(incoming, emerging) : undefined;
+    const angles: FaceAngles = {
+      refraction: angleBetween(inner, [-FACE1_NORMAL[0], -FACE1_NORMAL[1]]),
+      exitIncidence: angleBetween(inner, FACE2_NORMAL),
+      emergence: emerging && angleBetween(emerging, FACE2_NORMAL),
+    };
 
-    return [{ colour, inside: FACE1_MID, exit, emerging, deviation }];
+    return [{ colour, inside: FACE1_MID, inner, exit, emerging, deviation, angles }];
   });
 
   return { incoming, start, paths };
@@ -86,7 +120,7 @@ export const countTrapped = ({ paths }: Dispersion) => paths.filter(({ deviation
 export const dispersionNote = (trapped: number) => {
   const trappedText = `At this angle the light is totally internally reflected at the second face for ${trapped} colour(s): no light leaves that face. Try a larger angle. `;
 
-  return `${trapped ? trappedText : ''}Each colour has a slightly different refractive index in glass, so each colour bends by a different amount (dispersion). Violet has the highest n, so it bends the most. Deviation is the angle between the incident and emerging rays, and each face bends the light.`;
+  return `${trapped ? trappedText : ''}Each colour has a slightly different refractive index ($n$) in glass, so each colour bends by a different amount (dispersion). Violet has the highest $n$, so it bends the most: **blue bends best**. Deviation is the angle between the incident and emerging rays, and each face bends the light.`;
 };
 
 /** Angle of incidence in degrees for a beam start dragged to `offset` from the first face's midpoint, clamped to the slider range. */

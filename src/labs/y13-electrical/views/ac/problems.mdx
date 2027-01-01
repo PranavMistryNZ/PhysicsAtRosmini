@@ -69,3 +69,47 @@ A series circuit contains a <strong>12 Ω</strong> resistor, a <strong>50 mH</st
 </ModelAnswer>
 
 </ExamQuestion>
+
+<ExamQuestion title="QUESTION FOUR" subject="RL circuit · phase angle">
+
+A <strong>40 Ω</strong> resistor and an inductor of <strong>50 mH</strong> (negligible resistance) are in series with a 12 V rms, 200 Hz supply.
+
+<strong>(a)</strong> Calculate the reactance of the inductor and the impedance of the circuit. <Level>Achievement</Level>
+
+<strong>(b)</strong> Calculate the rms current, the voltage across each component, and the phase angle between the supply voltage and the current. State which one leads. <Level>Merit</Level>
+
+<strong>(c)</strong> The frequency is doubled. Explain, with calculations, what happens to the current and to the phase angle. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Four">
+
+<strong>(a)</strong> $X_{L} = 2\pi f L = 2\pi \times 200 \times 0.050 = 62.8 \,\mathrm{\Omega}$. $Z = \sqrt{R^{2} + X_{L}^{2}} = \sqrt{40^{2} + 62.8^{2}} = 74.5 \,\mathrm{\Omega}$.
+
+<strong>(b)</strong> $\mathrm{I} = V/Z = 12/74.5 = 0.161 \,\mathrm{A}$. $V_{R} = \mathrm{I}R = 0.161 \times 40 = 6.4 \,\mathrm{V}$; $V_{L} = \mathrm{I}X_{L} = 0.161 \times 62.8 = 10.1 \,\mathrm{V}$. Phase: $\tan\theta = X_{L}/R = 62.8/40 = 1.57$, so $\theta = 57.5^{\circ}$ (check: $\cos\theta = V_{R}/V_{S} = 6.4/12 = 0.54$, $\theta = 57^{\circ}$). In the phasor diagram $V_{R}$ lies along the current and $V_{L}$ is 90 degrees ahead of it, so the resultant $V_{S}$ is ahead of the current: the <strong>supply voltage leads the current</strong> by 57.5 degrees.
+
+<strong>(c)</strong> At 400 Hz, $X_{L} = 125.7 \,\mathrm{\Omega}$ doubles, so $Z = \sqrt{40^{2} + 125.7^{2}} = 132 \,\mathrm{\Omega}$ and $\mathrm{I} = 12/132 = 0.091 \,\mathrm{A}$: the current falls, because a faster-changing current induces a larger back emf. $\tan\theta = 125.7/40 = 3.14$, so $\theta = 72.3^{\circ}$: the angle increases and the voltage still leads. As $f$ rises, $X_{L}$ dominates $R$ and the circuit behaves more like a pure inductor, where the voltage leads by 90 degrees.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION FIVE" subject="LCR circuit · tuning to resonance">
+
+A series circuit has a <strong>30 Ω</strong> resistor, a <strong>0.20 H</strong> inductor and a <strong>5.0 µF</strong> capacitor connected to a 10 V rms supply of frequency <strong>100 Hz</strong>.
+
+<strong>(a)</strong> Calculate the reactance of the inductor and of the capacitor, and the impedance of the circuit. <Level>Achievement</Level>
+
+<strong>(b)</strong> Calculate the rms current. The supply voltage lags the current. Explain how you can tell from your answers to (a), and state whether the frequency must be raised or lowered to reach resonance. <Level>Merit</Level>
+
+<strong>(c)</strong> The frequency is kept at 100 Hz and the capacitor is changed instead. Calculate the capacitance that gives resonance, and the current then. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Five">
+
+<strong>(a)</strong> $X_{L} = 2\pi \times 100 \times 0.20 = 126 \,\mathrm{\Omega}$. $X_{C} = 1/(2\pi \times 100 \times 5.0 \times 10^{-6}) = 318 \,\mathrm{\Omega}$. $Z = \sqrt{30^{2} + (126 - 318)^{2}} = \sqrt{30^{2} + 192^{2}} = 195 \,\mathrm{\Omega}$.
+
+<strong>(b)</strong> $\mathrm{I} = 10/195 = 0.051 \,\mathrm{A}$. $X_{C} > X_{L}$, so $V_{C}$ (90 degrees behind the current) is bigger than $V_{L}$ (90 degrees ahead), and the resultant $V_{S}$ lies behind the current: the supply voltage lags the current by $\tan^{-1}(192/30) = 81^{\circ}$. Resonance needs $X_{L} = X_{C}$. Raising $f$ increases $X_{L}$ and decreases $X_{C}$, so the frequency must be <strong>raised</strong> (to $f_{0} = 1/(2\pi\sqrt{0.20 \times 5.0 \times 10^{-6}}) = 159 \,\mathrm{Hz}$).
+
+<strong>(c)</strong> At resonance $X_{C} = X_{L} = 126 \,\mathrm{\Omega}$, so $C = 1/(2\pi f X_{L}) = 1/(2\pi \times 100 \times 126) = 1.27 \times 10^{-5} \,\mathrm{F} = 12.7 \,\mathrm{\mu F}$ (a larger capacitor, which lowers $X_{C}$). At resonance $Z = R = 30 \,\mathrm{\Omega}$, so $\mathrm{I} = V/R = 10/30 = 0.33 \,\mathrm{A}$, about six times the current in (b), and the supply voltage is in phase with the current.
+
+</ModelAnswer>
+
+</ExamQuestion>

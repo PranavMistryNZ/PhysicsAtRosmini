@@ -49,6 +49,18 @@ describe('lab address', () => {
   });
 
   it.each([
+    ['an old topic and view', '/y13/modern/old/view'],
+    ['an old topic', '/y13/modern/old'],
+  ])('replaces %s with its new address without adding history', async (_name, path) => {
+    openLab(async () => ({ default: { ...fakeDefinition(), moved: { 'old/view': 'first/model', old: 'first/model' } } }));
+    const router = visit(path);
+
+    expect(await screen.findByText('Content of Model')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/y13/modern/first/model');
+    expect(router.state.historyAction).toBe('REPLACE');
+  });
+
+  it.each([
     ['an unknown year', '/y99/modern/first/intro'],
     ['an unknown lab', '/y13/nothing/first/intro'],
     ['an unknown topic', '/y13/modern/nothing/intro'],
@@ -80,6 +92,51 @@ describe('lab address', () => {
     expect(screen.getByRole('link', { name: '0.2 Model' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('link', { name: '0 First' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('link', { name: '1 Second' })).not.toHaveAttribute('aria-current');
+  });
+});
+
+describe('the Scholarship address', () => {
+  const scholLab = labMeta('schol');
+
+  afterEach(() => Reflect.deleteProperty(scholLab, 'load'));
+
+  it('opens /scholarship/physics at the first view of the lab', async () => {
+    Object.assign(scholLab, { load: async () => ({ default: fakeDefinition() }) });
+    const router = visit('/scholarship/physics');
+
+    expect(await screen.findByText('Content of Intro')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/scholarship/physics/first/intro');
+  });
+
+  it('shows page not found for the old style /yschol address', async () => {
+    Object.assign(scholLab, { load: async () => ({ default: fakeDefinition() }) });
+    visit('/yschol/physics/first/intro');
+
+    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+  });
+});
+
+describe('leading a new student through the lab', () => {
+  it('shows how to use the lab on the first view only', async () => {
+    visit('/y13/modern/first/intro');
+    expect(await screen.findByRole('heading', { name: 'How to use this lab' })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('link', { name: '0.2 Model' }));
+    await screen.findByText('Content of Model');
+
+    expect(screen.queryByRole('heading', { name: 'How to use this lab' })).toBeNull();
+  });
+
+  it('opens the next tab in order, then the first view of the next topic', async () => {
+    visit('/y13/modern/first/intro');
+    await screen.findByText('Content of Intro');
+
+    await userEvent.click(screen.getByRole('link', { name: 'Next: 0.2 Model →' }));
+    await screen.findByText('Content of Model');
+    await userEvent.click(screen.getByRole('link', { name: 'Next: 1.1 Only view →' }));
+
+    expect(await screen.findByText('Content of Only view')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /^Next:/ })).toBeNull();
   });
 });
 

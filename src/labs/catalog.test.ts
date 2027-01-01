@@ -7,6 +7,10 @@ describe('lab address', () => {
     expect(labPath(lab('y13modern'))).toBe('/y13/modern');
     expect(labPath(lab('y12mech'))).toBe('/y12/mechanics');
   });
+
+  it('uses the word scholarship for the Scholarship group', () => {
+    expect(labPath(lab('schol'))).toBe('/scholarship/physics');
+  });
 });
 
 /** Every row: the lab, a key it must keep owning, and why. These are the rules of the old progress.js. */
@@ -22,7 +26,21 @@ const owned: readonly (readonly [LabId, string])[] = [
   ['y13waves', 'nx-best-em'],
   ['y13waves', 'nx-best-doppler'],
   ['y13mech', 'mech-scope'],
+  ['y13mech', 'mech-exam-last'],
+  ['y13mech', 'mech-exam-hist'],
+  ['y13mech', 'mech-ceo'],
+  ['y13mech', 'mech-spot'],
   ['y13modern', 'modern-scope'],
+  ['y13modern', 'modern-exam-last'],
+  ['y13modern', 'modern-exam-hist'],
+  ['y13modern', 'modern-ceo'],
+  ['y13modern', 'modern-spot'],
+  ['schol', 'schol-scope'],
+  ['schol', 'schol-exam-last'],
+  ['schol', 'schol-exam-hist'],
+  ['schol', 'schol-ceo'],
+  ['schol', 'schol-spot'],
+  ['schol', 'schol-solver'],
   ['y13elec', 'emag-scope'],
   ['y13elec', 'emag-exam-last'],
   ['y13elec', 'emag-exam-hist'],
@@ -33,6 +51,10 @@ const owned: readonly (readonly [LabId, string])[] = [
   ['y12waves', 'y12waves-best-mixed'],
   ['y12waves', 'y12waves-ex-reflection'],
   ['y12waves', 'y12waves-exm-reflection-2'],
+  ['y12waves', 'y12waves-ceo'],
+  ['y12waves', 'y12waves-spot'],
+  ['y12waves', 'y12waves-exam-last'],
+  ['y12waves', 'y12waves-exam-hist'],
   ['y12mech', 'y12mech-ratings'],
   ['y12mech', 'y12mech-order-2026'],
   ['y12mech', 'y12mech-rr-done'],
@@ -47,20 +69,28 @@ const owned: readonly (readonly [LabId, string])[] = [
   ['y12nuc', 'y12nuc-best-mixed'],
   ['y12nuc', 'y12nuc-best-radio'],
   ['y12nuc', 'y12nuc-best-energy'],
+  ['y12nuc', 'y12nuc-best-powers'],
+  ['y12nuc', 'y12nuc-spot-powers'],
   ['y12nuc', 'y12nuc-ex-decay'],
   ['y12nuc', 'y12nuc-exm-decay'],
   ['y12elec', 'y12elec-ratings'],
   ['y12elec', 'y12elec-rr-done'],
+  ['y12elec', 'y12elec-ceo'],
+  ['y12elec', 'y12elec-spot'],
+  ['y12elec', 'y12elec-exam-last'],
+  ['y12elec', 'y12elec-exam-hist'],
   ['y12elec', 'y12elec-best-field'],
   ['y12elec', 'y12elec-best-mixed'],
   ['y12elec', 'y12elec-best-dc'],
   ['y12elec', 'y12elec-best-mag'],
   ['y12elec', 'y12elec-best-induct'],
+  ['y12elec', 'y12elec-best-scaling'],
   ['y12prac', 'y12prac-ratings'],
   ['y12prac', 'y12prac-rr-done'],
   ['y12prac', 'y12prac-best-err'],
   ['y12prac', 'y12prac-ex-fit'],
   ['y12prac', 'y12prac-exm-fit'],
+  ['y12prac', 'y12prac-investigation'],
 ];
 
 /** Keys a lab does not own. The first two are saved by the old pages but missed by the old rules, so they are not in progress codes. */
@@ -69,8 +99,8 @@ const notOwned: readonly (readonly [LabId, string])[] = [
   ['y13waves', 'nx-theme'],
   ['y13mech', 'mech-other'],
   ['y13elec', 'emag-theme'],
+  ['schol', 'schol-other'],
   ['y12mech', 'y12mech-ex-launch'],
-  ['y12elec', 'y12elec-ceo'],
   ['y12elec', 'y12elec-ex-field'],
   ['y12waves', 'y12waves-theme'],
   ['y12waves', 'ratings'],

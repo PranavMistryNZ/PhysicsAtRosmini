@@ -1,6 +1,8 @@
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import { useRef, useState } from 'react';
-import { ControlBar, Readout, SelectControl, SliderControl } from '../../../simulation/controls';
+import { ControlBar, Readout, SliderControl } from '../../../simulation/controls';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { clear, line } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
@@ -18,17 +20,17 @@ const WALL = '#d9a0ce';
 const STEP_SECONDS = 0.08;
 const SAMPLES = 350;
 
-const KIND_OPTIONS = [
-  { value: 'pulse', label: 'Single pulse: reflection' },
-  { value: 'doublepulse', label: 'Two different pulses' },
-  { value: 'sine', label: 'Continuous counter-propagating waves' },
+const KIND_OPTIONS: readonly (readonly [ReflectionKind, string])[] = [
+  ['pulse', 'One pulse'],
+  ['doublepulse', 'Two pulses'],
+  ['sine', 'Continuous waves'],
 ];
 
-const TRACE_OPTIONS = [
-  { value: 'all', label: 'Incident + reflected + resultant' },
-  { value: 'incident', label: 'Incident only' },
-  { value: 'reflected', label: 'Reflected only' },
-  { value: 'total', label: 'Resultant only' },
+const TRACE_OPTIONS: readonly (readonly [Trace, string])[] = [
+  ['all', 'All three'],
+  ['incident', 'Incident'],
+  ['reflected', 'Reflected'],
+  ['total', 'Resultant'],
 ];
 
 const drawWall = (context: CanvasFrame['context'], x: number, direction: 1 | -1, top: number, bottom: number) => {
@@ -118,8 +120,8 @@ export const Reflection = () => {
     setShown(value);
   };
 
-  const changeKind = (next: string) => {
-    setKind(next as ReflectionKind);
+  const changeKind = (next: ReflectionKind) => {
+    setKind(next);
     jumpTo(0);
   };
 
@@ -141,8 +143,10 @@ export const Reflection = () => {
         ]}
       />
       <ControlBar>
-        <SelectControl label="Demonstration" value={kind} options={KIND_OPTIONS} onChange={changeKind} />
-        <SelectControl label="Show traces" value={trace} options={TRACE_OPTIONS} onChange={(value) => setTrace(value as Trace)} />
+        <Box sx={{ gridColumn: '1 / -1', display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
+          <SegmentedControl label="Demonstration" value={kind} options={KIND_OPTIONS} onChange={changeKind} />
+          <SegmentedControl label="Show traces" value={trace} options={TRACE_OPTIONS} onChange={setTrace} />
+        </Box>
         <SliderControl label="Playback speed" value={speed} text={`${speed.toFixed(2).replace(/0$/, '')}×`} min={0.25} max={2} step={0.25} onChange={setSpeed} />
         <SliderControl
           label="Time position"

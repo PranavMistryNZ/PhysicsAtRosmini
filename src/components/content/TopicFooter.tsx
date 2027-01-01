@@ -21,15 +21,25 @@ export type TopicFooterProps = {
   readonly topic: string;
   /** The open view, which picks where the link goes. */
   readonly view: string;
+  /** The view holding both the quick check and the problems, when the topic has one. The link goes there, and the practice view itself shows none. */
+  readonly practice?: string;
+};
+
+type FooterLink = { readonly target: string; readonly label: string };
+
+const linkFor = (view: string, practice: string | undefined): FooterLink | undefined => {
+  if (practice === undefined) return view === 'problems' ? { target: 'check', label: 'Try the quick check →' } : { target: 'problems', label: 'Open the exam-style problems →' };
+
+  return view === practice ? undefined : { target: practice, label: 'Open the practice questions →' };
 };
 
 const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
 /** The topic checklist and the exam tip under each view. A tick saves Confident, and unticking removes the rating. */
-export const TopicFooter = ({ ratingsKey, statements, tip, topic, view }: TopicFooterProps) => {
+export const TopicFooter = ({ ratingsKey, statements, tip, topic, view, practice }: TopicFooterProps) => {
   const labPath = useLabPath();
   const [ratings, setRatings] = usePersistentState(ratingsKey, parseRatings, NO_RATINGS);
-  const target = view === 'problems' ? 'check' : 'problems';
+  const link = linkFor(view, practice);
 
   const toggle = (id: string, isTicked: boolean) =>
     setRatings((current) => {
@@ -62,9 +72,11 @@ export const TopicFooter = ({ ratingsKey, statements, tip, topic, view }: TopicF
         <Typography sx={{ fontSize: 14, my: 1 }}>
           <MathText>{tip}</MathText>
         </Typography>
-        <Button component={RouterLink} to={`${labPath}/${topic}/${target}`} size="small" variant="outlined">
-          {target === 'problems' ? 'Open the exam-style problems →' : 'Try the quick check →'}
-        </Button>
+        {link && (
+          <Button component={RouterLink} to={`${labPath}/${topic}/${link.target}`} size="small" variant="outlined">
+            {link.label}
+          </Button>
+        )}
       </Box>
     </Box>
   );

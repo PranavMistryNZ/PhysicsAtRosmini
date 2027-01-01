@@ -15,9 +15,11 @@ const lab: LabDefinition = {
   topics: [
     topic('map', "COURSE MAP", "Course map", { dark: '#f2d16b', light: '#7a5c00' }, [
       view('scope', "Course Map", lazy(() => import('./views/map/scope.mdx'))),
-      view('skills', "Exam Skills", lazy(() => import('./views/map/skills.mdx'))),
       view('formulas', "Formula Sheet", lazy(() => import('./views/map/formulas.mdx'))),
       view('terms', "Key Terms", lazy(() => import('./views/map/terms.mdx'))),
+      view('skills', "Exam Skills", lazy(() => import('./views/map/skills.mdx'))),
+      view('explain', 'Answer Practice', lazy(() => import('./views/map/explain.mdx'))),
+      view('exam', 'Exam Set', lazy(() => import('./views/map/exam.mdx'))),
     ]),
     topic('trans', "TRANSLATIONAL MOTION", "Translational motion", { dark: '#8fd694', light: '#2d7a37' }, [
       view('intro', "Introduction", lazy(() => import('./views/trans/intro.mdx'))),
@@ -46,7 +48,7 @@ const lab: LabDefinition = {
       view('check', "Quick Check", lazy(() => import('./views/rot/check.mdx'))),
       view('problems', "Problems", lazy(() => import('./views/rot/problems.mdx'))),
       view('apps', "Applications", lazy(() => import('./views/rot/apps.mdx'))),
-      view('jump', "Roundabout Lab", lazy(() => import('./views/rot/jump.mdx'))),
+      view('jump', "Space Station Lab", lazy(() => import('./views/rot/jump.mdx'))),
     ]),
     topic('osc', "OSCILLATING SYSTEMS", "Oscillating systems", { dark: '#c5a2ff', light: '#68409a' }, [
       view('intro', "Introduction", lazy(() => import('./views/osc/intro.mdx'))),

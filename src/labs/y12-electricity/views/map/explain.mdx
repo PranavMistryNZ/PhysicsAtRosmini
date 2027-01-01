@@ -1,0 +1,19 @@
+import { CeoBuilder } from '../../../../components/content/CeoBuilder';
+import { SpotMistake } from '../../../../components/content/SpotMistake';
+import { ceoQuestions } from '../../ceoQuestions';
+import { spotQuestions } from '../../spotQuestions';
+import { CEO_KEY, SPOT_KEY } from '../../storage';
+
+## Phase 0.8 · Answer practice: build it and fix it
+
+Two ways to practise the skills that earn Merit and Excellence: build an explanation with CEO, and find the mistake in a student's answer.
+
+### A · Build a CEO answer
+
+<CeoBuilder questions={ceoQuestions} storageKey={CEO_KEY} />
+
+### B · Spot the mistake
+
+<Note>Each answer contains one classic slip: a unit left unconverted, resistors combined the wrong way, a wrong direction or a missing step.</Note>
+
+<SpotMistake questions={spotQuestions} storageKey={SPOT_KEY} />

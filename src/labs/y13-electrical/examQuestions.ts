@@ -1,12 +1,8 @@
+import type { ExamSetQuestion } from '../../components/content/examPractice';
+
 export type ExamTopic = 'dc' | 'cap' | 'ind' | 'ac';
-export type PointLevel = 'A' | 'M' | 'E';
 
-/** Models and points may hold **bold** and $...$ maths. */
-export type ExamPart = { readonly question: string; readonly model: string };
-export type MarkPoint = { readonly level: PointLevel; readonly text: string };
-export type ExamSetQuestion = { readonly topic: ExamTopic; readonly name: string; readonly context: string; readonly parts: readonly ExamPart[]; readonly points: readonly MarkPoint[] };
-
-export const examQuestions: readonly ExamSetQuestion[] = [
+export const examQuestions: readonly ExamSetQuestion<ExamTopic>[] = [
   {
     "topic": "dc",
     "name": "Heater and battery",

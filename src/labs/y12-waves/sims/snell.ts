@@ -47,19 +47,22 @@ export const refractionVerdict = ({ n1, n2, incidence, isTotalInternal, critical
     return { severity: 'error', text: `Total internal reflection: ${incidence}° is bigger than the critical angle (${fmt(critical ?? 0, 3)}°), so all the light reflects back into the ${topName.toLowerCase()}.` };
   }
   if (incidence === 0) return { severity: 'info', text: 'Along the normal the light changes speed but does not bend.' };
-  if (n2 > n1) return { severity: 'success', text: 'Bends towards the normal: the light slows down.' };
+  if (n2 > n1) return { severity: 'success', text: 'Fast to slow: the light slows down, so it bends towards the normal.' };
   if (n2 < n1) {
     const hint = critical === undefined ? '' : ` Increase the angle past ${fmt(critical, 3)}° for total internal reflection.`;
 
-    return { severity: 'success', text: `Bends away from the normal: the light speeds up.${hint}` };
+    return { severity: 'success', text: `Slow to fast: the light speeds up, so it bends away from the normal.${hint}` };
   }
 
   return { severity: 'info', text: 'Same refractive index: no change of speed, so no bending.' };
 };
 
 export const refractionEquation = ({ n1, n2, incidence, isTotalInternal, refraction, sineRatio }: Refraction) => {
-  const lead = `\\sin\\theta_{2} = \\frac{n_{1}\\sin\\theta_{1}}{n_{2}} = \\frac{${n1.toFixed(2)} \\sin ${incidence}^\\circ}{${n2.toFixed(2)}} = ${texNumber(sineRatio, 3)}`;
-  if (isTotalInternal || refraction === undefined) return `${lead} > 1`;
+  const ratio = texNumber(sineRatio, 3);
+  const isRefracted = !isTotalInternal && refraction !== undefined;
+  const lines = [`\\sin\\theta_{2} &= \\frac{n_{1}\\sin\\theta_{1}}{n_{2}}`, `&= \\frac{${n1.toFixed(2)} \\sin ${incidence}^\\circ}{${n2.toFixed(2)}}`, isRefracted ? `&= ${ratio}` : `&= ${ratio} > 1`];
+  if (isRefracted) lines.push(`\\theta_{2} &= ${texNumber(refraction, 3)}^\\circ`);
 
-  return `${lead} \\;\\Rightarrow\\; \\theta_{2} = ${texNumber(refraction, 3)}^\\circ`;
+  // The & before each = lines the = signs up.
+  return `\\begin{aligned} ${lines.join(' \\\\ ')} \\end{aligned}`;
 };

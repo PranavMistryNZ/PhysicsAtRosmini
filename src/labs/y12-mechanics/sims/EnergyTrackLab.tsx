@@ -8,7 +8,9 @@ import { fixed, fmt } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { TeachingToggle } from '../../../simulation/TeachingToggle';
 import { advanceCart, energiesOf, frictionText, newCart, phaseHud, predictedSpeed, trackHeightAt, trackNote, trackSlope, TRACK_HALF_WIDTH, TRACK_HEIGHT, type Cart } from './energyTrackMaths';
+import { EXAM_INK, examArrow, LABEL_GAP_PX, STROKE_PX, TEACHING_TOGGLE_LABEL } from './mechanicsStyle';
 
 const NARROW_CANVAS = 620;
 const TRACK_STEPS = 120;
@@ -19,6 +21,7 @@ export const EnergyTrackLab = () => {
   const [mass, setMass] = useState(50);
   const [height, setHeight] = useState(8);
   const [friction, setFriction] = useState(0);
+  const [isTeaching, setIsTeaching] = useState(true);
   const cart = useRef<Cart>(newCart(50, 8, 0));
   const [, tick] = useState(0);
   const current = cart.current;
@@ -42,9 +45,11 @@ export const EnergyTrackLab = () => {
     const toX = (x: number) => centre + x * scale;
     const toY = (y: number) => bottom - y * scale;
 
-    for (let y = 0; y <= TRACK_HEIGHT; y += 2) {
-      line(context, toX(-TRACK_HALF_WIDTH), toY(y), toX(TRACK_HALF_WIDTH), toY(y), palette.grid, 1);
-      drawRichText(context, `${y} m`, toX(-TRACK_HALF_WIDTH) - 6, toY(y) + 4, palette.muted, 10, 'right');
+    if (isTeaching) {
+      for (let y = 0; y <= TRACK_HEIGHT; y += 2) {
+        line(context, toX(-TRACK_HALF_WIDTH), toY(y), toX(TRACK_HALF_WIDTH), toY(y), palette.grid, 1);
+        drawRichText(context, `${y} m`, toX(-TRACK_HALF_WIDTH) - 6, toY(y) + 4, palette.muted, 10, 'right');
+      }
     }
     const outline = (close: boolean) => {
       context.beginPath();
@@ -54,17 +59,20 @@ export const EnergyTrackLab = () => {
         context.lineTo(toX(x), toY(trackHeightAt(x)));
       }
     };
-    outline(true);
-    context.lineTo(toX(TRACK_HALF_WIDTH), toY(0));
-    context.closePath();
-    context.fillStyle = palette.grid;
-    context.fill();
+    if (isTeaching) {
+      outline(true);
+      context.lineTo(toX(TRACK_HALF_WIDTH), toY(0));
+      context.closePath();
+      context.fillStyle = palette.grid;
+      context.fill();
+    }
     outline(false);
-    context.strokeStyle = palette.axis;
-    context.lineWidth = 3;
+    context.strokeStyle = isTeaching ? palette.axis : EXAM_INK;
+    context.lineWidth = isTeaching ? 3 : STROKE_PX;
     context.stroke();
-    line(context, toX(-TRACK_HALF_WIDTH), toY(state.height), toX(TRACK_HALF_WIDTH), toY(state.height), palette.pink, 1, [5, 5]);
-    drawRichText(context, `release height ${state.height.toFixed(1)} m`, toX(TRACK_HALF_WIDTH), toY(state.height) - 6, palette.pink, 10, 'right');
+    const releaseInk = isTeaching ? palette.pink : EXAM_INK;
+    line(context, toX(-TRACK_HALF_WIDTH), toY(state.height), toX(TRACK_HALF_WIDTH), toY(state.height), releaseInk, 1, [5, 5]);
+    drawRichText(context, isTeaching ? `release height ${state.height.toFixed(1)} m` : 'h', toX(TRACK_HALF_WIDTH), toY(state.height) - 6, releaseInk, 10, 'right');
 
     const slope = trackSlope(state.x);
     const cosine = 1 / Math.sqrt(1 + slope * slope);
@@ -72,12 +80,26 @@ export const EnergyTrackLab = () => {
     const py = toY(trackHeightAt(state.x)) - cosine * 10;
     if (Math.abs(state.u) > 0.1) {
       const direction = Math.sign(state.u);
-      arrow(context, px, py, px + direction * cosine * Math.abs(state.u) * ARROW_PER_SPEED, py - direction * slope * cosine * Math.abs(state.u) * ARROW_PER_SPEED, palette.cyan, 2.5, 8);
+      const tipX = px + direction * cosine * Math.abs(state.u) * ARROW_PER_SPEED;
+      const tipY = py - direction * slope * cosine * Math.abs(state.u) * ARROW_PER_SPEED;
+      if (isTeaching) arrow(context, px, py, tipX, tipY, palette.cyan, 2.5, 8);
+      else {
+        examArrow(context, px, py, tipX, tipY);
+        drawRichText(context, 'v', tipX + direction * LABEL_GAP_PX, tipY - LABEL_GAP_PX, EXAM_INK, 12, 'center');
+      }
     }
-    context.fillStyle = palette.orange;
     context.beginPath();
     context.arc(px, py, 9, 0, Math.PI * 2);
-    context.fill();
+    if (isTeaching) {
+      context.fillStyle = palette.orange;
+      context.fill();
+    } else {
+      context.strokeStyle = EXAM_INK;
+      context.lineWidth = STROKE_PX;
+      context.stroke();
+    }
+
+    if (!isTeaching) return;
 
     const { potential, kinetic, heat } = energiesOf(state);
     const bars = [['Eₚ', potential, palette.cyan], ['Eₖ', kinetic, palette.pink], ['heat', heat, palette.red]] as const;
@@ -114,6 +136,7 @@ export const EnergyTrackLab = () => {
         onReadout={() => tick((count) => count + 1)}
       />
       <ControlBar>
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <SliderControl label="Cart mass" value={mass} text={`${mass} kg`} min={10} max={200} step={10} onChange={(next) => { setMass(next); reset(next, height, friction); }} />
         <SliderControl label="Release height" value={height} text={`${height.toFixed(1)} m`} min={2} max={11} step={0.5} onChange={(next) => { setHeight(next); reset(mass, next, friction); }} />
         <SliderControl label="Friction" value={friction} text={frictionText(friction, mass)} min={0} max={10} step={1} onChange={(next) => { setFriction(next); reset(mass, height, next); }} />

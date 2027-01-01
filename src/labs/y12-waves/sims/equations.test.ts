@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { disperse, SPECTRUM } from './dispersion';
+import { CROWN_GLASS_INDEX, disperse, indexFor, RED, SPECTRUM, VIOLET } from './dispersion';
 import { LENS_KINDS, MIRROR_KINDS, benchEquation, benchImage, benchRays, benchVerdict } from './imageFormation';
 import { MAX_LENGTH_M, MIN_LENGTH_M, harmonic, standingShare } from './standing';
 import { MATERIALS, refract, refractionEquation } from './snell';
@@ -52,6 +52,29 @@ describe('dispersion', () => {
 
       expect(paths).toHaveLength(SPECTRUM.length);
       if (red !== undefined && violet !== undefined) expect(violet).toBeGreaterThan(red);
+    });
+  });
+
+  it('uses the chosen index for green light and spreads the colours more in a higher-index glass', () => {
+    const spread = (greenIndex: number) => indexFor(VIOLET, greenIndex) - indexFor(RED, greenIndex);
+
+    const green = { ...RED, index: CROWN_GLASS_INDEX };
+
+    expect(indexFor(green, 1.7)).toBeCloseTo(1.7, 9);
+    expect(spread(1.8)).toBeGreaterThan(spread(1.52));
+  });
+
+  it('measures the angles shown on the prism from the normals, so they obey Snell at both faces', () => {
+    const APEX_DEG = 60;
+    const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
+    const incidence = 45;
+
+    disperse(incidence).paths.forEach(({ colour, angles }) => {
+      const { refraction, exitIncidence, emergence = Number.NaN } = angles;
+
+      expect(Math.sin(toRadians(incidence))).toBeCloseTo(colour.index * Math.sin(toRadians(refraction)), 9);
+      expect(refraction + exitIncidence).toBeCloseTo(APEX_DEG, 9);
+      expect(colour.index * Math.sin(toRadians(exitIncidence))).toBeCloseTo(Math.sin(toRadians(emergence)), 9);
     });
   });
 });

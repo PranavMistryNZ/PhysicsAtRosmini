@@ -2,7 +2,8 @@ import Button from '@mui/material/Button';
 import { useState, type PointerEvent } from 'react';
 import { clear } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
-import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
+import { SimulationCanvas,type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { ControlBar, Readout } from '../../../simulation/controls';
 import { usePersistentState } from '../../../progress/usePersistentState';
 import { DRAW_KEY, NO_DRAW, parseDraw } from '../storage';
@@ -30,11 +31,11 @@ const OUTSIDE_CLICK_SHARE = 0.06;
 const MARKER_RADIUS = 13;
 const WAVE_STEPS = 200;
 
-const TOOLS: readonly { readonly tool: Tool; readonly label: string }[] = [
-  { tool: 'N', label: 'Place N' },
-  { tool: 'A', label: 'Place A' },
-  { tool: 'E', label: 'Erase' },
-];
+const TOOLS = [
+  ['N', 'Place N'],
+  ['A', 'Place A'],
+  ['E', 'Erase'],
+] as const;
 
 const geometry = (width: number, height: number) => {
   const margin = Math.max(MARGIN_MIN_PX, width * MARGIN_SHARE);
@@ -194,11 +195,7 @@ export const DrawWave = () => {
     <>
       <p>{taskPrompt(task)}</p>
       <ControlBar>
-        {TOOLS.map(({ tool: option, label }) => (
-          <Button key={option} size="small" variant="contained" aria-pressed={tool === option} onClick={() => setTool(option)} sx={{ opacity: tool === option ? 1 : 0.6 }}>
-            {label}
-          </Button>
-        ))}
+        <SegmentedControl label="Drawing tool" value={tool} options={TOOLS} onChange={setTool} />
         <span>Choose N or A, then click on the line. Click a marker again to remove it.</span>
       </ControlBar>
       <SimulationCanvas label="Standing wave drawing area" height={{ wide: CANVAS_HEIGHT, narrow: CANVAS_HEIGHT }} onDraw={(frame) => drawFrame(frame, task, marks, grade)} onPointerDown={place} />

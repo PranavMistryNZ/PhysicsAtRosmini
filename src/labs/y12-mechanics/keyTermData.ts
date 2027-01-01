@@ -24,7 +24,7 @@ export const KEY_TERM_GROUPS: readonly TermGroup[] = [
   },
   {
     title: 'Vectors and projectiles',
-    to: 'vec/intro',
+    to: 'launch/vectors',
     linkText: 'Open Vectors →',
     terms: [
       { name: 'Scalar', meaning: 'A quantity with size only, such as distance, speed, mass, time or energy.' },
@@ -96,7 +96,7 @@ export const KEY_TERM_GROUPS: readonly TermGroup[] = [
   },
   {
     title: 'Work, energy and power',
-    to: 'fuel/intro',
+    to: 'dock/energy',
     linkText: 'Open Energy →',
     terms: [
       { name: 'Work', meaning: 'The energy transferred when a force moves an object in the direction of the force: $W = Fd$, in joules.' },

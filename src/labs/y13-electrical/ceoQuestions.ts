@@ -1,9 +1,4 @@
-export type CeoPart = 'C' | 'E' | 'O' | 'X';
-
-/** X sentences hold wrong physics and carry the reason in `why`. */
-export type CeoSentence = { readonly part: CeoPart; readonly text: string; readonly why?: string };
-
-export type CeoQuestion = { readonly title: string; readonly question: string; readonly sentences: readonly CeoSentence[] };
+import type { CeoQuestion } from '../../components/content/examPractice';
 
 export const ceoQuestions: readonly CeoQuestion[] = [
   {

@@ -1,10 +1,13 @@
+import { texNumber } from '../../../simulation/texNumber';
+import type { WorkingStep } from '../../../simulation/WorkingSteps';
+
 export type TxParams = {
   readonly isAc: boolean;
   readonly primaryVolts: number;
   readonly primaryTurns: number;
   readonly secondaryTurns: number;
   readonly loadOhms: number;
-  /** Fraction of the input power that reaches the load, 0.7 to 1. */
+  /** Fraction of the input power that reaches the load, 0.5 to 1. */
   readonly efficiency: number;
 };
 
@@ -41,6 +44,28 @@ export const transformerOutputs = (params: TxParams): TxOutputs => {
   const powerIn = powerOut / params.efficiency;
 
   return { secondaryVolts, secondaryAmps, primaryAmps: powerIn / params.primaryVolts, powerOut, powerIn };
+};
+
+/** Exam working for an AC transformer: ratio, Vs, output and input power, primary current and where the losses go. */
+export const txWorking = (params: TxParams): WorkingStep[] => {
+  const { primaryVolts, primaryTurns, secondaryTurns, loadOhms, efficiency } = params;
+  const { secondaryVolts, secondaryAmps, primaryAmps = 0, powerOut, powerIn } = transformerOutputs({ ...params, isAc: true });
+  const percent = Math.round(efficiency * 100);
+
+  return [
+    { title: 'Turns ratio', text: `$\\frac{N_{p}}{N_{s}} = \\frac{${texNumber(primaryTurns, 3)}}{${texNumber(secondaryTurns, 3)}} = ${texNumber(primaryTurns / secondaryTurns, 3)}$, so this is a ${transformerType(params).toLowerCase()} transformer.` },
+    { title: 'Secondary voltage', text: `$\\frac{V_{p}}{V_{s}} = \\frac{N_{p}}{N_{s}}$, so $V_{s} = V_{p}\\frac{N_{s}}{N_{p}} = ${texNumber(primaryVolts, 3)} \\times \\frac{${texNumber(secondaryTurns, 3)}}{${texNumber(primaryTurns, 3)}} = ${texNumber(secondaryVolts, 3)}$ V.` },
+    { title: 'Output power', text: `$\\mathrm{I}_{s} = \\frac{V_{s}}{R} = \\frac{${texNumber(secondaryVolts, 3)}}{${texNumber(loadOhms, 3)}} = ${texNumber(secondaryAmps, 3)}$ A. $P_{\\text{out}} = V_{s}\\mathrm{I}_{s} = ${texNumber(secondaryVolts, 3)} \\times ${texNumber(secondaryAmps, 3)} = ${texNumber(powerOut, 3)}$ W.` },
+    { title: 'Input power', text: `$P_{\\text{in}} = \\frac{P_{\\text{out}}}{\\text{efficiency}} = \\frac{${texNumber(powerOut, 3)}}{${texNumber(efficiency, 3)}} = ${texNumber(powerIn, 3)}$ W (efficiency ${percent}%).` },
+    { title: 'Primary current', text: `$\\mathrm{I}_{p} = \\frac{P_{\\text{in}}}{V_{p}} = \\frac{${texNumber(powerIn, 3)}}{${texNumber(primaryVolts, 3)}} = ${texNumber(primaryAmps, 3)}$ A.` },
+    {
+      title: 'Where the lost power goes',
+      text:
+        efficiency < 1
+          ? `${texNumber(powerIn - powerOut, 3)} W is lost: heating in the resistance of the coils ($\\mathrm{I}^{2}R$) and eddy currents induced in the iron core, which heat it. Laminating the core cuts the eddy currents.`
+          : 'An ideal transformer loses nothing, so $P_{\\text{in}} = P_{\\text{out}}$. A real one loses power as heat in the coils and as eddy currents in the core.',
+    },
+  ];
 };
 
 /** Peak core flux, from V_p = N_p dPhi/dt at mains frequency. */

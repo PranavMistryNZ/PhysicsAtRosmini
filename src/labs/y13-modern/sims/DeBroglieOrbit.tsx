@@ -4,7 +4,8 @@ import { clear, line } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas } from '../../../simulation/SimulationCanvas';
-import { circumferenceNm, orbitRadiusNm, wavelengthNm } from './deBroglie';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
+import { circumferenceNm, deBroglieWorking, orbitRadiusNm, wavelengthNm } from './deBroglie';
 
 const ZERO_WIDTH = '​';
 const ORBIT_STEPS = 720;
@@ -82,6 +83,7 @@ export const DeBroglieOrbit = () => {
       />
       <ControlBar>
         <SliderControl label="Energy level n" value={level} text={`n = ${level}`} min={1} max={4} step={1} onChange={setLevel} />
+        <WorkingSteps steps={deBroglieWorking(level)} />
       </ControlBar>
     </div>
   );

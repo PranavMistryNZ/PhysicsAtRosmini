@@ -1,13 +1,14 @@
 import { useRef, useState, type PointerEvent } from 'react';
 import { ControlBar, SliderControl } from '../../../simulation/controls';
-import { clear, line, path, plotFrame, type Point } from '../../../simulation/drawing';
+import { box3d, clear, coil, line, path, plotFrame, type Point } from '../../../simulation/drawing';
 import { fixed, nice } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { SimLegend } from '../../../simulation/SimLegend';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
 import { ActionButton, ButtonRow, MechReadout } from './MechControls';
 import { isNarrow, plain, TAU } from './mechCommon';
-import { advance, dampingWord, DRIVE_AMPLITUDE, HEAVIEST, HISTORY_SECONDS, LIGHTEST, MAX_FREQUENCY, MIN_FREQUENCY, newRun, rateOf, steadyAmplitude, type ResonanceParams, type ResonanceRun } from './resonance';
+import { advance, dampingWord, DRIVE_AMPLITUDE, HEAVIEST, HISTORY_SECONDS, LIGHTEST, MAX_FREQUENCY, MIN_FREQUENCY, newRun, rateOf, resonanceWorking, steadyAmplitude, type ResonanceParams, type ResonanceRun } from './resonance';
 
 const LEGEND = [
   { color: palette.violet, label: 'Displacement of the mass' },
@@ -77,18 +78,10 @@ const draw = ({ context, width, height }: CanvasFrame, p: ResonanceParams, run: 
   plain(context, 'motor (driver)', motorX - 18, motorY - 18, palette.muted, 10, 'right');
   line(context, cx - 34, dy, cx + 34, dy, palette.orange, 5);
   plain(context, 'support', cx - 40, dy + 4, palette.orange, 10, 'right');
-  const coils = 13;
-  context.strokeStyle = '#9aa6bd';
-  context.lineWidth = 2;
-  context.beginPath();
-  context.moveTo(cx, dy);
-  for (let i = 0; i < coils; i++) context.lineTo(cx + (i % 2 ? 10 : -10), dy + 6 + ((my - 14 - dy - 12) * (i + 0.5)) / coils);
-  context.lineTo(cx, my - 14);
-  context.stroke();
+  coil(context, [cx, dy], [cx, my - 14], '#9aa6bd');
   line(context, cx - 52, eq, cx + 52, eq, '#4a5878', 1, [4, 4]);
   for (const sign of [1, -1]) line(context, cx - 40, eq + sign * steady * scale, cx + 40, eq + sign * steady * scale, GUIDE, 1.2, [6, 5]);
-  context.fillStyle = palette.violet;
-  context.fillRect(cx - 17, my - 14, 34, 28);
+  box3d(context, cx, my, 34, 28, palette.violet);
   plain(context, 'dashed: steady amplitude', cx, lh - 12, palette.muted, 10, 'center');
 
   const gx = narrow ? 46 : lw + 52;
@@ -185,6 +178,7 @@ export const ResonanceSim = () => {
           <ActionButton label="Start from rest" onClick={() => (run.current = newRun())} />
         </ButtonRow>
         <MechReadout lines={readoutLines(p, run.current)} />
+        <WorkingSteps steps={resonanceWorking(p)} />
       </ControlBar>
     </div>
   );

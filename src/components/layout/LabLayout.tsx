@@ -6,11 +6,13 @@ import { labPath, type LabMeta } from '../../labs/catalog';
 import { usePublishSummary } from '../../progress/usePublishSummary';
 import { MdxProvider } from '../content/MdxProvider';
 import { HomeCorner } from './HomeCorner';
+import { LabGuide } from './LabGuide';
 import { LabHeader } from './LabHeader';
 import { LabPathContext } from './LabPath';
 import { LabRail } from './LabRail';
 import { LabSearch } from './LabSearch';
 import { LabTabs } from './LabTabs';
+import { NextViewLink } from './NextViewLink';
 import { SiteFooter } from './SiteFooter';
 import { FRAME_COLUMN_GAP, PHONE_CORNER_WIDTH, RAIL_WIDTH } from './railStyles';
 import { topicVars } from './topicVars';
@@ -29,6 +31,7 @@ export const LabLayout = ({ lab, definition, topic, view }: LabLayoutProps) => {
 
   const path = labPath(lab);
   const { Content } = view;
+  const isFirstView = view === definition.topics[0].views[0];
 
   return (
     <LabPathContext value={path}>
@@ -60,12 +63,14 @@ export const LabLayout = ({ lab, definition, topic, view }: LabLayoutProps) => {
                 [theme.breakpoints.down('md')]: { gridColumn: '1 / -1', p: '12px' },
               })}
             >
+              {isFirstView && <LabGuide />}
               <MdxProvider>
                 {/* The key makes each view a new boundary, so its loading state shows here while the router keeps the page in place. */}
                 <Suspense key={`${topic.id}/${view.id}`} fallback={<CircularProgress aria-label="Loading" />}>
                   <Content />
                 </Suspense>
               </MdxProvider>
+              <NextViewLink labPath={path} topics={definition.topics} topic={topic} view={view} />
             </Box>
             <SiteFooter color="var(--topic)" sx={(theme) => ({ [theme.breakpoints.down('md')]: { gridColumn: '1 / -1' } })} />
           </Box>

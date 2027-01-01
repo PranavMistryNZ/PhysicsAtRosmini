@@ -1,4 +1,4 @@
-import { labs } from '../labs/catalog';
+import { labs, yearCode } from '../labs/catalog';
 import { decode, findCodes, type ProgressData } from './codes';
 import { isRecord } from './guards';
 import { isLabSummary, isStarted, type LabSummary } from './summary';
@@ -113,7 +113,7 @@ const labCells = (summary: LabSummary | undefined): Cell[] => {
 
 /** The class table as CSV for a spreadsheet: quoted cells, CRLF rows and a byte order mark so Excel reads the accents. */
 export const classCsv = (students: readonly StudentRecord[]): string => {
-  const header = ['Student', 'Sent', ...labs.flatMap((lab) => labColumns.map((column) => `Y${lab.year} ${lab.title} ${column}`))];
+  const header = ['Student', 'Sent', ...labs.flatMap((lab) => labColumns.map((column) => `${yearCode(lab.year)} ${lab.title} ${column}`))];
   const rows = students.map((student) => [student.name, student.d, ...labs.flatMap((lab) => labCells(student.s[lab.id]))]);
 
   return BYTE_ORDER_MARK + [header, ...rows].map((row) => row.map(quoted).join(',')).join('\r\n');

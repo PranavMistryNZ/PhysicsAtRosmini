@@ -1,0 +1,108 @@
+import { WhistleSim } from '../../sims/WhistleSim';
+import { BatSwingSim } from '../../sims/BatSwingSim';
+
+## Beyond the exam · two extension ideas
+
+These two labs go past the NCEA Level 3 exam. Nothing here is assessed, but both use the same Doppler ideas you already know, so they are a good way to test your understanding.
+
+### Whistle on a string
+
+<WhistleSim />
+
+<ContentCard title="What to look for">
+
+- A whistle swung in a circle always moves at the same speed, $v = 2\pi r n$, but only the part of that velocity along the line to the observer changes the pitch.
+- The highest pitch is about $f\,c/(c - v)$ and the lowest about $f\,c/(c + v)$. The graph is drawn against the time the sound **arrives**, not the time it was made.
+- Move the observer far away and the curve turns into a smooth sine wave. Bring the observer inside the circle (d no bigger than r) and the shape gets odd.
+
+</ContentCard>
+
+<IntroStep title="Deriving the heard frequency">
+
+Put the hand at the origin and the observer a distance $d$ along the $x$ axis. After a time $t$ the whistle has turned through $\theta = 2\pi n t$, so it is at $(r\cos\theta,\ r\sin\theta)$. It moves at speed $v = 2\pi r n$ at right angles to the string, so its velocity is $v(-\sin\theta,\ \cos\theta)$.
+
+The cosine rule gives its distance from the observer:
+
+$L = \sqrt{d^{2} + r^{2} - 2dr\cos\theta}$
+
+Only the part of the velocity along the line to the observer shifts the pitch. Take the dot product of the velocity with the unit vector from the whistle to the observer, $(d - r\cos\theta,\ -r\sin\theta)/L$:
+
+$u = \dfrac{v\left[-\sin\theta\,(d - r\cos\theta) - r\sin\theta\cos\theta\right]}{L} = -\dfrac{v\,d\sin\theta}{L}$
+
+$u$ is the speed **towards** the observer, so the moving-source formula gives
+
+$f' = \dfrac{f\,c}{c - u}$
+
+That sound has to travel the distance $L$, so it is heard at time $t + L/c$, not at $t$. This is why the graph is plotted against arrival time.
+
+- **Far observer** ($d \gg r$): $L \approx d$, so $u \approx -v\sin\theta$. The speed towards you is a sine wave, so the pitch is too.
+- **Observer at the hand** ($d = 0$): $u = 0$ at every moment. The whistle never gets closer or further away, so there is no Doppler shift. You only hear one when your ears are off-centre.
+
+</IntroStep>
+
+<IntroStep title="Special case: observer on the circle">
+
+Saba and Rosa worked out the case where the microphone sits on the whistle's path ($d = r$), then measured it. Their buzzer rode on the end of a spinning 1.5 m aluminium bar, and a spectrogram of the recorded sound matched their formula.
+
+The triangle formed by the hand, the whistle and the observer has two sides of length $r$, so it is isosceles. If the angle at the hand is $\theta$, each base angle is $\alpha$, with $\theta + 2\alpha = \pi$. The velocity is at right angles to the radius, so the angle between the velocity and the line of sight is
+
+$\gamma = \dfrac{\pi}{2} - \alpha = \dfrac{\theta}{2}$
+
+The whistle moves away from the observer at $v\cos\gamma$. With $\theta = 2\pi t/T$, where $T$ is the time for one turn, the whistle starts at the observer and the heard frequency is
+
+$f' = \dfrac{f\,c}{c + v\cos\left(\dfrac{\pi t}{T}\right)}$
+
+You get the same result from the general formula: with $d = r$, the distance is a chord, $L = 2r\sin(\theta/2)$, and $\sin\theta = 2\sin(\theta/2)\cos(\theta/2)$, so $u = -v\cos(\theta/2)$.
+
+The pitch is lowest just after the whistle passes you (moving straight away), equals $f$ when the whistle is opposite you, and rises to a maximum as it comes back. Then it drops suddenly as the whistle passes again, so the graph looks like a sawtooth. Set $d$ equal to $r$ in the simulation to see it.
+
+</IntroStep>
+
+<Note>
+Based on [Dr Bier's circular motion Doppler Desmos graph](https://www.desmos.com/calculator/rv45h8rghv). The observer-on-the-circle derivation follows M. M. F. Saba and R. A. da S. Rosa, "The Doppler Effect of a Sound Source Moving in a Circle", *The Physics Teacher* 41, 89 (2003), [doi:10.1119/1.1542044](https://doi.org/10.1119/1.1542044).
+</Note>
+
+### Bat on a swing
+
+Watch first: [Mustached Bats Vs The Doppler Effect](https://www.youtube.com/watch?v=bQXydqwNldg) by Tom Lum (YouTube).
+
+<BatSwingSim />
+
+<ContentCard title="Why the bat lowers its call">
+
+- The wall hears a **moving source**: the bat. This is in the syllabus.
+- The bat then hears the echo as a **moving observer**. This part is beyond the exam.
+- Real moustached bats call at about 61 kHz and lower their call as they fly towards something, so the echo comes back at the pitch their ears are tuned to. This is called Doppler shift compensation.
+- Switch between **Fixed pitch** and **Lowers its call** and watch the echo line. With compensation it sits flat on 61 kHz.
+
+</ContentCard>
+
+<IntroStep title="Deriving the echo frequency">
+
+**The swing.** For small swings a pendulum of length $\ell$ moves in simple harmonic motion with $\omega = \sqrt{g/\ell}$. If the bat swings out a distance $A$, its velocity towards the wall is
+
+$v = A\omega\cos(\omega t)$
+
+so $v$ changes all the time, and so does every shift below.
+
+**Shift 1: the wall hears a moving source.** The bat calls at $f_c$ and moves towards the wall, so the wavefronts are squashed in front of it. The wall hears
+
+$f_w = \dfrac{f_c\,c}{c - v}$
+
+**Shift 2: the bat hears a moving observer.** The echo leaves the wall at $f_w$ with wavelength $\lambda_w = c/f_w$. The bat flies into those waves, so they pass it at $c + v$ instead of $c$. It meets crests at
+
+$f_e = \dfrac{c + v}{\lambda_w} = \dfrac{f_w\,(c + v)}{c}$
+
+**Both shifts together.** Substituting the first into the second:
+
+$f_e = f_c\,\dfrac{c + v}{c - v}$
+
+**Compensation.** For the echo to come back at the bat's tuned frequency $f_0$, set $f_e = f_0$ and solve for the call:
+
+$f_c = f_0\,\dfrac{c - v}{c + v}$
+
+The faster the bat moves towards the wall, the lower it must call. When it swings away ($v < 0$) it calls higher.
+
+</IntroStep>
+
+<Note>Idea from [Tom Lum's video Mustached Bats Vs The Doppler Effect](https://www.youtube.com/watch?v=bQXydqwNldg).</Note>

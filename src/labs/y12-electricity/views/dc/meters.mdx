@@ -1,0 +1,55 @@
+import { Quiz } from '../../../../components/content/Quiz';
+import { MeterLab } from '../../MeterLab';
+import { MeterPlacementFigure } from '../../figures/MeterPlacementFigure';
+import { METER_QUESTIONS } from '../../meterQuestions';
+import { TopicFooter } from '../../TopicFooter';
+
+## Phase 2.2 · Measuring current and voltage
+
+Two meters, two jobs. An **ammeter** measures current. A **voltmeter** measures voltage. They are connected in different ways, and the reason comes from what each quantity means.
+
+<MeterPlacementFigure />
+
+<CardGrid columns={2}>
+<ContentCard title="Ammeter: in series">
+
+Current is the charge passing a point each second, so the charge must pass **through** the ammeter. It goes in the line, in series.
+
+An ideal ammeter has (almost) **zero resistance**, so it does not change the current it measures.
+
+</ContentCard>
+<ContentCard title="Voltmeter: across (in parallel)">
+
+Voltage is the energy per coulomb **between two points**. The voltmeter is connected to both ends of the component and compares them.
+
+An ideal voltmeter has a **very high resistance**, so almost no current goes through it and the circuit is not changed.
+
+</ContentCard>
+</CardGrid>
+
+#### What goes wrong if you swap them
+
+- **Ammeter across a lamp.** The ammeter has almost no resistance, so the charge goes through it and not the lamp. The lamp is shorted: it goes out, the current is large, and the fuse or the ammeter may blow.
+- **Voltmeter in series with a lamp.** The voltmeter has a very high resistance, so the current is almost zero and the lamp stays off. The voltmeter takes almost all of the supply voltage, so it reads (almost) the **supply voltage**.
+
+#### Meter lab
+
+Choose where the ammeters and voltmeters go. The readings are calculated by solving the whole circuit, with an ideal ammeter and a voltmeter of very high resistance. In series, every ammeter reads the same. Tick the wrong-way box to see what happens when the meters are connected badly.
+
+<MeterLab />
+
+<ContentCard title="Check what you see">
+
+- Series: the ammeters at A1, A2 and A3 all read the same, and the voltmeters across R1 and R2 add up to the supply voltage.
+- Parallel: a voltmeter across either branch reads the supply voltage, and the branch ammeters add up to the main-line ammeter.
+- A voltmeter across a plain wire reads 0: there is no energy given up along a wire.
+
+</ContentCard>
+
+#### Quick check: meters
+
+<Quiz questions={METER_QUESTIONS} />
+
+<SectionLink to="dc/rules">Series and parallel: the rules →</SectionLink>
+
+<TopicFooter topic="dc" view="meters" />

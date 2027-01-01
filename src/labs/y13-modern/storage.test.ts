@@ -7,7 +7,7 @@ describe('Modern physics snapshot', () => {
   beforeEach(() => localStorage.clear());
 
   it('counts every statement and nothing rated when no ratings are saved', () => {
-    expect(snapshot()).toEqual({ conf: 0, get: 0, not: 0, total: 17, weak: [] });
+    expect(snapshot()).toEqual({ conf: 0, get: 0, not: 0, total: 17, weak: [], hist: [], ceoDone: 0, ceoSum: 0, spot: null });
   });
 
   it('keeps the statement order of the old site: ids are group.item', () => {

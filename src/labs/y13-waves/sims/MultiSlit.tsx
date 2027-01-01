@@ -1,4 +1,3 @@
-import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import { useState } from 'react';
@@ -6,6 +5,7 @@ import { ControlBar, Readout, SliderControl } from '../../../simulation/controls
 import { clear, line } from '../../../simulation/drawing';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
+import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
 import { polyline } from './canvasKit';
 import {
@@ -27,6 +27,8 @@ import {
 const GREEN = wavelengthRgb(550);
 const GRAPH = { left: 46, top: 26, rightMargin: 14, bottomMargin: 30 };
 const MAX_INTENSITY = 100;
+const AXIS_LABEL_X = 12;
+const STRIP_HEIGHT = { wide: 120, narrow: 90 };
 const NARROW_PX = 560;
 const ORDER_LINES = [-3, -2, -1, 0, 1, 2, 3];
 const ANGLE_TICKS = [-60, -30, 0, 30, 60];
@@ -78,7 +80,11 @@ const drawGraph = ({ context, width, height }: CanvasFrame, slits: number, showT
   polyline(context, main, toCss(GREEN), 2.4);
   if (showTwo && slits > 2) polyline(context, curve(2), 'rgba(220,228,240,.85)', 1.6);
 
-  drawRichText(context, isSqrt ? 'intensity (one slit = 1) · √ scale' : 'intensity (one slit = 1)', 8, (top + bottom) / 2, palette.muted, 10, 'left');
+  context.save();
+  context.translate(AXIS_LABEL_X, (top + bottom) / 2);
+  context.rotate(-Math.PI / 2);
+  drawRichText(context, isSqrt ? 'intensity (one slit = 1) · √ scale' : 'intensity (one slit = 1)', 0, 0, palette.muted, 12, 'center');
+  context.restore();
   drawRichText(context, 'angle θ', right, height - 4, palette.muted, 11, 'right');
 };
 
@@ -88,7 +94,7 @@ const drawStrip = ({ context, width, height }: CanvasFrame, slits: number) => {
   const right = width - GRAPH.rightMargin;
   for (let x = left; x <= right; x++) {
     const theta = -GRAPH_HALF_ANGLE + (2 * GRAPH_HALF_ANGLE * (x - left)) / (right - left);
-    const brightness = Math.min(1, 1.15 * (multiSlitIntensity(slits, theta) / MAX_INTENSITY) ** 0.7);
+    const brightness = (multiSlitIntensity(slits, theta) / (slits * slits)) ** 0.5;
     context.fillStyle = toCss(GREEN, brightness);
     context.fillRect(x, 22, 1, height - 28);
   }
@@ -105,7 +111,7 @@ export const MultiSlitGraph = () => {
   return (
     <div>
       <SimulationCanvas label="Intensity against angle for N equally spaced slits; the principal maxima get narrower as N increases" height={{ wide: 330, narrow: 300 }} onDraw={(frame) => drawGraph(frame, slits, showTwo, isSqrt)} />
-      <SimulationCanvas label="Fringe pattern on the screen for N slits" height={{ wide: 70, narrow: 70 }} onDraw={(frame) => drawStrip(frame, slits)} />
+      <SimulationCanvas label="Fringe pattern on the screen for N slits" height={STRIP_HEIGHT} onDraw={(frame) => drawStrip(frame, slits)} />
       <ControlBar>
         <SliderControl label="Number of slits, N" value={slits} text={String(slits)} min={2} max={10} step={1} onChange={setSlits} />
         <FormControlLabel control={<Checkbox checked={showTwo} onChange={(_, checked) => setShowTwo(checked)} />} label="Show the 2-slit pattern for comparison" />
@@ -140,7 +146,8 @@ const APERTURES: readonly (readonly [Aperture, string])[] = [
   [5, '5 slits'],
   [0, 'Diffraction grating'],
 ];
-const PRESETS = [100, 200, 300, 600];
+const APERTURE_OPTIONS = APERTURES.map(([value, name]) => [String(value), name] as const);
+const PRESET_OPTIONS = [100, 200, 300, 600].map((value) => [String(value), `${value} lines/mm`] as const);
 
 const drawWhite = ({ context, width, height }: CanvasFrame, aperture: Aperture, density: number) => {
   context.fillStyle = '#05070f';
@@ -255,20 +262,13 @@ export const WhiteLight = () => {
         onDraw={(frame) => drawWhite(frame, aperture, density)}
       />
       <ControlBar>
-        <div role="group" aria-label="Choose what the light passes through">
-          {APERTURES.map(([value, name]) => (
-            <Button key={value} size="small" variant={aperture === value ? 'contained' : 'outlined'} aria-pressed={aperture === value} onClick={() => setAperture(value)}>
-              {name}
-            </Button>
-          ))}
-        </div>
-        <div role="group" aria-label="Choose a slit spacing">
-          {PRESETS.map((value) => (
-            <Button key={value} size="small" variant={density === value ? 'contained' : 'outlined'} aria-pressed={density === value} onClick={() => setDensity(value)}>
-              {value} lines/mm{value === 200 ? ' (2024 exam)' : ''}
-            </Button>
-          ))}
-        </div>
+        <SegmentedControl
+          label="Choose what the light passes through"
+          value={String(aperture)}
+          options={APERTURE_OPTIONS}
+          onChange={(value) => setAperture(APERTURES.find(([candidate]) => String(candidate) === value)?.[0] ?? 2)}
+        />
+        <SegmentedControl label="Choose a slit spacing" value={String(density)} options={PRESET_OPTIONS} onChange={(value) => setDensity(Number(value))} />
         <SliderControl label="Or set your own: slits (lines) per mm" value={density} text={`${density} lines/mm`} min={100} max={800} step={10} onChange={setDensity} />
         <Readout>
           {aperture ? (

@@ -50,6 +50,28 @@ export const markerTimes = (launch: Launch) => {
   return Array.from({ length: 9 }, (_, i) => (flight * i) / 8);
 };
 
+/** Half the height of the band, in metres, around the target mark that counts as a hit. */
+export const TARGET_TOLERANCE = 0.2;
+
+export type TargetCall = {
+  /** Time at which the ball is at the target's horizontal distance: t = x / vx. */
+  readonly time: number;
+  /** Ball height above the ground at that time. */
+  readonly height: number;
+  /** `short` when the ball lands before reaching the target. */
+  readonly kind: 'over' | 'under' | 'hit' | 'short';
+};
+
+export const targetCall = (launch: Launch, distance: number, targetHeight: number): TargetCall => {
+  const time = distance / launch.vx;
+  const height = yAt(launch, time);
+  const miss = height - targetHeight;
+  if (time > launch.flight) return { time, height, kind: 'short' };
+  if (Math.abs(miss) <= TARGET_TOLERANCE) return { time, height, kind: 'hit' };
+
+  return { time, height, kind: miss > 0 ? 'over' : 'under' };
+};
+
 export const ON_TARGET_PERCENT = 5;
 
 export const predictionError = (guess: number, range: number) => (Math.abs(guess - range) / range) * 100;

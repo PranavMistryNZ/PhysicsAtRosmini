@@ -1,0 +1,19 @@
+import { CeoBuilder } from '../../../../components/content/CeoBuilder';
+import { SpotMistake } from '../../../../components/content/SpotMistake';
+import { ceoQuestions } from '../../ceoQuestions';
+import { spotQuestions } from '../../spotQuestions';
+import { CEO_KEY, SPOT_KEY } from '../../storage';
+
+## Answer practice: build it and fix it
+
+Two ways to practise Excellence-level explanations: build an answer with CEO (claim, evidence, outcome), and find the mistake in a student's answer.
+
+### A · Build a CEO answer
+
+<CeoBuilder questions={ceoQuestions} storageKey={CEO_KEY} />
+
+### B · Spot the mistake
+
+<Note>Each answer contains one classic slip, such as a wrong constant quantity, a wrong sign or a missing step.</Note>
+
+<SpotMistake questions={spotQuestions} storageKey={SPOT_KEY} />

@@ -7,9 +7,10 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimLegend } from '../../../simulation/SimLegend';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
-import { rmsValues } from './acMaths';
-import { GREEN, dot } from './circuitDrawing';
-import { Lines } from './Lines';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
+import { rmsValues, rmsWorking } from './acMaths';
+import { GREEN, dot } from '../../../simulation/circuitDrawing';
+import { Lines } from '../../../components/content/Lines';
 
 const LEGEND = [
   { color: palette.red, label: 'AC voltage' },
@@ -116,6 +117,7 @@ export const RmsSim = () => {
             ]}
           />
         </Readout>
+        <WorkingSteps steps={rmsWorking(volts, ohms)} />
       </ControlBar>
     </div>
   );

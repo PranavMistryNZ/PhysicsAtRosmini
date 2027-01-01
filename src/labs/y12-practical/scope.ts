@@ -62,15 +62,14 @@ const CHECK_TIP = 'Got one wrong? Read the explanation, then reopen the matching
 
 const TIPS: Readonly<Record<string, string>> = {
   'nonlin/graphs': 'Work the 13 steps in order: write the equation, choose the transform that gives a straight line, read the gradient with its units, then solve for the unknown.',
-  'nonlin/experiment': 'Name the shape first, then the transform. Plot the chosen transform on the x-axis and check r². The gradient is only valid on the straight line.',
+  'nonlin/investigate':
+    "Name the shape first, then the transform. Plot the chosen transform on the x-axis and check r². The gradient is only valid on the straight line. Time each reading three times, and use the whole valid range: a narrow range can look straight.",
   'nonlin/shapes': 'Shape first: a curve that rises and steepens is y ∝ x²; one that rises and flattens is y ∝ √x; one that falls and flattens is y ∝ 1/x.',
-  'nonlin/range': 'A narrow range can look straight. Use the whole valid range before deciding the relationship, and state the limits of your data.',
   'err/intro': 'Each accuracy technique needs three parts: what you did, why it was needed for this measurement, and how it improved accuracy.',
   'lin/intro': 'Draw the gradient triangle on the line of best fit, as big as you can. Never use two data points.',
   'lin/plotter': 'The plotter checks your work. You still need your own hand-drawn graphs, with titles, labels and units, in your report.',
   'lin/problems': 'Write the equation with the real quantities and the gradient\'s value, for example F = 10.2 m, not y = 10.2x.',
   'lin/snell': "Sines have no units, so the gradient of sin θᵢ against sin θᵣ has no unit either: it's the refractive index.",
-  'nonlin/trolley': "Time each distance three times. If one reading is far from the other two, it's probably a mistake: repeat it.",
   'nonlin/linearise': 'Rearrange the theory so its subject is the quantity on your y-axis. Whatever happens to x tells you the calculated column.',
   'nonlin/problems': "Line up your equation underneath the theory. Whatever sits in the gradient's place equals the gradient.",
   'nonlin/writeup': 'Make every discussion point about your experiment: name the measurement, the size of the error and its effect on the graph.',

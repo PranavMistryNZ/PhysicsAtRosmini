@@ -45,7 +45,8 @@ export const installCanvasBrowser = () => {
   FakeResizeObserver.all.length = 0;
   vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
   vi.stubGlobal('ResizeObserver', FakeResizeObserver);
-  vi.stubGlobal('matchMedia', () => ({ addEventListener: () => {}, removeEventListener: () => {} }));
+  // MUI's colour scheme hook still subscribes through the old addListener.
+  vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} }));
   const fonts = { load: vi.fn<(font: string) => Promise<unknown[]>>(() => Promise.resolve([])) };
   Object.defineProperty(document, 'fonts', { configurable: true, value: fonts });
 
@@ -77,7 +78,7 @@ export const recordingContext = (calls: CanvasCall[]) =>
         ? target[name]
         : name === 'measureText'
           ? () => ({ width: 0, actualBoundingBoxAscent: 0, actualBoundingBoxDescent: 0 })
-          : name === 'createLinearGradient'
+          : name === 'createLinearGradient' || name === 'createRadialGradient'
             ? () => ({ addColorStop: () => undefined })
             : (...args: unknown[]) => calls.push({ name: String(name), args }),
     set: (target, name, value) => {

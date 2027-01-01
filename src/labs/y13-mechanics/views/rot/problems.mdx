@@ -62,9 +62,57 @@ A solid cylinder ($I = \tfrac{1}{2}mr^{2}$) of mass <strong>2.0 kg</strong> and 
 
 <strong>(a)</strong> $mgh = \tfrac{1}{2}mv^{2} + \tfrac{1}{2}I\omega^{2}$, with $\omega = v/r$.
 
-<strong>(b)</strong> $\tfrac{1}{2}I\omega^{2} = \tfrac{1}{2}(\tfrac{1}{2}mr^{2})(v/r)^{2} = \tfrac{1}{4}mv^{2}$. So $mgh = \tfrac{3}{4}mv^{2}$ and $v = \sqrt{4gh/3} = \sqrt{4 \times 9.8 \times 1.5/3} = 4.4$ m s⁻¹. $\omega = v/r = 4.43/0.10 = 44$ rad s⁻¹.
+<strong>(b)</strong> $\tfrac{1}{2}I\omega^{2} = \tfrac{1}{2}(\tfrac{1}{2}mr^{2})(v/r)^{2} = \tfrac{1}{4}mv^{2}$. So $mgh = \tfrac{3}{4}mv^{2}$ and $v = \sqrt{4gh/3} = \sqrt{4 \times 9.81 \times 1.5/3} = 4.4$ m s⁻¹. $\omega = v/r = 4.43/0.10 = 44$ rad s⁻¹.
 
 <strong>(c)</strong> Both lose the same potential energy (29.4 J). The sliding block turns all of it into linear kinetic energy, so $v = \sqrt{2gh} = 5.4$ m s⁻¹. The cylinder must put one third of the energy into rotational kinetic energy, leaving less for linear motion, so it has a lower speed at every point on the ramp and takes longer.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION FOUR" subject="Turntable · spin-up, friction and added mass">
+
+A turntable disc has mass <strong>2.0 kg</strong> and radius <strong>0.15 m</strong> ($I = \tfrac{1}{2}MR^{2}$). A motor spins it up from rest to <strong>45 rpm</strong> in <strong>3.0 s</strong>.
+
+<strong>(a)</strong> Convert 45 rpm to rad s⁻¹ and calculate the rotational inertia of the disc. <Level>Achievement</Level>
+
+<strong>(b)</strong> Calculate the rotational kinetic energy at 45 rpm, the angular acceleration during the spin-up, and the number of turns the disc makes while speeding up. <Level>Merit</Level>
+
+<strong>(c)</strong> A friction needle presses on the disc with a force of <strong>0.40 N</strong>. Compare the counter-torque when it rests <strong>0.050 m</strong> from the axis with when it rests <strong>0.12 m</strong> from the axis, and find the motor torque needed for the same spin-up in each case. <Level>Excellence</Level>
+
+<strong>(d)</strong> The needle is lifted and the motor is switched off while the disc turns at 45 rpm. A small <strong>0.30 kg</strong> mass is then placed on the disc <strong>0.12 m</strong> from the axis. Calculate the new rate of spin in rpm and explain what happens to it. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Four">
+
+<strong>(a)</strong> $\omega = 45 \times 2\pi/60 = 4.7$ rad s⁻¹. $I = \tfrac{1}{2}MR^{2} = \tfrac{1}{2} \times 2.0 \times 0.15^{2} = 0.0225$ kg m².
+
+<strong>(b)</strong> $E_{k} = \tfrac{1}{2}I\omega^{2} = \tfrac{1}{2} \times 0.0225 \times 4.71^{2} = 0.25$ J. $\alpha = \omega_f/t = 4.71/3.0 = 1.57$ rad s⁻². $\theta = \tfrac{1}{2}\alpha t^{2} = \tfrac{1}{2} \times 1.57 \times 3.0^{2} = 7.07$ rad, which is $7.07/2\pi = 1.1$ turns.
+
+<strong>(c)</strong> Torque of the needle: $\tau = Fr$. At 0.050 m, $\tau = 0.40 \times 0.050 = 0.020$ N m. At 0.12 m, $\tau = 0.40 \times 0.12 = 0.048$ N m. The spin-up needs the net torque $I\alpha = 0.0225 \times 1.57 = 0.035$ N m, and the motor must also beat the friction: $\tau_{\text{motor}} = I\alpha + \tau_{f}$. That is $0.035 + 0.020 = 0.055$ N m at 0.050 m, and $0.035 + 0.048 = 0.083$ N m at 0.12 m. The same force at a larger radius has a larger torque, so the motor must supply more.
+
+<strong>(d)</strong> The needle is lifted and the motor is off, so no external torque acts and $L$ is conserved. $I_{2} = 0.0225 + 0.30 \times 0.12^{2} = 0.0268$ kg m². $I_{1}\omega_{1} = I_{2}\omega_{2}$: $\omega_{2} = 0.0225 \times 45/0.0268 = 38$ rpm. The mass adds to $I$, and $L = I\omega$ stays the same, so $\omega$ falls.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION FIVE" subject="Spinning habitat · angular momentum and energy">
+
+A ring-shaped space habitat of radius <strong>40 m</strong> has almost all of its <strong>2.0 × 10⁵ kg</strong> mass at the rim, so $I = Mr^{2}$. It spins so that people at the rim feel an apparent gravity of $g' = 9.81$ m s⁻².
+
+<strong>(a)</strong> Calculate the angular velocity of the habitat. <Level>Achievement</Level>
+
+<strong>(b)</strong> Engineers use cables to pull the whole structure in until its radius is <strong>20 m</strong>. No external torque acts. Explain why the angular momentum stays the same, then calculate the new angular velocity and the factor by which the rotational kinetic energy changes. <Level>Merit</Level>
+
+<strong>(c)</strong> Calculate the apparent gravity at the new rim and the distance from the axis where it would again be 9.81 m s⁻². Explain where the extra kinetic energy comes from. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Five">
+
+<strong>(a)</strong> $g' = \omega^{2}r$, so $\omega = \sqrt{g'/r} = \sqrt{9.81/40} = 0.495$ rad s⁻¹.
+
+<strong>(b)</strong> The only forces that change the radius are internal, so there is no external torque and $L = I\omega$ is conserved. $I_{1} = Mr^{2} = 2.0 \times 10^{5} \times 40^{2} = 3.2 \times 10^{8}$ kg m². $I_{2} = 2.0 \times 10^{5} \times 20^{2} = 8.0 \times 10^{7}$ kg m², a quarter. $\omega_{2} = I_{1}\omega_{1}/I_{2} = 4 \times 0.495 = 1.98$ rad s⁻¹. With $E_{k} = L^{2}/2I$ and $I$ a quarter, $E_{k}$ is $4$ times larger: from $\tfrac{1}{2} \times 3.2 \times 10^{8} \times 0.495^{2} = 3.9 \times 10^{7}$ J to $1.6 \times 10^{8}$ J.
+
+<strong>(c)</strong> $g' = \omega^{2}r = 1.98^{2} \times 20 = 78$ m s⁻², about 8 times Earth's gravity. For 9.81 m s⁻² the distance is $r = g'/\omega^{2} = 9.81/3.92 = 2.5$ m from the axis. The extra $E_{k}$ of about $1.2 \times 10^{8}$ J is the work done by the cables pulling the structure inwards, against the outward tendency of the mass to keep moving in a straight line.
 
 </ModelAnswer>
 

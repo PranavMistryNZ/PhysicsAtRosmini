@@ -10,7 +10,7 @@ export type StartKind = 'sin' | 'cos';
 export type PhasorParams = { readonly m: number; readonly k: number; readonly A: number; readonly start: StartKind };
 export type PhasorRun = { t: number; playing: boolean; slow: boolean; yaw: number; pitch: number; goalYaw: number | undefined; goalPitch: number | undefined; view: ViewName | 'free' };
 
-export const VIEWS = { circle: { yaw: 0, pitch: 0 }, side: { yaw: Math.PI / 2, pitch: 0 }, '3d': { yaw: 0.85, pitch: 0.36 } } as const;
+export const VIEWS = { circle: { yaw: 0, pitch: 0 }, side: { yaw: Math.PI / 2, pitch: 0 }, '3d': { yaw: 0.85, pitch: 0.36 }, top: { yaw: Math.PI / 2, pitch: Math.PI / 2 } } as const;
 export type ViewName = keyof typeof VIEWS;
 
 export const newRun = (): PhasorRun => ({ t: 0, playing: true, slow: false, yaw: VIEWS['3d'].yaw, pitch: VIEWS['3d'].pitch, goalYaw: undefined, goalPitch: undefined, view: '3d' });

@@ -1,10 +1,86 @@
 import { MirrorBench } from '../../sims/MirrorBench';
+import { MirrorSolver } from '../../sims/ImageSolver';
 import { TopicFooter } from '../../TopicFooter';
 
 ## Phase 2.2 · Mirror lab: ray diagrams
 
-Move the object and watch the three principal rays find the image. Solid lines are real rays. Dashed lines are the backwards extensions that locate a virtual image.
+Move the object and watch the principal rays find the image. As in the exam, the mirror is a straight line through the pole, with a small symbol to show its kind: every ray reflects at that line. Solid lines are real rays. Dashed lines are the backwards extensions that locate a virtual image.
 
 <MirrorBench />
+
+<IntroStep title="Words on the diagram">
+
+| Word                       | Meaning                                                                                   |
+| -------------------------- | ----------------------------------------------------------------------------------------- |
+| Principal axis             | The horizontal line through the middle of the mirror, at right angles to it.              |
+| Pole                       | The centre of the mirror, where the principal axis meets it.                              |
+| Principal focus, F         | Where rays parallel to the axis meet after reflecting (concave), or seem to come from (convex). |
+| Focal length, $f$          | The distance from the pole to F. Positive for concave, negative for convex.               |
+| Centre of curvature, C     | The centre of the sphere the mirror is part of: $2f$ from the pole, so $f = \frac{r}{2}$. |
+| Normal                     | A line at right angles to the mirror where a ray hits it. A line from C is always a normal. |
+| Object and image distance  | $d_{o}$ and $d_{i}$, measured from the pole. A virtual image has a negative $d_{i}$.      |
+| Real and virtual image     | Real: the rays really meet, so it shows on a screen. Virtual: the rays only seem to come from it. |
+
+</IntroStep>
+
+<IntroStep title="The rules for drawing the rays">
+
+**Rule 0.** The angle of incidence equals the angle of reflection, both measured from the normal. The other rules all follow from it.
+
+<CardGrid columns={2}>
+<ContentCard title="Rule 1: parallel ray">From the top of the object, parallel to the principal axis. **Concave:** it reflects through F. **Convex:** it reflects as if it came from F behind the mirror (dash it back to F).</ContentCard>
+<ContentCard title="Rule 2: focus ray">From the top of the object, through F. **Concave:** it reflects parallel to the axis. **Convex:** aim it at F behind the mirror, and it reflects parallel.</ContentCard>
+<ContentCard title="Rule 3: pole ray">From the top of the object to the pole. The axis is the normal there, so it reflects at the same angle on the other side of the axis.</ContentCard>
+<ContentCard title="Rule 4: centre ray">From the top of the object through C (convex: aimed at C behind). It hits the mirror along the normal, so it reflects straight back along itself. A ray along the principal axis does the same.</ContentCard>
+</CardGrid>
+
+You only need **two** of these rays: where two reflected rays meet is the top of the image. A third ray is a check.
+
+</IntroStep>
+
+<IntroStep title="Step by step: find the image">
+
+1. Draw the principal axis and the mirror line. Choose a scale (for example 1 square = 5 cm) and mark F and C to that scale. For a concave mirror F and C are in front; for a convex mirror they are behind.
+2. Draw the object as an upright arrow standing on the axis at the right distance.
+3. Choose two rays from the top of the object (see below) and draw them to the mirror line with a ruler. Put arrowheads on them.
+4. Draw the reflected rays. If they **cross** in front of the mirror, that point is the top of a **real** image. If they **spread apart**, extend them back behind the mirror with dashed lines: where the dashed lines cross is the top of a **virtual** image.
+5. Draw the image as an arrow from the axis to that point (dashed if virtual).
+6. Measure the image distance and height in squares and convert with your scale. Describe the image: real or virtual, upright or inverted, magnified, diminished or the same size.
+7. Check with $\frac{1}{f} = \frac{1}{d_{o}} + \frac{1}{d_{i}}$ and $m = \frac{d_{i}}{d_{o}} = \frac{h_{i}}{h_{o}}$.
+
+</IntroStep>
+
+<IntroStep title="Which two rays?">
+
+The question decides it. Pick the two rays that are easiest to draw accurately on the grid you are given.
+
+- **Rays 1 and 3** work for every object position, on both mirrors. Use them when unsure.
+- **Ray 2** cannot be drawn when the object is at F, and when the object is between F and the mirror you must draw it as if it came from F: a line from F through the top of the object, carried on to the mirror.
+- **Ray 4** is no use when the object is at C: the ray from the top through C is vertical and never reaches the mirror.
+- A ray that hits the mirror line off the edge of the grid is no use either: if the image will be large, ray 2 reflects far from the axis, so choose ray 3 instead.
+
+</IntroStep>
+
+<IntroStep title="Where the object is decides the image">
+
+**Concave mirror.** C is at $2f$ from the mirror.
+
+| Object position                | Image                                          |
+| ------------------------------ | ---------------------------------------------- |
+| Beyond C (more than $2f$)      | Real, inverted, diminished, between F and C    |
+| At C ($2f$)                    | Real, inverted, same size, at C                |
+| Between C and F                | Real, inverted, magnified, beyond C            |
+| At F ($f$)                     | No image: the reflected rays are parallel      |
+| Between F and the mirror       | Virtual, upright, magnified, behind the mirror |
+
+**Convex mirror.** Wherever the object is, the image is virtual, upright and diminished, behind the mirror between the pole and F.
+
+</IntroStep>
+
+### Worked solver: find the image
+
+Type the numbers from a question. A negative f means a convex mirror. Check your ray diagram against the answer.
+
+<MirrorSolver />
 
 <TopicFooter topic="mirror" view="bench" />

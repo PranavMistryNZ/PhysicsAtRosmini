@@ -9,7 +9,9 @@ import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { texNumber } from '../../simulation/texNumber';
+import type { AlignQuestion } from './alignHand';
 import { fieldSymbols } from './fieldSymbols';
+import { HandAligner } from './HandAligner';
 import { flowDots } from './flowDots';
 import {
   CURRENT_DIRECTION_OPTIONS,
@@ -70,6 +72,9 @@ export const MagneticForceLab = () => {
   const charge = chargeReadings(chargeFieldMilliTesla, speedMega, particle);
   const force = mode === 'wire' ? wireForce(fieldT, amps, lengthM) : charge.force;
   const fieldWords = isFieldIntoPage ? 'into the page' : 'out of the page';
+  // The thumb follows the movement of positive charge, so it points against an electron's velocity.
+  const positiveChargeMoves = particle === 'proton' ? 'right' : 'left';
+  const handProblem: AlignQuestion = { field: isFieldIntoPage ? 'in' : 'out', current: mode === 'wire' ? direction : positiveChargeMoves };
 
   const draw = ({ context, width, height }: CanvasFrame) => {
     clear(context, width, height);
@@ -101,14 +106,14 @@ export const MagneticForceLab = () => {
             [width, middleY],
             [0, middleY],
           ];
-      flowDots(context, ends, seconds.current * WIRE_DOT_SPEED * amps, palette.cyan, WIRE_DOT_GAP_PX);
+      flowDots(context, ends, seconds.current * WIRE_DOT_SPEED * amps, palette.orange, WIRE_DOT_GAP_PX);
       drawRichText(context, `L = ${lengthM.toFixed(2)} m in the field`, middleX, middleY + (isUp ? 46 : -38), palette.muted, 11, 'center');
       const arrowStart = middleX + (isRight ? -half : half);
-      arrow(context, arrowStart, middleY - 14, arrowStart + (isRight ? 60 : -60), middleY - 14, palette.cyan, 2.5, 8);
-      drawRichText(context, `I = ${amps.toFixed(1)} A`, arrowStart, middleY + (isUp ? 26 : -24), palette.cyan, 12, isRight ? 'right' : 'left');
+      arrow(context, arrowStart, middleY - 14, arrowStart + (isRight ? 60 : -60), middleY - 14, palette.orange, 2.5, 8);
+      drawRichText(context, `I = ${amps.toFixed(1)} A`, arrowStart, middleY + (isUp ? 26 : -24), palette.orange, 12, isRight ? 'right' : 'left');
       const arrowLength = Math.min(height / 2 - 50, Math.max(30, 30 + force * 60));
-      arrow(context, middleX, middleY, middleX, middleY + (isUp ? -arrowLength : arrowLength), palette.orange, 4, 12);
-      drawRichText(context, `F = ${fmt(force)} N`, middleX + 10, middleY + (isUp ? -arrowLength + 8 : arrowLength - 4), palette.orange, 13);
+      arrow(context, middleX, middleY, middleX, middleY + (isUp ? -arrowLength : arrowLength), palette.red, 4, 12);
+      drawRichText(context, `F = ${fmt(force)} N`, middleX + 10, middleY + (isUp ? -arrowLength + 8 : arrowLength - 4), palette.red, 13);
       return;
     }
 
@@ -132,7 +137,7 @@ export const MagneticForceLab = () => {
 
       return [fieldLeft - (intoField - arcPx), startY + sideSign * 2 * radiusPx];
     };
-    const chargeColor = particle === 'electron' ? palette.cyan : palette.orange;
+    const chargeColor = particle === 'electron' ? palette.blue : palette.red;
     context.strokeStyle = chargeColor;
     context.lineWidth = 2;
     context.beginPath();
@@ -150,8 +155,8 @@ export const MagneticForceLab = () => {
     context.fill();
     drawRichText(context, particle === 'electron' ? '−' : '+', x, y + 4, palette.background, 13, 'center');
     if (!isFired.current) {
-      arrow(context, startX + 16, startY, startX + 70, startY, palette.muted, 2, 8);
-      drawRichText(context, 'v', startX + 44, startY - 10, palette.muted, 12, 'center');
+      arrow(context, startX + 16, startY, startX + 70, startY, palette.yellow, 2, 8);
+      drawRichText(context, 'v', startX + 44, startY - 10, palette.yellow, 12, 'center');
       drawRichText(context, 'press FIRE', startX, startY + 30, palette.muted, 11);
     }
 
@@ -160,24 +165,25 @@ export const MagneticForceLab = () => {
     if (x >= fieldLeft && distanceTravelled > approachPx && angle <= Math.PI && x < width - 4 && y > 0 && y < height) {
       const centerY = startY + sideSign * radiusPx;
       const toCenter = Math.hypot(fieldLeft - x, centerY - y) || 1;
-      arrow(context, x, y, x + ((fieldLeft - x) / toCenter) * 40, y + ((centerY - y) / toCenter) * 40, palette.green, 3, 9);
+      arrow(context, x, y, x + ((fieldLeft - x) / toCenter) * 40, y + ((centerY - y) / toCenter) * 40, palette.red, 3, 9);
     }
     if (x > width + 20 || y < -20 || y > height + 20 || x < -20) isFired.current &&= distanceTravelled < MAX_FIRE_DISTANCE_PX;
-    drawRichText(context, 'green arrow: magnetic force (towards the centre)', 8, height - 6, palette.muted, 10);
+    drawRichText(context, 'red arrow: magnetic force (towards the centre)', 8, height - 6, palette.muted, 10);
   };
 
   const wireEquation = `F = BIL = ${fieldT.toFixed(2)} \\times ${amps.toFixed(1)} \\times ${lengthM.toFixed(2)} = ${texNumber(force)}\\,\\mathrm{N}`;
   const chargeEquation = `F = Bqv = ${texNumber(charge.fieldT)} \\times 1.60 \\times 10^{-19} \\times ${texNumber(charge.speed)} = ${texNumber(force)}\\,\\mathrm{N}`;
   const upWord = isUp ? 'up' : 'down';
-  const wireNote = `Slap rule: fingers ${fieldWords} (B), thumb to the ${direction} (I): your palm pushes ${upWord}.`;
+  const wireNote = `Slap rule: fingers ${fieldWords} (B), thumb along the movement of positive charge (conventional current I, to the ${direction}): your palm pushes ${upWord}.`;
   const chargeNote =
     (particle === 'electron'
-      ? `Slap rule for a positive charge: fingers ${fieldWords}, thumb to the right, palm pushes ${isUp ? 'down' : 'up'}. The electron is negative, so the force is reversed: ${upWord}.`
-      : `Slap rule: fingers ${fieldWords}, thumb to the right (the proton's velocity): palm pushes ${upWord}.`) +
+      ? `Slap rule as if it were a positive charge: fingers ${fieldWords}, thumb along its movement (to the right), palm pushes ${isUp ? 'down' : 'up'}. The electron is negative, so the force is reversed: ${upWord}.`
+      : `Slap rule: fingers ${fieldWords}, thumb along the movement of positive charge (the proton's velocity, to the right): palm pushes ${upWord}.`) +
     ` The force is always at 90° to the velocity, so the charge curves round at constant speed (path radius ${fmt(charge.radius)} m${particle === 'proton' ? `: a proton is ${ELECTRON_TO_PROTON_MASS} times heavier than an electron, so it hardly curves` : ''}).`;
 
   return (
     <div>
+      <HandAligner problem={handProblem} />
       <SimulationCanvas
         label="A magnetic field region with a current-carrying wire or a moving charge"
         height={{ wide: 400, narrow: 340 }}

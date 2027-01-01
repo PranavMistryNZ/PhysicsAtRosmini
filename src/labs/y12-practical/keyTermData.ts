@@ -3,8 +3,8 @@ import type { TermGroup } from '../../components/content/KeyTerms';
 export const KEY_TERM_GROUPS: readonly TermGroup[] = [
   {
     title: 'Relationships and linearising',
-    to: 'nonlin/experiment',
-    linkText: 'Open Run the experiment →',
+    to: 'nonlin/investigate',
+    linkText: 'Open the investigation simulator →',
     terms: [
       { name: 'Independent variable', meaning: 'The variable you change on purpose. It goes on the x-axis.' },
       { name: 'Dependent variable', meaning: 'The variable you measure as a result of the change. It goes on the y-axis.' },
@@ -18,8 +18,8 @@ export const KEY_TERM_GROUPS: readonly TermGroup[] = [
   },
   {
     title: 'Analysing the data',
-    to: 'nonlin/range',
-    linkText: 'Open the range trap →',
+    to: 'nonlin/investigate',
+    linkText: 'Open the investigation simulator →',
     terms: [
       { name: 'Line of best fit', meaning: 'The straight line that passes as close as possible to all the plotted points, with about the same number on each side.' },
       { name: 'Gradient', meaning: 'On a straight-line graph, the change in y divided by the change in x. Only meaningful on a linearised graph.' },

@@ -9,7 +9,8 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas } from '../../../simulation/SimulationCanvas';
 import { fixed, sci } from '../../../simulation/format';
-import { JOULES_PER_MEV, MASS_UNITS, NUCLIDES, findNuclide, massText, nuclideName, summarise, type MassUnit, type Nuclide } from './nuclides';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
+import { JOULES_PER_MEV, MASS_UNITS, NUCLIDES, bindingWorking, findNuclide, massText, nuclideName, summarise, type MassUnit, type Nuclide } from './nuclides';
 import { SegmentedControl } from '../../../simulation/SegmentedControl';
 import { SimLegend } from '../../../simulation/SimLegend';
 
@@ -95,6 +96,7 @@ export const BindingEnergySim = () => {
           <br />
           <MathText>{`Mass defect $\\Delta m$ = ${massText(massDefect, massUnit, 5)}; separate nucleons ${massText(separateMass, massUnit, 5)}.`}</MathText>
         </Readout>
+        <WorkingSteps steps={bindingWorking(nuclide)} />
       </ControlBar>
     </div>
   );

@@ -1,4 +1,8 @@
+import type { WorkingStep } from '../../../simulation/WorkingSteps';
+import { texNumber } from '../../../simulation/texNumber';
 import { G0, TAU } from './mechCommon';
+
+export const MIN_FIT_POINTS = 3;
 
 export type PeriodMode = 'spring' | 'pend';
 export type Random = () => number;
@@ -59,4 +63,25 @@ export const gradientOf = (pts: readonly Reading[]) => {
   const sxx = pts.reduce((s, q) => s + q.x * q.x, 0);
 
   return sxy / sxx;
+};
+
+const f = (value: number) => texNumber(value, 3);
+
+/** Working from the best-fit gradient to k or g. Empty until there are enough readings to fit. */
+export const periodWorking = (pts: readonly Reading[], mode: PeriodMode): WorkingStep[] => {
+  if (pts.length < MIN_FIT_POINTS) return [];
+
+  const spring = mode === 'spring';
+  const gradient = gradientOf(pts);
+  const value = (4 * Math.PI * Math.PI) / gradient;
+  const [symbol, variable, gradientUnit, unit] = spring ? ['k', 'm', 's^{2}\\ \\text{kg}^{-1}', '\\text{N m}^{-1}'] : ['g', 'l', 's^{2}\\ \\text{m}^{-1}', '\\text{m s}^{-2}'];
+  const formula = spring ? 'T = 2\\pi\\sqrt{m/k}' : 'T = 2\\pi\\sqrt{l/g}';
+
+  return [
+    { title: 'Straight-line form', text: `Squaring $${formula}$ gives $T^{2} = \\dfrac{4\\pi^{2}}{${symbol}}\\,${variable}$, so a graph of $T^{2}$ against $${variable}$ is a straight line through the origin with gradient $\\dfrac{4\\pi^{2}}{${symbol}}$.` },
+    { title: 'Gradient', text: `The best-fit line through the origin has gradient $= ${f(gradient)}\\ ${gradientUnit}$, from ${pts.length} readings. Each $T$ is the time for 10 oscillations divided by 10.` },
+    { title: 'Rearrange', text: `$${symbol} = \\dfrac{4\\pi^{2}}{\\text{gradient}}$` },
+    { title: 'Substitute', text: `$${symbol} = \\dfrac{4\\pi^{2}}{${f(gradient)}} = ${f(value)}\\ ${unit}$` },
+    { title: 'Exam tip', text: `Do not give the gradient as the answer: ${symbol} is $4\\pi^{2}$ divided by the gradient. Check the line passes through the origin and the units are kg or m, not g or cm.` },
+  ];
 };

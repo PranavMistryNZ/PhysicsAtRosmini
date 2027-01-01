@@ -9,6 +9,8 @@ import { fmt } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
+import { TeachingToggle } from '../../../simulation/TeachingToggle';
+import { dimensionLine, examArrow, EXAM_INK, LABEL_GAP_PX, LABEL_TEXT_PX, STROKE_PX, TEACHING_TOGGLE_LABEL } from './mechanicsStyle';
 import { maxDistance, newPair, PLANK_LENGTH, PLANK_MASS, pivotAt, seesawNote, torquesOf, type Pair } from './seesawMaths';
 import { clamp } from './signed';
 
@@ -22,6 +24,7 @@ const MAX_TILT_NEWTONS = 40 * 9.8;
 type Geometry = { readonly pivotX: number; readonly scale: number; readonly kidX: number; readonly kidY: number };
 
 export const SeesawLab = () => {
+  const [isTeaching, setIsTeaching] = useState(true);
   const [isHard, setIsHard] = useState(false);
   const [pair, setPair] = useState<Pair>(() => newPair(false));
   const [distance, setDistance] = useState(0.5);
@@ -61,50 +64,67 @@ export const SeesawLab = () => {
     const pivot = pivotAt(isHard);
     const px = SIDE_MARGIN + pivot * scale;
     const py = height - 70;
-    context.fillStyle = palette.grid;
-    context.strokeStyle = palette.axis;
-    context.lineWidth = 1.5;
-    context.beginPath();
-    context.moveTo(px, py);
-    context.lineTo(px - 22, py + 44);
-    context.lineTo(px + 22, py + 44);
-    context.closePath();
-    context.fill();
-    context.stroke();
-    line(context, 10, py + 44, width - 10, py + 44, palette.axis, 1);
+    if (isTeaching) {
+      context.fillStyle = palette.grid;
+      context.strokeStyle = palette.axis;
+      context.lineWidth = 1.5;
+      context.beginPath();
+      context.moveTo(px, py);
+      context.lineTo(px - 22, py + 44);
+      context.lineTo(px + 22, py + 44);
+      context.closePath();
+      context.fill();
+      context.stroke();
+      line(context, 10, py + 44, width - 10, py + 44, palette.axis, 1);
+    } else {
+      line(context, px, py, px, py + 44, EXAM_INK, STROKE_PX);
+    }
 
     context.save();
     context.translate(px, py);
     context.rotate(tilt.current);
     context.fillStyle = palette.background;
     context.strokeStyle = palette.ink;
-    context.lineWidth = 2;
+    context.lineWidth = isTeaching ? 2 : STROKE_PX;
     context.fillRect(-pivot * scale, -8, PLANK_LENGTH * scale, 8);
     context.strokeRect(-pivot * scale, -8, PLANK_LENGTH * scale, 8);
-    for (let m = -Math.floor(pivot * 2) / 2; m <= PLANK_LENGTH - pivot; m += 0.5) line(context, m * scale, 0, m * scale, 5, palette.axis, 1);
+    if (isTeaching) for (let m = -Math.floor(pivot * 2) / 2; m <= PLANK_LENGTH - pivot; m += 0.5) line(context, m * scale, 0, m * scale, 5, palette.axis, 1);
     const child = (at: number, mass: number, color: string, label: string) => {
       const x = at * scale;
       const r = 14 + mass / 4;
-      context.fillStyle = color;
       context.beginPath();
-      context.arc(x, -14 - r * 1.6, r * 0.55, 0, Math.PI * 2);
-      context.fill();
-      context.beginPath();
-      context.roundRect(x - r * 0.6, -12 - r * 1.05, r * 1.2, r * 1.05, 4);
-      context.fill();
+      if (isTeaching) {
+        context.fillStyle = color;
+        context.arc(x, -14 - r * 1.6, r * 0.55, 0, Math.PI * 2);
+        context.fill();
+        context.beginPath();
+        context.roundRect(x - r * 0.6, -12 - r * 1.05, r * 1.2, r * 1.05, 4);
+        context.fill();
+        drawRichText(context, label, x, 22, palette.muted, 10, 'center');
+      } else {
+        context.strokeStyle = EXAM_INK;
+        context.lineWidth = STROKE_PX;
+        context.rect(x - r * 0.6, -12 - r * 1.05, r * 1.2, r * 1.05);
+        context.stroke();
+        dimensionLine(context, Math.min(0, x), Math.max(0, x), 28, label);
+      }
       drawRichText(context, `${mass} kg`, x, -22 - r * 2.3, palette.ink, 12, 'center');
-      drawRichText(context, label, x, 22, palette.muted, 10, 'center');
     };
     child(-pair.d1, pair.m1, palette.blue, `${pair.d1.toFixed(1)} m`);
     child(distance, pair.m2, palette.red, `${distance.toFixed(2)} m`);
     if (isHard) {
       const centre = (PLANK_LENGTH / 2 - pivot) * scale;
-      arrow(context, centre, 0, centre, 30, palette.pink, 2, 7);
-      drawRichText(context, `plank ${PLANK_MASS} kg`, centre + 6, 40, palette.pink, 10);
+      if (isTeaching) {
+        arrow(context, centre, 0, centre, 30, palette.pink, 2, 7);
+        drawRichText(context, `plank ${PLANK_MASS} kg`, centre + 6, 40, palette.pink, 10);
+      } else {
+        examArrow(context, centre, 0, centre, 30);
+        drawRichText(context, 'F_plank', centre + LABEL_GAP_PX, 24, EXAM_INK, LABEL_TEXT_PX);
+      }
     }
     context.restore();
     geometry.current = { pivotX: px, scale, kidX: px + distance * scale * Math.cos(tilt.current), kidY: py + distance * scale * Math.sin(tilt.current) - 30 };
-    drawRichText(context, torques.isBalanced ? 'BALANCED ✓' : 'DRAG THE RIGHT-HAND CHILD', 12, 20, torques.isBalanced ? palette.green : palette.muted, 10);
+    if (isTeaching) drawRichText(context, torques.isBalanced ? 'BALANCED ✓' : 'DRAG THE RIGHT-HAND CHILD', 12, 20, torques.isBalanced ? palette.green : palette.muted, 10);
   };
 
   const pointer = (event: PointerEvent<HTMLCanvasElement>) => {
@@ -147,6 +167,7 @@ export const SeesawLab = () => {
         onPointerCancel={() => (isDragging.current = false)}
       />
       <ControlBar>
+        <TeachingToggle label={TEACHING_TOGGLE_LABEL} isOn={isTeaching} onChange={setIsTeaching} />
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
             <span id={labelId}>Right-hand child's distance from pivot</span>

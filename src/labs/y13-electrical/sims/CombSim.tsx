@@ -5,9 +5,10 @@ import { eng, nice } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
-import { GREEN, ROSE, WIRE } from './circuitDrawing';
-import { combineCapacitors, type Arrangement } from './combineMaths';
-import { Lines } from './Lines';
+import { GREEN, ROSE, WIRE } from '../../../simulation/circuitDrawing';
+import { WorkingSteps } from '../../../simulation/WorkingSteps';
+import { combineCapacitors, combineWorking, type Arrangement } from './combineMaths';
+import { Lines } from '../../../components/content/Lines';
 
 const CYAN = '#78d9f7';
 const COLORS = [ROSE, CYAN, GREEN];
@@ -131,6 +132,7 @@ export const CombSim = () => {
             ]}
           />
         </Readout>
+        <WorkingSteps steps={combineWorking(mode, volts, c1, c2, c3)} />
       </ControlBar>
     </div>
   );

@@ -18,6 +18,7 @@ export const routes: RouteObject[] = [
           { index: true, lazy: () => import('../pages/HomePage') },
           { path: 'progress', lazy: () => import('../pages/ProgressPage') },
           { path: 'teacher', lazy: () => import('../pages/TeacherPage') },
+          { path: 'calculator', lazy: () => import('../pages/CalculatorPage') },
           { path: ':year/:lab/:topic?/:view?', loader: labLoader, lazy: () => import('./LabRoute') },
           { path: '*', Component: NotFound },
         ],

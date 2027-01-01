@@ -11,4 +11,4 @@ export const WavesScope = () => (
   </div>
 );
 
-export const WavesWeakSpots = () => <WeakSpots storageKey={SCOPE_KEY} groups={scopeGroups} checklistId={CHECKLIST_ID} examLinkText="0.6 Exam set →" />;
+export const WavesWeakSpots = () => <WeakSpots storageKey={SCOPE_KEY} groups={scopeGroups} checklistId={CHECKLIST_ID} examLinkText="0.7 Exam set →" />;

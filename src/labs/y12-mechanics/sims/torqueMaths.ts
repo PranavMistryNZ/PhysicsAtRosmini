@@ -19,7 +19,27 @@ export const supportForces = (plankMass: number, supportB: number, cargoMass: nu
   return { plankWeight, cargoWeight, clockwise, forceB, forceA, totalWeight: plankWeight + cargoWeight, tips: forceA < TIPPING_BELOW };
 };
 
-export const isForceShown = (force: number) => force > MIN_FORCE_SHOWN;
+/** A uniform plank rests on a bench edge (the pivot) and sticks out by `overhang` m; the load sits `loadAt` m beyond the edge. Needs overhang < plankLength / 2 so the plank's centre is over the bench. */
+export const overhangTorques = (plankMass: number, plankLength: number, overhang: number, loadMass: number, loadAt: number) => {
+  const plankWeight = plankMass * GRAVITY;
+  const loadWeight = loadMass * GRAVITY;
+  const centreArm = plankLength / 2 - overhang;
+  const anticlockwise = plankWeight * centreArm;
+  const clockwise = loadWeight * loadAt;
+
+  return { plankWeight, loadWeight, centreArm, anticlockwise, clockwise, tippingDistance: (plankMass * centreArm) / loadMass, tips: clockwise > anticlockwise };
+};
+
+export type OverhangTorques = ReturnType<typeof overhangTorques>;
+
+/** TeX lines (in `$...$`) for the exam working: both torques about the edge, then the tipping distance. */
+export const overhangWorking = ({ plankWeight, loadWeight, centreArm, clockwise, anticlockwise, tippingDistance }: OverhangTorques, loadAt: number) => [
+  `Clockwise torque $= F d = ${fmt(loadWeight)} \\times ${fmt(loadAt)} = ${fmt(clockwise)}$ N m`,
+  `Anticlockwise torque $= F x_{\\text{cm}} = ${fmt(plankWeight)} \\times ${fmt(centreArm)} = ${fmt(anticlockwise)}$ N m`,
+  `$d_{\\max} = \\dfrac{M g\\, x_{\\text{cm}}}{m g} = \\dfrac{${fmt(plankWeight)} \\times ${fmt(centreArm)}}{${fmt(loadWeight)}} = ${fmt(tippingDistance)}$ m`,
+];
+
+export const isForceShown =(force: number) => force > MIN_FORCE_SHOWN;
 
 export type Supports = ReturnType<typeof supportForces>;
 

@@ -2,7 +2,7 @@ import { palette } from '../../../simulation/palette';
 import { drawRichText, type TextAlign, type TextBase } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX } from '../../../simulation/SimulationCanvas';
 
-export const G0 = 9.8;
+export const G0 = 9.81;
 export const PANEL_BORDER = '#26324d';
 export const BAR_BACK = '#141c30';
 export const BAR_BORDER = '#33405e';
@@ -37,7 +37,7 @@ export const bar = (context: CanvasRenderingContext2D, x: number, y: number, wid
   if (value) plain(context, value, x + width / 2, y - 6, palette.muted, 10, 'center');
 };
 
-export const circle = (context: CanvasRenderingContext2D, x: number, y: number, radius: number, color: string) => {
+export const circle = (context: CanvasRenderingContext2D, x: number, y: number, radius: number, color: string | CanvasGradient) => {
   context.fillStyle = color;
   context.beginPath();
   context.arc(x, y, radius, 0, TAU);

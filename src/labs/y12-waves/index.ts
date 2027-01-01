@@ -12,6 +12,8 @@ const Formulas = lazy(() => import('./views/map/formulas.mdx'));
 const Terms = lazy(() => import('./views/map/terms.mdx'));
 const Rearrange = lazy(() => import('./views/map/rearrange.mdx'));
 const Challenge = lazy(() => import('./views/map/challenge.mdx'));
+const Explain = lazy(() => import('./views/map/explain.mdx'));
+const Exam = lazy(() => import('./views/map/exam.mdx'));
 
 const WaveIntro = lazy(() => import('./views/wave/intro.mdx'));
 const WaveMachine = lazy(() => import('./views/wave/machine.mdx'));
@@ -31,6 +33,7 @@ const MirrorProblems = lazy(() => import('./views/mirror/problems.mdx'));
 const RefrIntro = lazy(() => import('./views/refr/intro.mdx'));
 const RefrSnell = lazy(() => import('./views/refr/snell.mdx'));
 const RefrLens = lazy(() => import('./views/refr/lens.mdx'));
+const RefrDraw = lazy(() => import('./views/refr/draw.mdx'));
 const RefrDispersion = lazy(() => import('./views/refr/dispersion.mdx'));
 const RefrCheck = lazy(() => import('./views/refr/check.mdx'));
 const RefrProblems = lazy(() => import('./views/refr/problems.mdx'));
@@ -47,11 +50,13 @@ const definition: LabDefinition = {
       views: [
         { id: 'summary', title: 'Summary', Content: Summary },
         { id: 'scope', title: 'Course map', Content: Scope },
-        { id: 'skills', title: 'Exam skills', Content: Skills },
         { id: 'formulas', title: 'Formula sheet', Content: Formulas },
         { id: 'terms', title: 'Key terms', Content: Terms },
         { id: 'rearrange', title: 'Rearranging formulae', Content: Rearrange },
+        { id: 'skills', title: 'Exam skills', Content: Skills },
         { id: 'challenge', title: 'Mixed challenge', Content: Challenge },
+        { id: 'explain', title: 'Answer practice', Content: Explain },
+        { id: 'exam', title: 'Exam set', Content: Exam },
       ],
     },
     {
@@ -92,6 +97,7 @@ const definition: LabDefinition = {
         { id: 'intro', title: 'Foundations', Content: RefrIntro },
         { id: 'snell', title: "Snell's law lab", Content: RefrSnell },
         { id: 'lens', title: 'Lens lab', Content: RefrLens },
+        { id: 'draw', title: 'Draw the rays', Content: RefrDraw },
         { id: 'dispersion', title: 'Dispersion prism lab', Content: RefrDispersion },
         { id: 'check', title: 'Quick check', Content: RefrCheck },
         { id: 'problems', title: 'Problems', Content: RefrProblems },

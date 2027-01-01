@@ -1,4 +1,6 @@
 import type { Point } from '../../../simulation/drawing';
+import { texNumber } from '../../../simulation/texNumber';
+import type { WorkingStep } from '../../../simulation/WorkingSteps';
 import { ELEMENTARY_CHARGE, LIGHT_SPEED, NANOMETRES_PER_METRE, PLANCK } from './constants';
 
 export type Metal = { readonly name: string; readonly workFunction: number; readonly color: string };
@@ -48,6 +50,55 @@ export const frequencyOfWavelengthNm = (nm: number) => LIGHT_SPEED / (nm / NANOM
 export const thresholdFrequency = (workFunction: number) => (workFunction * ELEMENTARY_CHARGE) / PLANCK;
 
 export const thresholdWavelengthNm = (workFunction: number) => wavelengthNm(thresholdFrequency(workFunction));
+
+/** Exam working for the current metal and light frequency, from the same functions the readout uses. Stops at the comparison when no electrons are emitted. */
+export const photoelectricWorking = (frequency: number, workFunction: number): readonly WorkingStep[] => {
+  const photonJoules = PLANCK * frequency;
+  const photon = photonEnergy(frequency);
+  const workFunctionJoules = workFunction * ELEMENTARY_CHARGE;
+  const threshold = thresholdFrequency(workFunction);
+  const kinetic = maxKineticEnergy(frequency, workFunction);
+  const photonJoulesTex = texNumber(photonJoules, 3);
+  const photonTex = texNumber(photon, 3);
+  const workFunctionTex = texNumber(workFunction);
+  const chargeTex = texNumber(ELEMENTARY_CHARGE);
+
+  const photonStep = {
+    title: 'Photon energy',
+    text: `$E = hf = ${texNumber(PLANCK)} \\times ${texNumber(frequency)} = ${photonJoulesTex}\\,\\mathrm{J}$. Divide by $e$ to convert: $\\frac{${photonJoulesTex}}{${chargeTex}} = ${photonTex}\\,\\mathrm{eV}$.`,
+  };
+  const thresholdStep = {
+    title: 'Work function and threshold',
+    text: `$\\phi = ${workFunctionTex}\\,\\mathrm{eV} = ${texNumber(workFunctionJoules, 3)}\\,\\mathrm{J}$, so $f_{0} = \\frac{\\phi}{h} = ${texNumber(threshold, 3)}\\,\\mathrm{Hz}$ (that is $\\lambda_{0} = ${texNumber(thresholdWavelengthNm(workFunction), 3)}\\,\\mathrm{nm}$).`,
+  };
+  const compareTitle = 'Compare hf with the work function';
+
+  if (kinetic <= 0) {
+    const belowText = `$hf = ${photonTex}\\,\\mathrm{eV}$ is less than $\\phi = ${workFunctionTex}\\,\\mathrm{eV}$ (so $f < f_{0}$). One photon gives all its energy to one electron, and it is too little to escape, so **no electrons are emitted**, whatever the brightness. Stop here: there is no $E_{k(\\text{max})}$ or stopping voltage to find.`;
+
+    return [photonStep, thresholdStep, { title: compareTitle, text: belowText }];
+  }
+
+  const kineticTex = texNumber(kinetic, 3);
+
+  return [
+    photonStep,
+    thresholdStep,
+    { title: compareTitle, text: `$hf = ${photonTex}\\,\\mathrm{eV}$ is greater than $\\phi = ${workFunctionTex}\\,\\mathrm{eV}$ (so $f > f_{0}$), so electrons are emitted.` },
+    {
+      title: 'Maximum kinetic energy',
+      text: `$E_{k(\\text{max})} = hf - \\phi = ${photonTex} - ${workFunctionTex} = ${kineticTex}\\,\\mathrm{eV}$, and $${kineticTex} \\times ${chargeTex} = ${texNumber(kinetic * ELEMENTARY_CHARGE, 3)}\\,\\mathrm{J}$.`,
+    },
+    {
+      title: 'Stopping voltage',
+      text: `$eV_{s} = E_{k(\\text{max})}$, so $V_{s} = \\frac{E_{k(\\text{max})}}{e} = ${kineticTex}\\,\\mathrm{V}$ (the same number as the energy in eV).`,
+    },
+    {
+      title: 'Sense check',
+      text: 'Brightness changes the number of photons, so the number of electrons and the current. It does not change $E_{k(\\text{max})}$ or $V_{s}$. Trap: $E_{k(\\text{max})}$ is the largest value, not what every electron has.',
+    },
+  ];
+};
 
 /** The collector voltage that stops every electron, rounded up to a step of the voltage slider. */
 export const stoppingVoltage = (kinetic: number) => -Math.ceil(kinetic / VOLTAGE_STEP) * VOLTAGE_STEP;

@@ -107,7 +107,7 @@ describe('classCsv', () => {
   const header = [
     'Student',
     'Sent',
-    ...['Y13 Wave Systems', 'Y13 Mechanical Systems', 'Y13 Modern Physics', 'Y13 Electrical Systems', 'Y12 Waves', 'Y12 Mechanics', 'Y12 Atomic & Nuclear Physics', 'Y12 Electricity & Electromagnetism', 'Y12 Practical Investigation'].flatMap(
+    ...['Y13 Wave Systems', 'Y13 Mechanical Systems', 'Y13 Modern Physics', 'Y13 Electrical Systems', 'Y12 Waves', 'Y12 Mechanics', 'Y12 Atomic & Nuclear Physics', 'Y12 Electricity & Electromagnetism', 'Y12 Practical Investigation', 'SCH Scholarship Physics'].flatMap(
       (title) => ['confident', 'getting there', 'not yet', 'statements', 'last exam set', 'weakest'].map((column) => `${title} ${column}`),
     ),
   ];

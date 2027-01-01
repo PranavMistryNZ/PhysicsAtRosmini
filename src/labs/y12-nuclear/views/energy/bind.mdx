@@ -1,4 +1,9 @@
+import { PracticeQuiz } from '../../../../components/content/PracticeQuiz';
+import { SpotMistake } from '../../../../components/content/SpotMistake';
 import { BindingEnergyLab } from '../../BindingEnergyLab';
+import { CalculatorKeys, EstimateFirst, PowerLadder } from '../../PowerOfTenTools';
+import { MASS_ENERGY_SLIPS, POWER_QUIZ_SIZE, createPowerQuestions } from '../../powersOfTen';
+import { SPOT_POWERS_KEY, bestScoreKey } from '../../storage';
 import { TopicFooter } from '../../TopicFooter';
 
 ## Phase 3.4 · Binding energy lab
@@ -11,12 +16,49 @@ Light nuclei release energy when they fuse, and heavy nuclei release energy when
 
 $$E = \Delta m\,c^{2}$$
 
-- Binding energy per nucleon is the energy needed to split a nucleus, shared over its nucleons.
+- The energy released in a reaction comes from the mass lost: the products have less total mass than the reactants. It is shown in J, from $E = \Delta m c^{2}$ with $\Delta m$ in kg.
+- Extra, beyond the standard: binding energy per nucleon (MeV on the graph) is the energy needed to split a nucleus, shared over its nucleons.
 - A reaction releases energy when the products are more tightly bound than the reactants.
-- The masses for the reaction energies come from the sciPAD worked examples.
 
 Fusion needs very high temperatures to overcome the repulsion between nuclei, so it is hard to control.
 
 </ContentCard>
+
+### Big and small numbers
+
+The mass lost and the energy are tiny numbers with big negative powers, so keep track of the exponents. Work in kg and J, with $c^{2} = 9.00 \times 10^{16}\,\mathrm{m^{2}\,s^{-2}}$.
+
+#### Estimate first
+
+Pick the power of ten before you use the calculator, then check the answer against it.
+
+<EstimateFirst />
+
+#### Power-of-ten ladder
+
+Move the decimal point and watch the power change. The value never changes.
+
+<PowerLadder />
+
+#### Calculator keys
+
+These are the key presses for $E = 3.135 \times 10^{-29} \times 9.00 \times 10^{16}$.
+
+<CalculatorKeys />
+
+- Use the ×10ˣ or EXP key, not `× 10 ^`, because `1 ÷ 2 × 10 ^ 3` gives 500, not $5 \times 10^{-4}$.
+- Use the (−) key for a negative power, not the subtract key.
+
+#### Power drill
+
+Six questions on the power of ten of the answer.
+
+<PracticeQuiz storageKey={bestScoreKey('powers')} size={POWER_QUIZ_SIZE} createQuestions={() => createPowerQuestions(Math.random)} />
+
+#### Spot the mistake
+
+Each working has one wrong line. Click it.
+
+<SpotMistake storageKey={SPOT_POWERS_KEY} questions={MASS_ENERGY_SLIPS} />
 
 <TopicFooter topic="energy" view="bind" />

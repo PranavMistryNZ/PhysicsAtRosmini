@@ -1,7 +1,7 @@
-import { isRecord } from '../../progress/guards';
+import { parseBuilderBest, parseExamHistory } from '../../components/content/examPractice';
 import { NO_RATINGS, parseRatings, summarizeRatings } from '../../progress/ratings';
 import { readValue } from '../../progress/storage';
-import type { ExamRecord, LabSnapshot } from '../../progress/summary';
+import type { LabSnapshot } from '../../progress/summary';
 import { scopeGroups } from './scope';
 
 /** The keys this lab saves. They match the ownsKey rule of the catalog. */
@@ -10,27 +10,6 @@ export const EXAM_LAST_KEY = 'emag-exam-last';
 export const EXAM_HISTORY_KEY = 'emag-exam-hist';
 export const CEO_KEY = 'emag-ceo';
 export const SPOT_KEY = 'emag-spot';
-
-const isText = (value: unknown): value is string => typeof value === 'string';
-const isGrade = (value: unknown): value is string | number => isText(value) || typeof value === 'number';
-
-/** Keeps each well-formed exam record and ignores the rest. */
-export const parseExamHistory = (saved: unknown): ExamRecord[] => {
-  if (!Array.isArray(saved)) return [];
-
-  return saved.flatMap((entry: unknown) => {
-    if (!isRecord(entry) || !isText(entry.d) || !Array.isArray(entry.q) || !Array.isArray(entry.g)) return [];
-
-    return [{ d: entry.d, timed: entry.timed === true, q: entry.q.filter(isText), g: entry.g.filter(isGrade) }];
-  });
-};
-
-/** Question number to the best mark count. */
-export const parseBuilderBest = (saved: unknown): Record<string, number> => {
-  if (!isRecord(saved)) return {};
-
-  return Object.fromEntries(Object.entries(saved).filter((entry): entry is [string, number] => typeof entry[1] === 'number'));
-};
 
 /** The same fields and values as SiteLab.snapshot() in the old site. */
 export const snapshot = (): LabSnapshot => {

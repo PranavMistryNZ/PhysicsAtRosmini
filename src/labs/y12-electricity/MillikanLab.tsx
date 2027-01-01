@@ -11,13 +11,12 @@ import { drawRichText } from '../../simulation/richText';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { texNumber } from '../../simulation/texNumber';
 import { ELECTRON_CHARGE_C } from './plates';
-import { MAX_DROP_GAP_MM, MAX_DROP_MASS, MAX_DROP_VOLTS, MAX_ELECTRONS, MIN_DROP_GAP_MM, MIN_DROP_MASS, MIN_ELECTRONS, dropReadings, nextDropHeight } from './millikan';
+import { DEFAULT_DROP_MASS, MAX_DROP_GAP_MM, MAX_DROP_MASS, MAX_DROP_VOLTS, MAX_ELECTRONS, MIN_DROP_GAP_MM, MIN_DROP_MASS, MIN_ELECTRONS, dropReadings, nextDropHeight } from './millikan';
 
 const NARROW_PX = 640;
 const DEFAULT_VOLTS = 300;
 const DEFAULT_GAP_MM = 10;
 const DEFAULT_ELECTRONS = 5;
-const DEFAULT_MASS = 1.6;
 const PLATE_HIT_PX = 16;
 const DROP_HIT_PX = 22;
 const MIN_HEIGHT = 0.06;
@@ -32,7 +31,7 @@ export const MillikanLab = () => {
   const [volts, setVolts] = useState(DEFAULT_VOLTS);
   const [gapMm, setGapMm] = useState(DEFAULT_GAP_MM);
   const [electrons, setElectrons] = useState(DEFAULT_ELECTRONS);
-  const [massUnits, setMassUnits] = useState(DEFAULT_MASS);
+  const [massUnits, setMassUnits] = useState(DEFAULT_DROP_MASS);
   const [mystery, setMystery] = useState<Mystery>('off');
   const [, setTick] = useState(0);
   const dropHeight = useRef(0.5);

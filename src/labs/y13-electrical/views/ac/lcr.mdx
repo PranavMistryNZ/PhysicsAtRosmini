@@ -1,5 +1,6 @@
 import { LcrSim } from '../../sims/LcrSim';
 import { LcrAddSim } from '../../sims/LcrAddSim';
+import { AcCircuitSim } from '../../sims/AcCircuitSim';
 
 <SectionIdentity number="4.4" title="LCR resonance">Tune a series LCR circuit and watch the phasor diagram and resonance curve.</SectionIdentity>
 
@@ -18,6 +19,12 @@ One circuit, three views · the sliders below work in all of them
 Step through how the three voltages add to give the supply voltage. Choose <strong>Impedance diagram</strong> from the drop-down menu to see the impedance diagram, which has exactly the same shape, because every voltage is $\mathrm{I}$ times its resistance or reactance. The values come from the sliders above.
 
 <LcrAddSim />
+
+### Exam circuit solver
+
+Choose RL, RC or LCR and set the supply, frequency and components. The circuit is drawn as on an exam paper, with the voltage phasors beside it drawn to scale: $V_{R}$ along the current, $V_{L}$ up, $V_{C}$ down and $V_{S}$ the resultant. Open the working to see the answer set out the way a marker wants it.
+
+<AcCircuitSim />
 
 ### Look for these ideas
 

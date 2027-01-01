@@ -11,6 +11,13 @@ describe('MathText', () => {
     expect(container).toHaveTextContent('here');
   });
 
+  it('renders $$...$$ as display maths with no stray dollar signs', () => {
+    const { container } = render(<p><MathText>{'$$x = 1$$'}</MathText></p>);
+
+    expect(container.querySelector('.katex-display')).not.toBeNull();
+    expect(container.textContent).not.toContain('$');
+  });
+
   it('makes **bold** text strong, with maths inside it', () => {
     const { container } = render(<p><MathText>{'a **bold $x$ word** b'}</MathText></p>);
 

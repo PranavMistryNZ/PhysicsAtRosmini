@@ -54,6 +54,8 @@ export const KEY_TERM_GROUPS: readonly TermGroup[] = [
       {"name":"Electromagnetic radiation","meaning":"Transverse waves of energy that need no medium and travel at the speed of light. Radio, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays are all electromagnetic."},
       {"name":"Speed of light (c)","meaning":"About $3.0\\times10^{8}\\,\\mathrm{m\\,s^{-1}}$ in a vacuum or air. Light slows down in a denser medium."},
       {"name":"Principal axis","meaning":"The straight line through the centre of a lens or mirror, usually drawn horizontally."},
+      {"name":"Pole","meaning":"The centre of a curved mirror, where the principal axis meets it. A ray that hits the pole reflects at the same angle on the other side of the axis."},
+      {"name":"Optical centre","meaning":"The centre of a lens, where the principal axis passes through it. A ray through the optical centre goes straight on without bending."},
       {"name":"Focal point","meaning":"The point on the principal axis where parallel rays meet (converge) after reflecting from a concave mirror or refracting through a converging lens."},
       {"name":"Focal length (f)","meaning":"The distance from the centre of a lens or mirror to its focal point."},
       {"name":"Centre of curvature","meaning":"The centre of the sphere that the curved surface of a mirror or lens forms part of. It lies at a distance of 2f."},

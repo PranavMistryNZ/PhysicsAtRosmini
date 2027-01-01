@@ -1,17 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import definition from './index';
+import { ELECTRIC_LINE_QUESTIONS, MAGNETIC_LINE_QUESTIONS } from './fieldLineQuestions';
+import { METER_QUESTIONS } from './meterQuestions';
 import { QUESTION_POOL } from './quizData';
+import { RULE_QUESTIONS } from './ruleQuestions';
 import { SCOPE_TOPICS } from './scope';
 import { RATINGS_KEY, REARRANGED_KEY, bestScoreKey, snapshot } from './storage';
 
 describe('Y12 Electricity lab definition', () => {
-  it('keeps the topic and view ids of the old lab in order', () => {
+  it('keeps the topic and view ids of the old lab, with the exam tabs last on the course map', () => {
     const ids = definition.topics.map((topic) => [topic.id, topic.views.map((view) => view.id)]);
 
     expect(ids).toEqual([
-      ['map', ['summary', 'scope', 'skills', 'formulas', 'terms', 'rearrange', 'challenge']],
+      ['map', ['summary', 'scope', 'formulas', 'terms', 'rearrange', 'skills', 'challenge', 'explain', 'exam']],
       ['field', ['intro', 'lines', 'plates', 'millikan', 'check', 'problems']],
-      ['dc', ['intro', 'circuit', 'vi', 'divider', 'clinic', 'check', 'problems']],
+      ['dc', ['intro', 'meters', 'rules', 'circuit', 'vi', 'divider', 'clinic', 'check', 'problems']],
       ['mag', ['intro', 'fields', 'force', 'check', 'problems']],
       ['induct', ['intro', 'rails', 'loop', 'check', 'problems']],
     ]);
@@ -25,11 +28,24 @@ describe('Y12 Electricity lab definition', () => {
   });
 });
 
+const ALL_QUESTION_LISTS = [...Object.values(QUESTION_POOL), ELECTRIC_LINE_QUESTIONS, MAGNETIC_LINE_QUESTIONS, METER_QUESTIONS, RULE_QUESTIONS];
+
 describe('quiz questions', () => {
   it('point their answer at an option that exists', () => {
-    for (const questions of Object.values(QUESTION_POOL)) {
+    for (const questions of ALL_QUESTION_LISTS) {
       for (const { id, options, answerIndex } of questions) {
         expect(options[answerIndex], id).toBeDefined();
+      }
+    }
+  });
+
+  it('write their maths as $...$, the only form the quiz renders', () => {
+    for (const questions of ALL_QUESTION_LISTS) {
+      for (const { id, prompt, options, explanation } of questions) {
+        for (const text of [prompt, ...options, explanation]) {
+          expect(text, id).not.toMatch(/\\[()[\]]/);
+          expect(text.split('$').length % 2, id).toBe(1);
+        }
       }
     }
   });

@@ -2,6 +2,7 @@ import Typography from '@mui/material/Typography';
 import { useRef, useState } from 'react';
 import { MathText } from '../../components/content/MathText';
 import { ControlBar, Readout, SelectControl, SliderControl } from '../../simulation/controls';
+import { WIRE, resistorV } from '../../simulation/circuitDrawing';
 import { arrow, clear, line, type Point } from '../../simulation/drawing';
 import { fmt } from '../../simulation/format';
 import { palette } from '../../simulation/palette';
@@ -65,17 +66,15 @@ export const SlidingRodLab = () => {
     fieldSymbols(context, fieldLeft, 8, fieldRight, height - 8, isFieldIntoPage, Math.max(34, width / 24));
     drawRichText(context, `B = ${fieldT.toFixed(2)} T ${isFieldIntoPage ? '⊗ into the page' : '⊙ out of the page'}`, fieldRight - 6, height - 14, palette.ink, 12, 'right');
 
-    line(context, resistorX, top, railEnd, top, palette.muted, 4);
-    line(context, resistorX, bottom, railEnd, bottom, palette.muted, 4);
-    line(context, resistorX, top, resistorX, bottom, palette.muted, 4);
+    line(context, resistorX, top, railEnd, top, WIRE, 4);
+    line(context, resistorX, bottom, railEnd, bottom, WIRE, 4);
+    line(context, resistorX, top, resistorX, bottom, WIRE, 4);
     context.fillStyle = palette.orange;
     context.globalAlpha = 0.15 + Math.min(0.6, power * 0.6);
-    context.fillRect(resistorX - 10, middleY - 30, 20, 60);
+    context.fillRect(resistorX - 8, middleY - 30, 16, 60);
     context.globalAlpha = 1;
-    context.strokeStyle = palette.orange;
-    context.lineWidth = 2;
-    context.strokeRect(resistorX - 10, middleY - 30, 20, 60);
-    drawRichText(context, 'R', resistorX + 16, middleY + 4, palette.orange, 13);
+    resistorV(context, resistorX, middleY - 30, 60, '', palette.ink);
+    drawRichText(context, 'R', resistorX + 16, middleY + 4, palette.ink, 13);
 
     // Conventional current runs round the loop: up or down the rod, back through the resistor.
     const loop: Point[] = [
@@ -85,10 +84,10 @@ export const SlidingRodLab = () => {
       [resistorX, bottom],
       [rodX, bottom],
     ];
-    flowDots(context, isUp ? loop : loop.toReversed(), seconds.current * DOT_SPEED * Math.min(amps, MAX_DOT_AMPS) + 10, palette.cyan, DOT_GAP_PX);
+    flowDots(context, isUp ? loop : loop.toReversed(), seconds.current * DOT_SPEED * Math.min(amps, MAX_DOT_AMPS) + 10, palette.orange, DOT_GAP_PX);
     if (amps > 0) {
-      arrow(context, rodX - 18, middleY + (isUp ? 14 : -14), rodX - 18, middleY + (isUp ? -14 : 14), palette.cyan, 2.5, 8);
-      drawRichText(context, 'I', rodX - 32, middleY + 4, palette.cyan, 12);
+      arrow(context, rodX - 18, middleY + (isUp ? 14 : -14), rodX - 18, middleY + (isUp ? -14 : 14), palette.orange, 2.5, 8);
+      drawRichText(context, 'I', rodX - 32, middleY + 4, palette.orange, 12);
     }
 
     context.lineCap = 'round';
@@ -99,11 +98,11 @@ export const SlidingRodLab = () => {
     if (speed <= 0) return;
 
     const pushSign = isPushedRight ? 1 : -1;
-    arrow(context, rodX, top - 26, rodX + pushSign * 50, top - 26, palette.green, 3, 9);
-    drawRichText(context, `v = ${speed.toFixed(1)} m s⁻¹`, rodX + pushSign * 25, top - 34, palette.green, 12, 'center');
+    arrow(context, rodX, top - 26, rodX + pushSign * 50, top - 26, palette.yellow, 3, 9);
+    drawRichText(context, `v = ${speed.toFixed(1)} m s⁻¹`, rodX + pushSign * 25, top - 34, palette.yellow, 12, 'center');
     const pushLength = Math.min(width * 0.18, Math.max(24, 24 + force * 120));
-    arrow(context, rodX, middleY + 44, rodX + pushSign * pushLength, middleY + 44, palette.green, 3.5, 10);
-    drawRichText(context, 'push', rodX + pushSign * (pushLength + 6), middleY + 48, palette.green, 12, isPushedRight ? 'left' : 'right');
+    arrow(context, rodX, middleY + 44, rodX + pushSign * pushLength, middleY + 44, palette.red, 3.5, 10);
+    drawRichText(context, 'push', rodX + pushSign * (pushLength + 6), middleY + 48, palette.red, 12, isPushedRight ? 'left' : 'right');
     if (force <= 0) return;
 
     arrow(context, rodX, middleY - 44, rodX - pushSign * pushLength, middleY - 44, palette.red, 3.5, 10);

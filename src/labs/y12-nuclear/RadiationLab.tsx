@@ -8,20 +8,21 @@ import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import { useRef, useState } from 'react';
 import { ControlBar, Readout } from '../../simulation/controls';
 import { clear } from '../../simulation/drawing';
 import { palette } from '../../simulation/palette';
 import { drawRichText } from '../../simulation/richText';
+import { SegmentedControl } from '../../simulation/SegmentedControl';
 import { SimulationCanvas, type CanvasFrame } from '../../simulation/SimulationCanvas';
 import { poisson } from '../../simulation/random';
 import {
   ABSORBER_NAMES,
   BACKGROUND_PER_MINUTE,
   MYSTERY_MIXES,
+  RADIATION_FACTS,
+  RADIATION_NAMES,
   STOPPED,
   correctedCount,
   expectedCountPerMinute,
@@ -44,6 +45,8 @@ const PARTICLES_PER_SECOND = 26;
 /** The counter shows each second's count scaled to a minute, as the old lab did. */
 const COUNTS_PER_SECOND_SCALE = 6;
 const SCATTER_STEP = 1;
+const SOURCES = [['a', 'Alpha source'], ['b', 'Beta source'], ['g', 'Gamma source'], ['x', 'Mystery source']] as const;
+const ABSORBERS = (Object.keys(ABSORBER_NAMES) as Absorber[]).map((choice) => [choice, ABSORBER_NAMES[choice]] as const);
 
 export const RadiationLab = () => {
   const [source, setSource] = useState<SourceChoice>('a');
@@ -188,8 +191,7 @@ export const RadiationLab = () => {
     setReadings((current) => recordReading(current, { label: readingLabel(absorber, hasField), count: shown }));
   };
 
-  const chooseSource = (next: SourceChoice | null) => {
-    if (!next) return;
+  const chooseSource = (next: SourceChoice) => {
     setSource(next);
     setReadings([]);
   };
@@ -197,19 +199,8 @@ export const RadiationLab = () => {
   return (
     <div>
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 1 }}>
-        <ToggleButtonGroup exclusive size="small" value={source} onChange={(_event, next: SourceChoice | null) => chooseSource(next)} aria-label="Source">
-          <ToggleButton value="a">Alpha source</ToggleButton>
-          <ToggleButton value="b">Beta source</ToggleButton>
-          <ToggleButton value="g">Gamma source</ToggleButton>
-          <ToggleButton value="x">Mystery source</ToggleButton>
-        </ToggleButtonGroup>
-        <ToggleButtonGroup exclusive size="small" value={absorber} onChange={(_event, next: Absorber | null) => next && setAbsorber(next)} aria-label="Absorber">
-          {(Object.keys(ABSORBER_NAMES) as Absorber[]).map((choice) => (
-            <ToggleButton key={choice} value={choice}>
-              {ABSORBER_NAMES[choice]}
-            </ToggleButton>
-          ))}
-        </ToggleButtonGroup>
+        <SegmentedControl label="Source" value={source} options={SOURCES} onChange={chooseSource} />
+        <SegmentedControl label="Absorber" value={absorber} options={ABSORBERS} onChange={setAbsorber} />
         <FormControlLabel control={<Checkbox checked={hasField} onChange={(event) => setHasField(event.target.checked)} />} label="Magnetic field into the page ⊗" />
       </Box>
       <SimulationCanvas
@@ -267,6 +258,29 @@ export const RadiationLab = () => {
         </Button>
       </Box>
       {isRevealed && <Alert severity="info">{revealText(mystery)}</Alert>}
+      <Typography component="h3" sx={{ fontSize: 17, fontWeight: 700, color: 'var(--topic)', mt: 2, mb: 1 }}>
+        What each radiation is
+      </Typography>
+      <Table size="small" aria-label="What each radiation is, its charge and its mass">
+        <TableHead>
+          <TableRow>
+            <TableCell>Radiation</TableCell>
+            <TableCell>What it is</TableCell>
+            <TableCell align="right">Charge</TableCell>
+            <TableCell align="right">Mass</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {(Object.keys(RADIATION_FACTS) as RadiationType[]).map((type) => (
+            <TableRow key={type}>
+              <TableCell>{RADIATION_NAMES[type]}</TableCell>
+              <TableCell>{RADIATION_FACTS[type].nature}</TableCell>
+              <TableCell align="right">{RADIATION_FACTS[type].charge}</TableCell>
+              <TableCell align="right">{RADIATION_FACTS[type].massText}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
     </div>
   );
 };

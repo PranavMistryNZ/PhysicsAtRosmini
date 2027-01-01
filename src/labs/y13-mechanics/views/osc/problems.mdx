@@ -69,3 +69,59 @@ A car's springs and shock absorbers make it bob up and down after it goes over a
 </ModelAnswer>
 
 </ExamQuestion>
+
+<ExamQuestion title="QUESTION FOUR" subject="Dart into a block on two springs">
+
+A <strong>0.020 kg</strong> dart is fired at <strong>15 m s⁻¹</strong> into a <strong>0.480 kg</strong> block resting on a frictionless horizontal surface. The dart sticks in the block. The block is held by two identical springs in parallel, each with $k$ = <strong>20 N m⁻¹</strong>. Take the direction of the dart's motion as positive, and start the clock as the dart hits.
+
+<strong>(a)</strong> Calculate the speed of the block and dart just after the collision. <Level>Achievement</Level>
+
+<strong>(b)</strong> Calculate the period and the angular frequency of the oscillation. <Level>Achievement</Level>
+
+<strong>(c)</strong> Show that the amplitude is about 6.7 cm. <Level>Merit</Level>
+
+<strong>(d)</strong> Calculate the displacement and velocity of the block <strong>0.10 s</strong> after the collision. State the sign of each and say in words what it means. <Level>Merit</Level>
+
+<strong>(e)</strong> A little air resistance is added. Explain what happens to the amplitude and to the period. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Four">
+
+<strong>(a)</strong> Momentum is conserved: $mu = (m+M)V$, so $V = \dfrac{0.020 \times 15}{0.500} = 0.60$ m s⁻¹.
+
+<strong>(b)</strong> Parallel springs add: $k = 20 + 20 = 40$ N m⁻¹. $T = 2\pi\sqrt{\dfrac{0.500}{40}} = 0.70$ s. $\omega = \dfrac{2\pi}{T} = \sqrt{\dfrac{40}{0.500}} = 8.9$ rad s⁻¹.
+
+<strong>(c)</strong> The kinetic energy just after the collision becomes elastic energy at the extreme: $\tfrac{1}{2}(m+M)V^{2} = \tfrac{1}{2}kA^{2}$. So $A = V\sqrt{\dfrac{m+M}{k}} = 0.60 \times \sqrt{\dfrac{0.500}{40}} = 0.067$ m (6.7 cm) ✓. Also $A = V/\omega = 0.60/8.94 = 0.067$ m.
+
+<strong>(d)</strong> The block starts at equilibrium moving in the positive direction, so $y = A\sin\omega t$. $\omega t = 8.94 \times 0.10 = 0.894$ rad (radians mode). $y = 0.067 \times \sin 0.894 = +0.052$ m. $v = A\omega\cos\omega t = 0.60 \times \cos 0.894 = +0.38$ m s⁻¹. Both are positive: the block is 5.2 cm on the dart's side of equilibrium and still moving away from equilibrium in the same direction, but slower than its maximum 0.60 m s⁻¹.
+
+<strong>(e)</strong> Air resistance removes mechanical energy as heat, so the amplitude gets smaller each cycle (an exponential decay). The period stays the same, because $T = 2\pi\sqrt{m/k}$ does not depend on the amplitude or on light damping. Only heavy damping makes the period noticeably longer.
+
+</ModelAnswer>
+
+</ExamQuestion>
+
+<ExamQuestion title="QUESTION FIVE" subject="Pendulum on a bench">
+
+A small bob hangs from a <strong>0.80 m</strong> string. It is pulled <strong>6.0 cm</strong> to one side and released. Take $g$ = 9.81 m s⁻².
+
+<strong>(a)</strong> Calculate the period of the pendulum. <Level>Achievement</Level>
+
+<strong>(b)</strong> Describe the energy changes in one swing, and state the conditions needed for the motion to be simple harmonic. <Level>Merit</Level>
+
+<strong>(c)</strong> Use the reference circle to find the time after release when the bob is first 3.0 cm from equilibrium. <Level>Merit</Level>
+
+<strong>(d)</strong> Calculate the total distance the bob has travelled 2.5 s after release. Ignore damping. <Level>Excellence</Level>
+
+<ModelAnswer title="Show worked answer · Question Five">
+
+<strong>(a)</strong> $T = 2\pi\sqrt{\dfrac{l}{g}} = 2\pi\sqrt{\dfrac{0.80}{9.81}} = 1.79$ s.
+
+<strong>(b)</strong> At the ends of the swing the bob is highest and momentarily at rest: all gravitational potential energy, no kinetic energy. As it swings down, $E_p$ becomes $E_k$, which is a maximum at the lowest point where $E_p$ is a minimum. It then climbs the other side and $E_k$ becomes $E_p$ again. The total stays constant if there is no damping. For SHM the restoring force must be proportional to the displacement and directed towards equilibrium. For a pendulum that holds only for small angles (below about 15°, with the angle in radians), where $\sin\theta \approx \theta$.
+
+<strong>(c)</strong> Released from an extreme, so $y = A\cos\omega t$. $\omega = 2\pi/T = 3.50$ rad s⁻¹. 3.0 cm is half the amplitude, so $\cos\omega t = 0.5$ and $\omega t = \pi/3$ rad. $t = \dfrac{\pi/3}{3.50} = 0.30$ s. Check: 60° is one sixth of a cycle, and $T/6 = 0.299$ s ✓.
+
+<strong>(d)</strong> $\omega t = 3.50 \times 2.5 = 8.75$ rad, which is $\dfrac{8.75}{\pi} = 2.8$ half swings. Two half swings are complete, each $2A = 0.12$ m, so $0.24$ m. The remaining $8.75 - 2\pi = 2.47$ rad is part of the third half swing, from the extreme: distance $= A(1 - \cos 2.47) = 0.060 \times (1 + 0.78) = 0.107$ m. Total $= 0.24 + 0.107 = 0.35$ m. Check: one full period is $4A = 0.24$ m, and 2.5 s is 1.4 periods ✓.
+
+</ModelAnswer>
+
+</ExamQuestion>

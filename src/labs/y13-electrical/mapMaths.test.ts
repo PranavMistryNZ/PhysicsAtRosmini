@@ -1,18 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { pickTimedSet } from '../../components/content/examPractice';
 import { ceoQuestions } from './ceoQuestions';
 import { examQuestions } from './examQuestions';
-import { ceoAnswerPart, countSorted, EXAM_TOPICS, gradeFor, pickTimedSet, shuffle } from './mapMaths';
-import { scopeGroups } from './scope';
+import { EXAM_TOPICS } from './mapMaths';
 import { spotQuestions } from './spotQuestions';
 import { summaryCards } from './summaryCards';
-
-const points = [
-  { level: 'A', text: 'a1' },
-  { level: 'A', text: 'a2' },
-  { level: 'M', text: 'm1' },
-  { level: 'M', text: 'm2' },
-  { level: 'E', text: 'e1' },
-] as const;
 
 describe('legacy data', () => {
   it('keeps every question set the old page had', () => {
@@ -34,33 +26,6 @@ describe('legacy data', () => {
   });
 
   it('has a timed-set question for every topic', () => {
-    expect(pickTimedSet(examQuestions).map((question) => question.topic)).toEqual([...EXAM_TOPICS]);
-  });
-});
-
-describe('answer practice maths', () => {
-  it('counts the sentences put in the right part', () => {
-    const question = ceoQuestions[0]!;
-    const perfect = question.sentences.map((sentence) => sentence.part);
-
-    expect(countSorted(question.sentences, perfect)).toBe(8);
-    expect(countSorted(question.sentences, perfect.map(() => undefined))).toBe(0);
-  });
-
-  it('joins the sentences of one part into the finished answer', () => {
-    expect(ceoAnswerPart(ceoQuestions[0]!, 'C')).toContain('Lenz');
-  });
-
-  it('keeps every item when it shuffles', () => {
-    expect(shuffle([1, 2, 3, 4], () => 0.5).toSorted()).toEqual([1, 2, 3, 4]);
-  });
-});
-
-describe('exam self-marking', () => {
-  it('needs two Achieved points for Achieved, two Merit points for Merit and all Excellence points for Excellence', () => {
-    expect(gradeFor(points, [true, false, true, true, true])).toBe('Not achieved');
-    expect(gradeFor(points, [true, true, true, false, true])).toBe('Achieved');
-    expect(gradeFor(points, [true, true, true, true, false])).toBe('Merit');
-    expect(gradeFor(points, [true, true, true, true, true])).toBe('Excellence');
+    expect(pickTimedSet(examQuestions, EXAM_TOPICS).map((question) => question.topic)).toEqual([...EXAM_TOPICS]);
   });
 });

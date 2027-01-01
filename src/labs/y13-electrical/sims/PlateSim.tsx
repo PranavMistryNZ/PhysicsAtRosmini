@@ -5,8 +5,8 @@ import { eng, nice } from '../../../simulation/format';
 import { palette } from '../../../simulation/palette';
 import { drawRichText } from '../../../simulation/richText';
 import { NARROW_WIDTH_PX, SimulationCanvas, type CanvasFrame } from '../../../simulation/SimulationCanvas';
-import { ROSE, WIRE, arrowHead, dot } from './circuitDrawing';
-import { Lines } from './Lines';
+import { ROSE, WIRE, arrowHead, dot } from '../../../simulation/circuitDrawing';
+import { Lines } from '../../../components/content/Lines';
 import { DIELECTRICS, plateCapacitance, plateReadings } from './plateMaths';
 
 const YELLOW = '#ffd76a';

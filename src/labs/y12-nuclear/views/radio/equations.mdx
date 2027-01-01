@@ -1,7 +1,8 @@
+import { DecayChainSolver } from '../../DecayChainSolver';
 import { DecayEquationBuilder } from '../../DecayEquationBuilder';
 import { TopicFooter } from '../../TopicFooter';
 
-## Phase 2.3 · Decay equation builder
+## Phase 2.4 · Decay equation builder
 
 Pick a radioactive isotope. Work out the daughter nucleus yourself, then check. The mass numbers and atomic numbers must balance.
 
@@ -18,5 +19,11 @@ Pick a radioactive isotope. Work out the daughter nucleus yourself, then check. 
 The new Z decides the new element. Use the periodic table: Z = 86 is radon (Rn), Z = 82 lead (Pb), Z = 7 nitrogen (N).
 
 </ContentCard>
+
+### Decay chains
+
+A daughter can be radioactive too, so a nucleus may decay in several steps. Apply the rules one step at a time, or count the alphas and betas for the whole chain: A falls by 4 for each alpha, and Z falls by 2 for each alpha and rises by 1 for each beta.
+
+<DecayChainSolver />
 
 <TopicFooter topic="radio" view="equations" />
