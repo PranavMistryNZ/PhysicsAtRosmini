@@ -17,6 +17,7 @@ describe('MDX lessons', () => {
     expect(screen.getByRole('heading', { name: 'Energy' })).toBeInTheDocument();
     expect(document.querySelector('.katex')).not.toBeNull();
     expect(screen.getByText('Check the units.')).toBeInTheDocument();
+    expect(screen.getByText('In plain words')).toBeInTheDocument();
   });
 
   it('renders maths in a heading', () => {
