@@ -5,7 +5,8 @@ import { reflectionTemplates } from './reflectionTemplates';
 
 const RADIANS_PER_DEGREE = Math.PI / 180;
 const RAY_LENGTH_PX = 110;
-const NORMAL_LENGTH_PX = 90;
+/** Short enough that the end of each dashed normal, and its label, stay clear of every ray. */
+const NORMAL_LENGTH_PX = 60;
 
 const INCIDENCE_DEGREES = [20, 30, 40, 50] as const;
 const MIRROR_TURNS_DEGREES = [10, 15, 20] as const;
@@ -115,7 +116,7 @@ const RightAngleFigure = ({ incidenceDegrees }: { readonly incidenceDegrees: num
       <Label x={floorNormalTop[0]} y={floorNormalTop[1] - 6}>
         normal
       </Label>
-      <Label x={wallNormalEnd[0] - 4} y={wallNormalEnd[1] + 4} anchor="end">
+      <Label x={wallNormalEnd[0] - 6} y={wallNormalEnd[1] + 4} anchor="end">
         normal
       </Label>
       <Label x={40} y={298} anchor="start">

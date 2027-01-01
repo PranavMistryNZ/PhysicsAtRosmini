@@ -2,19 +2,20 @@ import { Arrow, Diagram, Label, Measure, type Point } from '../../../components/
 import { pick, type WorksheetTemplate } from '../../../components/content/worksheet/worksheet';
 import { texNumber } from '../../../simulation/texNumber';
 import { benchImage, CONCAVE_MIRROR } from '../sims/imageFormation';
+import { AngleMark } from './AngleMark';
 import { AXIS_Y, AxisAndObject, AxisMark } from './BenchParts';
 
 const OBJECT_DISTANCES_CM = [15, 20, 25, 30] as const;
 const RAY_ANGLES_TO_MIRROR_DEGREES = [30, 40, 50, 60] as const;
 
 const MIRROR_X = 330;
-const HIT_Y = 175;
+const HIT_Y = 215;
 const MIRROR_TOP = 10;
-const MIRROR_BOTTOM = 290;
+const MIRROR_BOTTOM = 330;
 const PLANE_PX_PER_CM = 3;
 const REFLECTED_LENGTH = 110;
-const ARC_RADIUS = 40;
-const LABEL_RADIUS = 62;
+/** Above every possible position of O, so the distance line never meets a ray or the angle label. */
+const DISTANCE_LINE_Y = 30;
 const RADIANS_PER_DEGREE = Math.PI / 180;
 
 type PlaneMirrorFigureProps = { readonly distanceCm: number; readonly angleToMirrorDegrees: number };
@@ -27,11 +28,10 @@ const PlaneMirrorFigure = ({ distanceCm, angleToMirrorDegrees }: PlaneMirrorFigu
   const objectY = HIT_Y - distancePx * Math.tan(incidence);
   const hit: Point = [MIRROR_X, HIT_Y];
   const reflectedEnd: Point = [MIRROR_X - REFLECTED_LENGTH * Math.cos(incidence), HIT_Y + REFLECTED_LENGTH * Math.sin(incidence)];
-  const arcEnd: Point = [MIRROR_X - ARC_RADIUS * Math.sin(toMirror), HIT_Y - ARC_RADIUS * Math.cos(toMirror)];
-  const labelAt: Point = [MIRROR_X - LABEL_RADIUS * Math.sin(toMirror / 2), HIT_Y - LABEL_RADIUS * Math.cos(toMirror / 2) + 4];
+  const mirrorTop: Point = [MIRROR_X, MIRROR_TOP];
 
   return (
-    <Diagram width={640} height={300} label="A plane mirror drawn as a vertical line, with a dashed normal at right angles to it. An object O stands in front of it, and a ray from O hits the mirror and reflects away. The angle between the incident ray and the surface of the mirror is marked, and the distance d from O to the mirror is marked at the height of O.">
+    <Diagram width={640} height={340} label="A plane mirror drawn as a vertical line, with a dashed normal at right angles to it. An object O stands in front of it, and a ray from O hits the mirror and reflects away. The angle between the incident ray and the surface of the mirror is marked, and the distance d from O to the mirror is marked above O, with a thin line down to O.">
       <line x1={MIRROR_X} y1={MIRROR_TOP} x2={MIRROR_X} y2={MIRROR_BOTTOM} stroke="currentColor" strokeWidth={3} />
       <line x1={MIRROR_X - 200} y1={HIT_Y} x2={MIRROR_X + 60} y2={HIT_Y} stroke="currentColor" strokeWidth={1} strokeDasharray="5 4" />
       <Label x={MIRROR_X + 64} y={HIT_Y + 4} anchor="start">
@@ -43,11 +43,11 @@ const PlaneMirrorFigure = ({ distanceCm, angleToMirrorDegrees }: PlaneMirrorFigu
       </Label>
       <Arrow from={[objectX, objectY]} to={hit} />
       <Arrow from={hit} to={reflectedEnd} />
-      <path d={`M ${MIRROR_X} ${HIT_Y - ARC_RADIUS} A ${ARC_RADIUS} ${ARC_RADIUS} 0 0 0 ${arcEnd[0]} ${arcEnd[1]}`} fill="none" stroke="currentColor" strokeWidth={1} />
-      <Label x={labelAt[0]} y={labelAt[1]}>
+      <AngleMark center={hit} first={mirrorTop} second={[objectX, objectY]}>
         {`${angleToMirrorDegrees}°`}
-      </Label>
-      <Measure from={[objectX, objectY]} to={[MIRROR_X, objectY]} label={`d = ${distanceCm} cm`} side="above" />
+      </AngleMark>
+      <line x1={objectX} y1={objectY - 8} x2={objectX} y2={DISTANCE_LINE_Y} stroke="currentColor" strokeWidth={1} />
+      <Measure from={[objectX, DISTANCE_LINE_Y]} to={[MIRROR_X, DISTANCE_LINE_Y]} label={`d = ${distanceCm} cm`} side="above" />
     </Diagram>
   );
 };
