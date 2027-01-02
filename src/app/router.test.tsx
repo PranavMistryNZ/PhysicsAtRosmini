@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
@@ -266,8 +266,9 @@ describe('a lab whose snapshot throws', () => {
     visit('/y13/modern/first/intro');
 
     expect(await screen.findByText('Content of Intro')).toBeInTheDocument();
+    // The summary is published in an effect, which can run after the text is on screen.
+    await waitFor(() => expect(console.error).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ message: 'snapshot broke' })));
     expect(JSON.parse(localStorage.getItem('site-sum-y13modern') ?? 'null')).toEqual(saved);
-    expect(console.error).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ message: 'snapshot broke' }));
   });
 });
 

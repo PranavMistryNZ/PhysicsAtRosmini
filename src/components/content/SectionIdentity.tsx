@@ -16,12 +16,16 @@ export type SectionIdentityProps = {
   readonly children?: ReactNode;
 };
 
-/** The banner at the top of a section: its number and title, then a line saying what it covers. */
+/** The banner at the top of a section: its number and title, then a line saying what it covers. scripts/prerender.ts uses that line as the page description. */
 export const SectionIdentity = ({ number, title, children }: SectionIdentityProps) => (
   <Banner>
     <Typography component="strong" sx={{ color: 'var(--topic)', fontSize: 17, fontWeight: 700 }}>
       {number} {title}
     </Typography>
-    {children ? <Typography sx={{ mt: 0.5, fontSize: 13, color: 'text.secondary' }}>{children}</Typography> : null}
+    {children ? (
+      <Typography data-summary sx={{ mt: 0.5, fontSize: 13, color: 'text.secondary' }}>
+        {children}
+      </Typography>
+    ) : null}
   </Banner>
 );

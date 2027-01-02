@@ -7,9 +7,9 @@ A single-page app for NCEA physics revision: React, strict TypeScript, MUI, Reac
 - `npm run dev`: dev server.
 - `npm run typecheck`: `tsc --noEmit`.
 - `npm test`: Vitest, once (never watch mode).
-- `npm run build`: typecheck, then Vite build into `dist/`. It also copies `index.html` to `404.html` for GitHub Pages deep links.
+- `npm run build`: typecheck, then Vite build into `dist/`. It also copies `index.html` to `404.html` for GitHub Pages deep links. Then `scripts/prerender.ts` opens every page linked from the home page in Chromium and saves it as `<route>.html` with its title, description and text, plus `sitemap.xml`, so search engines can read each page. A link to a page that does not exist fails the build. Needs `npx playwright install chromium` once.
 - `npm run preview`: serve `dist/` at `/PhysicsAtRosmini/`.
-- `npm run test:e2e`: Playwright against the built app on port 4173. Run `npm run build` first, and `npx playwright install chromium` once.
+- `npm run test:e2e`: Playwright against the built app on port 4173. Run `npm run build` first.
 - `node scripts/make-code-fixtures.mjs`: rebuild `src/progress/fixtures/legacy-codes.json` from `legacy/assets/progress.js`.
 
 There is no lint script: typescript-eslint does not support the installed TypeScript yet.

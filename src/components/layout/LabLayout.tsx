@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import CircularProgress from '@mui/material/CircularProgress';
 import { Suspense } from 'react';
 import type { LabDefinition, LabTopic, LabView } from '../../labs/LabDefinition';
-import { labPath, type LabMeta } from '../../labs/catalog';
+import { labPath, levelOf, type LabMeta } from '../../labs/catalog';
 import { usePublishSummary } from '../../progress/usePublishSummary';
 import { MdxProvider } from '../content/MdxProvider';
 import { HomeCorner } from './HomeCorner';
@@ -35,7 +35,7 @@ export const LabLayout = ({ lab, definition, topic, view }: LabLayoutProps) => {
 
   return (
     <LabPathContext value={path}>
-      <title>{`${view.title} - ${lab.title} - Physics@Rosmini`}</title>
+      <title>{`${view.title} - ${lab.title} - ${levelOf(lab.year)} Physics ${lab.standard} - Physics@Rosmini`}</title>
       <Box sx={(theme) => ({ ...topicVars(theme, topic.color), p: '16px', [shortScreen(theme)]: { p: '8px' }, [theme.breakpoints.down('md')]: { p: '10px' } })}>
         <Box
           sx={(theme) => ({
