@@ -23,10 +23,10 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      # The build opens every page in Chromium to save it as HTML.
+      - run: npx playwright install --with-deps chromium
       - run: npm run build
       # main only takes squash merges of pull requests whose browser tests passed, so the deploy skips them.
-      - if: env.IS_DEPLOY != 'true'
-        run: npx playwright install --with-deps chromium
       - if: env.IS_DEPLOY != 'true'
         run: npm run test:e2e
       - if: failure()

@@ -83,7 +83,7 @@ export default defineConfig({
   ],
   test: {
     environment: 'jsdom',
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'],
     // Dates in fixtures and reports are made in UTC.
     globalSetup: ['src/test/globalSetup.ts'],
     setupFiles: ['src/test/setup.ts'],

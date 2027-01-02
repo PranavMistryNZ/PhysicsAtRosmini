@@ -1,4 +1,5 @@
 import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
 import { useState } from 'react';
 import { labs, levelOf, yearCode, yearName, type LabMeta } from '../labs/catalog';
 import { reviseNext } from '../progress/reviseNext';
@@ -38,7 +39,10 @@ export const Component = () => {
 
   return (
     <HubLayout title={title} eyebrow={eyebrow} accent={shownYear === undefined ? 'all' : yearColor(shownYear)}>
-      <title>Physics@Rosmini</title>
+      <title>Physics@Rosmini - Free NCEA Level 2 and 3 Physics revision</title>
+      <Typography data-summary sx={{ px: 0.5, color: 'text.secondary' }}>
+        Free NCEA Level 2 and Level 3 Physics revision for New Zealand students and teachers: simulations, worked problems, quizzes and printable NCEA-style worksheets.
+      </Typography>
       {picks.length > 0 && <ReviseNextPanel picks={picks} />}
       <LabFilters query={query} onQueryChange={setQuery} filter={filter} onFilterChange={setFilter} />
       {groups.length === 0 && (

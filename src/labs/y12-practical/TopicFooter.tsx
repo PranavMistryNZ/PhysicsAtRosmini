@@ -8,6 +8,9 @@ export type TopicFooterProps = {
   readonly view: string;
 };
 
+/** Topics without both a problems and a quick check view link to this one view instead. */
+const PRACTICE: Partial<Record<ScopeTopic, string>> = { err: 'check', lin: 'problems', hw: 'revision' };
+
 export const TopicFooter = ({ topic, view }: TopicFooterProps) => (
   <SharedTopicFooter
     ratingsKey={RATINGS_KEY}
@@ -15,5 +18,6 @@ export const TopicFooter = ({ topic, view }: TopicFooterProps) => (
     tip={examTip(topic, view)}
     topic={topic}
     view={view}
+    practice={PRACTICE[topic]}
   />
 );

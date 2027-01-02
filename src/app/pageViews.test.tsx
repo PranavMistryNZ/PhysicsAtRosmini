@@ -41,12 +41,15 @@ afterEach(() => {
   delete (window as GtagWindow).dataLayer;
 });
 
+const HOME_TITLE = 'Physics@Rosmini - Free NCEA Level 2 and 3 Physics revision';
+const viewTitle = (view: string) => `${view} - Modern Physics - NCEA Level 3 Physics AS91525 - Physics@Rosmini`;
+
 describe('page views', () => {
   it('sends one event for the first page, with its own title', async () => {
     visit('/');
     await screen.findByRole('heading', { name: 'Physics@Rosmini' });
 
-    await waitFor(() => expect(pageViews()).toEqual([expect.objectContaining({ page_path: '/', page_title: 'Physics@Rosmini' })]));
+    await waitFor(() => expect(pageViews()).toEqual([expect.objectContaining({ page_path: '/', page_title: HOME_TITLE })]));
   });
 
   it('sends one event for a navigation, titled for the new page, even through a redirect from a short lab address', async () => {
@@ -56,8 +59,8 @@ describe('page views', () => {
 
     await waitFor(() =>
       expect(pageViews().map((view) => [view.page_path, view.page_title])).toEqual([
-        ['/', 'Physics@Rosmini'],
-        ['/y13/modern/first/intro', 'Intro - Modern Physics - Physics@Rosmini'],
+        ['/', HOME_TITLE],
+        ['/y13/modern/first/intro', viewTitle('Intro')],
       ]),
     );
   });
@@ -88,7 +91,7 @@ describe('page views', () => {
     await act(async () => slow.finish());
 
     await waitFor(() =>
-      expect(pageViews().map((view) => view.page_title)).toEqual(['Intro - Modern Physics - Physics@Rosmini', 'Slow view - Modern Physics - Physics@Rosmini']),
+      expect(pageViews().map((view) => view.page_title)).toEqual([viewTitle('Intro'), viewTitle('Slow view')]),
     );
   });
 });
