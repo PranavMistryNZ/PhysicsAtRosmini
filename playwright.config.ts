@@ -6,6 +6,8 @@ const BASE_PATH = '/PhysicsAtRosmini/';
 
 export default defineConfig({
   testDir: 'e2e',
+  // Lets CI shards split a spec file's tests between them, not only whole files.
+  fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
